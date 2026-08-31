@@ -146,6 +146,31 @@ def _cell_decision(verdicts: dict[str, str]) -> str:
     return "neutral"
 
 
+# Objectives that decide whether one family beats another. Tree complexity
+# alone must never carry the verdict: the report is explicit that it has to be
+# read together with set size, extraneous burden and precision.
+DOMINANCE_METRICS = (
+    "average_set_size",
+    "average_tree_complexity",
+    "extraneous_burden",
+    "set_precision",
+)
+
+
+def _beats_baseline(verdicts: dict[str, str]) -> str:
+    """Pareto test: better on some objective, worse on none.
+
+    Anything weaker would let a single improved metric license an algorithmic
+    contribution claim while the method regressed elsewhere.
+    """
+    relevant = [verdicts.get(metric, "unknown") for metric in DOMINANCE_METRICS]
+    if any(verdict == "worse" for verdict in relevant):
+        return "no"
+    if any(verdict == "better" for verdict in relevant):
+        return "yes"
+    return "indistinguishable"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -220,20 +245,15 @@ def main() -> None:
                 })
 
     # Whether HNCS beats the nearest published hierarchical baseline anywhere.
-    beats_crsvp = defaultdict(str)
+    crsvp_verdicts: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
     for row in comparison_rows:
         if row["comparison"] != "hncs_minus_crsvp_r3":
             continue
         key = (row["hierarchy"], row["scenario"])
-        if row["metric"] in ("average_set_size", "average_tree_complexity", "extraneous_burden"):
-            if row["verdict"] == "worse":
-                beats_crsvp[key] = "no"
-            elif row["verdict"] == "better" and beats_crsvp[key] != "no":
-                beats_crsvp[key] = "yes"
+        crsvp_verdicts[key][row["metric"]] = row["verdict"]
     for decision in decisions:
-        decision["hncs_vs_crsvp_r3"] = beats_crsvp.get(
-            (decision["hierarchy"], decision["scenario"]), "indistinguishable"
-        ) or "indistinguishable"
+        key = (decision["hierarchy"], decision["scenario"])
+        decision["hncs_vs_crsvp_r3"] = _beats_baseline(crsvp_verdicts.get(key, {}))
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     _write(args.output_dir / "paired_comparisons.csv", comparison_rows)

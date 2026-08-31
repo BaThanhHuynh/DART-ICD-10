@@ -161,6 +161,60 @@ class CellDecisionTests(unittest.TestCase):
         self.assertNotEqual(decision_report._cell_decision(verdicts), "beneficial")
 
 
+class BeatsBaselineTests(unittest.TestCase):
+    """This gates a publication claim, so it is tested explicitly.
+
+    Table 10: "Khong vuot baseline hierarchical gan nhat -> Khong tuyen bo
+    dong gop thuat toan HNCS". The bar must therefore be a Pareto improvement:
+    better somewhere, worse nowhere.
+    """
+
+    def test_better_somewhere_and_worse_nowhere_is_a_win(self):
+        verdicts = {
+            "average_set_size": "better",
+            "average_tree_complexity": "indistinguishable",
+            "extraneous_burden": "negligible",
+            "set_precision": "indistinguishable",
+        }
+        self.assertEqual(decision_report._beats_baseline(verdicts), "yes")
+
+    def test_one_regression_denies_the_win(self):
+        verdicts = {
+            "average_set_size": "better",
+            "average_tree_complexity": "better",
+            "extraneous_burden": "worse",
+            "set_precision": "better",
+        }
+        self.assertEqual(decision_report._beats_baseline(verdicts), "no")
+
+    def test_a_precision_regression_also_denies_the_win(self):
+        """Precision must count: tree complexity alone must not carry a claim."""
+        verdicts = {
+            "average_set_size": "better",
+            "average_tree_complexity": "better",
+            "extraneous_burden": "indistinguishable",
+            "set_precision": "worse",
+        }
+        self.assertEqual(decision_report._beats_baseline(verdicts), "no")
+
+    def test_no_resolvable_difference_is_not_a_win(self):
+        verdicts = {
+            "average_set_size": "indistinguishable",
+            "average_tree_complexity": "indistinguishable",
+            "extraneous_burden": "indistinguishable",
+            "set_precision": "indistinguishable",
+        }
+        self.assertEqual(decision_report._beats_baseline(verdicts), "indistinguishable")
+
+    def test_verdict_order_does_not_change_the_answer(self):
+        better_first = {"average_set_size": "better", "extraneous_burden": "worse"}
+        worse_first = {"extraneous_burden": "worse", "average_set_size": "better"}
+        self.assertEqual(
+            decision_report._beats_baseline(better_first),
+            decision_report._beats_baseline(worse_first),
+        )
+
+
 class MethodRoleTests(unittest.TestCase):
     def test_ablation_modes_are_excluded_from_pairings(self):
         row = {
