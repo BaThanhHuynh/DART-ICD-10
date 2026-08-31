@@ -1,0 +1,16 @@
+{
+  "config": "configs\\validation_gamma.json",
+  "paired_datasets": 480,
+  "methods": 10,
+  "total_rows": 4800,
+  "repetitions": 40,
+  "seed_offset": 900000,
+  "workers": 4,
+  "n_test": 300,
+  "n_calibration_values": [
+    150
+  ],
+  "shard_index": 0,
+  "n_shards": 1,
+  "total_paired_datasets_before_sharding": 480
+}
