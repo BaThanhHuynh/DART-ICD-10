@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "governance" / "MANIFEST.csv"
-STATUS = ROOT / "governance" / "ARTIFACT_STATUS.csv"
+PROVENANCE = ROOT / "governance" / "MANIFEST_PROVENANCE.json"
 
 EXCLUDE_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache"}
 EXCLUDE_SUFFIXES = {".pyc", ".pyo"}
@@ -87,8 +87,11 @@ def _iter_files():
             continue
         if path.suffix in EXCLUDE_SUFFIXES:
             continue
-        if path == MANIFEST:
-            continue  # A manifest cannot contain its own hash.
+        if path in (MANIFEST, PROVENANCE):
+            # A manifest cannot contain its own hash, and the provenance file
+            # is written after the rows are built, so hashing it here would
+            # make --check report a stale manifest on every clean run.
+            continue
         yield path
 
 
