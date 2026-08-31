@@ -1,5 +1,5 @@
 path,version,size_bytes,sha256,owner,description
-.gitignore,2.1.0,285,4cc222306b0237990913eb7b21a0609d27bbf02708c2c8c331473c9ae00b5108,research lead,Repository-level file
+.gitignore,2.1.0,365,99a6330814c37a9f8ba85858857f247bbcea27973c0689f92abeac17d5277a1c,research lead,Repository-level file
 CHANGELOG.md,2.1.0,2770,8917cf98f2f5c6e2f4b637b9dca28e511c912c01d42f00b20ad3fc6f0538c816,research lead,Repository-level file
 configs/confirm_high_ambiguity.json,2.1.0,799,46cc99c3b81c5424ba0d4584e565f0db0d96ecf1fd16f2d909b9bed71687deda,algorithm team,Simulation configuration
 configs/confirm_high_ambiguity_12.json,2.1.0,797,e28d2eb8f2c477863b5d01e7e965c31365795ba3c170c91c5a77fda2b093c3fc,algorithm team,Simulation configuration
@@ -15,6 +15,18 @@ configs/confirm_overconfident_shift.json,2.1.0,804,cdc1c60f1b5f6a686480934fbb3c4
 configs/confirm_overconfident_shift_12.json,2.1.0,802,7e2ccf0081a08a4af55b242942eaa699374357703f56db2e74bc0bb6106a6c4a,algorithm team,Simulation configuration
 configs/confirm_q_mismatch_12.json,2.1.0,793,104690d585ec199842c1b14b18b00959af4f8822d6ccf4332239916ba3d16c54,algorithm team,Simulation configuration
 configs/confirm_q_mismatch_30.json,2.1.0,713,1719e6b3523307ef342849834e7e205e778bc68eb67d30cdc82f61e3c1d2bfc4,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__high_ambiguity.json,2.1.0,2466,ed965500db99ef112939eba08042b68d0d02c0ec55c90f303e76852fbb979b01,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__id_moderate.json,2.1.0,2453,5468f1652a0d6a47760eccfd2bc4843b601a328e90a321c54dcff61238c8c60e,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__long_tail.json,2.1.0,2449,cb1b2dd5ad282cbe5bb94dd275eb766e86104491d38ffec4230ee23460b3799a,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__ood_cross_chapter.json,2.1.0,2465,70480a95d042becbe837f3aa286a7c5b604453e9abe362f709c00bc95083d6c1,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__overconfident_shift.json,2.1.0,2476,d0f73286a2b0e900de0b885e15836cbf4c38126564b50df4076761876a414e5e,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_30__q_mismatch.json,2.1.0,2451,d1e90c6be040c35b3299f74b8b19ae5d399d50dbd02e1e13cd12c129b100ad19,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__high_ambiguity.json,2.1.0,2459,5ef40f22455492c31fb364a66cacfe294cb68713c6ef25a0199963d80a4939da,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__id_moderate.json,2.1.0,2453,385fd0f6e659991666f25ea19f7033709f9cb0756fe9a3fa37d40d52c5fa363c,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__long_tail.json,2.1.0,2449,d9506623038033986e58c73dd86a4df5ff173d58911bed5b151df1253b5cf3e6,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__ood_cross_chapter.json,2.1.0,2472,220e9b36d1c2e130538fa16c8c3a51b57486d24721f509d1724c3da578043ec1,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__overconfident_shift.json,2.1.0,2469,bd6d8a280da10c87a789ed85c918009f0a3f085d31831e5541029c8ab57d8073,algorithm team,Simulation configuration
+configs/confirmatory/unbalanced_40__q_mismatch.json,2.1.0,2451,3a38b3f712bf2050bccc42251623b435d80bed9eebb0604a83e0d7390ebfd8df,algorithm team,Simulation configuration
 configs/confirmatory_subset.json,2.1.0,706,80c3addde488d6011bab9c5078020a248003039aefa9bbf177cd18ae41eb5bcf,algorithm team,Simulation configuration
 configs/engineering_40.json,2.1.0,731,c98fffef28e78e00a7e9c2899bf2b7cca82364e52c3789682890a1e50144b43c,algorithm team,Simulation configuration
 configs/full_paper_grid.json,2.1.0,2155,a2c5fa38fff6622f2bf4024a66a10db823826f517aa2a9c9da9faaa83b38b53f,algorithm team,Simulation configuration
@@ -37,19 +49,22 @@ dart_icd_v2/crsvp.py,2.1.0,7999,1d888c3500dcc8efd96fe805f78cc736b3bbca5db816d7d8
 dart_icd_v2/families.py,2.1.0,3825,25e27c6bf691cbb8ae142ba5ee462b77a5f461029d5e2b7e39173f3ba03c10b4,algorithm team,Simulation v2 library module
 dart_icd_v2/hierarchy.py,2.1.0,4684,b55d3e6b901621aeb88856f9541293457c02b0beb66c9dde482f4d85db28f9d5,algorithm team,Simulation v2 library module
 dart_icd_v2/simulation.py,2.1.0,14069,79c9f2fa634e7daf4146f58dfa7709df5f40dd2692789dd689fd42db945cd2ae,algorithm team,Simulation v2 library module
+docs/DECISION_WP3.md,2.1.0,6436,afe0c8343f82c42c7f718f0274515b150ad0de2a089c258bedca0981e51d72d8,algorithm team,Technical documentation
 docs/KNOWN_LIMITATIONS.md,2.1.0,2767,6a4357c8c47dd706ae31dfe0b8ff6ad7e7bd7fcf4597eb6ddf3d70234b488328,algorithm team,Technical documentation
 docs/SIMULATION_PROTOCOL_V2.md,2.1.0,2052,0029bd3858f811cbdcf3373e1034cb4a18ec7cbe097a02d2cacb5842b35ff3c1,algorithm team,Technical documentation
 docs/SIMULATION_V2_README.md,2.1.0,2874,5bbd339d727e15f8d6832aa8e69a3c1cbc9c0a1f4f439dc666a8e3553d3b67e0,algorithm team,Technical documentation
 docs/SIMULATION_V2_RESULTS_REVIEW.md,2.1.0,8658,b37f5a89a6a49eac16c60a9ba8b51cd5723dcf29bef335f576da123d4605d124,algorithm team,Technical documentation
 docs/superpowers/specs/2026-09-01-wp1-wp3-design.md,2.1.0,7191,d006a48092b7f7adc0b636613b383ccc120c299a3bbeb436913be83f5fc08af2,algorithm team,Locked design and analysis protocol
-experiments/decision_report.py,2.1.0,10328,48035a4c19f20e071afee7d69a2adc2f3c9a77a475fc6aee95bacc2ce9939584,algorithm team,Experiment runner or analysis script
+experiments/decision_report.py,2.1.0,13281,fba5d99661eafad611eb1a530daba13a74ff452e9b1c855582dd10912ddb5b13,algorithm team,Experiment runner or analysis script
 experiments/make_confirmatory_configs.py,2.1.0,5264,45ea6bb08be1767164e592f2bb3c11b0631d2b2a95d0ce124c7952c12418c3d9,algorithm team,Experiment runner or analysis script
 experiments/merge_shards.py,2.1.0,2235,acc5fb518096c2c2181b033a468a9b95a2101e29d980b509b23cce65f8603cf8,algorithm team,Experiment runner or analysis script
+experiments/run_confirmatory.sh,2.1.0,807,567d6d131764d365896301271450307987f465b49280eaa4d8a1e00172a2e1ab,algorithm team,Experiment runner or analysis script
 experiments/run_v2.py,2.1.0,14316,7c05360beb57e78f0ef48b02f830ad806f4fadd9117a1be171e2229ac0cc2850,algorithm team,Experiment runner or analysis script
 experiments/select_gamma.py,2.1.0,5415,2f1ae61952a6b70abf4aa05d471f96ca15fd2c2ebb75a6a8b324d7fee0ca1a0b,algorithm team,Experiment runner or analysis script
 governance/ARTIFACT_STATUS.csv,2.1.0,1333,ce4dd2149f1e0514484d7cb110d881f70c7de27c8986aa5c8ad08431787f6e96,research lead,"Version lock, manifest and deviation records"
-governance/DEVIATION_LOG.csv,2.1.0,1542,a94c86e11a26eac5a331582ebef440083f436f49160020d0d4aaf3bf426777dd,research lead,"Version lock, manifest and deviation records"
+governance/DEVIATION_LOG.csv,2.1.0,2164,072fcf0aa3df5a617ced6c8481f305402eaf97ea375eade23658c7ac48e176f4,research lead,"Version lock, manifest and deviation records"
 governance/generate_manifest.py,2.1.0,6168,bf43931f31a3df96a117be4aede926b46328fc6348001d66602c9068726f6443,research lead,"Version lock, manifest and deviation records"
+governance/LOCKED_PARAMETERS.json,2.1.0,5677,b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29,research lead,"Version lock, manifest and deviation records"
 LICENSE,2.1.0,1088,f37933a527ff0a0e8c75e835e1cd054bc67f5550e2c10bbe90935c73369579c7,research lead,Repository-level file
 MANIFEST_SHA256.txt,2.1.0,17154,97db97619682b642beb85dbae13e917dfe6e49c8be1bb06f266a7e4ff774548f,research lead,Repository-level file
 pyproject.toml,2.1.0,422,219893ea2269368df3e5bfa0ee921e732546cd81946560fd17a4a74728c2e14c,research lead,Repository-level file
@@ -111,6 +126,80 @@ results/confirm_q_mismatch_30/risk_overview.png,2.1.0,86597,3449d4d5751ef6551e74
 results/confirm_q_mismatch_30/run_metadata.json,2.1.0,209,d8789eb5366ccd9705c1931e10bff34c425c939123412ce8790d398588a2b873,algorithm team,"Simulation output, immutable once written"
 results/confirm_q_mismatch_30/simulation_v2_runs.csv,2.1.0,82912,ed7fad135f3461601d8899337c2f616ff86e5ab922b0e4eb05a15142624cbc5c,algorithm team,"Simulation output, immutable once written"
 results/confirm_q_mismatch_30/simulation_v2_summary.csv,2.1.0,10240,58e361bbfd8078b09610a59557e3da4a43b664c14d2bca08ac50d16f3446b897,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/decision_table.csv,2.1.0,2041,3dd666f4c6c00d81aa60d6e7e3917391da711bd1388074847ca7215df7e46e2e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/paired_comparisons.csv,2.1.0,58145,34b9ec85dbe4229d921014d51183939179d6e92d8f2bc1b49cee15647ff404e3,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/pareto_frontier.csv,2.1.0,9438,e5f3875107c010f6c00dbd11b8b8968caf774dd3be1184858edc517b871e4ff1,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/pareto_high_ambiguity_unbalanced_30.png,2.1.0,60284,4527b7cae19dca3ce261ecde0bb6b18d82c4f7390114d3b60cff03e3530675f4,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/risk_overview.png,2.1.0,85081,2eac4705ad13efa86f79ae023e9060c6e8ddc6874224284b118487012b610c0f,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/run_metadata.json,2.1.0,356,a0b50d6150041ab0dda3e51bb01b6428c0d8cd5bcf0ad906b5009a73bdd8eb57,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/simulation_v2_runs.csv,2.1.0,1063049,5735c65199fe09d1deba0b4158c1c26baccb6b8b84bf27ea12f4991a9eb48bb8,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__high_ambiguity/simulation_v2_summary.csv,2.1.0,25434,481f3cde54ce2a364ad54380f2030c3afe26c454f55cf6a452a294ffdcd5ebea,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/pareto_frontier.csv,2.1.0,9217,a81bc52a3b933f7f626f5dcfe1e509b7a7d8b78e361fb6ec1f92a34a487cb8cc,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/pareto_id_moderate_unbalanced_30.png,2.1.0,50801,2052c68d4f5d3f9a4d6ed25797dd72661da96ec1c3745500a4d32e7595a9f42e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/risk_overview.png,2.1.0,83267,cdee87900758ce42d01220d1dc61d5dfe9af0172cdd44aa656bc8ea38336e036,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/run_metadata.json,2.1.0,353,cac76c9cd8c58bbdd37b1f783426c02fba60257f33788a994fbcdb624f7d9dc2,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/simulation_v2_runs.csv,2.1.0,1017509,3f33a52c324748027ef9e5e1df94a9bff4a2e5474ebefe7bbd5ae49b4279bc37,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__id_moderate/simulation_v2_summary.csv,2.1.0,24586,bf3c22a6695726e7ad10c75bb9ca8f4e81d9024c2ab6d7fc0ad34e85c1b5b00c,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/pareto_frontier.csv,2.1.0,9115,93e1d329a5f86a65ece14ec349042026228870a5ba991f64d6d29b04cfb17036,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/pareto_long_tail_unbalanced_30.png,2.1.0,50535,e1c1ac16e13c6a1a6175ea3a1a573774abd08e5c4555a95542ce9336dbc18b52,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/risk_overview.png,2.1.0,83030,9807c6618e1646a69b415833bc56838e04d41d1de1505bb92e4ddd37377c94bf,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/run_metadata.json,2.1.0,351,5158e4717188badcae8ababe5e289688dd4f11f4c347ff213fe3e97fb26f4c09,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/simulation_v2_runs.csv,2.1.0,986844,c1671d7ce5f1ea382cb5b8d3c2c8ff1f1fa2fc490de67959c0d7d081c122f387,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__long_tail/simulation_v2_summary.csv,2.1.0,24727,69aeccc6456832cd24769ff303ae865186bf23366fbed7afe1c823c0591e7605,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/pareto_frontier.csv,2.1.0,6017,569077e00f0cfdb5b70e701e3f8e2b189d603eb2efe26dccabe142fc264ae20e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/pareto_ood_cross_chapter_unbalanced_30.png,2.1.0,58818,3239a28a5485be233199d76c839fa1803f2809c8f7a40ee463f06082a1e7d7f9,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/risk_overview.png,2.1.0,73753,b612f27faa580bd42d2730db16f90ae7a92ff0d734264697c188498c65a0d4e4,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/run_metadata.json,2.1.0,359,cbcb00ed16e0f8c13d66ece6e96b4431196a598f7a2dd5a93677c3a69319ea91,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/simulation_v2_runs.csv,2.1.0,1080211,f101cb755981c007f43d494c2c4cef580a969014e3504cf2be9ee7ef2e112fb9,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__ood_cross_chapter/simulation_v2_summary.csv,2.1.0,25802,e39df039495b2dad285c743413ee558abc33e5f304748db934a3bbdadaa2a230,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/pareto_frontier.csv,2.1.0,4384,12cf78134efedace1a553ed8f2f85a2f7be13cf002fd6ce0850e85e1228447c0,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/pareto_overconfident_shift_unbalanced_30.png,2.1.0,54524,0a5f5225f29aaf1e1b2c10135a41c86649609cd3e955158b338f94fe43209ca5,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/risk_overview.png,2.1.0,77195,cda5820e75ab724f8111d0230a7c40dca132448c35499ea88ad84d24eacb8930,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/run_metadata.json,2.1.0,361,3860b78d61204ad2ba12f0902addb56346082489a6eadb8904b336ed93dd0bc6,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/simulation_v2_runs.csv,2.1.0,1076924,7044c46487315c0f5ab57c5f83a81677cfe77b40db1fda82d07415e54695aee8,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__overconfident_shift/simulation_v2_summary.csv,2.1.0,25742,8c25e955cd36efeffe9307d28d29e9c7bdf9dbbf165d1e19c3d33d93ebf7ffb2,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/pareto_frontier.csv,2.1.0,9003,a3a917dcdd0d84301da3430e7c9b5a0dd9866161dd258032be83525e398070c3,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/pareto_q_mismatch_unbalanced_30.png,2.1.0,56004,37fa32a53a50f11be27f16a07d812c69da550ce8d14a25414cd70670c9867f7b,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/risk_overview.png,2.1.0,84208,05343df028f2d107ed65419c72ffa8aa3ba0082b71d55d3b58910a5fbb2f6d70,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/run_metadata.json,2.1.0,352,a3b957f6e2b3b94e5d6a6326aa919623a9daf725fc453c41477f56ba59aff244,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/simulation_v2_runs.csv,2.1.0,939541,a7c4d798421773218be0d4b1887bd037240373f4240ee58f3bb3f5127ff4cdc5,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_30__q_mismatch/simulation_v2_summary.csv,2.1.0,24276,50587fe5e9e00515702d87b2f80a2665ccca56881479ac650b128250602ea317,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/pareto_frontier.csv,2.1.0,9412,9f49f58c2ebeee3ba16896f5134d0475e963c5da6e6e285a2d2e7114ada41481,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/pareto_high_ambiguity_unbalanced_40.png,2.1.0,52764,ac5a90df4337953dc9a9fc83cd5893a21f6a244219a93f0d589a0541ae84b6b6,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/risk_overview.png,2.1.0,84000,bd455873d1935f3ae7d288580327507f062ad58164ced18b86dd4c4f5669d2d6,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/run_metadata.json,2.1.0,356,35b3049d1a135cd1d36155cef300fc10b7900d678ffabb4455f4c9fe575a9709,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/simulation_v2_runs.csv,2.1.0,1061529,a73c3b4b2fcaa691333babc83304919667c9df8fd87d077f2cfea0d4cb448f9e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__high_ambiguity/simulation_v2_summary.csv,2.1.0,25285,f97159f7efb8808581b407b61a8464aa399dbae6502e160eea2cf8f2fd616811,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/pareto_frontier.csv,2.1.0,9057,83b3bf1a297bb63f25f09f17fdbf039a4d7d26b4623170fc807baf05bc76eb13,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/pareto_id_moderate_unbalanced_40.png,2.1.0,49905,2c9e45ab30e67bca49fa0594ae5a76a98b47dc8325fa4b54d3d9b2c8ec55ba0c,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/risk_overview.png,2.1.0,81494,46a93cfcb3a07e4323b0022971f1bd034bfb9feab69d7639be45faed146e57a0,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/run_metadata.json,2.1.0,353,5be06c9fa78706eb60d6ccfec86a8f029f3827b24371e6c03220fc39dfd64166,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/simulation_v2_runs.csv,2.1.0,1026726,7505e8f159cdce3d70faf047b5cc622cbb9b4547859211cb2c009f85309338fa,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__id_moderate/simulation_v2_summary.csv,2.1.0,25000,4144cdb0cb04d31a921025018c5a88deea03a98666263cb8bc5b418f4cc2d070,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/pareto_frontier.csv,2.1.0,9092,ce2b56816be1b2141763650bb396029cbd6405ec69337ff3bae5a9965ee5aef0,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/pareto_long_tail_unbalanced_40.png,2.1.0,50682,4d87a528596cf380b17632542230bacbc06596a838796b4bdad8af730eee3c06,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/risk_overview.png,2.1.0,81655,042ea8eec6189af79982c3b0f551471909d515c8b6dc8598b10c6f6a81190532,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/run_metadata.json,2.1.0,351,2498c8525c842e921cd31a50f0fd756f47a8aa2642ab7ec36b268c0facb8ff5c,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/simulation_v2_runs.csv,2.1.0,993997,53db4872dda64a6b7ea0ffe0af61c73da86a42aa5016f1f3aed4056ac340b18d,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__long_tail/simulation_v2_summary.csv,2.1.0,24700,fcbdeca3f7a53d3960628c8291a621ffb14ab54c612ba59ea0554175728fedb4,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/pareto_frontier.csv,2.1.0,5971,93e0446d2cfb7ddbc519673c4f538cef906eceb377810cb88c39760c7a0f326d,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/pareto_ood_cross_chapter_unbalanced_40.png,2.1.0,60044,5771ea2a5fcaaab5279ddac550b4683bc71f859ae453360636e9b0284decd4cf,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/risk_overview.png,2.1.0,74048,61420dafc1d10560ff298f49d77bb22576f3d070841910a0162b461b7168bd51,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/run_metadata.json,2.1.0,359,7bc805b7360ae37934b81deb2663b200cc185dc9ff7bc90bc0492bdf715143e0,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/simulation_v2_runs.csv,2.1.0,1070386,0d2576500948cf1d143b9a32e7a4c93142694728a6aed58459898d50c67f90d8,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__ood_cross_chapter/simulation_v2_summary.csv,2.1.0,25669,61388c80cf9f3432154c45b3db9383c9a62479601d3bcbaed38978d9e28ed46b,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/pareto_frontier.csv,2.1.0,4359,f1113c3fdee31b1d72d32c2229223444ac528e10cb77a21e9604d846c8a5533e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/pareto_overconfident_shift_unbalanced_40.png,2.1.0,59420,40af82e7102cfda4be030b47c45426a4ef252a7f0544c6ed7e329d2d4a366c72,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/risk_overview.png,2.1.0,78801,71008f6c214795d0af88e9ae2ad19cdabf84487de062d9d92ed16afa1e27923e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/run_metadata.json,2.1.0,361,74323a1af4febfd929982ae68306e84262e0b363a147ed6c6187a1e64af261fe,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/simulation_v2_runs.csv,2.1.0,1080920,08656f75316c7c6ef810fa58503c9403fae3dd05cbc4f4d83a1a086be651a425,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__overconfident_shift/simulation_v2_summary.csv,2.1.0,25751,d8de5853a0c837bcd761d651ce1ea07157830cbac5b8b786e9d94dc782298e82,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/pareto_frontier.csv,2.1.0,9040,5b7214f19d47add2e1030cd80b3feae140ed178a18408ddefe3fb335539e69ca,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/pareto_q_mismatch_unbalanced_40.png,2.1.0,57904,ecd292091762f1c6b4eaa49170e7cca12f18c36923ea43330290ac39f24df56f,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/risk_overview.png,2.1.0,79384,a82e6cb2c40ffcc005a8f0d8567d9acb8f905c7f508ece2a394faf6d6438ca4e,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/run_metadata.json,2.1.0,352,e32fee63b0d60e319b5a8b105210b3fb8944d21c84c967d306e99377a5fb804f,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/simulation_v2_runs.csv,2.1.0,949403,a886d59b6e986a5a144d77550e780770a7b8cc960508feb6ebf3c01acd8dd7de,algorithm team,"Simulation output, immutable once written"
+results/confirmatory/unbalanced_40__q_mismatch/simulation_v2_summary.csv,2.1.0,24433,748c5e41802618cf78e3f38358157ca992b2d57d22475626aef239ab2d2d7887,algorithm team,"Simulation output, immutable once written"
 results/confirmatory_12_200/pareto_frontier.csv,2.1.0,11241,6041aa7aec1581d7899b18ca2f2efc3822871c40a61f554d55a5230f29c1e566,algorithm team,"Simulation output, immutable once written"
 results/confirmatory_12_200/simulation_v2_runs.csv,2.1.0,1231704,2f574c5bc45fed170b2daa5dbce8f7c8db83c3c09420f1e99f26c437077fe0f1,algorithm team,"Simulation output, immutable once written"
 results/confirmatory_12_200/simulation_v2_summary.csv,2.1.0,24978,157f8e5c84b7225afbb8b5cb6ac12e927c49347cd3c499a8a74a368849399e0e,algorithm team,"Simulation output, immutable once written"
@@ -155,10 +244,26 @@ results/validation/risk_overview.png,2.1.0,328133,c4840c112abf92374e55e56716bdec
 results/validation/run_metadata.json,2.1.0,197,e746e1e215d8d8120f8f77d241af8ff733994d1bfe942fee3827ecd5fe116aaf,algorithm team,"Simulation output, immutable once written"
 results/validation/simulation_v2_runs.csv,2.1.0,87506,3ca0ac06d81e4b3a0e13834db8262a1e0b6e90713c90cbe4a58717fcd8546cce,algorithm team,"Simulation output, immutable once written"
 results/validation/simulation_v2_summary.csv,2.1.0,143858,5f8c77758cf98e4ca942cc84c4e0817589da426a82b2c4cfd72f9a70690bcad4,algorithm team,"Simulation output, immutable once written"
-results/validation_gamma/simulation_v2_runs.partial.csv,2.1.0,1219997,97310883f61f1f11710c049e3587ef185a0fb7410dab04eb90940cdc151af68c,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_frontier.csv,2.1.0,172783,353900d5fc34bc02bccaf1b72de81669635bfefbc72ad67adb4f65e5b022d1af,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_high_ambiguity_unbalanced_30.png,2.1.0,59387,52a3707308c475eb5faed8dee624f46c17cef856131847642636c419f7c82165,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_high_ambiguity_unbalanced_40.png,2.1.0,55408,7a0f002259fb4c653f58aa8688f68158b2cd2afeebcacd26475073cf0071e20c,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_id_moderate_unbalanced_30.png,2.1.0,50419,30c2f7e38958ed95e90d5caaa2584d13bd9d4829e37b4e76873d65be273c20c8,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_id_moderate_unbalanced_40.png,2.1.0,52061,20e4abf662f0f3ca7d23ece3a834cf6202a6fe71de54c5713df0e8aad09b900b,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_long_tail_unbalanced_30.png,2.1.0,45938,0eb924d3fb9a4e234a0ede4ebbd4951dd00eba05408b597e32c23c21878df02f,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_long_tail_unbalanced_40.png,2.1.0,53867,5bb8aa754fb0325d4de5d62a29987e5cafd6d20c793b9fb916e1a1aa458c8a8c,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_ood_cross_chapter_unbalanced_30.png,2.1.0,58214,ad30a7e8fb81c067050dac2ea245f757633b77310054ba712eb62c975952e84a,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_ood_cross_chapter_unbalanced_40.png,2.1.0,58340,83d8d8ba1cb36adab44a9cb4dc02b412175260f500cede71ed9d95463ad4b29b,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_overconfident_shift_unbalanced_30.png,2.1.0,56799,0dacf99fd3326e06fba79e922a10f887fde97da6b97d1c05e9da0e901515292b,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_overconfident_shift_unbalanced_40.png,2.1.0,56515,238e2a2fe4e29d81f193d9421de381017f1b4b6c253d3556b661764d6302ee57,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_q_mismatch_unbalanced_30.png,2.1.0,59194,2299c519ec4fb80d772446b40c6536049294d41540948b83611548e97ed346a0,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/pareto_q_mismatch_unbalanced_40.png,2.1.0,54020,d20d9df71fcefe2205bd4728351c3056e287d07b12369bdcb228fe416bf09561,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/risk_overview.png,2.1.0,191452,d44c79b686e26db6e83dd4c5b701294a2701f0ca8c93af322e4b845ae6cdb90b,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/run_metadata.json,2.1.0,333,81d6d69e9572ae866f033bd0469c89ac15cf4d3334f076e08f58991d3b433751,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/simulation_v2_runs.csv,2.1.0,1764822,0a36d17402ffdd1045df9ed28e33a65b43f838cb7f19551da468653f26f8f3a4,algorithm team,"Simulation output, immutable once written"
+results/validation_gamma/simulation_v2_summary.csv,2.1.0,196974,aa6e4913d9a0d61a25b7fe21058bd47cebeb1ee0495c893c837fbe31c22e5861,algorithm team,"Simulation output, immutable once written"
 tests/test_core_regression.py,2.1.0,2727,e665618e99f0cf207aeee25c368fbc398880902a06e47729e9dfaca2b6d50062,algorithm team,Automated test
 tests/test_crsvp.py,2.1.0,11035,e0fef145ead528aa86e3f70b0a97dce9925767155861ed30beabc1a0527e8b51,algorithm team,Automated test
-tests/test_decision_logic.py,2.1.0,5835,c7e89cf8efbadbdf4ddefcd009e741c0d6fee8cdaac90afc683737fd90ccc26f,algorithm team,Automated test
+tests/test_decision_logic.py,2.1.0,11237,8d3fe2ea885c2f3783254afeab2c766c503fab3dbe8a3ffb54c115ec4d0dd415,algorithm team,Automated test
 tests/test_families_extended.py,2.1.0,5711,a430437623aac44a9315efc1a01fc87c92f26472a4ba3dfe5c0de26d1bd52f1b,algorithm team,Automated test
 tests/test_runner_integration.py,2.1.0,3147,17290d25b6e46bb20d387486b7f945975268f0b56b4a2e709986ae6c8a3eb8c6,algorithm team,Automated test
 tests/test_simulation_v2.py,2.1.0,3558,f7134181b88af7c0ff031204de981b1a5fb3b0a10dab63ec1f7e26bddfa4af8d,algorithm team,Automated test

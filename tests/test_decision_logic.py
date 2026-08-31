@@ -215,6 +215,52 @@ class BeatsBaselineTests(unittest.TestCase):
         )
 
 
+class OverallVerdictTests(unittest.TestCase):
+    """Maps the per-cell tally onto the four rows of Table 10."""
+
+    def test_beneficial_everywhere_keeps_hncs_primary(self):
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=12, harmful=0, total=12),
+            "keep_primary",
+        )
+
+    def test_beneficial_somewhere_and_harmful_nowhere_is_conditional(self):
+        """Regression: this fell through to 'no resolvable difference'.
+
+        With 2 beneficial cells and 0 harmful ones the tally matched none of
+        the first three branches, so the summary announced that nothing could
+        be distinguished -- the opposite of what the data showed.
+        """
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=2, harmful=0, total=12),
+            "conditional",
+        )
+
+    def test_mixed_benefit_and_harm_is_conditional(self):
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=3, harmful=2, total=12),
+            "conditional",
+        )
+
+    def test_harm_without_benefit_demotes_hncs(self):
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=0, harmful=5, total=12),
+            "flat_primary",
+        )
+
+    def test_harm_outweighing_benefit_demotes_hncs(self):
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=1, harmful=8, total=12),
+            "flat_primary",
+        )
+
+    def test_nothing_resolvable_prefers_the_simpler_method(self):
+        self.assertEqual(
+            decision_report._overall_verdict(beneficial=0, harmful=0, total=12),
+            "no_difference",
+        )
+
+
 class MethodRoleTests(unittest.TestCase):
     def test_ablation_modes_are_excluded_from_pairings(self):
         row = {

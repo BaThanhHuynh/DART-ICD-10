@@ -1,6 +1,12 @@
 #!/bin/sh
+# Run the twelve confirmatory blocks, one per (hierarchy, scenario) cell.
+# Blocks that already have a completed summary are skipped, so an interrupted
+# sweep can be resumed without recomputing finished cells.
+#
+# Run experiments/select_gamma.py and experiments/make_confirmatory_configs.py
+# first: this script reads configs that carry the locked gamma.
 set -e
-cd "D:/codevstdio/repo/DART-ICD-10"
+cd "$(dirname "$0")/.."
 for cfg in configs/confirmatory/*.json; do
   name=$(basename "$cfg" .json)
   if [ -f "results/confirmatory/$name/simulation_v2_summary.csv" ]; then

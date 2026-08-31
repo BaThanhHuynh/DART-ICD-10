@@ -157,6 +157,23 @@ DOMINANCE_METRICS = (
 )
 
 
+def _overall_verdict(beneficial: int, harmful: int, total: int) -> str:
+    """Map the per-cell tally onto Table 10.
+
+    The ordering matters. A method that helps in some cells and hurts in none
+    is the "conditional policy" row, not the "nothing to see" row: benefit
+    confined to pre-specified hard cases is a real finding, not an absence of
+    one.
+    """
+    if harmful and harmful >= beneficial:
+        return "flat_primary"
+    if beneficial == total and total > 0:
+        return "keep_primary"
+    if beneficial:
+        return "conditional"
+    return "no_difference"
+
+
 def _beats_baseline(verdicts: dict[str, str]) -> str:
     """Pareto test: better on some objective, worse on none.
 
@@ -295,21 +312,30 @@ def _print_summary(decisions: Sequence[dict[str, Any]]) -> None:
     harmful = tally.get("harmful", 0) + tally.get("complexity_only", 0)
     print(f"\n  beneficial {beneficial}/{total}, harmful-or-complexity-only {harmful}/{total}")
 
+    verdict = _overall_verdict(beneficial, harmful, total)
+    messages = {
+        "keep_primary": "  Keep HNCS as the primary method.",
+        "conditional": (
+            "  HNCS is conditionally beneficial. Keep it as a variant or a\n"
+            "  conditional policy, scoped to the cells where it helps, and\n"
+            "  report every cell including the unfavourable ones."
+        ),
+        "flat_primary": (
+            "  Use flat dual-risk as the primary method and report HNCS as a\n"
+            "  negative result."
+        ),
+        "no_difference": (
+            "  No resolvable difference; flat dual-risk is the simpler choice."
+        ),
+    }
     print("\nTable 10 reading:")
-    if beneficial == total:
-        print("  Keep HNCS as the primary method.")
-    elif beneficial and harmful:
-        print(
-            "  HNCS is conditionally beneficial. Keep it as a variant or a "
-            "conditional policy, and report the unfavourable cells."
+    print(messages[verdict])
+
+    if verdict == "conditional":
+        helped = sorted(
+            {d["scenario"] for d in decisions if d["hncs_vs_flat"] == "beneficial"}
         )
-    elif harmful and not beneficial:
-        print(
-            "  Use flat dual-risk as the primary method and report HNCS as a "
-            "negative result."
-        )
-    else:
-        print("  No resolvable difference; flat dual-risk is the simpler choice.")
+        print(f"  Scenarios where HNCS helps: {', '.join(helped)}")
 
     never_beats = all(d["hncs_vs_crsvp_r3"] != "yes" for d in decisions)
     if never_beats:
