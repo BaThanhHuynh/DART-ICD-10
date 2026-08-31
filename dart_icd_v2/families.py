@@ -5,6 +5,7 @@ import numpy as np
 
 from .core import ICDHierarchy, normalize_probabilities, hierarchy_nested_closure_sequence
 from .baselines import flat_nested_sequence
+from .crsvp import crsvp_nested_sequence
 
 
 def probability_score_sequence(
@@ -13,24 +14,35 @@ def probability_score_sequence(
     grid_size: int = 101,
     raps_lambda: float = 0.0,
     k_reg: int = 5,
+    u: float = 0.0,
 ) -> tuple[frozenset[str], ...]:
     """APS/RAPS-like nested family over a fixed score grid.
 
     The score for label at rank r is cumulative probability through r plus
     RAPS regularization. A fixed grid makes all cases share one sequence length.
-    Randomization is intentionally omitted for deterministic simulation.
+
+    ``u`` is the randomization term of Eq. 6 in arXiv:2501.19038v3 (following
+    Romano et al., 2020): it discounts the label's own mass from its score, so
+    that the discrete jumps between consecutive sets do not force conservative
+    coverage. ``u = 0`` reproduces the deterministic variant, which the paper
+    reports as over-covering; a per-case draw from U(0,1) gives the randomized
+    variant. Both are kept so the effect can be measured rather than assumed.
     """
     if grid_size < 3:
         raise ValueError("grid_size must be >=3")
     if raps_lambda < 0:
         raise ValueError("raps_lambda must be non-negative")
+    if not 0.0 <= u <= 1.0:
+        raise ValueError("u must lie in [0, 1]")
     probs = normalize_probabilities(probabilities, hierarchy.leaf_labels)
     ordered = sorted(hierarchy.leaf_labels, key=lambda c: (-probs[c], c))
     cumulative = 0.0
     scores: dict[str, float] = {}
     for rank, label in enumerate(ordered, start=1):
         cumulative += probs[label]
-        scores[label] = cumulative + raps_lambda * max(rank - k_reg, 0)
+        scores[label] = (
+            cumulative - u * probs[label] + raps_lambda * max(rank - k_reg, 0)
+        )
     max_score = max(scores.values())
     thresholds = np.linspace(0.0, max_score, grid_size)
     sequence: list[frozenset[str]] = []
@@ -53,16 +65,31 @@ def build_family_sequence(
     grid_size: int = 101,
     raps_lambda: float = 0.02,
     k_reg: int = 5,
+    max_complexity: int = 1,
+    u: float = 0.0,
 ) -> tuple[frozenset[str], ...]:
+    """Dispatch to a nested family, all sharing the K+1 index space.
+
+    ``max_complexity`` applies to the CRSVP family only; ``u`` applies to the
+    score-grid families only. The rank-based families (flat, HNCS, CRSVP) index
+    directly on set inclusion and have no continuous score to randomize, so they
+    are compared in their deterministic form throughout.
+    """
     if family == "flat":
         return flat_nested_sequence(hierarchy, probabilities)
     if family == "hncs":
         return hierarchy_nested_closure_sequence(hierarchy, probabilities, gamma=gamma)
+    if family == "crsvp":
+        return crsvp_nested_sequence(
+            hierarchy, probabilities, max_complexity=max_complexity
+        )
     if family == "aps":
-        return probability_score_sequence(hierarchy, probabilities, grid_size=grid_size)
+        return probability_score_sequence(
+            hierarchy, probabilities, grid_size=grid_size, u=u
+        )
     if family == "raps":
         return probability_score_sequence(
             hierarchy, probabilities, grid_size=grid_size,
-            raps_lambda=raps_lambda, k_reg=k_reg,
+            raps_lambda=raps_lambda, k_reg=k_reg, u=u,
         )
     raise ValueError(f"Unknown family: {family}")

@@ -16,8 +16,9 @@ sys.path.insert(0, str(ROOT))
 
 from dart_icd_v2.analysis import pareto_frontier, summarize
 from dart_icd_v2.hierarchy import build_synthetic_hierarchy
-from dart_icd_v2.simulation import MethodSpec, Scenario, generate_cases, _extra_metrics
-from dart_icd_v2.families import build_family_sequence
+from dart_icd_v2.simulation import (
+    MethodSpec, Scenario, build_case_sequences, generate_cases, _extra_metrics,
+)
 from dart_icd_v2.core import calibrate_dual_risk, evaluate_predictions
 
 METRICS = [
@@ -70,15 +71,14 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
     cache: dict[tuple[Any, ...], tuple[list[tuple[frozenset[str], ...]], list[tuple[frozenset[str], ...]], Any]] = {}
     rows: list[dict[str, Any]] = []
     for method in methods:
-        key = (method.family, method.gamma, method.grid_size, method.raps_lambda, method.k_reg)
+        key = (
+            method.family, method.gamma, method.grid_size, method.raps_lambda,
+            method.k_reg, method.max_complexity, method.randomize, method.seed,
+        )
         if key not in cache:
-            cal_sequences = [
-                build_family_sequence(
-                    spec.hierarchy, case.probabilities, method.family,
-                    gamma=method.gamma, grid_size=method.grid_size,
-                    raps_lambda=method.raps_lambda, k_reg=method.k_reg,
-                ) for case in calibration_cases
-            ]
+            cal_sequences = build_case_sequences(
+                spec, calibration_cases, method, "calibration"
+            )
             calibration = calibrate_dual_risk(
                 cal_sequences,
                 [case.supported for case in calibration_cases],
@@ -86,13 +86,7 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
                 spec.hierarchy.leaf_labels,
                 alpha=task["alpha"], delta=task["delta"],
             )
-            test_sequences = [
-                build_family_sequence(
-                    spec.hierarchy, case.probabilities, method.family,
-                    gamma=method.gamma, grid_size=method.grid_size,
-                    raps_lambda=method.raps_lambda, k_reg=method.k_reg,
-                ) for case in test_cases
-            ]
+            test_sequences = build_case_sequences(spec, test_cases, method, "test")
             cache[key] = (cal_sequences, test_sequences, calibration)
         _, test_sequences, calibration = cache[key]
         if method.calibration_mode == "dual":
@@ -117,6 +111,8 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
             "family": method.family,
             "calibration_mode": method.calibration_mode,
             "gamma": method.gamma,
+            "max_complexity": float(method.max_complexity),
+            "randomize": bool(method.randomize),
             "calibrated_index": float(index),
             "t_intersection": float(calibration.t_intersection),
             "t_mass": float(calibration.t_mass),
@@ -205,6 +201,11 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=None)
     parser.add_argument("--n-calibration", type=int, default=None)
     parser.add_argument("--n-test", type=int, default=None)
+    parser.add_argument(
+        "--seed-offset", type=int, default=None,
+        help="Shift the dataset seed stream. Use a disjoint offset for "
+             "validation runs so gamma is never selected on confirmatory data.",
+    )
     parser.add_argument("--shard-index", type=int, default=0)
     parser.add_argument("--n-shards", type=int, default=1)
     parser.add_argument("--checkpoint-every", type=int, default=10)
@@ -214,6 +215,10 @@ def main() -> None:
     repetitions = args.repetitions or int(config.get("repetitions", 10))
     workers = args.workers or int(config.get("workers", max(1, os.cpu_count() or 1)))
     n_test = args.n_test or int(config.get("n_test", 300))
+    # Disjoint seed streams keep gamma selection off the confirmatory data.
+    # Section 5.4 of the project guidance forbids selecting gamma on the data
+    # used for the final comparison.
+    seed_offset = args.seed_offset if args.seed_offset is not None else int(config.get("seed_offset", 0))
     if args.n_calibration:
         n_cal_values = [args.n_calibration]
     elif "n_calibration_values" in config:
@@ -233,7 +238,7 @@ def main() -> None:
             for n_calibration in n_cal_values:
                 for alpha in config["alpha_values"]:
                     for delta in config["delta_values"]:
-                        for seed in range(repetitions):
+                        for seed in range(seed_offset, seed_offset + repetitions):
                             tasks.append({
                                 "n_labels": int(hierarchy["n_labels"]),
                                 "shape": str(hierarchy["shape"]),
@@ -272,7 +277,7 @@ def main() -> None:
     partial = args.output / "simulation_v2_runs.partial.csv"
     if partial.exists():
         partial.unlink()
-    group_keys = ["scenario", "hierarchy", "n_labels", "tree_shape", "method", "family", "calibration_mode", "gamma", "n_calibration", "n_test", "alpha", "delta", "is_ood"]
+    group_keys = ["scenario", "hierarchy", "n_labels", "tree_shape", "method", "family", "calibration_mode", "gamma", "max_complexity", "randomize", "n_calibration", "n_test", "alpha", "delta", "is_ood"]
     summary_rows = summarize(rows, group_keys, METRICS)
     _write_csv(args.output / "simulation_v2_summary.csv", summary_rows)
 
@@ -292,6 +297,7 @@ def main() -> None:
         "methods": len(methods),
         "total_rows": len(rows),
         "repetitions": repetitions,
+        "seed_offset": seed_offset,
         "workers": workers,
         "n_test": n_test,
         "n_calibration_values": n_cal_values,

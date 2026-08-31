@@ -1,0 +1,272 @@
+"""Paired analysis and the WP3 keep-or-drop decision for HNCS.
+
+Reads the confirmatory run-level rows, forms genuinely paired differences
+(same hierarchy, scenario and dataset seed, different method), reports Monte
+Carlo standard errors, and applies the decision rules of Table 10 in the project
+guidance.
+
+Nothing here selects a method or a gamma. Gamma was locked beforehand by
+experiments/select_gamma.py; this script only measures and reports, including
+results unfavourable to HNCS.
+
+Usage:
+    python experiments/decision_report.py
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+from collections import defaultdict
+from pathlib import Path
+from typing import Any, Sequence
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Objectives compared in every pairing. Direction says whether lower is better.
+OBJECTIVES = {
+    "average_set_size": "lower",
+    "average_tree_complexity": "lower",
+    "extraneous_burden": "lower",
+    "set_precision": "higher",
+    "intersection_coverage": "higher",
+    "missed_expert_mass": "lower",
+    "whole_label_rate": "lower",
+}
+
+# Pairings that answer the questions the guidance actually poses.
+PAIRINGS = [
+    ("hncs", "flat", "Does the tree-aware family beat the flat baseline?"),
+    ("hncs", "crsvp_r3", "Does HNCS beat the nearest published hierarchical baseline?"),
+    ("crsvp_r3", "flat", "Does the published hierarchical baseline beat flat?"),
+    ("aps_rand", "aps", "Does randomization change the score-family behaviour?"),
+]
+
+# A difference counts only if it is both statistically resolvable and not
+# trivially small. Two MCSEs is the resolvability bar; 5% is the relevance bar.
+SIGNIFICANCE_MCSE_MULTIPLE = 2.0
+RELATIVE_THRESHOLD = 0.05
+
+
+def _load(path: Path) -> list[dict[str, str]]:
+    with path.open("r", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _method_role(row: dict[str, str]) -> str | None:
+    """Map a method name onto the role used in PAIRINGS."""
+    if row["calibration_mode"] != "dual":
+        return None
+    family = row["family"]
+    randomized = str(row.get("randomize", "False")).lower() == "true"
+    if family == "hncs":
+        return "hncs"
+    if family == "flat":
+        return "flat"
+    if family == "crsvp":
+        return f"crsvp_r{int(float(row['max_complexity']))}"
+    if family in ("aps", "raps"):
+        return f"{family}_rand" if randomized else family
+    return None
+
+
+def _paired_difference(
+    left: dict[int, float], right: dict[int, float]
+) -> tuple[float, float, int]:
+    """Mean difference (left - right) over shared seeds, with its MCSE."""
+    shared = sorted(set(left) & set(right))
+    if not shared:
+        return float("nan"), float("nan"), 0
+    diffs = [left[seed] - right[seed] for seed in shared]
+    n = len(diffs)
+    mean = sum(diffs) / n
+    if n < 2:
+        return mean, float("nan"), n
+    variance = sum((d - mean) ** 2 for d in diffs) / (n - 1)
+    return mean, math.sqrt(variance / n), n
+
+
+def _verdict(mean: float, mcse: float, baseline: float, direction: str) -> str:
+    """Classify one objective as better, worse, or indistinguishable."""
+    if not math.isfinite(mean) or not math.isfinite(mcse):
+        return "unknown"
+    if mcse > 0 and abs(mean) < SIGNIFICANCE_MCSE_MULTIPLE * mcse:
+        return "indistinguishable"
+    if baseline > 0 and abs(mean) / abs(baseline) < RELATIVE_THRESHOLD:
+        return "negligible"
+    improved = mean < 0 if direction == "lower" else mean > 0
+    return "better" if improved else "worse"
+
+
+def _cell_decision(verdicts: dict[str, str]) -> str:
+    """Apply Table 10 to a single (hierarchy, scenario) cell for HNCS vs flat."""
+    inflates = verdicts.get("average_set_size") == "worse"
+    burden_up = verdicts.get("extraneous_burden") == "worse"
+    precision_down = verdicts.get("set_precision") == "worse"
+    whole_label_up = verdicts.get("whole_label_rate") == "worse"
+    complexity_down = verdicts.get("average_tree_complexity") == "better"
+    size_down = verdicts.get("average_set_size") == "better"
+
+    if (size_down or complexity_down) and not (inflates or burden_up or precision_down):
+        return "beneficial"
+    if inflates or burden_up or precision_down or whole_label_up:
+        if complexity_down:
+            return "complexity_only"
+        return "harmful"
+    return "neutral"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--runs", type=Path,
+        default=ROOT / "results" / "confirmatory" / "all_runs.csv",
+    )
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT / "results" / "confirmatory"
+    )
+    args = parser.parse_args()
+
+    rows = _load(args.runs)
+    if not rows:
+        raise SystemExit(f"No rows in {args.runs}")
+
+    # values[(hierarchy, scenario, role, metric)][seed] = value
+    values: dict[tuple[str, str, str, str], dict[int, float]] = defaultdict(dict)
+    for row in rows:
+        role = _method_role(row)
+        if role is None:
+            continue
+        seed = int(float(row["seed"]))
+        for metric in OBJECTIVES:
+            values[(row["hierarchy"], row["scenario"], role, metric)][seed] = float(
+                row[metric]
+            )
+
+    cells = sorted({(key[0], key[1]) for key in values})
+    roles = sorted({key[2] for key in values})
+
+    comparison_rows: list[dict[str, Any]] = []
+    decisions: list[dict[str, Any]] = []
+
+    for hierarchy, scenario in cells:
+        for left_role, right_role, question in PAIRINGS:
+            if left_role not in roles or right_role not in roles:
+                continue
+            verdicts: dict[str, str] = {}
+            for metric, direction in OBJECTIVES.items():
+                left = values.get((hierarchy, scenario, left_role, metric), {})
+                right = values.get((hierarchy, scenario, right_role, metric), {})
+                mean, mcse, n = _paired_difference(left, right)
+                if n == 0:
+                    continue
+                baseline = sum(right.values()) / len(right)
+                verdict = _verdict(mean, mcse, baseline, direction)
+                verdicts[metric] = verdict
+                comparison_rows.append({
+                    "hierarchy": hierarchy,
+                    "scenario": scenario,
+                    "comparison": f"{left_role}_minus_{right_role}",
+                    "question": question,
+                    "metric": metric,
+                    "better_when": direction,
+                    "n_paired": n,
+                    "baseline_mean": round(baseline, 6),
+                    "mean_difference": round(mean, 6),
+                    "mcse": round(mcse, 6) if math.isfinite(mcse) else "",
+                    "relative_change_pct": (
+                        round(100.0 * mean / baseline, 4) if baseline else ""
+                    ),
+                    "verdict": verdict,
+                })
+            if (left_role, right_role) == ("hncs", "flat"):
+                decisions.append({
+                    "hierarchy": hierarchy,
+                    "scenario": scenario,
+                    "hncs_vs_flat": _cell_decision(verdicts),
+                    **{f"verdict_{m}": verdicts.get(m, "unknown") for m in OBJECTIVES},
+                })
+
+    # Whether HNCS beats the nearest published hierarchical baseline anywhere.
+    beats_crsvp = defaultdict(str)
+    for row in comparison_rows:
+        if row["comparison"] != "hncs_minus_crsvp_r3":
+            continue
+        key = (row["hierarchy"], row["scenario"])
+        if row["metric"] in ("average_set_size", "average_tree_complexity", "extraneous_burden"):
+            if row["verdict"] == "worse":
+                beats_crsvp[key] = "no"
+            elif row["verdict"] == "better" and beats_crsvp[key] != "no":
+                beats_crsvp[key] = "yes"
+    for decision in decisions:
+        decision["hncs_vs_crsvp_r3"] = beats_crsvp.get(
+            (decision["hierarchy"], decision["scenario"]), "indistinguishable"
+        ) or "indistinguishable"
+
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    _write(args.output_dir / "paired_comparisons.csv", comparison_rows)
+    _write(args.output_dir / "decision_table.csv", decisions)
+
+    _print_summary(decisions)
+
+
+def _write(path: Path, rows: Sequence[dict[str, Any]]) -> None:
+    if not rows:
+        return
+    columns = list(rows[0])
+    for row in rows:
+        for key in row:
+            if key not in columns:
+                columns.append(key)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Wrote {path} ({len(rows)} rows)")
+
+
+def _print_summary(decisions: Sequence[dict[str, Any]]) -> None:
+    if not decisions:
+        return
+    print("\nHNCS vs flat dual-risk, per cell:")
+    tally: dict[str, int] = defaultdict(int)
+    for decision in decisions:
+        verdict = decision["hncs_vs_flat"]
+        tally[verdict] += 1
+        print(
+            f"  {decision['hierarchy']:>16s} / {decision['scenario']:<20s} "
+            f"{verdict:<16s} (vs CRSVP-3: {decision['hncs_vs_crsvp_r3']})"
+        )
+
+    total = len(decisions)
+    beneficial = tally.get("beneficial", 0)
+    harmful = tally.get("harmful", 0) + tally.get("complexity_only", 0)
+    print(f"\n  beneficial {beneficial}/{total}, harmful-or-complexity-only {harmful}/{total}")
+
+    print("\nTable 10 reading:")
+    if beneficial == total:
+        print("  Keep HNCS as the primary method.")
+    elif beneficial and harmful:
+        print(
+            "  HNCS is conditionally beneficial. Keep it as a variant or a "
+            "conditional policy, and report the unfavourable cells."
+        )
+    elif harmful and not beneficial:
+        print(
+            "  Use flat dual-risk as the primary method and report HNCS as a "
+            "negative result."
+        )
+    else:
+        print("  No resolvable difference; flat dual-risk is the simpler choice.")
+
+    never_beats = all(d["hncs_vs_crsvp_r3"] != "yes" for d in decisions)
+    if never_beats:
+        print(
+            "  HNCS does not beat the nearest published hierarchical baseline "
+            "in any cell: do not claim an algorithmic contribution for HNCS."
+        )
+
+
+if __name__ == "__main__":
+    main()

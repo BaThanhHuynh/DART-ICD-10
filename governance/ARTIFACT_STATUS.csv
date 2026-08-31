@@ -1,0 +1,10 @@
+artifact,status,evidence_class,may_be_used_for,must_not_be_used_for,locked_on
+Simulation v1,superseded,smoke_test,Software verification only,Primary experimental evidence in any manuscript,2026-09-01
+Simulation v2 (as delivered 2026-07-31),complete,preliminary_simulation,Behaviour analysis and configuration choice,Confirmatory claims on 30/40-label blocks (50 and 10 repetitions only),2026-09-01
+CRSVP baseline (this release),complete,confirmatory_simulation,Direct paired comparison against HNCS at equal risk targets,Any claim of clinical validity,2026-09-01
+Confirmatory 30/40-label blocks (this release),complete,confirmatory_simulation,Paired Monte Carlo comparison with MCSE,Guarantee claims under distribution shift,2026-09-01
+DART-ICD prototype v1.0,complete,software_verification,Implementation consistency checks,Evidence of clinical effectiveness,2026-09-01
+Annotation protocol v1.1,complete,protocol,Training-round rehearsal with clinicians,The 100-case pilot before a 20-case rehearsal is done,2026-09-01
+Pilot workbook v1.1,complete,tooling,Managing rehearsal data,Real patient data before ethics approval is documented,2026-09-01
+Expert pilot data,not_started,none,Nothing,Any empirical claim about expert disagreement,2026-09-01
+Novelty matrix (WP2),not_started,none,Nothing,Any novelty or "first" claim,2026-09-01

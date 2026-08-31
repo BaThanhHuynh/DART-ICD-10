@@ -36,6 +36,12 @@ class MethodSpec:
     grid_size: int = 101
     raps_lambda: float = 0.02
     k_reg: int = 5
+    # CRSVP only: the representation-complexity bound r of Eq. 8.
+    max_complexity: int = 1
+    # Score-grid families only: draw a per-case randomization term u ~ U(0,1)
+    # instead of the deterministic u = 0. `seed` keeps that draw reproducible.
+    randomize: bool = False
+    seed: int = 0
 
 
 @dataclass(frozen=True)
@@ -282,6 +288,37 @@ def _extra_metrics(predictions: Sequence[frozenset[str]], cases: Sequence[Synthe
     return output
 
 
+_SPLIT_STREAM = {"calibration": 1, "test": 2}
+
+
+def build_case_sequences(
+    spec: HierarchySpec,
+    cases: Sequence[SyntheticCase],
+    method: MethodSpec,
+    split: str,
+) -> list[tuple[frozenset[str], ...]]:
+    """Build one nested family per case, drawing randomization terms if asked.
+
+    Calibration and test draw from separate streams derived from the method
+    seed, so a run is reproducible and the two splits never share draws.
+    """
+    if method.randomize:
+        stream = _SPLIT_STREAM[split]
+        rng = np.random.default_rng([method.seed, stream])
+        us = rng.uniform(size=len(cases))
+    else:
+        us = np.zeros(len(cases))
+    return [
+        build_family_sequence(
+            spec.hierarchy, case.probabilities, method.family,
+            gamma=method.gamma, grid_size=method.grid_size,
+            raps_lambda=method.raps_lambda, k_reg=method.k_reg,
+            max_complexity=method.max_complexity, u=float(u),
+        )
+        for case, u in zip(cases, us)
+    ]
+
+
 def run_method_on_cases(
     spec: HierarchySpec,
     calibration_cases: Sequence[SyntheticCase],
@@ -290,14 +327,9 @@ def run_method_on_cases(
     alpha: float,
     delta: float,
 ) -> dict[str, float | str]:
-    calibration_sequences = [
-        build_family_sequence(
-            spec.hierarchy, case.probabilities, method.family,
-            gamma=method.gamma, grid_size=method.grid_size,
-            raps_lambda=method.raps_lambda, k_reg=method.k_reg,
-        )
-        for case in calibration_cases
-    ]
+    calibration_sequences = build_case_sequences(
+        spec, calibration_cases, method, "calibration"
+    )
     calibration = calibrate_dual_risk(
         calibration_sequences,
         [case.supported for case in calibration_cases],
@@ -307,14 +339,7 @@ def run_method_on_cases(
         delta=delta,
     )
     index = _calibrated_index(calibration, method.calibration_mode)
-    test_sequences = [
-        build_family_sequence(
-            spec.hierarchy, case.probabilities, method.family,
-            gamma=method.gamma, grid_size=method.grid_size,
-            raps_lambda=method.raps_lambda, k_reg=method.k_reg,
-        )
-        for case in test_cases
-    ]
+    test_sequences = build_case_sequences(spec, test_cases, method, "test")
     predictions = [frozenset(sequence[index]) for sequence in test_sequences]
     metrics = evaluate_predictions(
         predictions,
