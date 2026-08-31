@@ -54,6 +54,29 @@ def _load(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def load_runs(runs: Path) -> list[dict[str, str]]:
+    """Load run-level rows from a single CSV or from a directory of blocks.
+
+    The confirmatory grid is executed as one directory per (hierarchy,
+    scenario) cell, so the default is to gather every block rather than
+    require a manual concatenation step.
+    """
+    if runs.is_file():
+        return _load(runs)
+    if not runs.is_dir():
+        raise SystemExit(f"{runs} is neither a file nor a directory")
+    rows: list[dict[str, str]] = []
+    for path in sorted(runs.glob("*/simulation_v2_runs.csv")):
+        rows.extend(_load(path))
+    if not rows:
+        raise SystemExit(
+            f"No */simulation_v2_runs.csv found under {runs}. Partial "
+            "checkpoints are ignored on purpose: a decision must not be taken "
+            "on an incomplete block."
+        )
+    return rows
+
+
 def _method_role(row: dict[str, str]) -> str | None:
     """Map a method name onto the role used in PAIRINGS."""
     if row["calibration_mode"] != "dual":
@@ -91,6 +114,12 @@ def _verdict(mean: float, mcse: float, baseline: float, direction: str) -> str:
     """Classify one objective as better, worse, or indistinguishable."""
     if not math.isfinite(mean) or not math.isfinite(mcse):
         return "unknown"
+    if mean == 0.0:
+        # The two methods scored identically on every paired seed. Without this
+        # guard the fallback below reads `0.0 < 0` as "not improved" and calls a
+        # zero difference a regression, which is how a metric both methods leave
+        # at zero (whole_label_rate) once flipped a whole cell to "harmful".
+        return "indistinguishable"
     if mcse > 0 and abs(mean) < SIGNIFICANCE_MCSE_MULTIPLE * mcse:
         return "indistinguishable"
     if baseline > 0 and abs(mean) / abs(baseline) < RELATIVE_THRESHOLD:
@@ -121,14 +150,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--runs", type=Path,
-        default=ROOT / "results" / "confirmatory" / "all_runs.csv",
+        default=ROOT / "results" / "confirmatory",
+        help="A run-level CSV, or a directory holding one block per "
+             "(hierarchy, scenario) cell.",
     )
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "results" / "confirmatory"
     )
     args = parser.parse_args()
 
-    rows = _load(args.runs)
+    rows = load_runs(args.runs)
     if not rows:
         raise SystemExit(f"No rows in {args.runs}")
 

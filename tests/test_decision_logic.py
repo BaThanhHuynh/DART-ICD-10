@@ -72,6 +72,40 @@ class VerdictTests(unittest.TestCase):
         )
         self.assertEqual(verdict, "better")
 
+    def test_exactly_zero_difference_is_never_a_regression(self):
+        """Regression: an identical-on-every-seed metric was reported worse.
+
+        When both methods score exactly 0 on every seed -- whole_label_rate is
+        the real case -- mean, mcse and baseline are all 0. The mcse guard was
+        skipped because mcse was not > 0, the relative guard because baseline
+        was not > 0, and the fallback read `0.0 < 0` as "not improved" and
+        returned "worse". That single verdict flipped an entire cell to
+        "harmful" and would have corrupted the WP3 conclusion.
+        """
+        for direction in ("lower", "higher"):
+            self.assertEqual(
+                decision_report._verdict(
+                    mean=0.0, mcse=0.0, baseline=0.0, direction=direction
+                ),
+                "indistinguishable",
+                msg=f"direction={direction}",
+            )
+
+    def test_zero_difference_against_a_nonzero_baseline_is_not_a_regression(self):
+        self.assertEqual(
+            decision_report._verdict(
+                mean=0.0, mcse=0.0, baseline=4.0, direction="lower"
+            ),
+            "indistinguishable",
+        )
+
+    def test_unanimous_nonzero_difference_from_a_zero_baseline_still_counts(self):
+        """A metric that goes from never happening to sometimes happening."""
+        verdict = decision_report._verdict(
+            mean=0.02, mcse=0.0, baseline=0.0, direction="lower"
+        )
+        self.assertEqual(verdict, "worse")
+
     def test_clear_reduction_is_worse_when_higher_is_better(self):
         verdict = decision_report._verdict(
             mean=-1.0, mcse=0.05, baseline=5.0, direction="higher"
