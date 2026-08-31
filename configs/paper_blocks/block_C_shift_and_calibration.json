@@ -1,0 +1,17 @@
+{
+  "hierarchies": [{"n_labels": 30, "shape": "unbalanced"}],
+  "scenarios": ["ood_cross_chapter", "overconfident_shift", "annotator_noise"],
+  "methods": [
+    {"name": "flat_dual", "family": "flat", "calibration_mode": "dual"},
+    {"name": "hncs_g2.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 2.0},
+    {"name": "hncs_g4.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 4.0},
+    {"name": "aps_dual", "family": "aps", "calibration_mode": "dual", "grid_size": 201},
+    {"name": "raps_dual", "family": "raps", "calibration_mode": "dual", "grid_size": 201, "raps_lambda": 0.02, "k_reg": 5}
+  ],
+  "repetitions": 200,
+  "n_calibration_values": [100, 200, 300, 500],
+  "n_test": 2000,
+  "alpha_values": [0.10],
+  "delta_values": [0.20],
+  "workers": 8
+}

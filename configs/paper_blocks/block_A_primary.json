@@ -1,0 +1,26 @@
+{
+  "hierarchies": [
+    {"n_labels": 12, "shape": "balanced"},
+    {"n_labels": 30, "shape": "unbalanced"},
+    {"n_labels": 40, "shape": "unbalanced"}
+  ],
+  "scenarios": ["id_moderate", "high_ambiguity", "long_tail", "q_mismatch"],
+  "methods": [
+    {"name": "flat_intersection", "family": "flat", "calibration_mode": "intersection"},
+    {"name": "flat_mass", "family": "flat", "calibration_mode": "mass"},
+    {"name": "flat_dual", "family": "flat", "calibration_mode": "dual"},
+    {"name": "hncs_g0.5_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 0.5},
+    {"name": "hncs_g1.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 1.0},
+    {"name": "hncs_g2.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 2.0},
+    {"name": "hncs_g3.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 3.0},
+    {"name": "hncs_g4.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 4.0},
+    {"name": "aps_dual", "family": "aps", "calibration_mode": "dual", "grid_size": 201},
+    {"name": "raps_dual", "family": "raps", "calibration_mode": "dual", "grid_size": 201, "raps_lambda": 0.02, "k_reg": 5}
+  ],
+  "repetitions": 200,
+  "n_calibration": 300,
+  "n_test": 2000,
+  "alpha_values": [0.10],
+  "delta_values": [0.20],
+  "workers": 8
+}

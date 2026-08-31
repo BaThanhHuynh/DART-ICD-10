@@ -1,0 +1,12 @@
+{
+  "config": "configs/validation.json",
+  "paired_datasets": 36,
+  "methods": 8,
+  "total_rows": 288,
+  "repetitions": 3,
+  "workers": 6,
+  "n_test": 250,
+  "n_calibration_values": [
+    120
+  ]
+}

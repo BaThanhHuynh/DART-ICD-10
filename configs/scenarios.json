@@ -1,0 +1,93 @@
+{
+  "id_moderate": {
+    "support_size_probs": [0.55, 0.35, 0.10],
+    "ambiguity_relation_probs": [0.65, 0.25, 0.10],
+    "model_mode_cal": "aligned",
+    "model_mode_test": "aligned",
+    "model_strength": 3.0,
+    "class_imbalance": 0.0,
+    "annotator_omission": 0.05,
+    "annotator_addition": 0.03,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 0.0
+  },
+  "high_ambiguity": {
+    "support_size_probs": [0.20, 0.50, 0.30],
+    "ambiguity_relation_probs": [0.45, 0.35, 0.20],
+    "model_mode_cal": "aligned",
+    "model_mode_test": "aligned",
+    "model_strength": 2.7,
+    "class_imbalance": 0.0,
+    "annotator_omission": 0.08,
+    "annotator_addition": 0.05,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 0.0
+  },
+  "long_tail": {
+    "support_size_probs": [0.50, 0.35, 0.15],
+    "ambiguity_relation_probs": [0.60, 0.30, 0.10],
+    "model_mode_cal": "aligned",
+    "model_mode_test": "aligned",
+    "model_strength": 3.0,
+    "class_imbalance": 1.25,
+    "annotator_omission": 0.06,
+    "annotator_addition": 0.04,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 1.4
+  },
+  "q_mismatch": {
+    "support_size_probs": [0.25, 0.50, 0.25],
+    "ambiguity_relation_probs": [0.70, 0.20, 0.10],
+    "model_mode_cal": "q_mismatch",
+    "model_mode_test": "q_mismatch",
+    "model_strength": 2.8,
+    "class_imbalance": 0.4,
+    "annotator_omission": 0.08,
+    "annotator_addition": 0.05,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 0.4
+  },
+  "ood_cross_chapter": {
+    "support_size_probs": [0.45, 0.40, 0.15],
+    "ambiguity_relation_probs": [0.45, 0.30, 0.25],
+    "model_mode_cal": "aligned",
+    "model_mode_test": "ood_cross_chapter",
+    "model_strength": 3.0,
+    "class_imbalance": 0.5,
+    "annotator_omission": 0.07,
+    "annotator_addition": 0.04,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 0.5
+  },
+  "overconfident_shift": {
+    "support_size_probs": [0.50, 0.35, 0.15],
+    "ambiguity_relation_probs": [0.60, 0.30, 0.10],
+    "model_mode_cal": "aligned",
+    "model_mode_test": "aligned",
+    "model_strength": 2.6,
+    "class_imbalance": 0.2,
+    "annotator_omission": 0.05,
+    "annotator_addition": 0.03,
+    "temperature_cal": 1.0,
+    "temperature_test": 0.40,
+    "rare_penalty": 0.2
+  },
+  "annotator_noise": {
+    "support_size_probs": [0.35, 0.45, 0.20],
+    "ambiguity_relation_probs": [0.55, 0.30, 0.15],
+    "model_mode_cal": "weak_aligned",
+    "model_mode_test": "weak_aligned",
+    "model_strength": 2.4,
+    "class_imbalance": 0.3,
+    "annotator_omission": 0.22,
+    "annotator_addition": 0.18,
+    "temperature_cal": 1.0,
+    "temperature_test": 1.0,
+    "rare_penalty": 0.3
+  }
+}

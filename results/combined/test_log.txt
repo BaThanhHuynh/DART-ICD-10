@@ -1,0 +1,12 @@
+test_dp_matches_bruteforce (test_core_regression.CoreRegressionTests.test_dp_matches_bruteforce) ... ok
+test_sequences_and_dual_calibration (test_core_regression.CoreRegressionTests.test_sequences_and_dual_calibration) ... ok
+test_all_families_run (test_simulation_v2.GeneratorV2Tests.test_all_families_run) ... ok
+test_ood_mode_changes_rank_behavior (test_simulation_v2.GeneratorV2Tests.test_ood_mode_changes_rank_behavior) ... ok
+test_support_sizes_include_three (test_simulation_v2.GeneratorV2Tests.test_support_sizes_include_three) ... ok
+test_probability_family_nested (test_simulation_v2.HierarchyV2Tests.test_probability_family_nested) ... ok
+test_requested_hierarchy_sizes (test_simulation_v2.HierarchyV2Tests.test_requested_hierarchy_sizes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.262s
+
+OK

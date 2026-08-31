@@ -1,0 +1,12 @@
+{
+  "config": "configs/engineering_40.json",
+  "paired_datasets": 20,
+  "methods": 5,
+  "total_rows": 100,
+  "repetitions": 10,
+  "workers": 8,
+  "n_test": 250,
+  "n_calibration_values": [
+    120
+  ]
+}
