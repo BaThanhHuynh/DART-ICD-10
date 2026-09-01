@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dart-icd-simulation-v2"
+version = "2.1.0"
+description = "Simulation framework for disagreement-aware risk-controlled ICD set prediction"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dart_icd_v2*"]

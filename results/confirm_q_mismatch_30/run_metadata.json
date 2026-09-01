@@ -1,0 +1,12 @@
+{
+  "config": "configs/confirm_q_mismatch_30.json",
+  "paired_datasets": 50,
+  "methods": 5,
+  "total_rows": 250,
+  "repetitions": 50,
+  "workers": 8,
+  "n_test": 300,
+  "n_calibration_values": [
+    150
+  ]
+}

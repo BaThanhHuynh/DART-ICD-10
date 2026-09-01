@@ -1,0 +1,16 @@
+{
+  "config": "configs\\confirmatory\\unbalanced_40__q_mismatch.json",
+  "paired_datasets": 200,
+  "methods": 14,
+  "total_rows": 2800,
+  "repetitions": 200,
+  "seed_offset": 0,
+  "workers": 4,
+  "n_test": 300,
+  "n_calibration_values": [
+    150
+  ],
+  "shard_index": 0,
+  "n_shards": 1,
+  "total_paired_datasets_before_sharding": 200
+}

@@ -1,0 +1,35 @@
+{
+  "hierarchies": [
+    {"n_labels": 12, "shape": "balanced"},
+    {"n_labels": 12, "shape": "unbalanced"},
+    {"n_labels": 30, "shape": "balanced"},
+    {"n_labels": 30, "shape": "unbalanced"},
+    {"n_labels": 40, "shape": "balanced"},
+    {"n_labels": 40, "shape": "unbalanced"}
+  ],
+  "scenarios": ["id_moderate", "high_ambiguity", "long_tail", "q_mismatch", "ood_cross_chapter", "overconfident_shift", "annotator_noise"],
+  "methods": [
+    {"name": "flat_intersection", "family": "flat", "calibration_mode": "intersection"},
+    {"name": "flat_mass", "family": "flat", "calibration_mode": "mass"},
+    {"name": "flat_dual", "family": "flat", "calibration_mode": "dual"},
+    {"name": "hncs_g0.25_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 0.25},
+    {"name": "hncs_g0.5_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 0.5},
+    {"name": "hncs_g0.75_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 0.75},
+    {"name": "hncs_g1.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 1.0},
+    {"name": "hncs_g1.25_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 1.25},
+    {"name": "hncs_g1.5_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 1.5},
+    {"name": "hncs_g2.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 2.0},
+    {"name": "hncs_g2.5_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 2.5},
+    {"name": "hncs_g3.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 3.0},
+    {"name": "hncs_g4.0_dual", "family": "hncs", "calibration_mode": "dual", "gamma": 4.0},
+    {"name": "aps_dual", "family": "aps", "calibration_mode": "dual", "grid_size": 201},
+    {"name": "raps_dual", "family": "raps", "calibration_mode": "dual", "grid_size": 201, "raps_lambda": 0.02, "k_reg": 5}
+  ],
+  "repetitions": 500,
+  "n_calibration_values": [100, 200, 300, 500],
+  "n_test": 2000,
+  "alpha_values": [0.05, 0.10, 0.15],
+  "delta_values": [0.05, 0.10, 0.20, 0.30],
+  "workers": 8,
+  "note": "This is the preregistration-scale grid. Run selected factorial blocks rather than every Cartesian combination if compute is limited."
+}

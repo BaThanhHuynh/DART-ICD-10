@@ -1,0 +1,12 @@
+{
+  "config": "configs/confirm_high_ambiguity_12.json",
+  "paired_datasets": 200,
+  "methods": 4,
+  "total_rows": 800,
+  "repetitions": 200,
+  "workers": 8,
+  "n_test": 250,
+  "n_calibration_values": [
+    100
+  ]
+}
