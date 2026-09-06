@@ -16,7 +16,7 @@ for Vietnamese symptom-based differential diagnosis.
 | CRSVP hierarchical baseline | `dart_icd_v2/crsvp.py` | Complete (WP3, this release) |
 | Experiment runners | `experiments/` | Complete |
 | Configurations | `configs/` | Complete |
-| Tests | `tests/` | 30 passing |
+| Tests | `tests/` | 59 passing |
 | Version lock and governance | `governance/` | Complete (WP1) |
 | Locked design and analysis protocol | `docs/superpowers/specs/` | Complete |
 | Expert pilot data (WP4–WP8) | — | Not started; requires clinicians and ethics approval |

@@ -150,9 +150,12 @@ def main() -> int:
 
     MANIFEST.parent.mkdir(parents=True, exist_ok=True)
     with MANIFEST.open("w", encoding="utf-8", newline="") as handle:
+        # lineterminator is LF, not the csv default CRLF: the tree is pinned to
+        # LF so the manifest verifies on any checkout. See DEV-007.
         writer = csv.DictWriter(
             handle,
             fieldnames=["path", "version", "size_bytes", "sha256", "owner", "description"],
+            lineterminator=chr(10),
         )
         writer.writeheader()
         writer.writerows(rows)

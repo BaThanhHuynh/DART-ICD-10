@@ -1,0 +1,10 @@
+# The governance manifest hashes raw bytes, so the working tree must hold the
+# same bytes on every machine. Without this, a Windows checkout with
+# core.autocrlf=true rewrites LF to CRLF and
+# `python governance/generate_manifest.py --check` reports every text file as
+# changed. See DEV-007.
+* text=auto eol=lf
+
+*.docx binary
+*.zip  binary
+*.png  binary

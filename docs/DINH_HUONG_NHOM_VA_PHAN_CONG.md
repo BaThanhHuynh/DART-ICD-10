@@ -171,18 +171,18 @@ Bốn nhiệm vụ, đều thuộc loại phải do người phụ trách dự �
 - Quyết định bài được định vị là **method–benchmark** hay **benchmark–empirical**.
 - Lập **danh sách claim được phép / không được phép** — bảng hai cột, dán vào `docs/`.
 - 🔴 Gap statement **không được chứa từ «first»** nếu chưa có bằng chứng hệ thống.
-- Nộp: `docs/WP2_GAP_STATEMENT_v1.0.md`
+- Nộp: `BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v1.0.md`
 
 **T2. Khoá quy tắc go/no-go trước khi có dữ liệu pilot**
 - Viết ra **trước** khi pilot chạy: quan sát nào dẫn tới quyết định nào (bảng 10.2 của
   hướng dẫn có sẵn 6 dòng — chuyển thành ngưỡng số cụ thể cho dự án này).
 - Ký ngày khoá. Sau ngày đó không sửa nếu không có biên bản deviation.
-- Nộp: `docs/WP8_GO_NOGO_RULES_v1.0.md`
+- Nộp: `BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md`
 
 **T3. Dựng khung manuscript và bảng truy vết**
 - Dựng 8 phần theo mục 13.1 của hướng dẫn, mỗi phần ghi **nguồn số liệu sẽ dùng**.
 - Lập bảng: mỗi hình/bảng dự kiến → script sinh ra nó → tệp raw data → commit hash.
-- Nộp: `docs/WP11_MANUSCRIPT_OUTLINE_v0.1.md`
+- Nộp: `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`
 
 **T4. Điều phối và tổng hợp** *(việc lặp mỗi tuần)*
 - Duyệt báo cáo của ba thành viên, đối chiếu với `MANIFEST.csv`.
@@ -217,7 +217,7 @@ kết luận WP3 có đứng vững trước phản biện không.
   text` · `expert disagreement label distribution`.
 - Ghi lại **chuỗi truy vấn nguyên văn và ngày chạy** cho từng cơ sở dữ liệu — đây là điều
   kiện để rà soát gọi được là *systematic*.
-- Nộp: `docs/WP2_SEARCH_PROTOCOL_v1.0.md`
+- Nộp: `BaoCao/TriTam/file_nop/WP2_SEARCH_PROTOCOL_v1.0.md`
 
 **A2. Sàng lọc hai người đọc**
 - Hai người đọc tiêu đề/tóm tắt **độc lập**. Người thứ hai: Bá Thành hoặc Minh Hiền.
@@ -230,7 +230,7 @@ kết luận WP3 có đứng vững trước phản biện không.
 
 - 🔴 Cột cuối là cột quan trọng nhất. **«Khác ngôn ngữ» hoặc «khác dataset» không tính là
   khác biệt thực chất.** Phải chỉ ra khác biệt ở target, guarantee hoặc cấu trúc.
-- Nộp: `docs/WP2_NOVELTY_MATRIX_v1.0.csv` + `docs/WP2_NOVELTY_MATRIX_v1.0.md`
+- Nộp: `BaoCao/TriTam/du_lieu/WP2_NOVELTY_MATRIX_v1.0.csv` + `BaoCao/TriTam/file_nop/WP2_NOVELTY_MATRIX_v1.0.md`
 
 **Điều kiện nghiệm thu A:** ≥ **20–30 công trình**; có **ít nhất một baseline từ mỗi
 nhóm**: partial-label · ambiguous-ground-truth · hierarchical CP · CRC.
@@ -265,7 +265,7 @@ tuyệt đối không chọn lại.
 4. Lưu **raw run-level results**, không chỉ summary.
 
 **Nộp:** mã trong `dart_icd_v2/` + test trong `tests/` + `results/<tên_khối>/` +
-`docs/WP3B_BASELINE_REPORT_v1.0.md`
+`BaoCao/TriTam/file_nop/WP3B_BASELINE_REPORT_v1.0.md`
 
 ---
 
@@ -303,7 +303,7 @@ Nội dung bắt buộc:
 - Kiểm so sánh có thật sự ghép cặp không.
 - 🔴 Kiểm **không có percentile nào tính từ quá ít seed**.
 
-**Nộp:** `docs/WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` + script + `docs/WP8_POWER_v1.0.md`
+**Nộp:** `BaoCao/MinhHien/file_nop/WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` + script + `BaoCao/MinhHien/file_nop/WP8_POWER_v1.0.md`
 
 ---
 
@@ -334,7 +334,7 @@ và đều có mẫu sẵn trong tài liệu hướng dẫn 31/07 — bám đún
 - `taxonomy mapping` ánh xạ về danh mục **4469/QĐ-BYT năm 2020** để đối chiếu MedicalGraph,
   kèm trạng thái split / merge / rename.
 - 🔴 **Sau khi pilot bắt đầu, không thêm/bớt mã.** Mọi thay đổi phải ghi deviation.
-- Nộp: `docs/WP4_CODEBOOK_v1.0.csv` + `docs/WP4_CODEBOOK_v1.0.md`
+- Nộp: `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.0.csv` + `BaoCao/VanHoang/file_nop/WP4_CODEBOOK_v1.0.md`
 
 #### WP5 — 20 ca đào tạo
 
@@ -357,7 +357,7 @@ kiểm tra khả năng đọc hiểu narrative.
 - Phân loại nguyên nhân bất đồng thành ba nhóm: **lỗi guideline** · **lỗi taxonomy** ·
   **bất đồng lâm sàng thực chất**. Chỉ hai nhóm đầu mới sửa được bằng tài liệu.
 - Phát hành `annotation_protocol_v1.2`, gán lại 5–10 ca khó để xác nhận lỗi đã giảm.
-- Nộp: `docs/WP5_TRAINING_REPORT_v1.0.md`
+- Nộp: `BaoCao/VanHoang/file_nop/WP5_TRAINING_REPORT_v1.0.md`
 
 #### WP6 — Hồ sơ dữ liệu và đạo đức
 
@@ -386,15 +386,16 @@ cổng cứng, không phải khuyến nghị.
 
 ### 4.1. Nguyên tắc
 
-Mỗi người nộp **một tệp Markdown vào `docs/`**, kèm **dữ liệu thật** tương ứng. Báo cáo
-không có dữ liệu kèm theo thì không được tính là hoàn thành.
+Mỗi người nộp **một tệp Markdown vào `BaoCao/<TenThanhVien>/file_nop/`**, kèm **dữ liệu
+thật** tương ứng đặt ở `BaoCao/<TenThanhVien>/du_lieu/`. Báo cáo không có dữ liệu kèm theo
+thì không được tính là hoàn thành. Quy ước thư mục: `BaoCao/README.md`.
 
 | Người | Tệp báo cáo | Dữ liệu phải nộp kèm |
 |---|---|---|
-| Trí Tâm | `docs/BAOCAO_TriTam_<YYYY-MM-DD>.md` | `WP2_NOVELTY_MATRIX_*.csv` · mã baseline · test · `results/<khối>/` |
-| Minh Hiền | `docs/BAOCAO_MinhHien_<YYYY-MM-DD>.md` | `WP8_STATISTICAL_ANALYSIS_PLAN_*.md` · `experiments/analyze_pilot.py` · kết quả chạy trên dữ liệu giả |
-| Văn Hoàng | `docs/BAOCAO_VanHoang_<YYYY-MM-DD>.md` | `WP4_CODEBOOK_*.csv` · 20 ca đào tạo · bảng audit MedicalGraph · hồ sơ WP6 |
-| Bá Thành | `docs/BAOCAO_TONGHOP_<YYYY-MM-DD>.md` | gộp ba báo cáo trên + deviation log + quyết định |
+| Trí Tâm | `BaoCao/TriTam/file_nop/BAOCAO_TriTam_<YYYY-MM-DD>.md` | `WP2_NOVELTY_MATRIX_*.csv` · mã baseline · test · `results/<khối>/` |
+| Minh Hiền | `BaoCao/MinhHien/file_nop/BAOCAO_MinhHien_<YYYY-MM-DD>.md` | `WP8_STATISTICAL_ANALYSIS_PLAN_*.md` · `experiments/analyze_pilot.py` · kết quả chạy trên dữ liệu giả |
+| Văn Hoàng | `BaoCao/VanHoang/file_nop/BAOCAO_VanHoang_<YYYY-MM-DD>.md` | `WP4_CODEBOOK_*.csv` · 20 ca đào tạo · bảng audit MedicalGraph · hồ sơ WP6 |
+| Bá Thành | `BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_<YYYY-MM-DD>.md` | gộp ba báo cáo trên + deviation log + quyết định |
 
 ### 4.2. Khung báo cáo cá nhân — dùng đúng sáu mục này
 

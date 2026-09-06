@@ -8,3 +8,5 @@ Annotation protocol v1.1,complete,protocol,Training-round rehearsal with clinici
 Pilot workbook v1.1,complete,tooling,Managing rehearsal data,Real patient data before ethics approval is documented,2026-09-01
 Expert pilot data,not_started,none,Nothing,Any empirical claim about expert disagreement,2026-09-01
 Novelty matrix (WP2),not_started,none,Nothing,Any novelty or "first" claim,2026-09-01
+WP8 go/no-go rules v1.0,complete,protocol,Deciding whether to expand the benchmark after the pilot,Being changed after pilot data is seen without a deviation entry,2026-09-05
+WP2 gap statement v0.1,draft,protocol,"Claim discipline: the allowed/not-allowed table is binding from 2026-09-05",Paper positioning or any novelty claim before the WP2 novelty matrix exists,2026-09-05

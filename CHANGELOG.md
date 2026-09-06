@@ -3,6 +3,43 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## v2.1.1 — 2026-09-05
+
+### Protocol
+
+- Locked `BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md`: table 10.2 of the 31/07 guidance as
+  numeric thresholds for a 100-case, 3-clinician pilot, signed and dated while
+  no pilot case exists.
+- Added `BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md`. The allowed/not-allowed claim table is
+  binding from today; paper positioning stays open until WP2 delivers the
+  novelty matrix.
+- Added `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md` with the figure-to-script-to-raw-
+  data-to-commit traceability table required by guidance 14.3.
+
+### Governance
+
+- `.gitattributes` pins the working tree to LF. Without it, a Windows checkout
+  with `core.autocrlf=true` made `generate_manifest.py --check` fail on an
+  untouched clone (DEV-007).
+- Regenerated `governance/MANIFEST.csv` (280 files) on that single line-ending
+  policy. The previous manifest hashed `configs/` as LF and `results/*.csv` as
+  CRLF, so it could not verify on any checkout. No file content changed.
+- DEV-006 records that `run_metadata.json` omits the commit hash and run time.
+- `ARTIFACT_STATUS.csv` gained rows for the go/no-go rules and the draft gap
+  statement.
+
+### Docs
+
+- Added `BaoCao/`, one folder per member with `file_nop/` for the report and
+  `du_lieu/` for the data behind it, and moved the leader deliverables into
+  `BaoCao/BaThanh/file_nop/`. Section 4.1 of the assignment document and every
+  path reference now point there; of-record protocol and results stay in
+  `docs/`, `governance/` and `results/`.
+- `BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-05.md`: first leader synthesis
+  report.
+- Corrected the stale test counts: `README.md` said 30 passing and the v2.1.0
+  entry below said 7 to 45. The tree runs 59.
+
 ## v2.1.0 — 2026-09-01
 
 ### Protocol
@@ -46,7 +83,7 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Tests
 
-- 7 to 45 passing.
+- 7 to 59 passing.
 
 ## v2.0.0
 

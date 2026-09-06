@@ -1,0 +1,109 @@
+# WP8 — Quy tắc go/no-go (bản khoá v1.0)
+
+- **Ngày khoá:** 2026-09-05
+- **Người khoá:** Bá Thành (trưởng nhóm)
+- **Trạng thái dữ liệu tại thời điểm khoá:** chưa có bất kỳ ca pilot nào. Sổ mã WP4 chưa
+  viết, 20 ca đào tạo WP5 chưa dựng, chưa bác sĩ nào gán nhãn. Đây là điều kiện để tài
+  liệu này có giá trị: nó được viết **trước** khi nhìn thấy dữ liệu.
+- **Nguồn:** bảng 10.2 của
+  `docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx`, chuyển từ mô
+  tả định tính sang ngưỡng số cụ thể cho dự án này.
+- **Nhiệm vụ:** T2 trong `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md` §3.3.
+
+> 🔴 **Luật sửa đổi.** Sau ngày khoá, mọi thay đổi ngưỡng trong tài liệu này phải có một
+> dòng trong `governance/DEVIATION_LOG.csv` ghi rõ ngưỡng cũ, ngưỡng mới, lý do và ngày —
+> **trước** khi bản sửa được dùng để ra quyết định. Sửa ngưỡng sau khi đã nhìn thấy dữ
+> liệu pilot mà không ghi deviation là làm hỏng giá trị chứng minh của toàn bộ pilot.
+
+---
+
+## 1. Phạm vi và cách đọc số
+
+Bộ quy tắc áp cho **pilot 100 ca × 3 bác sĩ**, chạy sau vòng đào tạo 20 ca (WP5). Mọi
+ngưỡng tỷ lệ đọc trên n = 100 ca.
+
+**Quy tắc đọc số — áp cho mọi dòng có ngưỡng tỷ lệ:**
+
+- Báo cáo **điểm ước lượng kèm khoảng tin cậy Wilson 95%**. Với n = 100, tỷ lệ quanh 0,20
+  có CI rộng khoảng ±8 điểm phần trăm. Bộ quy tắc được thiết kế với độ rộng đó trong đầu,
+  không giả vờ chính xác hơn.
+- Ngưỡng coi là **đạt** khi điểm ước lượng vượt ngưỡng **và** cận dưới CI 95% không thấp
+  hơn ngưỡng quá 8 điểm phần trăm.
+- Ngưỡng coi là **không đạt rõ ràng** khi cận trên CI 95% nằm dưới ngưỡng.
+- Nằm giữa hai trường hợp = **vùng xám**, xử theo §4.
+- Công thức tính từng chỉ số do WP8 SAP (Minh Hiền) định nghĩa. Tài liệu này khoá **ngưỡng
+  và hệ quả quyết định**, không khoá công thức.
+
+**Định nghĩa dùng chung**
+
+| Ký hiệu | Nghĩa |
+|---|---|
+| `A_sup` | tập mã được ủng hộ (supported) sau phân xử |
+| `A_cond` | tập mã có điều kiện (conditional) |
+| `q_sup` | phân bố plausibility trên `A_sup` |
+| *bất đồng thực chất* | ca có \|`A_sup`\| > 1 **và** debrief xếp nguyên nhân vào nhóm «bất đồng lâm sàng thực chất», không phải lỗi guideline hay lỗi taxonomy |
+| *test–retest* | 20 ca gán lại sau ≥ 7 ngày bởi cùng bác sĩ; danh sách 20 ca chọn ngẫu nhiên và khoá **trước** khi pilot chạy |
+
+---
+
+## 2. Bảng quyết định — sáu dòng bắt buộc
+
+Đọc bảng **theo thứ tự từ trên xuống**. Dòng đầu tiên khớp là dòng quyết định. Thứ tự này
+là một phần của quy tắc, không phải cách trình bày: G3 và G4 mô tả hỏng hóc ở tầng dữ
+liệu, phải chặn trước khi đọc tới kết luận thuận lợi ở G1.
+
+| # | Quan sát (ngưỡng số) | Quyết định |
+|---|---|---|
+| **G3** | ≥ **50%** số ca bất đồng được debrief xếp vào «lỗi guideline» hoặc «lỗi taxonomy» (hai nhóm cộng lại), **hoặc** κ mức mã 3 ký tự < **0,35** | **SỬA PROTOCOL.** Phát hành `annotation_protocol_v1.3`, gán lại 20 ca, chạy pilot bổ sung 20–30 ca. Không mở rộng benchmark trước khi tỷ lệ này xuống dưới 50% **và** κ ≥ 0,35. |
+| **G6** | Tỷ lệ ca `INSUFFICIENT_INFORMATION` > **10%** (cận dưới CI 95% > 0,05) | **THÊM TẦNG defer.** Bổ sung bài toán con «đủ / không đủ thông tin» đứng trước bài toán tập, báo cáo hai tầng riêng. Không ép gán mã cho nhóm này. Không chặn G1 — hai quyết định cộng dồn được. |
+| **G4** | Tỷ lệ ca có \|`A_sup`\| > 1 < **10%** (cận trên CI 95% < 0,20) | **THU HẸP.** Chuyển trọng tâm sang hard cases, hoặc đổi trọng tâm bài sang tầng khác. Ở tỷ lệ này target đa chuyên gia không đủ tín hiệu để nghiên cứu. |
+| **G5** | JS divergence test–retest của `q_sup`: trung vị > **0,25**, **hoặc** tương quan Spearman của `q_sup` giữa hai lượt < **0,50** | **HẠ `q_sup`.** Giữ `A_sup` làm target tập; `q_sup` xuống phân tích phụ, không dùng làm supervision chính và không vào endpoint chính. `A_sup` vẫn dùng bình thường nếu G1 đạt. |
+| **G2** | Dữ liệu đạt G1 nhưng HNCS **không** có lợi trong simulation: có lợi ở < **2/12** ô, **hoặc** không có lợi ở bất kỳ ô mismatch nào đã định trước | **GO với Flat dual-risk** làm phương pháp chính; HNCS thành ablation và báo cáo như kết quả âm. |
+| **G1** | Bất đồng thực chất ≥ **20%** số ca · phân loại supported/conditional ổn định (test–retest agreement trên nhãn lớp ≥ **0,80**) · plausibility test–retest chấp nhận được (JS divergence trung vị ≤ **0,10**, phân vị 90 ≤ **0,25**) | **GO.** Mở rộng benchmark theo WP9, giữ target đa chuyên gia. |
+
+**Đọc thêm về κ.** Kỳ vọng đặt theo MedicalGraph, cùng mức mã 3 ký tự: κ = 0,4706 trên
+n = 189 (`D:\codevstdio\repo\MedicalGraph\docs\so_lieu_chot.json`). Vùng chấp nhận cho
+DART-ICD là **κ ∈ [0,35 ; 0,75]** ở mức 3 ký tự. Dưới 0,35 kích hoạt G3. Trên 0,75 nghĩa
+là ca quá dễ — kiểm G4, vì khi đó bất đồng thực chất gần như chắc chắn cũng không đạt.
+
+---
+
+## 3. Trạng thái hiện tại của G2 — dòng duy nhất đã có bằng chứng
+
+G2 là dòng duy nhất đọc được **ngay hôm nay**, vì nó chỉ phụ thuộc simulation, không phụ
+thuộc pilot.
+
+- Bằng chứng: `docs/DECISION_WP3.md` — 12 ô xác nhận, 200 dataset ghép cặp mỗi ô.
+- Quan sát: HNCS có lợi ở **2/12** ô, hại ở **0/12**. Cả hai ô đều là `q_mismatch`, đúng
+  nhóm mismatch đã định trước.
+- Đối chiếu ngưỡng: **không** rơi vào G2. Kết luận WP3 «HNCS là biến thể có điều kiện»
+  đứng vững trước bộ quy tắc này.
+- 🔴 Ranh giới sát: 2/12 đúng bằng ngưỡng. Nếu WP3-bổ sung (Trí Tâm) thêm baseline và một
+  trong hai ô mất lợi thế, G2 kích hoạt và phương pháp chính chuyển sang Flat dual-risk.
+  Ngưỡng này được ghi ra **trước** khi baseline mới chạy — đúng để tránh việc đọc kết quả
+  rồi mới chọn luật.
+
+---
+
+## 4. Vùng xám và ai quyết
+
+Khi một dòng rơi vào vùng xám theo quy tắc CI ở §1:
+
+1. Ghi rõ dòng nào, chỉ số nào, điểm ước lượng và CI.
+2. **Không** tự nới ngưỡng. Hai lựa chọn hợp lệ: (a) thu thêm ca cho tới khi CI đủ hẹp để
+   kết luận, hoặc (b) quyết theo hướng **thận trọng hơn** — hướng đưa ra tuyên bố yếu hơn.
+3. Quyết định do trưởng nhóm ký, ghi ngày, dán vào báo cáo pilot (mục 10.3 của tài liệu
+   hướng dẫn 31/07).
+
+---
+
+## 5. Chữ ký khoá
+
+| Vai trò | Người | Ngày | Ghi chú |
+|---|---|---|---|
+| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot |
+| Statistics | Minh Hiền | *(chờ)* | Xác nhận ngưỡng khớp WP8 SAP và phần power |
+| Data + Annotation QC | Văn Hoàng | *(chờ)* | Xác nhận mọi chỉ số đều đo được từ workbook |
+
+Hai chữ ký chờ **không** chặn hiệu lực của bản khoá. Nếu Minh Hiền hoặc Văn Hoàng cần sửa
+ngưỡng, đường duy nhất là ghi deviation theo luật ở đầu tài liệu.

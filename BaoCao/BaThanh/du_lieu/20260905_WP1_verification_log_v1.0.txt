@@ -1,0 +1,10 @@
+# Bang chung kiem chung — chay ngay 2026-09-05, nhanh main
+
+$ .venv/Scripts/python.exe -m unittest discover -s tests
+----------------------------------------------------------------------
+Ran 59 tests in 8.697s
+
+OK
+
+# Manifest: sinh lai sau khi them cac tep trong thu muc nay;
+# 'generate_manifest.py --check' tra ve exit 0. Xem governance/MANIFEST.csv.
