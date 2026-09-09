@@ -1,0 +1,157 @@
+{
+  "batches": [
+    {
+      "batch": 1,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"partially labeled\" \"conformal prediction\"",
+        "\"ambiguous ground truth\" conformal",
+        "credal conformal",
+        "\"representation complexity\" \"conformal prediction\""
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    },
+    {
+      "batch": 2,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"conformal risk control\"",
+        "hierarchical conformal",
+        "\"partial labels\" conformal",
+        "diagnosis coding conformal"
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    },
+    {
+      "batch": 3,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"selective prediction\" \"medical text\"",
+        "\"expert disagreement\" \"label distribution\"",
+        "(\"set-valued target\" OR \"set target\" OR \"acceptable labels\") conformal",
+        "(\"multiple risks\" OR \"multi-risk\" OR \"risk controlling prediction sets\") conformal"
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    },
+    {
+      "batch": 4,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"Distribution-Free, Risk-Controlling Prediction Sets\"",
+        "\"Learn then Test\" \"risk\" conformal",
+        "\"Classification with Valid and Adaptive Coverage\"",
+        "\"Uncertainty Sets for Image Classifiers using Conformal Prediction\""
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    },
+    {
+      "batch": 5,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"Partial-Label Learning with Conformal Candidate Cleaning\"",
+        "\"Conformal Credal Self-Supervised Learning\"",
+        "\"Conformal Prediction\" \"hierarchical\" \"structured\" site:proceedings.mlr.press",
+        "\"disagreement\" \"soft labels\" site:aclanthology.org"
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    },
+    {
+      "batch": 6,
+      "date": "2026-09-09",
+      "timezone": "Asia/Saigon",
+      "channel": "web_discovery",
+      "engine": "web search tool; no direct database export",
+      "queries": [
+        "\"Efficient Conformal Prediction via Cascaded Inference with Expanded Admission\"",
+        "\"Disagreement\" \"Soft Labels\" site:aclanthology.org/2021",
+        "\"Conformal Prediction Beyond Exchangeability\"",
+        "\"Conformal prediction\" \"weak supervision\""
+      ],
+      "filters": "No year/domain filters submitted; dates screened from sources",
+      "total_hits": null,
+      "status": "executed",
+      "note": "Returned ranked subset; not an exhaustive hit count. Candidate extraction and source URLs are in EVIDENCE_v0.1.json."
+    }
+  ],
+  "database_searches": [
+    {
+      "database": "Scopus",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "Web of Science",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "IEEE Xplore",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "ACM Digital Library",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "PubMed",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "ACL Anthology",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    },
+    {
+      "database": "arXiv",
+      "status": "not_run_directly",
+      "total_hits": null,
+      "reason": "This session used web discovery and primary-source retrieval; database query/export still pending."
+    }
+  ],
+  "prisma": {
+    "status": "pending_database_exports_and_independent_screening",
+    "identified": null,
+    "duplicates_removed": null,
+    "screened": null,
+    "included": null
+  }
+}

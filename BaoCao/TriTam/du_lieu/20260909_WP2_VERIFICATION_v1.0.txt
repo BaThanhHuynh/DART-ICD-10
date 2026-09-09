@@ -1,0 +1,10 @@
+PASS: 20 unique candidate works; matrix has 9 columns; all rows match source evidence IDs/URLs.
+PASS: both screening files have matching 20 IDs; all human decisions/reasons/dates/notes remain blank.
+PASS: 24 executed web queries recorded; 7 direct database searches remain pending; PRISMA counts null.
+PASS: AGENTS.md preserves template introduction and parts A/B; TriTam parts C1-C7 populated.
+PASS: .gitignore:18:AGENTS.md	AGENTS.md
+PASS: no tracked diff in algorithms, runners, tests, configs, locked gamma or results.
+Protocol SHA256: 83f965da8967c7022720320dbb46181dd55bb1912bfc88dffe7cf1be5a9ddd69
+Base commit: 8d97cf07dc5f6a4a5b833cb17be1d3e50f754686
+Check time UTC: 2026-09-09T04:16:47.567768+00:00
+No algorithm tests/simulations run; changes are documentation and screening data only.
