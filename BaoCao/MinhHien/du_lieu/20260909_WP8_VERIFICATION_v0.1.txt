@@ -1,0 +1,180 @@
+================================================================================
+20260909_WP8_VERIFICATION_v0.1.txt
+Nhat ky kiem chung moi truong va tai lap ket qua xac nhan WP3
+Nguoi chay : Minh Hien (Statistics)
+Ngay       : 2026-09-09
+Nhanh git  : MinhHien
+May        : Windows 11, Python 3.10.6
+Muc dich   : Viec 3 cua Tuan 1 - dung moi truong va kiem xem ket qua of-record
+             co tai lap duoc khong, TRUOC khi bat dau viet SAP (H1).
+Luat da tuan thu: khong ghi de bat ky tep nao trong results/ hay governance/.
+             Moi lan tai lap deu ghi ra thu muc scratchpad qua co --output-dir.
+================================================================================
+
+--------------------------------------------------------------------------------
+[1] DUNG MOI TRUONG
+--------------------------------------------------------------------------------
+Lenh:
+    python -m venv .venv
+    .venv/Scripts/python.exe -m pip install -e .
+
+Ket qua: OK.
+    Successfully installed contourpy-1.3.2 cycler-0.12.1
+    dart-icd-simulation-v2-2.1.1 fonttools-4.64.0 kiwisolver-1.5.1
+    matplotlib-3.10.9 numpy-2.2.6 packaging-26.3 pillow-12.3.0
+    pyparsing-3.3.2 python-dateutil-2.9.0.post0 six-1.17.0
+
+Ghi chu: repo chua co san .venv, phai tao moi. Day la buoc binh thuong theo
+Phu luc cua docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md, khong phai sai lech.
+
+
+--------------------------------------------------------------------------------
+[2] TEST SUITE
+--------------------------------------------------------------------------------
+Lenh:
+    PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe -m unittest discover -s tests -v
+
+Ket qua (duoi cung cua output):
+    ----------------------------------------------------------------------
+    Ran 59 tests in 4.180s
+
+    OK
+
+DOI CHIEU: 59 test pass.
+  - README.md ghi "Tests: 30 passing"        -> lac hau
+  - CHANGELOG.md ghi "7 to 45"               -> lac hau
+  - docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md 3.3 ghi so that la 59 -> KHOP
+Bá Thành da liet ke viec cap nhat hai cho lac hau nay trong "Ba viec nho nen
+xu ly som". Lan chay nay xac nhan con so 59 la dung.
+
+
+--------------------------------------------------------------------------------
+[3] TAI LAP decision_report.py (khong ghi de of-record)
+--------------------------------------------------------------------------------
+Lenh:
+    .venv/Scripts/python.exe experiments/decision_report.py \
+        --output-dir <scratchpad>/repro
+
+Ket qua tom tat in ra man hinh:
+         unbalanced_30 / high_ambiguity       neutral       (vs CRSVP-3: no)
+         unbalanced_30 / id_moderate          neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_30 / long_tail            neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_30 / ood_cross_chapter    neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_30 / overconfident_shift  neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_30 / q_mismatch           beneficial    (vs CRSVP-3: yes)
+         unbalanced_40 / high_ambiguity       neutral       (vs CRSVP-3: no)
+         unbalanced_40 / id_moderate          neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_40 / long_tail            neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_40 / ood_cross_chapter    neutral       (vs CRSVP-3: indistinguishable)
+         unbalanced_40 / overconfident_shift  neutral       (vs CRSVP-3: yes)
+         unbalanced_40 / q_mismatch           beneficial    (vs CRSVP-3: yes)
+
+      beneficial 2/12, harmful-or-complexity-only 0/12
+
+KHOP voi ket luan docs/DECISION_WP3.md: HNCS co loi 2/12, hai 0/12, ca hai o
+deu la q_mismatch.
+
+Doi chieu hash (sau khi chuan hoa ket thuc dong ve LF):
+
+  decision_table.csv
+      of-record  : 24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14
+      tai lap    : 24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14
+      MANIFEST   : 24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14
+      -> KHOP CA BA. Bang quyet dinh tai lap chinh xac.
+
+  paired_comparisons.csv
+      of-record  : a4d04706a44a430c6916bdbcda899a290fa9154dd2983b44c6623cf63f2c94e4
+      tai lap    : bd94f30bf56e0a40c4208c892dab33f36fbbd3b61ac08d845328d252f3125a3b
+      -> KHONG KHOP. Chi tiet o muc [4].
+
+
+--------------------------------------------------------------------------------
+[4] PHAT HIEN F-01: paired_comparisons.csv khong tai lap duoc tung byte
+--------------------------------------------------------------------------------
+Pham vi chenh lech: 2 dong tren tong 336 (334/336 khop tuyet doi).
+
+Hai dong do:
+  unbalanced_30, overconfident_shift, hncs_minus_flat,      set_precision
+  unbalanced_30, overconfident_shift, crsvp_r3_minus_flat,  set_precision
+
+Chi khac o DUY NHAT cot baseline_mean:
+      of-record : 0.463363
+      tai lap   : 0.463362
+
+Cac cot mean_difference, mcse, relative_change_pct, verdict GIONG HET.
+
+NGUYEN NHAN (da kiem chung, khong phai phong doan):
+Gia tri that cua trung binh nam DUNG tren ranh lam tron 6 chu so thap phan.
+Chay thu ba cach cong khac nhau tren cung 200 gia tri:
+
+    sum theo thu tu doc   : 0.46336249999999984  -> round(.,6) = 0.463362
+    math.fsum (chinh xac) : 0.4633625            -> round(.,6) = 0.463363
+    sum sau khi sort tang : 0.46336250000000007  -> round(.,6) = 0.463363
+
+Tuc la gia tri that = 0.4633625 dung. Sai so cong don dau phay dong khoang
+1.6e-16 day no sang mot trong hai ben ranh, va round() cho ra chu so thu 6
+khac nhau. baseline_mean duoc tinh o experiments/decision_report.py bang
+    baseline = sum(right.values()) / len(right)
+nen ket qua phu thuoc THU TU CONG.
+
+DANH GIA MUC DO:
+  - KHONG anh huong ket luan khoa hoc nao. Verdict, mean_difference va MCSE
+    deu khong doi. decision_table.csv tai lap chinh xac tung byte.
+  - CO anh huong quan tri: hash MANIFEST cua paired_comparisons.csv khong tai
+    lap duoc tu mot checkout sach tren may khac. Ai chay lai va thay hash lech
+    se tuong artifact bi hong - bao dong gia.
+
+DE XUAT (chua thuc hien, cho Ba Thanh quyet):
+  (a) Doi sang math.fsum() cho baseline_mean -> tai lap on dinh, nhung doi 2
+      byte cua mot artifact da khoa, PHAI ghi DEVIATION_LOG truoc; hoac
+  (b) Giu nguyen ma, ghi mot dong vao governance/DEVIATION_LOG.csv noi ro
+      artifact nay tai lap o muc noi dung chu khong o muc byte, kem pham vi
+      chenh lech dung 2/336 dong.
+Toi nghieng ve (b): sua ma de lam dep hash la sua thu khong hong.
+
+
+--------------------------------------------------------------------------------
+[5] PHAT HIEN F-02: --runs results/combined/all_runs.csv tron khoi it seed
+--------------------------------------------------------------------------------
+decision_report.py nhan co --runs. Mac dinh la thu muc results/confirmatory/,
+doc theo tung khoi (*/simulation_v2_runs.csv). Neu tro --runs vao
+results/combined/all_runs.csv thay vi thu muc mac dinh:
+
+  Phan bo n_paired trong ket qua sinh ra:
+      of-record (mac dinh)  : 336 dong, TAT CA n_paired = 200
+      tu all_runs.csv       :  42 dong n_paired = 200
+                               14 dong n_paired = 50
+                               14 dong n_paired = 10
+
+  decision_table.csv sinh ra tu all_runs.csv KHAC bang of-record.
+
+all_runs.csv gop ca cac luot chay tham do truoc do (10 va 50 lan lap). Script
+KHONG canh bao gi khi n_paired tut xuong 10 - no van in ra mot bang quyet dinh
+trong hoan chinh.
+
+DANH GIA MUC DO:
+  - Ban of-record hien tai DUNG: no dung duong mac dinh, ca 336 dong deu n=200.
+    Khong co gi sai trong repo hom nay.
+  - Day la bay cho lan chay lai sau nay, dac biet voi WP3-bo sung cua Tri Tam.
+    Mot verdict tinh tu 10 seed ghep cap la khong doc duoc, nhung khong co gi
+    trong output noi cho nguoi doc biet dieu do.
+
+LIEN QUAN TRUC TIEP DEN H4: muc "khong percentile nao tinh tu qua it seed"
+trong checklist ra soat. O day con nang hon percentile - la ca mot verdict.
+
+DE XUAT (chua thuc hien): khi ra soat WP3-bo sung, kiem cot n_paired cua MOI
+dong truoc khi doc verdict. Neu can, de nghi them mot dong canh bao trong
+_print_summary khi n_paired khong dong nhat - nhung do la de xuat sua ma, phai
+qua Ba Thanh.
+
+
+--------------------------------------------------------------------------------
+[6] KET LUAN VIEC 3
+--------------------------------------------------------------------------------
+DAT. Moi truong chay duoc, 59 test pass, ket luan WP3 tai lap duoc o muc noi
+dung. Hai phat hien F-01 va F-02 da ghi o tren, ca hai deu KHONG lam thay doi
+ket luan WP3, ca hai deu thuoc dien quan tri/tai lap.
+
+Chua lam: chua ghi DEVIATION_LOG cho F-01 va F-02 - dang cho Ba Thanh quyet,
+vi ghi deviation la thao tac tren tep governance/ da khoa.
+================================================================================

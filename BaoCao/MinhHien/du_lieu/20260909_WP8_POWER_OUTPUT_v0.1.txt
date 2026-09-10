@@ -1,0 +1,150 @@
+
+==============================================================================
+[1] G1  bat dong thuc chat >= 20%   (n = 100, quy tac chung muc 1)
+==============================================================================
+  p that            P(dat)    P(xam) P(ko dat)
+  0.10                 0.2      19.6      80.2
+  0.15                10.7      64.6      24.7
+  0.20                54.0      43.5       2.5
+  0.25                90.0       9.9       0.1
+  0.28                97.4       2.6       0.0
+  0.30                99.1       0.9       0.0
+  0.35               100.0       0.0       0.0
+  0.40               100.0       0.0       0.0
+  -> P(dat) >= 80% bat dau tu p that = 0.231
+  -> P(dat) >= 90% bat dau tu p that = 0.250
+
+==============================================================================
+[2] G4  ty le |A_sup| > 1 < 10% va can tren CI < 0.20   (n = 100)
+==============================================================================
+  p that        P(THU HEP)    P(xam)  P(khong)
+  0.03                99.9       0.1       0.0
+  0.05                97.2       2.8       0.0
+  0.08                72.2      27.2       0.6
+  0.10                45.1      50.9       4.0
+  0.12                22.6      63.3      14.1
+  0.15                 5.5      51.3      43.2
+  0.20                 0.2      12.6      87.1
+  0.30                 0.0       0.0     100.0
+
+==============================================================================
+[3] G6  ty le INSUFFICIENT > 10% va can duoi CI > 0.05   (n = 100)
+==============================================================================
+  p that          P(defer)    P(xam)  P(khong)
+  0.03                 0.0      18.2      81.8
+  0.05                 1.1      55.3      43.6
+  0.08                17.6      73.4       9.0
+  0.10                41.7      55.9       2.4
+  0.12                66.6      32.8       0.5
+  0.15                90.1       9.9       0.0
+  0.20                99.4       0.6       0.0
+  0.30               100.0       0.0       0.0
+
+==============================================================================
+[4] G3  >= 50% ca bat dong do loi guideline/taxonomy
+==============================================================================
+  Mau so cua G3 la SO CA BAT DONG, khong phai 100 ca.
+  Neu ty le bat dong dung bang nguong G1 (20%) thi mau so ~ 20 ca.
+
+  n bat dong        P(dat)    P(xam) P(ko dat)   (p that = 0.65)
+  10                  26.2      73.8       0.1
+  20                  60.1      39.9       0.0
+  30                  78.0      22.0       0.0
+  40                  87.6      12.4       0.0
+  50                  92.9       7.1       0.0
+  100                 99.7       0.3       0.0
+
+  Do rong CI Wilson 95% khi quan sat dung 50%:
+    n =  10  ->  [0.237, 0.763]   rong  52.7 diem phan tram
+    n =  20  ->  [0.299, 0.701]   rong  40.1 diem phan tram
+    n =  30  ->  [0.332, 0.668]   rong  33.7 diem phan tram
+    n =  40  ->  [0.352, 0.648]   rong  29.6 diem phan tram
+    n =  50  ->  [0.366, 0.634]   rong  26.7 diem phan tram
+    n = 100  ->  [0.404, 0.596]   rong  19.2 diem phan tram
+
+==============================================================================
+[5] G5 + G1  phan vi JS divergence tren n = 20 ca test-retest
+==============================================================================
+  Chuyen bai toan phan vi thanh bai toan ty le (khong can gia dinh phan phoi):
+    'phan vi 90 <= 0.25'  <=>  'ty le ca co JS > 0.25  <=  10%'
+    'trung vi    <= 0.10'  <=>  'ty le ca co JS > 0.10  <=  50%'
+
+  Do rong CI Wilson 95% cho ty le duoi, tai n = 20:
+    quan sat 0/20 = 0.00  ->  [0.000, 0.161]   rong  16.1 pp
+    quan sat 1/20 = 0.05  ->  [0.009, 0.236]   rong  22.7 pp
+    quan sat 2/20 = 0.10  ->  [0.028, 0.301]   rong  27.3 pp
+    quan sat 3/20 = 0.15  ->  [0.052, 0.360]   rong  30.8 pp
+    quan sat 4/20 = 0.20  ->  [0.081, 0.416]   rong  33.5 pp
+    quan sat 5/20 = 0.25  ->  [0.112, 0.469]   rong  35.7 pp
+    quan sat 6/20 = 0.30  ->  [0.145, 0.519]   rong  37.3 pp
+
+  Ky vong quan sat khi ty le duoi that = 0.10 la 2/20.
+    CI cua 2/20 = [0.028, 0.301] -- chua ca 0.05 lan 0.25.
+    Nguong can phan biet la 0.10. CI nay khong phan biet duoc gi.
+
+  Xac suat quan sat lon nhat trong n ca van THAP hon phan vi 90 that:
+    n =  20  ->  0.9^20 = 0.1216
+    n =  30  ->  0.9^30 = 0.0424
+    n =  50  ->  0.9^50 = 0.0052
+    n = 100  ->  0.9^100 = 0.0000
+    Tuc la o n = 20, hon 12% so lan chay thi ngay ca gia tri LON NHAT quan
+    sat duoc van nam duoi phan vi 90 that. Uoc luong lech xuong co he thong.
+
+  CI phi tham so cho phan vi 90 tu thong ke thu tu:
+    So quan sat nam duoi phan vi 90 that la K ~ Bin(n, 0.9).
+    Khoang (X_(r), X_(s)] phu phan vi 90 khi r <= K < s.
+    n =  20  ->  (X_(16), +vo cuc]   = 5 bac thong ke thu tu tren 20
+    n =  50  ->  (X_(40), X_(49)]   = 9 bac thong ke thu tu tren 50
+    n = 100  ->  (X_(84), X_(96)]   = 12 bac thong ke thu tu tren 100
+
+  Can bao nhieu ca? Tieu chi: khi ty le duoi that = 0.20 (phan vi 90 ro rang
+  tren 0.25), muon CI Wilson 95% loai tru duoc 0.10 voi xac suat >= 80%.
+    -> can n >= 85 ca test-retest  (dat P = 0.828)
+
+  So sanh: trung vi (nguong ty le 0.50) tai n = 20, ty le duoi that = 0.50:
+    quan sat 10/20 -> CI [0.299, 0.701]  rong 40.1 pp
+    CI nay chua ca 0.50, tuc la o dung nguong thi ket qua la VUNG XAM.
+    Trung vi la phan vi duoc uoc luong tot nhat, va ngay ca no cung rong.
+
+  Can bao nhieu ca cho tieu chi TRUNG VI? Tieu chi doi xung: khi ty le
+  duoi that = 0.35 (trung vi ro rang duoi 0.10), muon CI loai tru 0.50
+  voi xac suat >= 80%.
+    -> can n >= 85 ca test-retest  (dat P = 0.804)
+
+==============================================================================
+[6] Doi chieu cau '~ +/- 8 diem phan tram' cua go/no-go muc 1
+==============================================================================
+  Go/no-go muc 1 viet: 'Voi n = 100, ty le quanh 0,20 co CI rong khoang
+  +/- 8 diem phan tram.' Kiem lai:
+    p = 0.10 (k =  10/100)  ->  [0.055, 0.174]   nua-rong 6.0 pp
+    p = 0.15 (k =  15/100)  ->  [0.093, 0.233]   nua-rong 7.0 pp
+    p = 0.20 (k =  20/100)  ->  [0.133, 0.289]   nua-rong 7.8 pp
+    p = 0.25 (k =  25/100)  ->  [0.175, 0.343]   nua-rong 8.4 pp
+    p = 0.50 (k =  50/100)  ->  [0.404, 0.596]   nua-rong 9.6 pp
+
+  Ket luan: cau do DUNG. Nua-rong tai p = 0.20 la ~7.9 pp.
+  Bien 8 pp cua quy tac 'dat' khong phai con so tuy tien -- no dung bang
+  mot nua do rong CI tai chinh nguong G1. Nghia la quy tac 'dat' cho phep
+  can duoi cham day CI khi diem uoc luong dung tai nguong.
+
+
+==============================================================================
+[7] Bien 8 pp co phai dieu kien rang buoc cua quy tac 'dat' khong?
+==============================================================================
+  Quy tac 'dat' co HAI dieu kien:
+    (a) diem uoc luong >= nguong
+    (b) can duoi CI >= nguong - 0.08
+  Kiem xem co gia tri k nao thoa (a) ma truot (b) khong.
+    n = 100, nguong 0.20: KHONG co k nao
+        k nho nhat thoa (a) la 20; can duoi CI = 0.133  vs  nguong - 0.08 = 0.120
+    n =  20, nguong 0.50: co, tai k = [10, 11, 12]
+        k nho nhat thoa (a) la 10; can duoi CI = 0.299  vs  nguong - 0.08 = 0.420
+    n =  30, nguong 0.50: co, tai k = [15, 16, 17]
+        k nho nhat thoa (a) la 15; can duoi CI = 0.332  vs  nguong - 0.08 = 0.420
+    n =  50, nguong 0.50: co, tai k = [25, 26, 27]
+        k nho nhat thoa (a) la 25; can duoi CI = 0.366  vs  nguong - 0.08 = 0.420
+
+  Neu (b) khong bao gio rang buoc thi quy tac 'dat' rut gon con (a).
+  Ma P(diem uoc luong >= nguong) khi p that DUNG BANG nguong luon xap xi
+  50% -- do la tinh chat cua uoc luong khong chech, khong phai loi cua
+  nguong. He qua: khong nguong nao tu xac nhan duoc chinh no.

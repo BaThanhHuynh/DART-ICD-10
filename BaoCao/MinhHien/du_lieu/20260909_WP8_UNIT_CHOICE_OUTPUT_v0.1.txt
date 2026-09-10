@@ -1,0 +1,57 @@
+==============================================================================
+[1] M10 -- doi lap hoan toan giua hai luot, diem agreement la bao nhieu?
+==============================================================================
+  Kich ban: bac si doi y HOAN TOAN. Luot 2 dung k ma khac han luot 1.
+  Nguong G1 doi test-retest agreement tren nhan lop >= 0.80.
+
+  so ma   k moi luot       don vi = ca so ma   don vi = hop 2 luot
+  12      1                            0.833                 0.000  <-- DAT 0.80 du doi y hoan toan!
+  12      2                            0.667                 0.000
+  12      3                            0.500                 0.000
+  15      1                            0.867                 0.000  <-- DAT 0.80 du doi y hoan toan!
+  15      2                            0.733                 0.000
+  15      3                            0.600                 0.000
+
+  Nguong k lon nhat con 'dat' khi doi y hoan toan, theo co so ma:
+    so ma = 12  ->  k <= 1   (dieu kien: 2k <= 0.2 x 12 = 2.4)
+    so ma = 15  ->  k <= 1   (dieu kien: 2k <= 0.2 x 15 = 3.0)
+    so ma = 20  ->  k <= 2   (dieu kien: 2k <= 0.2 x 20 = 4.0)
+    so ma = 30  ->  k <= 3   (dieu kien: 2k <= 0.2 x 30 = 6.0)
+
+  KET LUAN M10: neu don vi la 'ca so ma' thi mot ca ma bac si doi sang
+  MOT ma khac han van dat 0.80 o so ma 15. Do la diem cao gia tao, do
+  cac ma khong ai dung 'dong y' voi nhau ve trang thai absent.
+  -> Don vi phai la HOP CUA HAI LUOT. Chon sai la nguong G1 mat tac dung.
+
+==============================================================================
+[2] M07 -- Spearman tren vector q_sup co bao nhieu gia tri khong trung?
+==============================================================================
+  q_sup la phan bo plausibility. Neu tinh tren toan bo so ma thi phan lon
+  toa do bang 0, tuc la TRUNG HANG hang loat.
+
+  so ma   so ma khac 0       so toa do trung 0   ty le trung
+  12      1                                 11         91.7%
+  12      2                                 10         83.3%
+  12      3                                  9         75.0%
+  12      4                                  8         66.7%
+  15      1                                 14         93.3%
+  15      2                                 13         86.7%
+  15      3                                 12         80.0%
+  15      4                                 11         73.3%
+
+  Voi k = 1 thi mot luot chi co DUNG MOT gia tri khac 0: bien khong doi
+  gan nhu hoan toan, Spearman khong xac dinh hoac vo nghia.
+
+  Neu tinh tren HOP hai luot thi do dai vector la:
+    k = 1, chong lap 0  ->  do dai 2   khong du de tinh tuong quan
+    k = 1, chong lap 1  ->  do dai 1   khong du de tinh tuong quan
+    k = 2, chong lap 0  ->  do dai 4   
+    k = 2, chong lap 1  ->  do dai 3   khong du de tinh tuong quan
+    k = 3, chong lap 0  ->  do dai 6   
+    k = 3, chong lap 1  ->  do dai 5   
+
+  KET LUAN M07: ca hai don vi deu co van de.
+    - toan bo so ma  -> trung hang chiem 70-90%, he so bi ties chi phoi
+    - hop hai luot   -> vector dai 2-6, qua ngan de co y nghia tung ca
+  -> Phai gop qua ca, khong tinh he so rieng tung ca roi lay trung binh.
+     Day la cau hoi Q5, khong tu quyet duoc.
