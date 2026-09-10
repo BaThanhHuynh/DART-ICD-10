@@ -61,6 +61,10 @@ def load_runs(runs: Path) -> list[dict[str, str]]:
     scenario) cell, so the default is to gather every block rather than
     require a manual concatenation step.
     """
+    if runs.name.lower() == "all_runs.csv" or runs.resolve().name.lower() == "all_runs.csv":
+        raise ValueError("F-02: all_runs.csv is not a decision input. Use complete per-cell blocks.")
+    if runs.name.endswith(".partial.csv"):
+        raise ValueError("Partial checkpoints cannot be used for a decision.")
     if runs.is_file():
         return _load(runs)
     if not runs.is_dir():
@@ -75,6 +79,70 @@ def load_runs(runs: Path) -> list[dict[str, str]]:
             "on an incomplete block."
         )
     return rows
+
+
+def validate_runs(
+    rows: Sequence[dict[str, str]], expected_repetitions: int = 200,
+    seed_offset: int = 0,
+) -> None:
+    """Fail before writing a conclusion when pairing or experiment settings differ.
+
+    Filename checks alone miss renamed pooled files. Validate every method,
+    including ablations, before dictionaries keyed by seed can discard rows.
+    The default seed contract is the locked WP3 confirmatory stream.
+    """
+    if expected_repetitions < 2 or seed_offset < 0:
+        raise ValueError("Require at least two paired repetitions and nonnegative seed offset")
+    if not rows:
+        raise ValueError("No run-level rows")
+    expected_seeds = set(range(seed_offset, seed_offset + expected_repetitions))
+    seeds: dict[tuple[str, str, str], set[int]] = defaultdict(set)
+    settings: dict[tuple[str, str, str], tuple[str, ...]] = {}
+    roles: dict[tuple[str, str], dict[str, str]] = defaultdict(dict)
+    common = None
+    signature_fields = ("family", "calibration_mode", "gamma", "max_complexity",
+                        "randomize", "grid_size", "raps_lambda", "k_reg",
+                        "method_seed", "mc_samples", "n_labels", "tree_shape", "is_ood")
+    for row in rows:
+        cell = (row["hierarchy"], row["scenario"])
+        key = (*cell, row["method"])
+        numeric_seed = float(row["seed"])
+        if not math.isfinite(numeric_seed) or not numeric_seed.is_integer():
+            raise ValueError(f"Invalid seed in {key}")
+        seed = int(numeric_seed)
+        if seed in seeds[key]:
+            raise ValueError(f"Duplicate method/seed row: {key}, seed={seed}")
+        seeds[key].add(seed)
+        condition = tuple(float(row[field]) for field in
+                          ("alpha", "delta", "n_calibration", "n_test"))
+        if any(not math.isfinite(value) for value in condition):
+            raise ValueError("Experiment settings must be finite")
+        if common is None:
+            common = condition
+        elif common != condition:
+            raise ValueError("Mixed risk levels or calibration/test sizes in decision input")
+        signature = tuple(str(row.get(field, "")) for field in signature_fields)
+        if key in settings and settings[key] != signature:
+            raise ValueError(f"Method settings change across seeds: {key}")
+        settings[key] = signature
+        role = _method_role(row)
+        if role is not None:
+            previous = roles[cell].setdefault(role, row["method"])
+            if previous != row["method"]:
+                raise ValueError(f"Multiple methods map to role {role} in {cell}")
+        for metric in OBJECTIVES:
+            if not math.isfinite(float(row[metric])):
+                raise ValueError(f"Decision metric {metric} must be finite: {key}")
+    for key, actual in seeds.items():
+        if actual != expected_seeds:
+            raise ValueError(
+                f"Incomplete or mixed seed stream for {key}: got {len(actual)}, "
+                f"expected {expected_repetitions} seeds starting at {seed_offset}"
+            )
+    for cell in {(key[0], key[1]) for key in seeds}:
+        missing = {"hncs", "flat", "crsvp_r3"} - roles[cell].keys()
+        if missing:
+            raise ValueError(f"Missing decision roles in {cell}: {sorted(missing)}")
 
 
 def _method_role(row: dict[str, str]) -> str | None:
@@ -199,11 +267,18 @@ def main() -> None:
     parser.add_argument(
         "--output-dir", type=Path, default=ROOT / "results" / "confirmatory"
     )
+    parser.add_argument("--expected-repetitions", type=int, default=200,
+                        help="Expected complete seed count in every method/cell (locked WP3: 200).")
+    parser.add_argument("--seed-offset", type=int, default=0)
     args = parser.parse_args()
 
     rows = load_runs(args.runs)
-    if not rows:
-        raise SystemExit(f"No rows in {args.runs}")
+    validate_runs(rows, args.expected_repetitions, args.seed_offset)
+    if (args.expected_repetitions, args.seed_offset) != (200, 0):
+        official = (ROOT / "results" / "confirmatory").resolve()
+        if args.output_dir.resolve().is_relative_to(official):
+            raise ValueError("Exploratory seed settings require an output outside results/confirmatory")
+        print("EXPLORATORY: seed settings differ from the locked confirmatory stream.")
 
     # values[(hierarchy, scenario, role, metric)][seed] = value
     values: dict[tuple[str, str, str, str], dict[int, float]] = defaultdict(dict)

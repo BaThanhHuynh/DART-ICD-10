@@ -1,0 +1,104 @@
+Matplotlib is building the font cache; this may take a moment.
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\experiments\run_v2.py", line 363, in <module>
+    main()
+    ~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\experiments\run_v2.py", line 329, in main
+    _plot(summary_rows, args.output)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\experiments\run_v2.py", line 191, in _plot
+    plt.figure(figsize=(7.5, 5.2))
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\pyplot.py", line 1096, in figure
+    manager = new_figure_manager(
+        num, figsize=figsize, dpi=dpi,
+        facecolor=facecolor, edgecolor=edgecolor, frameon=frameon,
+        FigureClass=FigureClass, **kwargs)
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\pyplot.py", line 576, in new_figure_manager
+    return _get_backend_mod().new_figure_manager(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 3664, in new_figure_manager
+    return cls.new_figure_manager_given_figure(num, fig)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 3669, in new_figure_manager_given_figure
+    return cls.FigureCanvas.new_manager(figure, num)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 1836, in new_manager
+    return cls.manager_class.create_with_canvas(cls, figure, num)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\matplotlib\backends\_backend_tk.py", line 546, in create_with_canvas
+    window = tk.Tk(className="matplotlib")
+  File "D:\Python 3.13\Lib\tkinter\__init__.py", line 2459, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: Can't find a usable init.tcl in the following directories: 
+    {D:/Python 3.13/lib/tcl8.6} D:/lib/tcl8.6 D:/lib/tcl8.6 D:/library D:/library D:/tcl8.6.14/library D:/tcl8.6.14/library
+
+
+
+This probably means that Tcl wasn't installed properly.
+
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__high_ambiguity
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__id_moderate
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__long_tail
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__ood_cross_chapter
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__overconfident_shift
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_30__q_mismatch
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__high_ambiguity
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__id_moderate
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__long_tail
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__ood_cross_chapter
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__overconfident_shift
+Could not save font_manager cache [Errno 13] Permission denied: 'C:\\Users\\Tam\\AppData\\Local\\matplotlib\\fontlist-v3.11.0.json.matplotlib-lock'
+Running shard 1/1: 2 of 2 paired datasets, 19 methods each, workers=2
+Completed 1/2 datasets
+Completed 2/2 datasets
+Wrote results to results\wp3b_smoke_20260910\unbalanced_40__q_mismatch

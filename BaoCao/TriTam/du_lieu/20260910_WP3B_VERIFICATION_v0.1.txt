@@ -1,0 +1,11 @@
+PASS: 12 cells x 2 paired seeds x 19 methods; full streams, no duplicates
+PASS: every HNCS gamma matches LOCKED_PARAMETERS; validation not rerun
+PASS: all 12 metadata files have real commit/dirty state, UTC timing, effective args and matching source/config hashes
+PASS: default decision rejects all_runs.csv: F-02: all_runs.csv is not a decision input. Use complete per-cell blocks.
+PASS: default decision rejects wp3b_smoke_20260910: Incomplete or mixed seed stream for ('unbalanced_30', 'high_ambiguity', 'flat_dual'): got 2, expected 200 seeds starting at 0
+PASS: review configs retain 200 seeds / n_cal=150 / n_test=300; smoke uses explicit overrides
+PASS: all fields of the 12 of-record decision rows reproduce exactly in scratch
+INFO: CSV byte equality is not required: repository LF versus writer CRLF on Windows
+PASS: all 336 original comparisons retain n_paired=200
+INFO: original comparison rounding differences (existing F-01): []
+PASS: all legacy columns of 14 existing methods match HEAD 68593688e88bc62eec2cd00fc8c136a25fecd4a6 exactly on the same dataset

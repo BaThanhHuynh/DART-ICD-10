@@ -1,0 +1,18 @@
+PASS: 12 cells x 2 paired seeds x 19 methods; full streams, no duplicates
+PASS: every HNCS gamma matches LOCKED_PARAMETERS; validation not rerun
+PASS: all 12 metadata files have real commit/dirty state, UTC timing, effective args and matching source/config hashes
+PASS: default decision rejects all_runs.csv: F-02: all_runs.csv is not a decision input. Use complete per-cell blocks.
+PASS: default decision rejects wp3b_smoke_20260910: Incomplete or mixed seed stream for ('unbalanced_30', 'high_ambiguity', 'flat_dual'): got 2, expected 200 seeds starting at 0
+PASS: review configs retain 200 seeds / n_cal=150 / n_test=300; smoke uses explicit overrides
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\BaoCao\TriTam\du_lieu\20260910_WP3B_verify_v0.1.py", line 124, in <module>
+    main()
+    ~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\BaoCao\TriTam\du_lieu\20260910_WP3B_verify_v0.1.py", line 64, in main
+    check((official / "decision_table.csv").read_bytes() == (replay / "decision_table.csv").read_bytes(),
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          "of-record decision_table.csv reproduced byte-for-byte in scratch")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\BaoCao\TriTam\du_lieu\20260910_WP3B_verify_v0.1.py", line 21, in check
+    raise AssertionError(message)
+AssertionError: of-record decision_table.csv reproduced byte-for-byte in scratch

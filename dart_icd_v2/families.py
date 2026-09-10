@@ -8,6 +8,30 @@ from .baselines import flat_nested_sequence
 from .crsvp import crsvp_nested_sequence
 
 
+def lac_score_sequence(
+    hierarchy: ICDHierarchy,
+    probabilities: Mapping[str, float],
+    grid_size: int = 101,
+) -> tuple[frozenset[str], ...]:
+    """Nested least-ambiguous-classifier score family: s(x,y) = 1 - p_y(x).
+
+    Fixed absolute thresholds t/(grid_size-1), unlike a per-case rank grid.
+    Empty/full endpoints meet the common constructor contract. CP adaptations
+    calibrate the first-entry index on this grid, not the continuous score;
+    no target labels or expert plausibilities enter this constructor.
+    """
+    if isinstance(grid_size, bool) or not isinstance(grid_size, int) or grid_size < 3:
+        raise ValueError("grid_size must be an integer >=3")
+    probs = normalize_probabilities(probabilities, hierarchy.leaf_labels)
+    sequence = [frozenset()]
+    for index in range(1, grid_size):
+        threshold = index / (grid_size - 1)
+        sequence.append(frozenset(label for label, p in probs.items()
+                                  if 1.0 - p <= threshold + 1e-12))
+    sequence[-1] = hierarchy.leaf_labels
+    return tuple(sequence)
+
+
 def probability_score_sequence(
     hierarchy: ICDHierarchy,
     probabilities: Mapping[str, float],
@@ -68,8 +92,9 @@ def build_family_sequence(
     max_complexity: int = 1,
     u: float = 0.0,
 ) -> tuple[frozenset[str], ...]:
-    """Dispatch to a nested family, all sharing the K+1 index space.
+    """Dispatch to a nested family with a common index space across cases.
 
+    Rank families have K+1 entries; score families have ``grid_size`` entries.
     ``max_complexity`` applies to the CRSVP family only; ``u`` applies to the
     score-grid families only. The rank-based families (flat, HNCS, CRSVP) index
     directly on set inclusion and have no continuous score to randomize, so they
@@ -77,6 +102,8 @@ def build_family_sequence(
     """
     if family == "flat":
         return flat_nested_sequence(hierarchy, probabilities)
+    if family == "lac":
+        return lac_score_sequence(hierarchy, probabilities, grid_size)
     if family == "hncs":
         return hierarchy_nested_closure_sequence(hierarchy, probabilities, gamma=gamma)
     if family == "crsvp":
