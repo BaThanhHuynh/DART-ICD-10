@@ -1,0 +1,194 @@
+"""Generate synthetic pilot data in the WP8 schema, so analyze_pilot.py can be
+exercised end to end before any doctor annotates a real case.
+
+The data is meaningless as evidence and is meant to be. Its only job is to make
+every branch of the analysis run, including the branches that break: a zero
+denominator, two identical rounds, a one-code vector, a case with no supported
+codes at all. Those are the cases that silently return NaN or crash, and the
+project has already paid once for a classification function that mishandled an
+exact zero (DEV-005).
+
+Schema: BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md
+
+Usage:
+    python experiments/make_fake_pilot.py --output <dir> [--seed 20260909]
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import random
+from datetime import date, timedelta
+from pathlib import Path
+from typing import Any, Sequence
+
+# Placeholder labels. They mirror the ICD *shape* -- one chapter character, a
+# three-character group, then a fuller code -- because the analysis truncates to
+# all three levels and flat labels would make those levels indistinguishable.
+# They are deliberately NOT valid ICD-10 (real codes are one letter plus digits,
+# never two letters): the pilot codebook is WP4, it belongs to the data and
+# annotation owner, and it has not been written. Nothing here proposes one.
+FAKE_CODES = [
+    f"{chapter}{chapter}{group}.{leaf}"
+    for chapter in ("Y", "Z")
+    for group in (1, 2, 3, 4)
+    for leaf in (1, 2)
+]
+CAUSES = ("guideline_error", "taxonomy_error", "genuine_clinical")
+START = date(2026, 10, 1)
+
+
+def _write(path: Path, rows: Sequence[dict[str, Any]], columns: Sequence[str]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(columns))
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"Wrote {path} ({len(rows)} rows)")
+
+
+def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str, list[dict[str, Any]]]:
+    rng = random.Random(seed)
+    annotators = [f"D{i+1:02d}" for i in range(n_annotators)]
+    cases = [f"C{i+1:03d}" for i in range(n_cases)]
+    retest_cases = cases[:n_retest]
+
+    annotations: list[dict[str, Any]] = []
+    plausibility: list[dict[str, Any]] = []
+    adjudication: list[dict[str, Any]] = []
+    debrief: list[dict[str, Any]] = []
+
+    for index, case in enumerate(cases):
+        # Edge-case cases are placed deterministically at the front so the test
+        # suite can address them by name rather than hoping the seed produced one.
+        edge = ""
+        if index == 0:
+            edge = "identical_rounds"     # JSD must be exactly 0.0, never NaN
+        elif index == 1:
+            edge = "disjoint_rounds"      # the M10 unit trap: must score 0, not 0.867
+        elif index == 2:
+            edge = "single_code"          # Spearman on a length-1 vector
+        elif index == 3:
+            edge = "insufficient"         # no distribution at all
+        elif index == 4:
+            edge = "no_supported"         # conditional only, A_sup empty
+
+        insufficient = edge == "insufficient"
+        n_sup = 1 if edge in ("single_code", "identical_rounds") else rng.choice([1, 1, 2, 2, 3])
+        if edge == "no_supported":
+            n_sup = 0
+
+        supported = rng.sample(FAKE_CODES, n_sup) if n_sup else []
+        conditional = rng.sample([c for c in FAKE_CODES if c not in supported], 1)
+
+        for annotator in annotators:
+            # Annotators mostly agree with the case's supported set, sometimes not.
+            if insufficient:
+                primary = ""
+            elif supported and rng.random() < 0.75:
+                primary = rng.choice(supported)
+            else:
+                primary = rng.choice(FAKE_CODES)
+
+            rounds = [1] + ([2] if case in retest_cases and annotator == annotators[0] else [])
+            for rnd in rounds:
+                annotations.append({
+                    "case_id": case,
+                    "annotator_id": annotator,
+                    "round": rnd,
+                    "annotated_at": (START + timedelta(days=index % 20 + (10 if rnd == 2 else 0))).isoformat(),
+                    "primary_code": primary,
+                    "insufficient": str(insufficient).lower(),
+                    "time_spent_sec": rng.randint(120, 900),
+                    "notes": "",
+                })
+
+                if insufficient:
+                    continue
+
+                if rnd == 2 and edge == "disjoint_rounds":
+                    codes = rng.sample([c for c in FAKE_CODES if c not in supported], max(1, n_sup))
+                elif rnd == 2 and edge == "identical_rounds":
+                    codes = list(supported)
+                else:
+                    codes = list(supported)
+
+                if codes:
+                    # A crude 100-point split, integer, summing to exactly 100.
+                    weights = [rng.randint(1, 10) for _ in codes]
+                    total = sum(weights)
+                    points = [max(1, round(100 * w / total)) for w in weights]
+                    points[0] += 100 - sum(points)
+                    for code, pts in zip(codes, points):
+                        plausibility.append({
+                            "case_id": case, "annotator_id": annotator, "round": rnd,
+                            "code": code, "class": "supported", "points": pts,
+                        })
+                for code in conditional:
+                    plausibility.append({
+                        "case_id": case, "annotator_id": annotator, "round": rnd,
+                        "code": code, "class": "conditional", "points": 0,
+                    })
+
+        adjudication.append({
+            "case_id": case,
+            "A_sup_final": ";".join(supported),
+            "A_cond_final": ";".join(conditional),
+            "contradicted_final": "",
+            "insufficient_final": str(insufficient).lower(),
+            "adjudicated_at": (START + timedelta(days=25)).isoformat(),
+            "adjudicator_id": "ADJ01",
+        })
+
+    # Debrief covers exactly the cases where round-1 primary codes disagree.
+    by_case: dict[str, set[str]] = {}
+    for row in annotations:
+        if row["round"] == 1:
+            by_case.setdefault(row["case_id"], set()).add(str(row["primary_code"])[:3])
+    for case, codes in by_case.items():
+        if len(codes) > 1:
+            debrief.append({
+                "case_id": case,
+                "cause": rng.choice(CAUSES),
+                "cause_secondary": "",
+                "debriefed_at": (START + timedelta(days=30)).isoformat(),
+            })
+
+    return {
+        "annotations": annotations,
+        "plausibility": plausibility,
+        "adjudication": adjudication,
+        "debrief": debrief,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--cases", type=int, default=100)
+    parser.add_argument("--annotators", type=int, default=3)
+    parser.add_argument("--retest", type=int, default=20)
+    parser.add_argument("--seed", type=int, default=20260909)
+    args = parser.parse_args()
+
+    args.output.mkdir(parents=True, exist_ok=True)
+    tables = build(args.cases, args.annotators, args.retest, args.seed)
+
+    _write(args.output / "annotations.csv", tables["annotations"],
+           ["case_id", "annotator_id", "round", "annotated_at", "primary_code",
+            "insufficient", "time_spent_sec", "notes"])
+    _write(args.output / "plausibility.csv", tables["plausibility"],
+           ["case_id", "annotator_id", "round", "code", "class", "points"])
+    _write(args.output / "adjudication.csv", tables["adjudication"],
+           ["case_id", "A_sup_final", "A_cond_final", "contradicted_final",
+            "insufficient_final", "adjudicated_at", "adjudicator_id"])
+    _write(args.output / "debrief.csv", tables["debrief"],
+           ["case_id", "cause", "cause_secondary", "debriefed_at"])
+
+    print("\nDU LIEU GIA - khong mang bat ky y nghia thuc nghiem nao.")
+    print("Muc dich duy nhat: cho analyze_pilot.py chay het moi nhanh truoc khi")
+    print("co du lieu that.")
+
+
+if __name__ == "__main__":
+    main()
