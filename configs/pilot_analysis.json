@@ -1,0 +1,38 @@
+{
+  "_comment": [
+    "Cau hinh phan tich pilot WP8. Moi khoa duoi day tuong ung mot cau hoi thiet",
+    "ke CHUA CO TRA LOI (Q1-Q5 cua SAP v0.1). Chung nam o day chu khong hardcode",
+    "trong ma, de khi co tra loi thi doi cau hinh chu khong sua ma.",
+    "Sua ma sau khi da nhin thay du lieu that la mot dang ro ri - do chinh la dieu",
+    "nhiem vu H3 sinh ra de tranh.",
+    "Gia tri hien tai la GIA DINH TAM, khong phai quyet dinh. Xem SAP muc 9."
+  ],
+
+  "_status": "DRAFT - khong dung cho du lieu that truoc khi SAP len v1.0",
+  "sap_version": "0.1",
+
+  "kappa_coefficient": "fleiss",
+  "_kappa_coefficient": "Q1. 'fleiss' neu 3 bac si co dinh moi ca; 'krippendorff' neu panel xoay vong / co ca thieu phieu.",
+
+  "insufficient_in_kappa": "own_category",
+  "_insufficient_in_kappa": "Q3. 'own_category' = ban CHINH theo SAP 5.3; 'excluded' = ban nhay cam. Doi dong nay sau khi thay so la hanh vi bi nguyen tac 5 cam.",
+
+  "js_unit": "case",
+  "_js_unit": "Q4. 'case' = mot bac si gan lai (A3). 'case_annotator' = ca ba gan lai, khi do CI phai bootstrap theo cum ca chu khong Wilson tren 60.",
+
+  "spearman_scope": "pooled_union",
+  "_spearman_scope": "Q5. Chi mot lua chon duoc cai. Tuyet doi khong tinh he so tung ca roi lay trung binh - vector dai 2-6.",
+
+  "adjudication_present": true,
+  "_adjudication_present": "Q1 / VH-4. false thi bo bang adjudication va M03/M05/M09 phai viet lai cung gia dinh A1.",
+
+  "codebook_size": 15,
+  "_codebook_size": "A7. Tu WP4, chua chot. Anh huong M10 neu don vi bi doi sang 'ca so ma' (SAP 5.10).",
+
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 20260909,
+  "_bootstrap_seed": "Phai khoa TRUOC khi chay. Seed chon sau khi thay ket qua la ro ri - cung ly do da khoa gamma trong governance/LOCKED_PARAMETERS.json.",
+
+  "thresholds_source": "BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md",
+  "_thresholds_source": "Nguong doc tu tep da khoa, KHONG dat trong cau hinh nay. Script chi cam nguong vao de in ra doi chieu."
+}
