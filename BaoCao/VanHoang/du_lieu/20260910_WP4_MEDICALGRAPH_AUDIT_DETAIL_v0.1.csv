@@ -1,0 +1,64 @@
+entity_id,disease_name,mapped_code,mapped_code3,action,proposed_code3,affects_candidate,flag_neo4j,conf_json,icd10_confidence_raw,n_positive_symptoms,n_negative_symptoms,n_chunks,note
+D_0476,viêm dạ dày ruột,A02.0,A02,move,A09,yes,TRUE,0.7328,7178,15,0,12,viêm dạ dày ruột: A02.0 (nhiễm Salmonella) quá hẹp; không rõ tác nhân → A09
+D_0955,tiêu chảy nhiễm trùng,A08.5,A08,move,A09,yes,FALSE,0.5334,5637,18,14,12,"tiêu chảy nhiễm trùng: A08.5 hợp lệ, nhưng sổ pilot gộp nhiễm trùng ruột không rõ tác nhân vào A09"
+D_0949,thống kinh,G40,G40,move,N94,yes,FALSE,0.5205,5374,9,4,6,thống kinh: G40 (động kinh) sai → N94.4–N94.6
+D_0061,co thắt đại tràng,J38.5,J38,move,K58,yes,FALSE,0.6497,6324,9,0,7,co thắt đại tràng: J38.5 (co thắt thanh quản) sai → K58
+D_0482,viêm đại tràng co thắt,J38.5,J38,move,K58,yes,FALSE,0.5963,5836,15,0,6,viêm đại tràng co thắt: J38.5 sai → K58
+D_0541,viêm thực quản trào ngược,K21.0,K21,keep,K21,yes,TRUE,0.7863,8026,13,0,5,
+D_0962,trào ngược dạ dày thực quản,K21,K21,keep,K21,yes,TRUE,0.9291,9474,8,0,6,
+D_0963,trào ngược dạ dày thực quản ở trẻ em,K21,K21,keep,K21,yes,TRUE,0.7986,8181,15,1,4,
+D_0807,loét hành tá tràng,K22.1,K22,move,K27,yes,FALSE,0.6426,6791,22,6,7,"loét hành tá tràng: mã hiện K22.1 (loét thực quản) sai; đúng là K26, gộp K27 nếu sổ chỉ giữ K27"
+D_0505,viêm loét dạ dày,K28,K28,move,K27,yes,TRUE,0.8173,7902,14,1,15,"viêm loét dạ dày: mã hiện K28 (loét dạ dày–hỗng tràng) sai; đúng là K25, gộp K27 nếu sổ chỉ giữ K27"
+D_0475,viêm dạ dày,K29.6,K29,keep,K29,yes,TRUE,0.7864,8033,8,1,7,
+D_0481,viêm đại tràng,K29.8,K29,move,K52,yes,TRUE,0.7346,7494,10,0,9,"viêm đại tràng: K29.8 (viêm tá tràng) sai; K52 nếu không nhiễm trùng, A09 nếu nhiễm trùng"
+D_0494,viêm hang vị dạ dày,K29.3,K29,keep,K29,yes,FALSE,0.6729,6633,7,2,8,
+D_0506,viêm loét dạ dày tá tràng,K29,K29,move,K27,yes,TRUE,0.8813,8789,15,2,11,viêm loét dạ dày tá tràng: có loét → K27; nếu hội đồng coi là viêm thì giữ K29
+D_0523,viêm niêm mạc dạ dày,K29.3,K29,keep,K29,yes,TRUE,0.8184,8152,9,1,3,
+D_0537,viêm teo niêm mạc dạ dày,K29.4,K29,keep,K29,yes,TRUE,0.8789,8651,20,0,8,
+D_0543,viêm trực tràng,K29.8,K29,out,,yes,TRUE,0.7091,7195,12,0,7,viêm trực tràng: K29.8 sai; đúng hơn là K62.8/K51.2 — ngoài sổ
+D_0558,viêm xung huyết hang vị dạ dày,K29.3,K29,keep,K29,yes,FALSE,0.6828,6803,15,1,5,
+D_0579,xuất huyết dạ dày,K29.0,K29,check,K29,yes,TRUE,0.7155,725,24,0,8,"xuất huyết dạ dày → K29.0: chấp nhận được, nhưng K92.2 (xuất huyết tiêu hoá) có thể đúng hơn"
+D_0805,loét dạ dày tá tràng,K29,K29,move,K27,yes,TRUE,0.8142,8068,21,0,6,"loét dạ dày tá tràng: có loét → K27, không phải viêm K29"
+D_1047,viêm niêm mạc hang vị dạ dày,K29.3,K29,keep,K29,yes,TRUE,0.7817,7743,11,12,7,
+D_0527,viêm phúc mạc ruột thừa,K35.1,K35,keep,K35,yes,TRUE,0.7995,8137,7,0,7,
+D_0531,viêm ruột thừa,K36,K36,move,K35,yes,TRUE,0.8311,8464,10,1,8,viêm ruột thừa: K36 (viêm ruột thừa khác) — thể cấp → K35
+D_0089,đau đại tràng,K50.1,K50,move,K58,yes,FALSE,0.5511,5352,7,0,8,đau đại tràng: K50.1 (Crohn đại tràng) sai; triệu chứng chức năng → K58
+D_0094,đau ruột thừa,K57,K57,move,K35,yes,FALSE,0.6616,6574,13,1,10,đau ruột thừa: K57 (bệnh túi thừa) sai
+D_0129,hội chứng ruột kích thích,K58,K58,keep,K58,yes,TRUE,0.9886,10,29,0,12,
+D_0092,đau hậu môn,K59.4,K59,keep,K59,yes,FALSE,0.7151,6826,13,0,7,
+D_0322,táo bón,K59.0,K59,keep,K59,yes,TRUE,0.9271,10,15,1,12,
+D_0686,hẹp hậu môn ở trẻ em,K59.4,K59,out,,yes,TRUE,0.6983,7033,3,3,4,"hẹp hậu môn ở trẻ em: K59.4 (co thắt hậu môn) sai → K62.4, ngoài sổ"
+D_0225,nứt kẽ hậu môn,K60.1,K60,keep,K60,yes,TRUE,0.7869,8467,3,0,12,
+D_0389,trĩ tắc mạch,K64,K64,keep,K64,yes,FALSE,0.5395,5881,8,3,8,
+D_0287,sạn túi mật,K80,K80,check,K80,yes,TRUE,0.652,7018,0,0,7,"sạn túi mật: chuyên khoa gốc 'ký sinh trùng', 0 triệu chứng — kiểm bản ghi"
+D_0292,sỏi bùn túi mật,K80,K80,keep,K80,yes,TRUE,0.7791,8016,8,1,9,
+D_0293,sỏi mật,K80,K80,keep,K80,yes,TRUE,0.91,10,9,0,8,
+D_0294,sỏi ống mật chủ,K80,K80,keep,K80,yes,TRUE,0.7358,7468,17,0,8,
+D_0296,sỏi túi mật,K80,K80,keep,K80,yes,TRUE,0.8006,8996,10,0,12,
+D_0544,viêm túi mật,K81,K81,keep,K81,yes,TRUE,0.9811,10,13,1,10,
+D_0546,viêm tụy,K85,K85,keep,K85,yes,TRUE,0.6724,7476,12,0,7,
+D_1061,viêm tụy cấp,K85,K85,keep,K85,yes,TRUE,0.9681,10,6,0,3,
+D_1062,viêm tụy cấp ở trẻ em,K85,K85,check,K85,yes,TRUE,0.6857,719,0,1,3,viêm tụy cấp ở trẻ em: 0 triệu chứng dương tính — bản ghi rỗng
+D_0954,tiêu chảy cấp,K90.1,K90,move,A09,yes,FALSE,0.6217,6202,10,3,7,tiêu chảy cấp: K90.1 (sprue nhiệt đới) sai
+D_0468,viêm bể thận,N11.1,N11,move,N10,yes,TRUE,0.7238,7381,19,0,9,viêm bể thận: N11.1 (mạn tính) — thể cấp → N10
+D_1068,viêm đài bể thận,N11.1,N11,move,N10,yes,FALSE,0.6684,6828,19,0,8,viêm đài bể thận: N11.1 — thể cấp → N10
+D_0184,nhiễm khuẩn đường tiết niệu,N19.1,N19,move,N39,yes,TRUE,0.7428,7637,14,0,10,nhiễm khuẩn đường tiết niệu: N19.1 không tồn tại; đúng là N39.0
+D_0297,sỏi tụy,N20.0,N20,out,,yes,FALSE,0.5919,6008,10,0,10,"sỏi tụy: N20.0 (sỏi thận) sai → K86.8, ngoài sổ"
+D_0916,sỏi niệu quản,N20.1,N20,keep,N20,yes,TRUE,0.9666,10,15,2,9,
+D_0917,sỏi thận,N20.0,N20,keep,N20,yes,TRUE,0.9383,10,14,0,6,
+D_0466,viêm bàng quang,N30,N30,keep,N30,yes,TRUE,0.9878,10,10,0,8,
+D_1029,viêm bàng quang cấp,N30.0,N30,keep,N30,yes,TRUE,0.9925,10,9,6,8,
+D_0485,viêm đường tiết niệu,N34.2,N34,move,N39,yes,TRUE,0.712,7028,25,0,7,viêm đường tiết niệu: N34.2 (viêm niệu đạo khác) chỉ đúng nếu ở niệu đạo; không rõ vị trí → N39.0
+D_0371,tiểu không tự chủ,N39.4,N39,keep,N39,yes,FALSE,0.7818,6235,3,5,6,
+D_0550,viêm tuyến tiền liệt,N41.8,N41,keep,N41,yes,TRUE,0.8377,8374,17,0,9,
+D_1028,viêm buồng trứng,N70,N70,keep,N70,yes,TRUE,0.8283,8406,20,0,4,
+D_1071,viêm ống dẫn trứng,N70,N70,keep,N70,yes,FALSE,0.5847,5986,13,0,5,
+D_0105,giãn dây chằng,N83.7,N83,out,,yes,FALSE,0.5851,6366,10,0,6,"giãn dây chằng (cơ xương khớp): N83.7 (dây chằng rộng) sai → chương S/T, ngoài sổ"
+D_0979,tắc vòi trứng,N83.6,N83,keep,N83,yes,TRUE,0.6625,727,5,0,4,
+D_1081,xoắn buồng trứng,N83.5,N83,keep,N83,yes,TRUE,0.7488,8566,12,3,6,
+D_0063,co thắt tâm vị,N94.2,N94,out,,yes,FALSE,0.5552,5836,7,3,9,"co thắt tâm vị: N94.2 (co thắt âm đạo) sai → K22.0, ngoài sổ"
+D_0633,chửa ở vết mổ,O00.0,O00,keep,O00,yes,FALSE,0.6649,6713,3,1,2,
+D_0924,thai ngoài tử cung,O00,O00,keep,O00,yes,TRUE,0.7111,8619,11,2,7,
+D_0409,u nang buồng trứng,Q50.1,Q50,move,N83,yes,TRUE,0.9267,9345,10,0,8,u nang buồng trứng: Q50.1 (nang bẩm sinh) sai với nang mắc phải → N83.2
+D_0369,tiêu chảy,Y53.6,Y53,move,A09,yes,FALSE,0.6403,6257,13,0,7,tiêu chảy: Y53.6 (tác dụng phụ thuốc chống tiêu chảy) sai; A09 nếu cấp/nhiễm trùng
+D_0956,tiêu chảy rota,K99.8,K99,out,,no,FALSE,0.501,5085,8,0,4,"tiêu chảy rota: K99.8 không tồn tại; đúng là A08.0 — ngoài sổ, hoặc gộp A09 nếu hội đồng quyết"

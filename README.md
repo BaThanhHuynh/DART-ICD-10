@@ -16,7 +16,7 @@ for Vietnamese symptom-based differential diagnosis.
 | CRSVP hierarchical baseline | `dart_icd_v2/crsvp.py` | Complete (WP3, this release) |
 | Experiment runners | `experiments/` | Complete |
 | Configurations | `configs/` | Complete |
-| Tests | `tests/` | 59 passing |
+| Tests | `tests/` | 125 passing |
 | Version lock and governance | `governance/` | Complete (WP1) |
 | Locked design and analysis protocol | `docs/superpowers/specs/` | Complete |
 | Expert pilot data (WP4–WP8) | — | Not started; requires clinicians and ethics approval |
@@ -91,8 +91,10 @@ stays installable and testable, and maps onto that scheme as follows:
 | `10_releases/` | git tags plus `governance/MANIFEST.csv` |
 
 Folders `01`–`05`, `07`, `09` cover literature review, codebook, cases,
-annotation, adjudication, models and manuscript. They are not represented here
-because no work in those packages has been done.
+annotation, adjudication, models and manuscript. Work in progress for those
+packages (WP2 search and screening, WP4 codebook draft, WP5 training-case
+draft, WP6 dossier draft, WP8 analysis plan, WP11 outline) lives in
+`BaoCao/<member>/`; none of it is locked yet. No expert annotation exists.
 
 ## Claims this work does not support
 

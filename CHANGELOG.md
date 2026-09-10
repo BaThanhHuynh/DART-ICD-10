@@ -3,6 +3,44 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-09-10
+
+Nothing below is locked. Every governance entry it mentions is still `pending`.
+
+### Code
+
+- WP3-supplement baselines through `build_family_sequence`: LAC grid family,
+  opt-in minimum-score set-target CP, partial-max CP, Monte Carlo CP
+  (`dart_icd_v2/target_baselines.py`, DEV-008).
+- `experiments/run_v2.py` records commit, dirty state, UTC timing, elapsed time
+  and source/config hashes in `run_metadata.json` for new runs (DEV-006).
+- `experiments/decision_report.py` rejects `all_runs.csv`, partial checkpoints,
+  duplicate rows, mixed settings and incomplete seed streams (DEV-009).
+- `experiments/analyze_pilot.py` and `experiments/make_fake_pilot.py` (WP8 H3).
+
+### Tests
+
+- 59 to 125 passing.
+
+### Results
+
+- `results/wp3b_smoke_20260910/`: 12 cells × 2 seeds, `smoke_test` only. The
+  200-seed supplementary grid has not been run.
+
+### Protocol and docs
+
+- WP2: search protocol v1.0, 20-candidate novelty matrix v0.1, one completed
+  AI-assisted screening sheet (v0.2). The second independent reader is still
+  missing.
+- WP8: statistical analysis plan v0.1 and power analysis v0.1. Not locked.
+- WP4/WP5/WP6: AI-prepared drafts for Văn Hoàng in `BaoCao/VanHoang/`: 23
+  candidate codes, MedicalGraph coverage audit, codebook draft, 20 synthetic
+  training cases, data/ethics dossier. Not reviewed by Văn Hoàng or clinicians.
+
+### Governance
+
+- `governance/MANIFEST.csv` was **not** regenerated; `--check` reports it stale.
+
 ## v2.1.1 — 2026-09-05
 
 ### Protocol

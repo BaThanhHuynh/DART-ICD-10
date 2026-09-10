@@ -1,0 +1,20 @@
+PASS: sổ mã: 23 mã × 10 trường bắt buộc đều có nội dung
+PASS: sổ mã: mã duy nhất, đúng dạng 3 ký tự
+PASS: danh sách ứng viên: 23 mã (V1 đòi 20–25)
+PASS: gợi ý shortlist: 15 mã (WP4 đòi 12–15)
+PASS: shortlist thuộc 3 chương ['A', 'K', 'N'] (WP4 đòi 2–3)
+INFO: mã dễ nhầm nằm ngoài danh sách ứng viên (cần quyết giữ/bỏ): ['N73']
+PASS: bản mù chỉ có cột ['case_id', 'narrative_vi', 'is_synthetic', 'source_type'] — không lộ nhãn thiết kế
+PASS: bản mù: 20 ca, ID duy nhất
+PASS: mọi ca gắn cờ synthetic (mục 8.1)
+PASS: không ca nào lộ mã ICD hoặc thuật ngữ nhãn trong lời kể
+PASS: không có mẫu SĐT/email/URL trong lời kể
+PASS: bản khoá và bản mù cùng bộ ID
+PASS: phân bổ loại ca đúng bảng 7.1: {'two_supported': 5, 'one_supported': 5, 'has_conditional': 4, 'insufficient': 3, 'has_contradicted': 3}
+PASS: mọi ca thoả ràng buộc lớp nhãn (mục 7.1, 9.3)
+PASS: ca có phủ định: 12/20, rải trên 5 loại ca
+PASS: ca diễn đạt đời thường: 17/20, rải trên 5 loại ca
+INFO: trạng thái duyệt lâm sàng: {'chưa duyệt': 20}
+
+15 PASS · 0 FAIL
+exit=0

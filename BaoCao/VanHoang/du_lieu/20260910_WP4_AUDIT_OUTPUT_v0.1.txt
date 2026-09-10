@@ -1,0 +1,28 @@
+Ứng viên: 23 mã · gợi ý shortlist: 15 mã
+Nhãn bác sĩ (n200 + n80): 269 ca có đủ 2 nhãn · đồng thuận 3 ký tự 123 · bất đồng 146, trong đó 65 ca có mã chương R/Z
+mã    neo  ra  vào  sau  tc+  đoạn  BS lệch  mức
+K21     3   0    0    3   35    15  10    6  tốt
+K27     0   0    4    4   60    39   0    0  tốt
+K29    11   4    0    7   73    46   3    3  tốt
+K30     0   0    0    0    0     0   0    0  thiếu
+K35     1   0    2    3   28    25   1    0  tốt
+K52     0   0    1    1   10     9   1    1  chấp nhận được
+K58     1   0    3    4   50    33   2    1  tốt
+K59     3   1    0    2   28    19   1    1  tốt
+K60     1   0    0    1    3    12   0    0  thiếu
+K64     1   0    0    1    8     8   3    2  chấp nhận được
+K80     5   0    0    5   35    44   2    2  tốt
+K81     1   0    0    1   13    10   0    0  chấp nhận được
+K85     3   0    0    3   14    13   0    0  tốt
+N10     0   0    2    2   36    17   0    0  tốt
+N20     3   1    0    2   29    15   1    1  tốt
+N30     2   0    0    2   19    16   7    6  tốt
+N39     1   0    2    3   39    23   6    6  tốt
+N41     1   0    0    1   17     9   2    2  chấp nhận được
+N70     2   0    0    2   31     9   0    0  tốt
+N83     3   1    1    3   23    18   0    0  tốt
+N94     1   1    1    1    9     6   0    0  chấp nhận được
+A09     0   0    4    4   44    38   5    1  tốt
+O00     2   0    0    2   12     9   0    0  tốt
+Đã ghi: 20260910_WP4_CANDIDATE_CODES_v0.1.csv, 20260910_WP4_MEDICALGRAPH_AUDIT_v0.1.csv, 20260910_WP4_MEDICALGRAPH_AUDIT_DETAIL_v0.1.csv, 20260910_WP4_CODEBOOK_DRAFT_v0.1.csv + 20260910_WP4_AUDIT_PROVENANCE_v0.1.json
+exit=0
