@@ -40,7 +40,7 @@
   "_retest_selection": "Q2 CHOT: 20 ca test-retest lay TRONG 100 ca pilot, chon theo seed 20260909, lay 20 ca HOP LE dau tien sau vong 1. 'Hop le' = bac si chinh o vong 1 khong ghi INSUFFICIENT_INFORMATION va co it nhat mot ma supported. Quy tac khoa TRUOC, danh sach sinh ra SAU vong 1 - khong chon tay. Day chinh la cach giai KQ-8.",
 
   "adjudication_present": true,
-  "_adjudication_present": "CHUA CHOT - cho VH-4 cua Van Hoang. true la nhanh CHINH theo gia dinh A1. Nhanh false (hop 3 bac si, khong phan xu) da cai san va da co test, nen cau tra loi nao cung khong phai sua ma.",
+  "_adjudication_present": "CO CAN CU (doi chieu 2026-09-11): huong dan 31/07 dong 347 'To chuc adjudication; giu nguyen toan bo nhan ca nhan'. Gia tri true GIU NGUYEN, chi cap nhat chu thich nay. Nhanh false van cai san, khong chay.",
 
   "codebook_size": 15,
   "_codebook_size": "A7. Tu WP4, CHUA CHOT - cho Van Hoang. Chi dung de doi chieu, khong vao cong thuc nao.",
