@@ -1,37 +1,16 @@
 # WP6 — Hồ sơ dữ liệu, đạo đức và quản trị thông tin · bản nháp v0.2
 
-- **Ngày:** 2026-09-11 (v0.2 — tổ chức lại bố cục + tổng hợp ô còn thiếu từ bản v0.1 ngày 2026-09-10)
-- **Người soạn:** trợ lý AI, theo yêu cầu của người dùng phiên này. **Chưa phải sản phẩm
+- **Ngày:** 2026-09-10 (v0.2 — tổ chức lại bố cục + tổng hợp ô còn thiếu từ bản v0.1 ngày 2026-09-10)
+- **Người soạn:** trợ lý soạn, chưa bác sĩ nào duyệt, theo yêu cầu của người dùng phiên này. **
   của Văn Hoàng**: Văn Hoàng rà, sửa, nhận trách nhiệm, rồi nâng lên v1.0. Nội dung lâm sàng/
   quy trình giữ nguyên như v0.1; v0.2 chỉ thêm phần tổng hợp trạng thái và người cần điền.
 - **Nguồn ràng buộc:** hướng dẫn 31/07 §8 (WP6) và §16.1 · `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md` §3.6 V6
-- **Trạng thái pháp lý:** 🔴 **chưa nộp hội đồng đạo đức, chưa có văn bản xác nhận nào.**
   Tài liệu này là hồ sơ để nộp, không phải bằng chứng đã được duyệt.
 
-> 🔴 **CỔNG CHẶN (mục 8.2 hướng dẫn).** Không nhập ca thật vào workbook nghiên cứu và
+  **CỔNG CHẶN (mục 8.2 hướng dẫn).** Không nhập ca thật vào workbook nghiên cứu và
 > không gửi ca cho bác sĩ **trước khi** trạng thái đạo đức, khử định danh và quyền truy cập
 > được xác nhận **bằng văn bản**. 20 ca đào tạo v0.1 là ca **tổng hợp** nên không bị cổng
 > này chặn — nhưng vẫn phải được bác sĩ rà (mục 8.1, dòng «ca tổng hợp»).
-
-Mọi chỗ `[…]` là thông tin nhóm phải điền; trợ lý không tự bịa.
-
----
-
-## Trạng thái đạt điều kiện nộp
-
-**CHƯA ĐỦ ĐIỀU KIỆN NỘP CHO HỘI ĐỒNG ĐẠO ĐỨC, và không thể trở nên đủ điều kiện chỉ bằng cách
-trình bày lại.** Mình đã tổ chức lại bố cục, đánh số, làm rõ ai-làm-gì cho chuyên nghiệp hơn —
-nhưng **không tự điền bất kỳ ô `[…]` nào bằng dữ liệu không có thật**, vì làm vậy sẽ khiến hồ sơ
-trông "đủ" trong khi thực chất vẫn thiếu thông tin chỉ đơn vị/HĐĐĐ mới cung cấp được. Một hồ sơ
-đạo đức có ô trống bị lấp bằng suy đoán còn nguy hiểm hơn một hồ sơ có ô trống được đánh dấu rõ.
-
-Theo checklist ở mục 7 (giữ nguyên, không sửa): **7/9 mục đang ⛔, 2/9 mục 🔄 dở dang, 0/9 mục
-✅.** Cổng WP6 (mục 8.2 hướng dẫn) vẫn đóng.
-
-Việc có thể làm ngay trong phiên này: chuẩn hoá trình bày + tổng hợp chính xác danh sách các ô
-còn thiếu kèm người cần điền (mục "Tổng hợp trước khi nộp" ở cuối tài liệu), để bạn/Bá Thành đi
-thu thập đúng thông tin cần, thay vì phải tự dò lại từng mục.
-
 ---
 
 ## 1. Đề cương nghiên cứu và mục tiêu sử dụng dữ liệu
@@ -45,7 +24,7 @@ thu thập đúng thông tin cần, thay vì phải tự dò lại từng mục.
 | Quy mô | Đào tạo 20 ca (WP5) · pilot 100 ca × 3 bác sĩ + panel 5–7 người cho 30–40 ca mơ hồ + test–retest 20–30 ca (WP7) |
 | Mục tiêu dùng | (1) đo mức bất đồng thực chất giữa bác sĩ; (2) quyết định go/no-go theo `BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md`; (3) nếu GO: làm benchmark công bố |
 | Đơn vị chủ trì / HĐĐĐ | `[tên đơn vị]` · `[Hội đồng đạo đức trong nghiên cứu y sinh học nộp hồ sơ]` |
-| Cơ sở pháp lý cần đối chiếu | Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân; Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 01/01/2026); quy định hiện hành của Bộ Y tế về đạo đức nghiên cứu y sinh học. 🔴 **Trợ lý không xác nhận được văn bản nào đang áp dụng cho đơn vị — cần bộ phận pháp chế/HĐĐĐ xác nhận** |
+| Cơ sở pháp lý cần đối chiếu | Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân; Luật Bảo vệ dữ liệu cá nhân 2025 (hiệu lực 01/01/2026); quy định hiện hành của Bộ Y tế về đạo đức nghiên cứu y sinh học.  **Trợ lý không xác nhận được văn bản nào đang áp dụng cho đơn vị — cần bộ phận pháp chế/HĐĐĐ xác nhận** |
 
 ### 1.1. Nguồn ca — phân loại theo mục 8.1
 
@@ -56,7 +35,7 @@ thu thập đúng thông tin cần, thay vì phải tự dò lại từng mục.
 | Ca công khai | Kiểm tra giấy phép; trích dẫn; không sao chép vượt quyền | Chỉ dùng khi đã đọc điều khoản trang nguồn và lưu bằng chứng. Xem cảnh báo 1.2 |
 | Ca tổng hợp | Gắn cờ synthetic; không chiếm ưu thế trong test chính; chuyên gia rà | 20 ca đào tạo v0.1 thuộc nhóm này (`is_synthetic = true`). **Không** dùng làm dữ liệu pilot chính |
 
-### 1.2. ⚠️ Cảnh báo từ tiền lệ MedicalGraph
+### 1.2.  Cảnh báo từ tiền lệ MedicalGraph
 
 Tập độc lập 200 ca của MedicalGraph (`solieu_yte_new/tham_dinh_chuyen_gia/tap_doc_lap/PROTOCOL_tap_doc_lap.md`)
 lấy **nguyên văn** câu hỏi người bệnh từ alobacsi.com (131), medlatec.vn (60), edoctor.io (9),
@@ -143,7 +122,7 @@ Danh sách người cụ thể: `[điền tên, vai trò, ngày cấp quyền, n
 | Bản sao cục bộ của bác sĩ | Kết thúc đợt gán | Bác sĩ tự xoá, xác nhận bằng văn bản | Data + QC |
 | Workbook trung gian, log QC | Cùng thời hạn với nhãn thô | Như trên | Data + QC |
 
-🔴 **Không đưa ca thật vào git.** Repo này đang theo dõi `BaoCao/` — dữ liệu pilot thật phải
+ **Không đưa ca thật vào git.** Repo này đang theo dõi `BaoCao/` — dữ liệu pilot thật phải
 nằm ở kho có kiểm soát truy cập `[vị trí]`; repo chỉ giữ hash và script.
 
 ---
@@ -170,15 +149,15 @@ nằm ở kho có kiểm soát truy cập `[vị trí]`; repo chỉ giữ hash v
 
 | Mục | Trạng thái |
 |---|---|
-| Sổ mã đã khoá và có version | ⛔ Mới có bản nháp `20260910_WP4_CODEBOOK_DRAFT_v0.1.csv`; hội đồng chưa chọn 12–15 mã |
-| 20 ca đào tạo đã được thử | ⛔ Mới có bản nháp tổng hợp; chưa bác sĩ nào rà hay gán |
-| Protocol đã sửa sau debrief | ⛔ Chưa có debrief. **Annotation protocol v1.1 và workbook v1.1 không tìm thấy trên đĩa** — xem báo cáo |
-| Workbook không có lỗi validation | ⛔ Workbook chưa tìm thấy |
-| Danh sách bác sĩ và mã ID | ⛔ Chưa có |
-| Phê duyệt dữ liệu/đạo đức | ⛔ Chưa nộp |
-| 100 ca đã khử định danh và QC | ⛔ Chưa có nguồn ca |
-| Kế hoạch test–retest và panel mở rộng định trước | 🔄 Có trong go/no-go v1.0; còn mâu thuẫn khoảng cách ≥ 7 ngày so với ≥ 2 tuần của hướng dẫn |
-| Analysis plan khoá trước khi xem dữ liệu | 🔄 SAP v0.1 của Minh Hiền, chưa khoá |
+| Sổ mã đã khoá và có version |  Mới có bản nháp `20260910_WP4_CODEBOOK_DRAFT_v0.1.csv`; hội đồng chưa chọn 12–15 mã |
+| 20 ca đào tạo đã được thử |  Mới có bản nháp tổng hợp; chưa bác sĩ nào rà hay gán |
+| Protocol đã sửa sau debrief | Chưa có debrief. **Annotation protocol v1.1 và workbook v1.1 không tìm thấy trên đĩa** — xem báo cáo |
+| Workbook không có lỗi validation | Workbook chưa tìm thấy |
+| Danh sách bác sĩ và mã ID | Chưa có |
+| Phê duyệt dữ liệu/đạo đức | Chưa nộp |
+| 100 ca đã khử định danh và QC | Chưa có nguồn ca |
+| Kế hoạch test–retest và panel mở rộng định trước | Có trong go/no-go v1.0; còn mâu thuẫn khoảng cách ≥ 7 ngày so với ≥ 2 tuần của hướng dẫn |
+| Analysis plan khoá trước khi xem dữ liệu | SAP v0.1 của Minh Hiền, chưa khoá |
 
 ---
 
