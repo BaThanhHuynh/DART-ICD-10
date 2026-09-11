@@ -395,6 +395,50 @@ def m06_m11_tail(values: Sequence[float], threshold: float) -> tuple[int, int]:
     return sum(1 for v in values if v > threshold), len(values)
 
 
+def select_retest_cases(
+    annotations: Sequence[dict[str, str]],
+    plausibility: Sequence[dict[str, str]],
+    primary_annotator: str,
+    n: int,
+    seed: int,
+) -> list[str]:
+    """M13: pick the test-retest cases AFTER round 1, by a rule locked BEFORE it.
+
+    Locked 2026-09-10 (Q2): shuffle the case ids with `seed`, then take the first
+    `n` cases the primary annotator scored validly in round 1. Valid means not
+    INSUFFICIENT_INFORMATION and carrying at least one supported code -- those are
+    exactly the cases that contribute nothing to the JS divergence sample, which
+    is why N_tr fell to 18 on the synthetic run (report KQ-8).
+
+    Selecting after round 1 is what makes N_tr actually 20. The rule is fixed in
+    advance and the list is generated, never chosen by hand: that is the whole
+    difference between this and picking convenient cases.
+    """
+    import random
+
+    scored: set[str] = set()
+    for row in plausibility:
+        if (
+            int(row["round"]) == 1
+            and row["annotator_id"] == primary_annotator
+            and row["class"] == "supported"
+        ):
+            scored.add(row["case_id"])
+
+    insufficient = {
+        row["case_id"]
+        for row in annotations
+        if int(row["round"]) == 1
+        and row["annotator_id"] == primary_annotator
+        and _as_bool(row["insufficient"])
+    }
+
+    cases = sorted({row["case_id"] for row in annotations})
+    random.Random(seed).shuffle(cases)
+    eligible = [c for c in cases if c in scored and c not in insufficient]
+    return eligible[:n]
+
+
 def m07_spearman(plausibility: Sequence[dict[str, str]]) -> float:
     """M07: ONE pooled coefficient over (case, annotator, code in the union).
 
@@ -513,13 +557,18 @@ def report(res: dict[str, Any], config: dict[str, Any]) -> None:
         srt = sorted(vals)
         med = srt[len(srt) // 2] if len(srt) % 2 else 0.5 * (srt[len(srt)//2 - 1] + srt[len(srt)//2])
         line("M06 JSD trung vi (uoc luong diem)", f"{med:.4f}   tren {len(vals)} quan sat")
+        if config.get("js_report_mean"):
+            line("M06 JSD trung binh (Q5)", f"{sum(vals)/len(vals):.4f}     (mo ta)")
     else:
         line("M06 JSD trung vi", "n/a (khong co ca test-retest)")
     line("M06 duoi > 0.10 (G1)", _fmt_rate(*res["M06_tail_g1"]))
     line("M06 duoi > 0.25 (G5)", _fmt_rate(*res["M06_tail_g5"]))
-    line("M11 duoi > 0.25 (phan vi 90)", _fmt_rate(*res["M11_tail"]))
-    print("       !! M11 KHONG DO DUOC o N_tr = 20: CI 95% cho phan vi 90 khong co")
-    print("          can tren huu han. Xem SAP 5.11 va bao cao power KQ-1.")
+    role = config.get("js_p90_role", "descriptive")
+    line("M11 phan vi 90 cua JSD", f"{_fmt_rate(*res['M11_tail'])}     ({role})")
+    if role == "descriptive":
+        print("       Chot 2026-09-10 (Phuong an A): phan vi 90 la CHI SO MO TA PHU,")
+        print("       KHONG dung lam dieu kien No-Go. Ly do: o N_tr = 20 khoang tin cay")
+        print("       95% khong co can tren huu han (do phu toi da 87.8% < 95%). KQ-1.")
     sp = res["M07"]
     line("M07 Spearman gop", f"{sp:.4f}" if sp == sp else "n/a (khong xac dinh)")
     line("M10 agreement nhan lop", _fmt_rate(*res["M10"]) + "   <- G1")
@@ -576,7 +625,11 @@ def report(res: dict[str, Any], config: dict[str, Any]) -> None:
           f"   (nguong {THRESHOLDS['G1_class_label_retest']})")
     print(f"  G1c  JSD trung vi <= 0.10    {_fmt_rate(*res['M06_tail_g1'])}"
           f"   (duoi phai <= 50%)")
-    print("  G1d  JSD phan vi 90 <= 0.25  KHONG DO DUOC (SAP 5.11)")
+    if config.get("js_p90_role", "descriptive") == "descriptive":
+        print("  G1d  JSD phan vi 90          DA HA xuong chi so mo ta 2026-09-10")
+        print("       (Phuong an A) - khong con la mot ve cua dieu kien GO")
+    else:
+        print("  G1d  JSD phan vi 90 <= 0.25  " + _fmt_rate(*res["M11_tail"]))
 
     print()
     print("  Moi dong deu duoc in ra ke ca dong khong dan toi quyet dinh -")

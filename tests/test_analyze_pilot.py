@@ -256,5 +256,61 @@ class RetestSampleTests(unittest.TestCase):
         self.assertEqual(ap.m06_m11_tail([], 0.25), (0, 0))
 
 
+class RetestSelectionTests(unittest.TestCase):
+    """M13, locked 2026-09-10 (Q2): the rule is fixed before round 1, the list
+    is generated after it. That ordering is the whole point -- it is what makes
+    N_tr actually 20 (KQ-8) without letting anyone pick convenient cases."""
+
+    def _fixture(self):
+        annotations, plausibility = [], []
+        for i in range(1, 31):
+            case = f"C{i:03d}"
+            # C001 and C002 are unusable: insufficient, and no supported code.
+            insufficient = case == "C001"
+            annotations.append({
+                "case_id": case, "annotator_id": "D01", "round": "1",
+                "primary_code": "" if insufficient else "YY1.1",
+                "insufficient": str(insufficient).lower(),
+            })
+            if insufficient or case == "C002":
+                continue
+            plausibility.append({
+                "case_id": case, "annotator_id": "D01", "round": "1",
+                "code": "YY1.1", "class": "supported", "points": "100",
+            })
+        return annotations, plausibility
+
+    def test_returns_exactly_n_cases(self):
+        annotations, plausibility = self._fixture()
+        picked = ap.select_retest_cases(annotations, plausibility, "D01", 20, 20260909)
+        self.assertEqual(len(picked), 20)
+
+    def test_never_picks_an_unusable_case(self):
+        """These are exactly the cases that contribute nothing to the JS sample."""
+        annotations, plausibility = self._fixture()
+        picked = ap.select_retest_cases(annotations, plausibility, "D01", 20, 20260909)
+        self.assertNotIn("C001", picked)  # insufficient
+        self.assertNotIn("C002", picked)  # no supported code
+
+    def test_is_reproducible_from_the_seed(self):
+        annotations, plausibility = self._fixture()
+        first = ap.select_retest_cases(annotations, plausibility, "D01", 20, 20260909)
+        second = ap.select_retest_cases(annotations, plausibility, "D01", 20, 20260909)
+        self.assertEqual(first, second)
+
+    def test_a_different_seed_gives_a_different_list(self):
+        """Otherwise 'chosen by seed' would be decoration, not a commitment."""
+        annotations, plausibility = self._fixture()
+        locked = ap.select_retest_cases(annotations, plausibility, "D01", 20, 20260909)
+        other = ap.select_retest_cases(annotations, plausibility, "D01", 20, 1)
+        self.assertNotEqual(locked, other)
+
+    def test_returns_what_it_can_when_too_few_are_usable(self):
+        """Fewer than n usable cases is a finding to report, not a crash."""
+        annotations, plausibility = self._fixture()
+        picked = ap.select_retest_cases(annotations, plausibility, "D01", 50, 20260909)
+        self.assertEqual(len(picked), 28)
+
+
 if __name__ == "__main__":
     unittest.main()
