@@ -1,6 +1,6 @@
 # WP4 — Sổ mã nháp (10 trường bắt buộc / mã)
 
-Ngày: 11/09/2026. Người phụ trách: Văn Hoàng (Data + Annotation QC); trích xuất/tổng hợp hỗ
+Ngày: 10/09/2026. Người phụ trách: Văn Hoàng (Data + Annotation QC); trích xuất/tổng hợp hỗ
 trợ bởi trợ lý.
 
 **DRAFT v0.1 — trợ lý AI soạn nội dung lâm sàng, chưa bác sĩ nào duyệt, chưa hội đồng chọn
