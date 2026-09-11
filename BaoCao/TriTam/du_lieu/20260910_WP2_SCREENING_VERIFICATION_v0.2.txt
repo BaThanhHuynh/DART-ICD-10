@@ -1,0 +1,10 @@
+{
+  "rows": 20,
+  "include": 19,
+  "uncertain": 1,
+  "exclude": 0,
+  "bibliography_and_reader_preserved": true,
+  "BaThanh_decisions_blank": true,
+  "original_TriTam_decisions_blank": true,
+  "output_sha256": "8191fb6baaa283c49975454fc359df7ad0464df9c0bbc7d109c568dbff587ca3"
+}

@@ -7,6 +7,7 @@ import numpy as np
 
 from .core import calibrate_dual_risk, evaluate_predictions
 from .families import build_family_sequence
+from .target_baselines import TARGET_MODES, calibrate_target
 from .hierarchy import HierarchySpec, labels_in_same_block, labels_in_same_chapter, relation_between
 
 
@@ -31,7 +32,7 @@ class Scenario:
 class MethodSpec:
     name: str
     family: str
-    calibration_mode: str = "dual"  # intersection, mass, dual
+    calibration_mode: str = "dual"  # CRC: intersection/mass/dual; opt-in target CP modes
     gamma: float = 0.0
     grid_size: int = 101
     raps_lambda: float = 0.02
@@ -42,6 +43,15 @@ class MethodSpec:
     # instead of the deterministic u = 0. `seed` keeps that draw reproducible.
     randomize: bool = False
     seed: int = 0
+    mc_samples: int = 1
+
+    def __post_init__(self):
+        if self.calibration_mode not in {"dual", "intersection", "mass"} | TARGET_MODES:
+            raise ValueError(f"Unknown calibration mode: {self.calibration_mode}")
+        if self.calibration_mode in TARGET_MODES and (self.family != "lac" or self.randomize):
+            raise ValueError("Target CP adaptations require the deterministic lac family")
+        if isinstance(self.mc_samples, bool) or not isinstance(self.mc_samples, int) or self.mc_samples < 1:
+            raise ValueError("mc_samples must be a positive integer")
 
 
 @dataclass(frozen=True)
@@ -326,19 +336,15 @@ def run_method_on_cases(
     method: MethodSpec,
     alpha: float,
     delta: float,
+    dataset_seed: int = 0,
 ) -> dict[str, float | str]:
     calibration_sequences = build_case_sequences(
         spec, calibration_cases, method, "calibration"
     )
-    calibration = calibrate_dual_risk(
-        calibration_sequences,
-        [case.supported for case in calibration_cases],
-        [case.plausibility for case in calibration_cases],
-        spec.hierarchy.leaf_labels,
-        alpha=alpha,
-        delta=delta,
+    index, calibration_details = calibrate_case_sequences(
+        spec, calibration_sequences, calibration_cases, method, alpha, delta,
+        dataset_seed=dataset_seed,
     )
-    index = _calibrated_index(calibration, method.calibration_mode)
     test_sequences = build_case_sequences(spec, test_cases, method, "test")
     predictions = [frozenset(sequence[index]) for sequence in test_sequences]
     metrics = evaluate_predictions(
@@ -354,11 +360,47 @@ def run_method_on_cases(
         "calibration_mode": method.calibration_mode,
         "gamma": method.gamma,
         "calibrated_index": float(index),
-        "t_intersection": float(calibration.t_intersection),
-        "t_mass": float(calibration.t_mass),
-        "t_final": float(calibration.t_final),
+        **calibration_details,
     })
     return metrics
+
+
+def calibrate_case_sequences(
+    spec, sequences, cases, method, alpha, delta, dataset_seed=0, dual_calibration=None,
+):
+    """One dispatch shared by the local and multiprocessing runners.
+
+    Primary methods retain the original dual CRC calculation and cache. CP
+    baselines are explicitly tagged comparators with their own target/rule.
+    """
+    if method.calibration_mode in TARGET_MODES:
+        result = calibrate_target(
+            sequences, [case.supported for case in cases],
+            [case.plausibility for case in cases], spec.hierarchy.leaf_labels,
+            method.calibration_mode, alpha, delta, mc_samples=method.mc_samples,
+            seed=method.seed, dataset_seed=dataset_seed,
+        )
+        return result.index, {
+            "t_intersection": "", "t_mass": "", "t_final": "",
+            "calibration_rule": method.calibration_mode,
+            "calibration_target": result.target,
+            "calibration_risk_level": result.risk_level,
+            "calibration_internal_level": result.internal_level,
+        }
+    calibration = dual_calibration
+    if calibration is None:
+        calibration = calibrate_dual_risk(
+            sequences, [case.supported for case in cases],
+            [case.plausibility for case in cases], spec.hierarchy.leaf_labels,
+            alpha=alpha, delta=delta,
+        )
+    return _calibrated_index(calibration, method.calibration_mode), {
+        "t_intersection": float(calibration.t_intersection),
+        "t_mass": float(calibration.t_mass), "t_final": float(calibration.t_final),
+        "calibration_rule": "crc_" + method.calibration_mode,
+        "calibration_target": method.calibration_mode,
+        "calibration_risk_level": "", "calibration_internal_level": "",
+    }
 
 
 def scenario_to_dict(scenario: Scenario) -> dict[str, object]:

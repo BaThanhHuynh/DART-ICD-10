@@ -10,3 +10,6 @@ Expert pilot data,not_started,none,Nothing,Any empirical claim about expert disa
 Novelty matrix (WP2),not_started,none,Nothing,Any novelty or "first" claim,2026-09-01
 WP8 go/no-go rules v1.0,complete,protocol,Deciding whether to expand the benchmark after the pilot,Being changed after pilot data is seen without a deviation entry,2026-09-05
 WP2 gap statement v0.1,draft,protocol,"Claim discipline: the allowed/not-allowed table is binding from 2026-09-05",Paper positioning or any novelty claim before the WP2 novelty matrix exists,2026-09-05
+WP3B grid CP implementations 2026-09-10,review_pending,software_verification,Review of equations and exhaustive tests,Claim of exact end-to-end published reproduction or clinical validity,2026-09-10
+results/wp3b_smoke_20260910,complete,smoke_test,Integration and paired-data verification only,Confirmatory inference or input to the primary 200-seed decision report,2026-09-10
+configs/wp3b,review_pending,configuration,Review of a proposed 200-seed supplementary grid with locked gamma,Claim that supplementary confirmatory runs have completed,2026-09-10

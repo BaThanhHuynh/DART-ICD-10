@@ -4,8 +4,12 @@ import argparse
 import csv
 import json
 import os
+import hashlib
+import subprocess
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -18,8 +22,10 @@ from dart_icd_v2.analysis import pareto_frontier, summarize
 from dart_icd_v2.hierarchy import build_synthetic_hierarchy
 from dart_icd_v2.simulation import (
     MethodSpec, Scenario, build_case_sequences, generate_cases, _extra_metrics,
+    calibrate_case_sequences,
 )
 from dart_icd_v2.core import calibrate_dual_risk, evaluate_predictions
+from dart_icd_v2.target_baselines import TARGET_MODES
 
 METRICS = [
     "intersection_coverage", "missed_expert_mass", "average_set_size",
@@ -35,6 +41,33 @@ METRICS = [
 def _load_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def _git_provenance(root: Path) -> dict[str, Any]:
+    """Capture HEAD and checkout state before workers or output files exist."""
+    result = {"git_commit": None, "git_dirty": None, "git_error": None}
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
+            text=True, check=True, timeout=10,
+        )
+        result["git_commit"] = commit.stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain", "--untracked-files=normal"],
+            cwd=root, capture_output=True, text=True, check=True, timeout=10,
+        )
+        result["git_dirty"] = bool(status.stdout.strip())
+    except (OSError, subprocess.SubprocessError) as error:
+        result["git_error"] = type(error).__name__
+    return result
+
+
+def _source_hashes() -> dict[str, str]:
+    """Dirty HEAD alone is insufficient: fingerprint the executed source inputs."""
+    paths = [*sorted((ROOT / "dart_icd_v2").glob("*.py")),
+             Path(__file__).resolve(), ROOT / "configs" / "scenarios.json"]
+    return {str(path.relative_to(ROOT)).replace("\\", "/"):
+            hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
 
 
 def _scenario_objects(names: list[str]) -> dict[str, Scenario]:
@@ -69,6 +102,7 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
     # Cache nested families and their dual-risk calibration. Ablations that use
     # the same family differ only in which calibrated index is selected.
     cache: dict[tuple[Any, ...], tuple[list[tuple[frozenset[str], ...]], list[tuple[frozenset[str], ...]], Any]] = {}
+    dual_cache = {}
     rows: list[dict[str, Any]] = []
     for method in methods:
         key = (
@@ -79,24 +113,19 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
             cal_sequences = build_case_sequences(
                 spec, calibration_cases, method, "calibration"
             )
-            calibration = calibrate_dual_risk(
-                cal_sequences,
-                [case.supported for case in calibration_cases],
-                [case.plausibility for case in calibration_cases],
-                spec.hierarchy.leaf_labels,
-                alpha=task["alpha"], delta=task["delta"],
-            )
             test_sequences = build_case_sequences(spec, test_cases, method, "test")
-            cache[key] = (cal_sequences, test_sequences, calibration)
-        _, test_sequences, calibration = cache[key]
-        if method.calibration_mode == "dual":
-            index = calibration.t_final
-        elif method.calibration_mode == "intersection":
-            index = calibration.t_intersection
-        elif method.calibration_mode == "mass":
-            index = calibration.t_mass
-        else:
-            raise ValueError(method.calibration_mode)
+            cache[key] = (cal_sequences, test_sequences, None)
+        cal_sequences, test_sequences, _ = cache[key]
+        if method.calibration_mode not in TARGET_MODES and key not in dual_cache:
+            dual_cache[key] = calibrate_dual_risk(
+                cal_sequences, [case.supported for case in calibration_cases],
+                [case.plausibility for case in calibration_cases],
+                spec.hierarchy.leaf_labels, alpha=task["alpha"], delta=task["delta"],
+            )
+        index, calibration_details = calibrate_case_sequences(
+            spec, cal_sequences, calibration_cases, method, task["alpha"], task["delta"],
+            dataset_seed=task["seed"], dual_calibration=dual_cache.get(key),
+        )
         predictions = [frozenset(sequence[index]) for sequence in test_sequences]
         metrics = evaluate_predictions(
             predictions,
@@ -113,10 +142,13 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
             "gamma": method.gamma,
             "max_complexity": float(method.max_complexity),
             "randomize": bool(method.randomize),
+            "grid_size": method.grid_size,
+            "raps_lambda": method.raps_lambda,
+            "k_reg": method.k_reg,
+            "method_seed": method.seed,
+            "mc_samples": method.mc_samples,
             "calibrated_index": float(index),
-            "t_intersection": float(calibration.t_intersection),
-            "t_mass": float(calibration.t_mass),
-            "t_final": float(calibration.t_final),
+            **calibration_details,
             "scenario": task["scenario"],
             "hierarchy": spec.name,
             "n_labels": task["n_labels"],
@@ -211,6 +243,11 @@ def main() -> None:
     parser.add_argument("--checkpoint-every", type=int, default=10)
     args = parser.parse_args()
 
+    started_at = datetime.now(timezone.utc).isoformat()
+    started_clock = time.perf_counter()
+    provenance = _git_provenance(ROOT)
+    source_hashes = _source_hashes()
+    config_sha256 = hashlib.sha256(args.config.read_bytes()).hexdigest()
     config = _load_json(args.config)
     repetitions = args.repetitions or int(config.get("repetitions", 10))
     workers = args.workers or int(config.get("workers", max(1, os.cpu_count() or 1)))
@@ -277,7 +314,7 @@ def main() -> None:
     partial = args.output / "simulation_v2_runs.partial.csv"
     if partial.exists():
         partial.unlink()
-    group_keys = ["scenario", "hierarchy", "n_labels", "tree_shape", "method", "family", "calibration_mode", "gamma", "max_complexity", "randomize", "n_calibration", "n_test", "alpha", "delta", "is_ood"]
+    group_keys = ["scenario", "hierarchy", "n_labels", "tree_shape", "method", "family", "calibration_mode", "gamma", "max_complexity", "randomize", "grid_size", "raps_lambda", "k_reg", "method_seed", "mc_samples", "calibration_rule", "calibration_target", "calibration_risk_level", "calibration_internal_level", "n_calibration", "n_test", "alpha", "delta", "is_ood"]
     summary_rows = summarize(rows, group_keys, METRICS)
     _write_csv(args.output / "simulation_v2_summary.csv", summary_rows)
 
@@ -292,6 +329,18 @@ def main() -> None:
     _plot(summary_rows, args.output)
 
     metadata = {
+        "metadata_schema_version": 2,
+        **provenance,
+        "started_at_utc": started_at,
+        "finished_at_utc": datetime.now(timezone.utc).isoformat(),
+        "elapsed_seconds": time.perf_counter() - started_clock,
+        "timing_scope": "config loading through simulation, CSV summaries and plots; excludes metadata write",
+        "source_sha256": source_hashes,
+        "config_sha256": config_sha256,
+        "config_snapshot": config,
+        "method_specs": methods_raw,
+        "python_version": sys.version,
+        "numpy_version": np.__version__,
         "config": str(args.config),
         "paired_datasets": len(tasks),
         "methods": len(methods),

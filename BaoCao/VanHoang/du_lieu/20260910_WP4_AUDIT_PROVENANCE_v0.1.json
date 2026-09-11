@@ -1,0 +1,32 @@
+{
+  "script": "20260910_WP4_audit_medicalgraph_v0.1.py",
+  "script_sha256_16": "ffb781e08415113a",
+  "inputs_sha256_16": {
+    "codebook_notes": "24308c7048e19973",
+    "icd_reference_4469": "702eef4d22ad94fc",
+    "kg_base": "6e6840b39ef13c54",
+    "kg_mapping_json": "281abad028a94a85",
+    "kg_chunks": "bbdc395245f17d56",
+    "doctor_independent_n200": "d73323ee4e165a70",
+    "doctor_slice_n80": "ddf3da2615b5a51c"
+  },
+  "outputs_sha256_16": {
+    "candidates": "9ed535681ef90f71",
+    "audit": "f1da36bfc77d2127",
+    "detail": "3031bfdc2f5fe3fc",
+    "codebook": "112d5bd34eb208af"
+  },
+  "doctor_summary": {
+    "both_labeled": 269,
+    "agree_3char": 123,
+    "disagree_3char": 146,
+    "disagree_involving_R_or_Z": 65
+  },
+  "n_candidates": 23,
+  "n_shortlist_suggested": 15,
+  "remap_counts": {
+    "move": 20,
+    "out": 6,
+    "check": 3
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "expected_repetitions": 2,
+  "seed_offset": 800000,
+  "sources": {
+    "results\\wp3b_smoke_20260910\\unbalanced_30__high_ambiguity\\simulation_v2_runs.csv": "c2ca6e8123af437eaced2075ab905dbf31acbd89a368f409ac915b94b9cffe6c",
+    "results\\wp3b_smoke_20260910\\unbalanced_30__id_moderate\\simulation_v2_runs.csv": "42a3301420c9bbcd11354a10fc09a3e69bc4e4634a34c85b059f4108252c5631",
+    "results\\wp3b_smoke_20260910\\unbalanced_30__long_tail\\simulation_v2_runs.csv": "c7634f0a4908908772b5301cef77c0c50efd03c05596c9043b4c455f42b27d54",
+    "results\\wp3b_smoke_20260910\\unbalanced_30__ood_cross_chapter\\simulation_v2_runs.csv": "6e304d0c24340213b07cc51bb7750c71c174c978a417c1d5bb7c9d5f6c6ed726",
+    "results\\wp3b_smoke_20260910\\unbalanced_30__overconfident_shift\\simulation_v2_runs.csv": "6f48a1112b01f790fe5f9a7a703dbb47fcaf50ae53a82d4f8cdedacdd6605911",
+    "results\\wp3b_smoke_20260910\\unbalanced_30__q_mismatch\\simulation_v2_runs.csv": "fcd869fa1649c5760b5be2e473915b65dd053d946f48ad0f61866ce58b249f26",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__high_ambiguity\\simulation_v2_runs.csv": "267cf7d227583fad67d0b8c801ed3f2c96cd0b032915c7ead82f1ebb92bc1527",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__id_moderate\\simulation_v2_runs.csv": "806820b96ccc0373579f66d9dae80718f64e56d1049006bac898e7c7438b3ac3",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__long_tail\\simulation_v2_runs.csv": "0b313d1ab1eddc691d17689ff9349d5be4dec4174043420b3f3c62e9f52602c6",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__ood_cross_chapter\\simulation_v2_runs.csv": "467926ce3a726c24ffc813f824eeefcc98f51e3cf86b2ab426fe713fe39c705e",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__overconfident_shift\\simulation_v2_runs.csv": "781fef3a5d7f2200db5de088d70c7789bcf1f40e65248bc029bd440ed5f71cca",
+    "results\\wp3b_smoke_20260910\\unbalanced_40__q_mismatch\\simulation_v2_runs.csv": "2164664c50a97c2b100a222092d96487afcfd4033f4ae4491e0e58066cfbccd7"
+  },
+  "report_source_sha256": "9c88b517a830abdc1fdd711ec8e3dfa5fbaa549c89b292ac156c0cb32661e1d4",
+  "decision_source_sha256": "fe7ba376a1bf4604bed0c569f12669fb7fda6a40fbac018ff4cd568b2e97152e"
+}

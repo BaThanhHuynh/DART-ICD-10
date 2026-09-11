@@ -1,0 +1,151 @@
+{
+  "_comment": "Confirmatory cell unbalanced_30|high_ambiguity. Gamma 0.75 was locked on the validation seed stream (offset 900000) before this run existed. Do not edit gamma here.",
+  "_locked_gamma_source": "governance/LOCKED_PARAMETERS.json",
+  "hierarchies": [
+    {
+      "n_labels": 30,
+      "shape": "unbalanced"
+    }
+  ],
+  "scenarios": [
+    "high_ambiguity"
+  ],
+  "methods": [
+    {
+      "name": "flat_dual",
+      "family": "flat",
+      "calibration_mode": "dual"
+    },
+    {
+      "name": "hncs_g0.75_dual",
+      "family": "hncs",
+      "calibration_mode": "dual",
+      "gamma": 0.75
+    },
+    {
+      "name": "crsvp_r1_dual",
+      "family": "crsvp",
+      "calibration_mode": "dual",
+      "max_complexity": 1
+    },
+    {
+      "name": "crsvp_r3_dual",
+      "family": "crsvp",
+      "calibration_mode": "dual",
+      "max_complexity": 3
+    },
+    {
+      "name": "aps_dual",
+      "family": "aps",
+      "calibration_mode": "dual",
+      "grid_size": 101
+    },
+    {
+      "name": "raps_dual",
+      "family": "raps",
+      "calibration_mode": "dual",
+      "grid_size": 101,
+      "raps_lambda": 0.02,
+      "k_reg": 5
+    },
+    {
+      "name": "aps_rand_dual",
+      "family": "aps",
+      "calibration_mode": "dual",
+      "grid_size": 101,
+      "randomize": true,
+      "seed": 20260901
+    },
+    {
+      "name": "raps_rand_dual",
+      "family": "raps",
+      "calibration_mode": "dual",
+      "grid_size": 101,
+      "raps_lambda": 0.02,
+      "k_reg": 5,
+      "randomize": true,
+      "seed": 20260901
+    },
+    {
+      "name": "flat_intersection",
+      "family": "flat",
+      "calibration_mode": "intersection"
+    },
+    {
+      "name": "flat_mass",
+      "family": "flat",
+      "calibration_mode": "mass"
+    },
+    {
+      "name": "hncs_g0.75_intersection",
+      "family": "hncs",
+      "calibration_mode": "intersection",
+      "gamma": 0.75
+    },
+    {
+      "name": "hncs_g0.75_mass",
+      "family": "hncs",
+      "calibration_mode": "mass",
+      "gamma": 0.75
+    },
+    {
+      "name": "crsvp_r3_intersection",
+      "family": "crsvp",
+      "calibration_mode": "intersection",
+      "max_complexity": 3
+    },
+    {
+      "name": "crsvp_r3_mass",
+      "family": "crsvp",
+      "calibration_mode": "mass",
+      "max_complexity": 3
+    },
+    {
+      "name": "lac_dual",
+      "family": "lac",
+      "calibration_mode": "dual",
+      "grid_size": 101
+    },
+    {
+      "name": "set_min_cp",
+      "family": "lac",
+      "calibration_mode": "set_min_cp",
+      "grid_size": 101
+    },
+    {
+      "name": "partial_max_cp",
+      "family": "lac",
+      "calibration_mode": "partial_max_cp",
+      "grid_size": 101
+    },
+    {
+      "name": "mc_cp_m1",
+      "family": "lac",
+      "calibration_mode": "mc_cp",
+      "grid_size": 101,
+      "mc_samples": 1,
+      "seed": 20260910
+    },
+    {
+      "name": "mc_cp_m10",
+      "family": "lac",
+      "calibration_mode": "mc_cp",
+      "grid_size": 101,
+      "mc_samples": 10,
+      "seed": 20260910
+    }
+  ],
+  "repetitions": 200,
+  "seed_offset": 0,
+  "n_calibration": 150,
+  "n_test": 300,
+  "alpha_values": [
+    0.1
+  ],
+  "delta_values": [
+    0.2
+  ],
+  "workers": 4,
+  "_wp3b_status": "implementation_for_review; supplementary confirmatory run not yet approved",
+  "_wp3b_spec": "BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_SPEC_v0.1.md"
+}
