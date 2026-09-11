@@ -3,9 +3,9 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
-## Unreleased — 2026-09-10
+## Unreleased — 2026-09-11
 
-Nothing below is locked. Every governance entry it mentions is still `pending`.
+Locked or approved items are marked as such; everything else is still a draft.
 
 ### Code
 
@@ -20,7 +20,7 @@ Nothing below is locked. Every governance entry it mentions is still `pending`.
 
 ### Tests
 
-- 59 to 125 passing.
+- 59 to 130 passing.
 
 ### Results
 
@@ -30,16 +30,33 @@ Nothing below is locked. Every governance entry it mentions is still `pending`.
 ### Protocol and docs
 
 - WP2: search protocol v1.0, 20-candidate novelty matrix v0.1, one completed
-  AI-assisted screening sheet (v0.2). The second independent reader is still
-  missing.
-- WP8: statistical analysis plan v0.1 and power analysis v0.1. Not locked.
+  AI-assisted screening sheet (v0.2) and the second reader's sheet (Bá Thành).
+  The two agree on 17/20 records. The three disagreements were resolved by the
+  team lead on 2026-09-11 (WP2-015 kept for full text; WP2-018 and WP2-019
+  excluded): 18 kept, 2 excluded. Consensus table
+  `20260911_WP2_SCREENING_CONSENSUS_v1.0.csv`, matrix v0.2 without the two
+  excluded records. Trí Tâm has not yet confirmed.
+  The second sheet was re-saved as UTF-8 with LF; one byte (the "è" in
+  "Candès") was in a Windows code page.
+- WP8: statistical analysis plan **locked at v1.0** (2026-09-10), power
+  analysis v0.1, WP3B statistical review, pilot schema v0.2.
+- WP8 go/no-go v1.0 amended before any pilot data: G1 no longer uses the JSD
+  90th percentile (DEV-010); test–retest interval is 14 days and the retest list
+  is generated after round 1 by a pre-locked rule (DEV-011). Decision record:
+  `BaoCao/BaThanh/file_nop/20260911_WP8_BIEN_BAN_QUYET_DINH_v1.0.md`.
 - WP4/WP5/WP6: AI-prepared drafts for Văn Hoàng in `BaoCao/VanHoang/`: 23
   candidate codes, MedicalGraph coverage audit, codebook draft, 20 synthetic
   training cases, data/ethics dossier. Not reviewed by Văn Hoàng or clinicians.
 
 ### Governance
 
-- `governance/MANIFEST.csv` was **not** regenerated; `--check` reports it stale.
+- DEV-007 backfilled: it was described in v2.1.1 but never logged.
+- DEV-008 approved with a reading-rule condition, DEV-009 approved; `configs/wp3b`
+  and the WP3B CP implementations moved from `review_pending` to `complete`.
+- DEV-010 and DEV-011 added and approved. DEV-001 to DEV-007 approved; no
+  deviation is pending.
+- `ARTIFACT_STATUS.csv`: novelty matrix moved from `not_started` to `draft`.
+- `governance/MANIFEST.csv` regenerated; `--check` passes.
 
 ## v2.1.1 — 2026-09-05
 

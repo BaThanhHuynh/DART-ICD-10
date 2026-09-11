@@ -1,0 +1,21 @@
+record_id,title,decision_TriTam,decision_BaThanh,agreement,final_decision,resolution_reason,resolved_by,resolved_on
+WP2-001,Conformal Prediction with Partially Labeled Data,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-002,Conformal prediction under ambiguous ground truth,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-003,Conformalized Credal Regions for Classification with Ambiguous Ground Truth,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-004,Conformal Prediction in Hierarchical Classification with Constrained Representation Complexity,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-005,Conformal Risk Control,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-006,"Distribution-Free, Risk-Controlling Prediction Sets",include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-007,Learn then Test: Calibrating Predictive Algorithms to Achieve Risk Control,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-008,Classification with Valid and Adaptive Coverage,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-009,Uncertainty Sets for Image Classifiers using Conformal Prediction,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-010,Partial-Label Learning with Conformal Candidate Cleaning,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-011,Conformal Credal Self-Supervised Learning,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-012,Conformal Prediction for Partial Label Learning,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-013,Hierarchical Conformal Classification,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-014,Conformal Risk Control for Non-Monotonic Losses,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-015,Multi-Expert Conformal Risk Control for Pairwise LLM Judging in Open-Ended Dialogue,include,uncertain,no,include,"Theo Bá Thành: 'uncertain' ở bước tiêu đề/tóm tắt nghĩa là giữ lại để đọc toàn văn. Multi-expert ở đây là nhiều bộ chấm LLM, không phải nhiều bác sĩ; toàn văn quyết định có vào ma trận chính không.",Bá Thành (trưởng nhóm); Trí Tâm chưa xác nhận,2026-09-11
+WP2-016,Predictive Inference with Weak Supervision,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-017,Efficient Conformal Prediction via Cascaded Inference with Expanded Admission,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11
+WP2-018,Conformal prediction beyond exchangeability,include,exclude,no,exclude,"Theo Bá Thành: CP khi vi phạm exchangeability không nhắm target tập mơ hồ, cây phân cấp hay đa rủi ro theo protocol. Có thể trích làm tài liệu nền về giới hạn guarantee khi dịch phân phối, không vào ma trận chính.",Bá Thành (trưởng nhóm); Trí Tâm chưa xác nhận,2026-09-11
+WP2-019,Beyond Black & White: Leveraging Annotator Disagreement via Soft-Label Multi-Task Learning,uncertain,exclude,no,exclude,"Theo Bá Thành: bất đồng người gán trong NLP nói chung, không có guarantee conformal/risk control và không có bối cảnh y khoa (không đạt tiêu chí d). Có thể trích làm tài liệu nền về disagreement, không vào ma trận chính.",Bá Thành (trưởng nhóm); Trí Tâm chưa xác nhận,2026-09-11
+WP2-020,Uncertainty-aware abstention in medical diagnosis based on medical texts,include,include,yes,include,Hai người đọc cùng quyết định,(không cần giải quyết),2026-09-11

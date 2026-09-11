@@ -364,7 +364,7 @@ G6:  k/n > 0,10  VÀ  lo > 0,05   →  kích hoạt THÊM TẦNG defer
 1. Xáo trộn danh sách 100 case_id bằng seed 20260909      [khoá TRƯỚC pilot]
 2. Chạy vòng 1                                             [thu dữ liệu]
 3. Lấy 20 case_id HỢP LỆ đầu tiên theo thứ tự đã xáo      [sinh danh sách SAU vòng 1]
-4. Bác sĩ chính gán lại 20 ca đó sau ≥ 7 ngày
+4. Bác sĩ chính gán lại 20 ca đó sau ≥ 14 ngày             [DEV-011, 2026-09-11; bản khoá ghi ≥ 7 ngày]
 ```
 
 **«Hợp lệ»** = ở vòng 1, bác sĩ chính **không** ghi `INSUFFICIENT_INFORMATION` **và** có ít
@@ -450,6 +450,10 @@ không phải vùng của tôi, nên tôi **không ghi** — đã soạn sẵn n
 
 Cho tới khi hai việc đó xong, SAP v1.0 và go/no-go **lệch nhau ở đúng một vế của G1**. Chữ ký
 của tôi ở §5 của tài liệu đó ghi rõ điều này.
+
+> **Đã xử lý 2026-09-11 (Bá Thành).** Dòng G1 đã sửa, ghi DEV-010. Cùng ngày, khoảng cách
+> test–retest đổi sang ≥ 14 ngày theo hướng dẫn 31/07 dòng 345 (DEV-011), sửa bước 4 của
+> `M13` ở §5.13. Chưa có dữ liệu pilot khi sửa.
 
 ---
 

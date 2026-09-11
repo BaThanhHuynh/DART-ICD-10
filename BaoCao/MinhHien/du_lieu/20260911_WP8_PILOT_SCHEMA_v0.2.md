@@ -59,10 +59,11 @@ Chưa có dữ liệu pilot nên sửa lúc này **không** gây rò rỉ.
 Ràng buộc trong schema tạm giữ:
 
 ```
-annotated_at(round 2) − annotated_at(round 1) ≥ K ngày,   K = 7 cho tới khi Bá Thành chốt
+annotated_at(round 2) − annotated_at(round 1) ≥ K ngày,   K = 14   (chốt 2026-09-11, DEV-011)
 ```
 
-Nếu Bá Thành chọn 14 ngày thì **SAP v1.0 `M13` phải sửa qua deviation** — nó đã khoá.
+**Đã chốt 2026-09-11:** Bá Thành chọn 14 ngày theo hướng dẫn. Go/no-go và SAP v1.0 `M13` đã sửa
+qua DEV-011.
 
 ---
 

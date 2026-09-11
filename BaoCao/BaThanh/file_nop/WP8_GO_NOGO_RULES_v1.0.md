@@ -9,6 +9,9 @@
   `docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx`, chuyển từ mô
   tả định tính sang ngưỡng số cụ thể cho dự án này.
 - **Nhiệm vụ:** T2 trong `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md` §3.3.
+- **Sửa đổi:** 2026-09-11, trước khi có dữ liệu pilot — DEV-010 (vế phân vị 90 của G1) và
+  DEV-011 (khoảng cách và cách chọn ca test–retest). Biên bản:
+  `20260911_WP8_BIEN_BAN_QUYET_DINH_v1.0.md`.
 
 > 🔴 **Luật sửa đổi.** Sau ngày khoá, mọi thay đổi ngưỡng trong tài liệu này phải có một
 > dòng trong `governance/DEVIATION_LOG.csv` ghi rõ ngưỡng cũ, ngưỡng mới, lý do và ngày —
@@ -42,7 +45,7 @@ ngưỡng tỷ lệ đọc trên n = 100 ca.
 | `A_cond` | tập mã có điều kiện (conditional) |
 | `q_sup` | phân bố plausibility trên `A_sup` |
 | *bất đồng thực chất* | ca có \|`A_sup`\| > 1 **và** debrief xếp nguyên nhân vào nhóm «bất đồng lâm sàng thực chất», không phải lỗi guideline hay lỗi taxonomy |
-| *test–retest* | 20 ca gán lại sau ≥ 7 ngày bởi cùng bác sĩ; danh sách 20 ca chọn ngẫu nhiên và khoá **trước** khi pilot chạy |
+| *test–retest* | 20 ca gán lại sau ≥ **14 ngày** bởi cùng bác sĩ, không xem nhãn lượt 1 của mình; **quy tắc** chọn 20 ca (seed 20260909, 20 ca hợp lệ đầu tiên — SAP v1.0 `M13`) khoá **trước** khi pilot chạy, **danh sách** sinh ra sau vòng 1 *(DEV-011)* |
 
 ---
 
@@ -59,7 +62,7 @@ liệu, phải chặn trước khi đọc tới kết luận thuận lợi ở G
 | **G4** | Tỷ lệ ca có \|`A_sup`\| > 1 < **10%** (cận trên CI 95% < 0,20) | **THU HẸP.** Chuyển trọng tâm sang hard cases, hoặc đổi trọng tâm bài sang tầng khác. Ở tỷ lệ này target đa chuyên gia không đủ tín hiệu để nghiên cứu. |
 | **G5** | JS divergence test–retest của `q_sup`: trung vị > **0,25**, **hoặc** tương quan Spearman của `q_sup` giữa hai lượt < **0,50** | **HẠ `q_sup`.** Giữ `A_sup` làm target tập; `q_sup` xuống phân tích phụ, không dùng làm supervision chính và không vào endpoint chính. `A_sup` vẫn dùng bình thường nếu G1 đạt. |
 | **G2** | Dữ liệu đạt G1 nhưng HNCS **không** có lợi trong simulation: có lợi ở < **2/12** ô, **hoặc** không có lợi ở bất kỳ ô mismatch nào đã định trước | **GO với Flat dual-risk** làm phương pháp chính; HNCS thành ablation và báo cáo như kết quả âm. |
-| **G1** | Bất đồng thực chất ≥ **20%** số ca · phân loại supported/conditional ổn định (test–retest agreement trên nhãn lớp ≥ **0,80**) · plausibility test–retest chấp nhận được (JS divergence trung vị ≤ **0,10**, phân vị 90 ≤ **0,25**) | **GO.** Mở rộng benchmark theo WP9, giữ target đa chuyên gia. |
+| **G1** | Bất đồng thực chất ≥ **20%** số ca · phân loại supported/conditional ổn định (test–retest agreement trên nhãn lớp ≥ **0,80**) · plausibility test–retest chấp nhận được (JS divergence trung vị ≤ **0,10**; phân vị 90 chỉ báo cáo mô tả, không còn là điều kiện — *DEV-010*) | **GO.** Mở rộng benchmark theo WP9, giữ target đa chuyên gia. |
 
 **Đọc thêm về κ.** Kỳ vọng đặt theo MedicalGraph, cùng mức mã 3 ký tự: κ = 0,4706 trên
 n = 189 (`D:\codevstdio\repo\MedicalGraph\docs\so_lieu_chot.json`). Vùng chấp nhận cho
@@ -101,7 +104,7 @@ Khi một dòng rơi vào vùng xám theo quy tắc CI ở §1:
 
 | Vai trò | Người | Ngày | Ghi chú |
 |---|---|---|---|
-| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot |
+| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot. **2026-09-11:** sửa G1 và định nghĩa test–retest qua DEV-010, DEV-011 — xử lý việc Minh Hiền nêu ở dòng dưới |
 | Statistics | Minh Hiền | **2026-09-10** | Ký sau khi `M11` được chốt theo **Phương án A** (hạ phân vị 90 của JSD xuống chỉ số mô tả) và Q1–Q5 có trả lời. Căn cứ: `BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` · `20260909_WP8_POWER_v0.1.md`. 🔴 **Còn một việc chưa xong, không thuộc phần tôi:** dòng **G1** ở §2 vẫn còn câu «phân vị 90 ≤ 0,25» như một vế của điều kiện GO. Cần cập nhật câu chữ **và** ghi `governance/DEVIATION_LOG.csv` theo luật sửa đổi ở đầu tài liệu. Tới lúc đó, SAP v1.0 và tài liệu này **lệch nhau ở đúng vế đó**. |
 | Data + Annotation QC | Văn Hoàng | *(chờ)* | Xác nhận mọi chỉ số đều đo được từ workbook |
 
