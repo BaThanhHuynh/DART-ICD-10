@@ -1,6 +1,6 @@
 # WP4 — Danh sách mã ứng viên (Candidate Codes)
 
-Ngày: 11/09/2026. Người phụ trách: Văn Hoàng (Data + Annotation QC); trích xuất/tổng hợp hỗ
+Ngày: 10/09/2026. Người phụ trách: Văn Hoàng (Data + Annotation QC); trích xuất/tổng hợp hỗ
 trợ bởi trợ lý bằng script tái chạy được, dữ liệu lấy nguyên từ `du_lieu/20260910_WP4_*.csv/json`.
 
 **Tiêu chí nhiệm vụ:** sổ mã 12–15 mã, trải 2–3 chương.
