@@ -1,38 +1,54 @@
 {
   "_comment": [
-    "Cau hinh phan tich pilot WP8. Moi khoa duoi day tuong ung mot cau hoi thiet",
-    "ke CHUA CO TRA LOI (Q1-Q5 cua SAP v0.1). Chung nam o day chu khong hardcode",
-    "trong ma, de khi co tra loi thi doi cau hinh chu khong sua ma.",
-    "Sua ma sau khi da nhin thay du lieu that la mot dang ro ri - do chinh la dieu",
-    "nhiem vu H3 sinh ra de tranh.",
-    "Gia tri hien tai la GIA DINH TAM, khong phai quyet dinh. Xem SAP muc 9."
+    "Cau hinh phan tich pilot WP8 - BAN CHINH THUC.",
+    "Moi khoa duoi day da duoc Ba Thanh chot ngay 2026-09-10 (tra loi Q1-Q5 va",
+    "quyet dinh M11 theo Phuong an A). Truoc do chung la gia dinh tam.",
+    "Doi bat ky gia tri nao sau ngay nay = doi ke hoach phan tich sau khi ke hoach",
+    "da khoa -> phai ghi governance/DEVIATION_LOG.csv TRUOC, khong sua lang le."
   ],
 
-  "_status": "DRAFT - khong dung cho du lieu that truoc khi SAP len v1.0",
-  "sap_version": "0.1",
+  "_status": "OFFICIAL",
+  "_locked_on": "2026-09-10",
+  "_locked_by": "Ba Thanh (quyet dinh) + Minh Hien (cai dat)",
+  "sap_version": "1.0",
+  "sap_file": "BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md",
 
   "kappa_coefficient": "fleiss",
-  "_kappa_coefficient": "Q1. 'fleiss' neu 3 bac si co dinh moi ca; 'krippendorff' neu panel xoay vong / co ca thieu phieu.",
+  "_kappa_coefficient": "Q1 CHOT: panel 3 bac si CO DINH -> Fleiss kappa. Nhanh krippendorff van cai san nhung khong dung.",
 
   "insufficient_in_kappa": "own_category",
-  "_insufficient_in_kappa": "Q3. 'own_category' = ban CHINH theo SAP 5.3; 'excluded' = ban nhay cam. Doi dong nay sau khi thay so la hanh vi bi nguyen tac 5 cam.",
+  "_insufficient_in_kappa": "Q3 CHOT: ban CHINH tinh INSUFFICIENT_INFORMATION nhu mot hang muc rieng. Ban 'excluded' chay nhu phan tich do nhay, KHONG dan toi quyet dinh.",
+
+  "kappa_sensitivity_variant": "excluded",
+  "_kappa_sensitivity_variant": "Ban do nhay chay kem, bao cao canh ban chinh.",
 
   "js_unit": "case",
-  "_js_unit": "Q4. 'case' = mot bac si gan lai (A3). 'case_annotator' = ca ba gan lai, khi do CI phai bootstrap theo cum ca chu khong Wilson tren 60.",
+  "_js_unit": "Q4 CHOT: MOT bac si chinh gan lai 20 ca -> don vi la ca, N_tr = 20, khong can mo hinh long.",
+
+  "js_p90_role": "descriptive",
+  "_js_p90_role": "M11 CHOT theo Phuong an A: giu N_tr = 20, ha phan vi 90 cua JSD xuong CHI SO MO TA PHU. KHONG dung lam dieu kien No-Go, vi o n=20 khoang tin cay 95% khong co can tren huu han (do phu toi da voi can tren huu han = 1 - 0.9^20 = 87.8% < 95%).",
+
+  "js_report_mean": true,
+  "_js_report_mean": "Q5 CHOT: bao cao them JSD trung binh, canh trung vi.",
 
   "spearman_scope": "pooled_union",
-  "_spearman_scope": "Q5. Chi mot lua chon duoc cai. Tuyet doi khong tinh he so tung ca roi lay trung binh - vector dai 2-6.",
+  "_spearman_scope": "Q5 CHOT: giu he so gop. Han che da biet va da ghi trong SAP 5.7: gop tron bien thien trong ca voi giua ca.",
+
+  "retest_selection_rule": "first_valid_after_round1",
+  "retest_selection_seed": 20260909,
+  "retest_n": 20,
+  "_retest_selection": "Q2 CHOT: 20 ca test-retest lay TRONG 100 ca pilot, chon theo seed 20260909, lay 20 ca HOP LE dau tien sau vong 1. 'Hop le' = bac si chinh o vong 1 khong ghi INSUFFICIENT_INFORMATION va co it nhat mot ma supported. Quy tac khoa TRUOC, danh sach sinh ra SAU vong 1 - khong chon tay. Day chinh la cach giai KQ-8.",
 
   "adjudication_present": true,
-  "_adjudication_present": "Q1 / VH-4. false thi bo bang adjudication va M03/M05/M09 phai viet lai cung gia dinh A1.",
+  "_adjudication_present": "CHUA CHOT - cho VH-4 cua Van Hoang. true la nhanh CHINH theo gia dinh A1. Nhanh false (hop 3 bac si, khong phan xu) da cai san va da co test, nen cau tra loi nao cung khong phai sua ma.",
 
   "codebook_size": 15,
-  "_codebook_size": "A7. Tu WP4, chua chot. Anh huong M10 neu don vi bi doi sang 'ca so ma' (SAP 5.10).",
+  "_codebook_size": "A7. Tu WP4, CHUA CHOT - cho Van Hoang. Chi dung de doi chieu, khong vao cong thuc nao.",
 
   "bootstrap_resamples": 10000,
   "bootstrap_seed": 20260909,
-  "_bootstrap_seed": "Phai khoa TRUOC khi chay. Seed chon sau khi thay ket qua la ro ri - cung ly do da khoa gamma trong governance/LOCKED_PARAMETERS.json.",
+  "_bootstrap_seed": "Khoa cung ngay voi SAP v1.0, TRUOC khi co du lieu that. Seed chon sau khi thay ket qua la ro ri.",
 
   "thresholds_source": "BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md",
-  "_thresholds_source": "Nguong doc tu tep da khoa, KHONG dat trong cau hinh nay. Script chi cam nguong vao de in ra doi chieu."
+  "_thresholds_source": "Nguong doc tu tep da khoa, KHONG dat trong cau hinh nay."
 }
