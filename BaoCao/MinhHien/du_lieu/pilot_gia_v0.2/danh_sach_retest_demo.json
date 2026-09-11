@@ -1,0 +1,40 @@
+{
+  "artifact": "WP8 test-retest list - SAP v1.0 M13, DEV-011",
+  "rule": "first_valid_after_round1",
+  "seed": 20260909,
+  "n_requested": 20,
+  "n_selected": 20,
+  "n_eligible": 98,
+  "primary_annotator": "D01",
+  "min_interval_days": 14,
+  "inputs_sha256": {
+    "annotations.csv": "90c36ed8c4299b7b2e85c63256d9f5e4892016762d0234c14b0491ab954cfab5",
+    "plausibility.csv": "a96561b696c36fafa0537cf41ac97e7558f94f410076df03d6f90488e2126b85"
+  },
+  "cases": [
+    "C025",
+    "C077",
+    "C069",
+    "C088",
+    "C084",
+    "C052",
+    "C072",
+    "C043",
+    "C081",
+    "C027",
+    "C013",
+    "C055",
+    "C034",
+    "C044",
+    "C067",
+    "C060",
+    "C096",
+    "C068",
+    "C042",
+    "C010"
+  ],
+  "cases_sha256": "42c7e8635eb0090d93224e121e9762b8bf2b25840ad0c64b178f35ad3fb102f7",
+  "cases_sha256_of": "UTF-8 cua cac case_id noi bang xuong dong, dung thu tu chon",
+  "finding": null,
+  "generated_at_utc": "2026-09-11T10:12:22+00:00"
+}
