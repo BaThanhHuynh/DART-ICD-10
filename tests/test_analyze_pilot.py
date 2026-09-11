@@ -10,11 +10,17 @@ function that mishandled an exact zero (DEV-005, trap B3).
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import importlib.util
+import json
 import math
 import sys
+import tempfile
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,6 +34,14 @@ def _load(name: str):
 
 
 ap = _load("analyze_pilot")
+fake = _load("make_fake_pilot")
+sr = _load("select_retest")
+CONFIG = json.loads((ROOT / "configs" / "pilot_analysis.json").read_text(encoding="utf-8"))
+
+
+def _config(**overrides):
+    """The official config with a small bootstrap, so the suite stays fast."""
+    return dict(CONFIG, bootstrap_resamples=200, **overrides)
 
 
 def _plaus(case, annotator, rnd, pairs, klass="supported"):
@@ -36,6 +50,32 @@ def _plaus(case, annotator, rnd, pairs, klass="supported"):
          "code": code, "class": klass, "points": str(points)}
         for code, points in pairs
     ]
+
+
+def _ann(case, annotator, rnd, day, insufficient=False, **extra):
+    return dict({"case_id": case, "annotator_id": annotator, "round": str(rnd),
+                 "annotated_at": (date(2026, 10, 1) + timedelta(days=day)).isoformat(),
+                 "primary_code": "" if insufficient else "YY1.1",
+                 "insufficient": str(insufficient).lower()}, **extra)
+
+
+def _tables(annotations, plausibility, adjudication=()):
+    return {"annotations": list(annotations), "plausibility": list(plausibility),
+            "adjudication": list(adjudication), "debrief": []}
+
+
+def _fake_tables(seed=20260909):
+    """make_fake_pilot output as it reads back from CSV: every value a string."""
+    built = fake.build(100, 3, 20, seed)
+    return {name: [{k: str(v) for k, v in row.items()} for row in rows]
+            for name, rows in built.items()}
+
+
+def _write_csv(path, rows):
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
 
 
 class WilsonTests(unittest.TestCase):
@@ -310,6 +350,387 @@ class RetestSelectionTests(unittest.TestCase):
         annotations, plausibility = self._fixture()
         picked = ap.select_retest_cases(annotations, plausibility, "D01", 50, 20260909)
         self.assertEqual(len(picked), 28)
+
+
+class SchemaValidationTests(unittest.TestCase):
+    """Asked for on 2026-09-11: data that breaks the schema stops the analysis.
+
+    Before this, a duplicate row overwrote a q_sup value, a mistyped class fell
+    out of A_sup, and a 10-day retest counted as valid -- all without a word.
+    """
+
+    def _valid(self):
+        return (
+            [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 14)],
+            _plaus("C1", "D01", 1, [("YY1.1", 60), ("YY1.2", 40)])
+            + _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
+            + _plaus("C1", "D01", 2, [("YY1.1", 100)]),
+        )
+
+    def test_the_minimal_valid_fixture_passes(self):
+        self.assertEqual(ap.validate(_tables(*self._valid()), _config()), [])
+
+    def test_the_fake_generator_output_passes(self):
+        """The synthetic data must obey the schema it exists to exercise."""
+        self.assertEqual(ap.validate(_fake_tables(), _config()), [])
+
+    def test_a_retest_sooner_than_14_days_is_rejected(self):
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 13)]
+        problems = ap.validate(_tables(annotations, []), _config())
+        self.assertEqual(len(problems), 1)
+        self.assertIn("13 ngay < 14", problems[0])
+
+    def test_a_retest_at_exactly_14_days_is_accepted(self):
+        """'at least two weeks' -- the boundary is inclusive."""
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 14)]
+        self.assertEqual(ap.validate(_tables(annotations, []), _config()), [])
+
+    def test_the_interval_comes_from_the_config_not_the_code(self):
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 10)]
+        self.assertEqual(ap.validate(_tables(annotations, []), _config(retest_min_days=7)), [])
+
+    def test_a_retest_without_a_first_round_is_rejected(self):
+        problems = ap.validate(_tables([_ann("C1", "D01", 2, 14)], []), _config())
+        self.assertIn("khong co vong 1", problems[0])
+
+    def test_a_date_that_is_not_iso_is_rejected(self):
+        annotations = [_ann("C1", "D01", 1, 0)]
+        annotations[0]["annotated_at"] = "01/10/2026"
+        self.assertIn("khong phai ngay ISO", ap.validate(_tables(annotations, []), _config())[0])
+
+    def test_a_conditional_code_carrying_points_is_rejected(self):
+        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
+                        + _plaus("C1", "D01", 1, [("ZZ1.1", 10)], klass="conditional"))
+        problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
+        self.assertEqual(len(problems), 1)
+        self.assertIn("conditional co 10 diem", problems[0])
+
+    def test_a_contradicted_code_carrying_points_is_rejected(self):
+        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
+                        + _plaus("C1", "D01", 1, [("ZZ1.1", 5)], klass="contradicted"))
+        problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
+        self.assertIn("contradicted co 5 diem", problems[0])
+
+    def test_supported_points_that_do_not_sum_to_100_are_rejected(self):
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 60), ("YY1.2", 30)])
+        problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
+        self.assertIn("tong diem supported = 90", problems[0])
+
+    def test_an_insufficient_annotation_with_a_supported_code_is_rejected(self):
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100)])
+        annotations = [_ann("C1", "D01", 1, 0, insufficient=True)]
+        self.assertIn("INSUFFICIENT nhung co ma supported",
+                      ap.validate(_tables(annotations, plausibility), _config())[0])
+
+    def test_a_case_with_only_conditional_codes_is_legal(self):
+        """A_sup can be empty without the case being INSUFFICIENT (WP4 assumption 1)."""
+        plausibility = _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
+        self.assertEqual(ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config()), [])
+
+    def test_duplicate_keys_are_rejected_in_both_tables(self):
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 1, 0)]
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100), ("YY1.1", 100)])
+        problems = ap.validate(_tables(annotations, plausibility), _config())
+        self.assertEqual(sum("trung khoa" in p for p in problems), 2)
+
+    def test_a_mistyped_class_or_fractional_points_are_rejected(self):
+        """'Supported' with a capital S would otherwise drop out of A_sup silently."""
+        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)], klass="Supported")
+                        + _plaus("C2", "D01", 1, [("YY1.1", "33.5")]))
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C2", "D01", 1, 0)]
+        problems = ap.validate(_tables(annotations, plausibility), _config())
+        self.assertTrue(any("class = 'Supported'" in p for p in problems))
+        self.assertTrue(any("khong phai so nguyen" in p for p in problems))
+
+    def test_every_violation_is_listed_not_only_the_first(self):
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 3)]
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 50)])
+        self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 2)
+
+    def test_analyse_stops_instead_of_skipping(self):
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 3)]
+        with self.assertRaises(ap.SchemaError) as caught:
+            ap.analyse(_tables(annotations, []), _config())
+        self.assertEqual(len(caught.exception.problems), 1)
+
+    def test_a_missing_adjudication_file_stops_the_load(self):
+        """Schema v0.2 section 4: mandatory. v1.0 fell back to the majority rule."""
+        tables = _fake_tables()
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("annotations", "plausibility", "debrief"):
+                _write_csv(Path(tmp) / f"{name}.csv", tables[name])
+            with self.assertRaises(ap.SchemaError):
+                ap.load_pilot(Path(tmp), adjudication_present=True)
+
+    def test_a_config_without_the_retest_interval_is_refused(self):
+        config = {k: v for k, v in _config().items() if k != "retest_min_days"}
+        self.assertIn("retest_min_days", ap.validate(_tables([], []), config)[0])
+
+    def test_p90_cannot_be_switched_back_into_g1(self):
+        """DEV-010 removed it from G1; the config may no longer say otherwise."""
+        problems = ap.validate(_tables([], []), _config(js_p90_role="decision"))
+        self.assertIn("DEV-010", problems[0])
+
+
+class OutOfCodebookTests(unittest.TestCase):
+    """VH-5: both branches installed; switching is a config change, not a code change."""
+
+    ADJ = [
+        {"case_id": "C1", "insufficient_final": "true", "out_of_codebook_final": "false"},
+        {"case_id": "C2", "insufficient_final": "true", "out_of_codebook_final": "true"},
+        {"case_id": "C3", "insufficient_final": "false", "out_of_codebook_final": "true"},
+        {"case_id": "C4", "insufficient_final": "false", "out_of_codebook_final": "false"},
+    ]
+
+    def test_flag_off_keeps_the_rule_of_sap_v1(self):
+        self.assertEqual(ap.m03_insufficient(self.ADJ, [], _config()), (2, 4))
+
+    def test_an_out_of_codebook_case_never_counts_as_insufficient(self):
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="all_cases")
+        self.assertEqual(ap.m03_insufficient(self.ADJ, [], config), (1, 4))
+
+    def test_the_in_codebook_denominator_drops_those_cases(self):
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="in_codebook")
+        self.assertEqual(ap.m03_insufficient(self.ADJ, [], config), (1, 2))
+
+    def test_the_flag_without_a_decided_denominator_is_refused(self):
+        """It moves G6, G4 and G1, so it must be a decision, not a default."""
+        config = _config(out_of_codebook_flag=True)
+        with self.assertRaises(ValueError):
+            ap.m03_insufficient(self.ADJ, [], config)
+        self.assertTrue(any("chua chot" in p for p in ap.validate(_tables([], []), config)))
+
+    def test_the_majority_branch_reads_the_annotators_flags(self):
+        annotations = [
+            {"case_id": "C1", "round": "1", "insufficient": "true", "out_of_codebook": "true"},
+            {"case_id": "C1", "round": "1", "insufficient": "true", "out_of_codebook": "true"},
+            {"case_id": "C1", "round": "1", "insufficient": "true", "out_of_codebook": "false"},
+            {"case_id": "C2", "round": "1", "insufficient": "true", "out_of_codebook": "false"},
+            {"case_id": "C2", "round": "1", "insufficient": "true", "out_of_codebook": "false"},
+            {"case_id": "C2", "round": "1", "insufficient": "false", "out_of_codebook": "false"},
+        ]
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="all_cases")
+        self.assertEqual(ap.m03_insufficient([], annotations, config), (1, 2))
+
+    def test_kappa_treats_an_out_of_codebook_vote_as_its_own_category(self):
+        annotations = [
+            {"case_id": "C1", "annotator_id": "D01", "round": "1", "primary_code": "",
+             "insufficient": "true", "out_of_codebook": "true"},
+            {"case_id": "C1", "annotator_id": "D02", "round": "1", "primary_code": "",
+             "insufficient": "true", "out_of_codebook": "false"},
+        ]
+        on = _config(out_of_codebook_flag=True, out_of_codebook_denominator="all_cases")
+        self.assertEqual(ap.kappa_units(annotations, "three_char", on),
+                         [["OUT_OF_CODEBOOK", "INSUFFICIENT_INFORMATION"]])
+        excluded = dict(on, insufficient_in_kappa="excluded")
+        self.assertEqual(ap.kappa_units(annotations, "three_char", excluded), [])
+
+    def test_a_column_present_while_the_flag_is_off_is_refused(self):
+        annotations = [_ann("C1", "D01", 1, 0, out_of_codebook="false")]
+        problems = ap.validate(_tables(annotations, []), _config())
+        self.assertIn("bo qua lang le", problems[0])
+
+    def test_in_codebook_moves_every_n_ca_denominator_together(self):
+        """M03, M05 and M09 must describe the same population."""
+        tables = _fake_tables()
+        for row in tables["annotations"]:
+            row["out_of_codebook"] = "false"
+        for i, row in enumerate(tables["adjudication"]):
+            row["out_of_codebook_final"] = "true" if 10 <= i < 15 else "false"
+        results = {}
+        for denominator in ap.OOC_DENOMINATORS:
+            config = _config(out_of_codebook_flag=True, out_of_codebook_denominator=denominator)
+            res = ap.analyse(tables, config)
+            results[denominator] = (res["M03"][1], res["M05"][1], res["M09"][1])
+        self.assertEqual(results["all_cases"], (100, 100, 100))
+        self.assertEqual(results["in_codebook"], (95, 95, 95))
+
+
+class NoPrimaryCodeTests(unittest.TestCase):
+    def test_a_vote_with_no_primary_code_is_counted_not_hidden(self):
+        """Such a vote cannot enter kappa. Legal or not is VH-6; until then the
+        report says how many there were instead of dropping them in silence."""
+        tables = _fake_tables()
+        row = next(r for r in tables["annotations"]
+                   if r["round"] == "1" and r["insufficient"] == "false")
+        row["primary_code"] = ""
+        self.assertEqual(ap.analyse(_fake_tables(), _config())["N_no_primary"], 0)
+        self.assertEqual(ap.analyse(tables, _config())["N_no_primary"], 1)
+
+
+class FinalSetsTests(unittest.TestCase):
+    def test_the_union_branch_keeps_cases_without_a_supported_code(self):
+        """Found 2026-09-11: v1.0 built A_sup from supported rows only, so in the
+        no-adjudication branch a case nobody supported vanished from N_ca, and M05
+        and M09 read high."""
+        annotations = [_ann("C1", "D01", 1, 0), _ann("C2", "D01", 1, 0, insufficient=True)]
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 60), ("YY1.2", 40)])
+        a_sup = ap._final_sets([], plausibility, annotations)
+        self.assertEqual(a_sup, {"C1": {"YY1.1", "YY1.2"}, "C2": set()})
+        self.assertEqual(ap.m05_multi_support(a_sup), (1, 2))
+
+
+class BootstrapTests(unittest.TestCase):
+    def test_quantile_interpolates_between_order_statistics(self):
+        self.assertAlmostEqual(ap.quantile([1, 2, 3, 4], 0.5), 2.5)
+        self.assertAlmostEqual(ap.quantile([0, 10], 0.9), 9.0)
+        self.assertTrue(math.isnan(ap.quantile([], 0.5)))
+
+    def test_the_interval_is_reproducible_from_the_seed(self):
+        units = [(1, 2), (2, 2), (0, 3), (3, 3), (1, 1)]
+        first = ap.bootstrap_ci(units, ap._pooled_rate, 300, 20260909)
+        self.assertEqual(first, ap.bootstrap_ci(units, ap._pooled_rate, 300, 20260909))
+
+    def test_the_interval_brackets_the_estimate(self):
+        units = [(1, 2), (2, 2), (0, 3), (3, 3), (1, 1), (2, 3)]
+        lo, hi, _ = ap.bootstrap_ci(units, ap._pooled_rate, 500, 20260909)
+        self.assertLessEqual(lo, ap._pooled_rate(units))
+        self.assertGreaterEqual(hi, ap._pooled_rate(units))
+
+    def test_undefined_resamples_are_counted_not_hidden(self):
+        """Two cases, one category each: some resamples hold one category only."""
+        _lo, _hi, undefined = ap.bootstrap_ci([["A", "A"], ["B", "B"]], ap.fleiss_kappa, 200, 7)
+        self.assertGreater(undefined, 0)
+
+
+def _row(name, *readings, combine="any"):
+    return {"row": name, "combine": combine, "clauses": [{"reading": r} for r in readings]}
+
+
+def _rows(**status):
+    """Six rows in reading order, each with the single reading given (default: no match)."""
+    return [_row(name, status.get(name, "khong_khop"), combine="all" if name == "G1" else "any")
+            for name in ap.DECISION_ORDER]
+
+
+class DecisionPathTests(unittest.TestCase):
+    """SAP section 6: sequential, first match decides, G6 and G5 add up."""
+
+    def test_the_first_matching_row_decides_and_later_rows_are_still_read(self):
+        path = ap.decision_path(_rows(G3="khop", G1="khop"))
+        self.assertEqual(path["roles"]["G3"], "decides")
+        self.assertEqual([path["roles"][n] for n in ("G6", "G4", "G5", "G2", "G1")], ["after"] * 5)
+
+    def test_g6_is_recorded_and_does_not_block_g1(self):
+        path = ap.decision_path(_rows(G6="khop", G1="khop"))
+        self.assertEqual((path["roles"]["G6"], path["roles"]["G1"]), ("recorded", "decides"))
+        self.assertIn("THEM TANG defer", ap._summary(path))
+
+    def test_a_grey_row_stops_the_automatic_reading(self):
+        path = ap.decision_path(_rows(G4="vung_xam", G1="khop"))
+        self.assertEqual(path["stop"], "G4")
+        self.assertEqual(path["roles"]["G1"], "after")
+
+    def test_g2_applies_only_to_data_that_pass_g1(self):
+        self.assertEqual(ap.decision_path(_rows(G2="khop"))["status"]["G2"], "khong_khop")
+        self.assertEqual(ap.decision_path(_rows(G2="khop", G1="khop"))["roles"]["G2"], "decides")
+
+    def test_no_matching_row_is_said_out_loud(self):
+        path = ap.decision_path(_rows())
+        self.assertIsNone(path["stop"])
+        self.assertIn("KHONG DONG NAO KHOP", ap._summary(path))
+
+    def test_g1_needs_every_clause_and_ignores_the_descriptive_one(self):
+        rows = _rows()
+        rows[-1] = _row("G1", "khop", "khop", "khop", "mo_ta", combine="all")
+        self.assertEqual(ap.decision_path(rows)["status"]["G1"], "khop")
+        rows[-1] = _row("G1", "khop", "vung_xam", "khop", "mo_ta", combine="all")
+        self.assertEqual(ap.decision_path(rows)["status"]["G1"], "chua_xac_dinh")
+
+
+class GoNoGoReportTests(unittest.TestCase):
+    """Asked for on 2026-09-11: the pilot report prints all six rows with a CI."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.config = _config()
+        cls.res = ap.analyse(_fake_tables(), cls.config)
+        cls.g2 = ap.read_g2()
+        cls.rows = ap.go_nogo(cls.res, cls.g2)
+
+    def test_all_six_rows_in_reading_order(self):
+        self.assertEqual([r["row"] for r in self.rows], ["G3", "G6", "G4", "G5", "G2", "G1"])
+
+    def test_every_clause_carries_an_interval_or_says_why_not(self):
+        for row in self.rows:
+            for c in row["clauses"]:
+                self.assertTrue(c["ci"].startswith("[") or c["ci"] in
+                                ("khong ap dung", "khong co can tren huu han"), c)
+                self.assertTrue(c["method"], c)
+
+    def test_p90_is_printed_but_descriptive_after_dev010(self):
+        g1d = self.rows[-1]["clauses"][-1]
+        self.assertEqual((g1d["id"], g1d["reading"]), ("G1d", "mo_ta"))
+        self.assertNotEqual(g1d["estimate"], "n/a")
+
+    def test_g2_is_read_from_the_confirmatory_table(self):
+        """go/no-go section 3: 2/12 cells, both q_mismatch -- G2 does not match."""
+        self.assertEqual((self.g2["beneficial"], self.g2["cells"]), (2, 12))
+        self.assertFalse(self.g2["observation"])
+
+    def test_the_clauses_without_a_locked_ci_rule_are_named(self):
+        point_only = {c["id"] for r in self.rows for c in r["clauses"] if c["rule"] == ap.POINT_ONLY}
+        self.assertEqual(point_only, {"G3b", "G5a", "G5b", "G1c"})
+
+    def test_the_markdown_skeleton_has_the_six_items_of_section_10_3(self):
+        md = ap.report_md(self.res, self.config, self.rows, Path("du_lieu"), {}, self.g2)
+        for heading in ("## 1.", "## 2.", "## 3.", "## 4.", "## 5.", "## 6."):
+            self.assertIn(heading, md)
+        for row in self.rows:
+            for c in row["clauses"]:
+                self.assertIn(f"| {row['row']} | {c['id']} |", md)
+
+
+class SelectRetestCommandTests(unittest.TestCase):
+    """Asked for on 2026-09-11: a command, not a function only tests call."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self._tmp.name)
+        tables = _fake_tables()
+        round1 = [r for r in tables["annotations"] if r["round"] == "1"]
+        _write_csv(self.dir / "annotations.csv", round1)
+        _write_csv(self.dir / "plausibility.csv",
+                   [r for r in tables["plausibility"] if r["round"] == "1"])
+        self.config = _config(retest_primary_annotator="D01")
+
+    def tearDown(self):
+        self._tmp.cleanup()
+
+    def test_refuses_while_the_primary_annotator_is_not_configured(self):
+        with self.assertRaises(ValueError):
+            sr.build_record(self.dir, _config())
+
+    def test_the_record_holds_the_rule_output_and_its_hashes(self):
+        record = sr.build_record(self.dir, self.config)
+        expected = ap.select_retest_cases(ap._read(self.dir / "annotations.csv"),
+                                          ap._read(self.dir / "plausibility.csv"), "D01", 20, 20260909)
+        self.assertEqual(record["cases"], expected)
+        self.assertEqual(record["n_selected"], 20)
+        self.assertIsNone(record["finding"])
+        self.assertEqual(record["cases_sha256"],
+                         hashlib.sha256("\n".join(expected).encode("utf-8")).hexdigest())
+        self.assertEqual(record["inputs_sha256"]["annotations.csv"],
+                         hashlib.sha256((self.dir / "annotations.csv").read_bytes()).hexdigest())
+
+    def test_the_same_round_one_files_give_the_same_list(self):
+        first = sr.build_record(self.dir, self.config)["cases_sha256"]
+        self.assertEqual(first, sr.build_record(self.dir, self.config)["cases_sha256"])
+
+    def test_invalid_round_one_data_stops_the_selection(self):
+        rows = ap._read(self.dir / "plausibility.csv")
+        rows[0]["points"] = "99"
+        _write_csv(self.dir / "plausibility.csv", rows)
+        with self.assertRaises(sr.SchemaError):
+            sr.build_record(self.dir, self.config)
+
+    def test_an_existing_list_is_never_overwritten(self):
+        output = self.dir / "list.json"
+        output.write_text("{}", encoding="utf-8")
+        argv = ["select_retest.py", "--data", str(self.dir), "--output", str(output)]
+        with mock.patch.object(sys, "argv", argv), self.assertRaises(SystemExit):
+            sr.main()
+        self.assertEqual(output.read_text(encoding="utf-8"), "{}")
 
 
 if __name__ == "__main__":

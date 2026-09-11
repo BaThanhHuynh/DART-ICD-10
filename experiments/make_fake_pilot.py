@@ -8,7 +8,9 @@ codes at all. Those are the cases that silently return NaN or crash, and the
 project has already paid once for a classification function that mishandled an
 exact zero (DEV-005).
 
-Schema: BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md
+Schema: BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md, with the
+changes of v0.2 and v0.3 (same folder). The output passes analyze_pilot.validate;
+a test holds it to that.
 
 Usage:
     python experiments/make_fake_pilot.py --output <dir> [--seed 20260909]
@@ -37,11 +39,16 @@ FAKE_CODES = [
 ]
 CAUSES = ("guideline_error", "taxonomy_error", "genuine_clinical")
 START = date(2026, 10, 1)
+# DEV-011: the retest comes at least 14 days after round 1. Exactly 14 here, so
+# the fake data sits on the boundary and exercises the inclusive side of the check.
+RETEST_GAP_DAYS = 14
 
 
 def _write(path: Path, rows: Sequence[dict[str, Any]], columns: Sequence[str]) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(columns))
+        # LF, as .gitattributes pins the repo to. csv writes CRLF by default, and
+        # then any SHA-256 taken before commit no longer matches the checkout.
+        writer = csv.DictWriter(handle, fieldnames=list(columns), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Wrote {path} ({len(rows)} rows)")
@@ -96,7 +103,7 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                     "case_id": case,
                     "annotator_id": annotator,
                     "round": rnd,
-                    "annotated_at": (START + timedelta(days=index % 20 + (10 if rnd == 2 else 0))).isoformat(),
+                    "annotated_at": (START + timedelta(days=index % 20 + (RETEST_GAP_DAYS if rnd == 2 else 0))).isoformat(),
                     "primary_code": primary,
                     "insufficient": str(insufficient).lower(),
                     "time_spent_sec": rng.randint(120, 900),
@@ -107,7 +114,11 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                     continue
 
                 if rnd == 2 and edge == "disjoint_rounds":
-                    codes = rng.sample([c for c in FAKE_CODES if c not in supported], max(1, n_sup))
+                    # Exclude the conditional code too: drawing it here once made one
+                    # code both supported and conditional in the same annotation -- a
+                    # duplicate key that validate() caught on its first run.
+                    taken = set(supported) | set(conditional)
+                    codes = rng.sample([c for c in FAKE_CODES if c not in taken], max(1, n_sup))
                 elif rnd == 2 and edge == "identical_rounds":
                     codes = list(supported)
                 else:

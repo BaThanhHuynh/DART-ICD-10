@@ -462,10 +462,17 @@ của tôi ở §5 của tài liệu đó ghi rõ điều này.
 | Vai trò | Người | Ngày |
 |---|---|---|
 | Statistics | **Minh Hiền** | **2026-09-10** |
+| Statistics — xác nhận sửa đổi DEV-010, DEV-011 | **Minh Hiền** | **2026-09-11** |
 
 Xác nhận: mười ba công thức `M01`–`M13` đã định nghĩa đủ, khoá **trước** khi có bất kỳ dữ
 liệu pilot nào, và mọi đại lượng mà sáu dòng G1–G6 tham chiếu tới đều đo được ở cỡ mẫu đã
 định — **sau khi** `M11` được hạ xuống chỉ số mô tả theo Phương án A.
+
+Xác nhận ngày 2026-09-11: tôi đã đọc lại hai chỗ Bá Thành sửa trong tệp này — bước 4 của
+`M13` (§5.13) và ghi chú dưới §8.1. Cả hai đúng với DEV-010 và DEV-011 trong
+`governance/DEVIATION_LOG.csv`, và không đổi công thức nào khác. Soát toàn văn: không còn chỗ
+nào ghi «≥ 7 ngày». Từ ngày này `experiments/analyze_pilot.py` **dừng** nếu một cặp vòng 1 –
+vòng 2 cách nhau dưới `retest_min_days` = 14 (`configs/pilot_analysis.json`).
 
 ---
 

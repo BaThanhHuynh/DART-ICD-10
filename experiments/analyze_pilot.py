@@ -6,30 +6,40 @@ leak the assignment (section 3.5, H3) sets this task up to prevent. It therefore
 runs end to end on synthetic pilot data produced by experiments/make_fake_pilot.py.
 
 Formulas are defined in
-BaoCao/MinhHien/file_nop/20260909_WP8_STATISTICAL_ANALYSIS_PLAN_v0.1.md section 5.
+BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md section 5.
 Thresholds belong to BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md and are
 locked; nothing here may change them. They are carried in THRESHOLDS purely so
 the printed report can show the comparison.
 
-Choices that depend on unanswered design questions (Q1-Q5) live in
-configs/pilot_analysis.json, not in this file. When those questions are answered
-the config changes, not the code.
+Choices that depend on design questions (Q1-Q5, VH-5) live in
+configs/pilot_analysis.json, not in this file. When a question is answered the
+config changes, not the code.
+
+Data that breaks the schema stops the analysis with every violation listed
+(validate). Nothing is skipped silently: a skipped row changes a number that a
+decision is read from.
 
 Usage:
     python experiments/analyze_pilot.py --data <dir> [--config configs/pilot_analysis.json]
+                                        [--report-md <file>]
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import random
+import sys
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any, Callable, Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
+DECISION_TABLE = ROOT / "results" / "confirmatory" / "decision_table.csv"
 
 Z = 1.959963984540054  # two-sided 95%
 MARGIN = 0.08  # go/no-go section 1: lower bound may sit at most 8 pp below
@@ -44,12 +54,17 @@ MARGIN = 0.08  # go/no-go section 1: lower bound may sit at most 8 pp below
 #
 # Not fixed here on purpose. The fix -- a machine-readable copy of the locked
 # thresholds -- would mean deriving a governed artifact from the team lead's
-# document, which is his call and not the statistician's. Raised for decision;
-# see the H4 checklist report.
+# document, which is his call and not the statistician's. Proposed to him in
+# BaoCao/MinhHien/file_nop/20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md section 5.
+# DEV-010 already happened once: G1 lost its p90 clause in the document, and
+# nothing here would have noticed.
 THRESHOLDS = {
     "G1_substantive_disagreement": 0.20,
     "G1_class_label_retest": 0.80,
     "G1_js_median": 0.10,
+    # DEV-010 (2026-09-11): NOT a G1 condition any more. Descriptive only (M11,
+    # option A). The key keeps its old name so existing callers do not break;
+    # the value is the cut used for the descriptive tail share, nothing more.
     "G1_js_p90": 0.25,
     "G3_guideline_taxonomy": 0.50,
     "G3_kappa_3char": 0.35,
@@ -62,6 +77,24 @@ THRESHOLDS = {
 }
 
 CLASS_ABSENT = "absent"
+SCHEMA_CLASSES = ("supported", "conditional", "contradicted")
+OOC_DENOMINATORS = ("all_cases", "in_codebook")
+
+# The pre-specified mismatch group of G2 (docs/DECISION_WP3.md line 14). G2 is
+# read from the confirmatory decision table, never recomputed here (SAP 5.8).
+G2_MISMATCH_SCENARIOS = ("q_mismatch",)
+G2_MIN_BENEFICIAL = 2
+
+
+class SchemaError(ValueError):
+    """The pilot data breaks the schema. The analysis stops; it never skips rows."""
+
+    def __init__(self, problems: Sequence[str]):
+        self.problems = list(problems)
+        super().__init__(
+            f"{len(self.problems)} vi pham schema:\n"
+            + "\n".join(f"  - {p}" for p in self.problems)
+        )
 
 
 # --- basic statistics ---------------------------------------------------------
@@ -223,6 +256,48 @@ def krippendorff_alpha(assignments: Sequence[Sequence[str]]) -> float:
     return 1.0 - d_o / d_e
 
 
+def quantile(values: Sequence[float], q: float) -> float:
+    """Linear interpolation between the two neighbouring order statistics.
+
+    The rule SAP 5.11 fixes for the p90 point estimate; reused for the bootstrap
+    percentiles so the report has one quantile definition throughout.
+    """
+    if not values:
+        return float("nan")
+    srt = sorted(values)
+    pos = q * (len(srt) - 1)
+    lo = math.floor(pos)
+    hi = min(lo + 1, len(srt) - 1)
+    return srt[lo] + (srt[hi] - srt[lo]) * (pos - lo)
+
+
+def bootstrap_ci(
+    units: Sequence[Any],
+    statistic: Callable[[Sequence[Any]], float],
+    resamples: int,
+    seed: int,
+) -> tuple[float, float, int]:
+    """Percentile bootstrap resampling whole CASES, 2.5%-97.5%. SAP 5.3, 5.7, 5.10.
+
+    Returns (lo, hi, n_undefined). A resample on which the statistic is undefined
+    (NaN -- every resampled case in one category, say) is dropped and COUNTED, so
+    the report says how many there were instead of hiding them.
+    """
+    if not units:
+        return float("nan"), float("nan"), 0
+    rng = random.Random(seed)
+    n = len(units)
+    values: list[float] = []
+    undefined = 0
+    for _ in range(resamples):
+        value = statistic([units[rng.randrange(n)] for _ in range(n)])
+        if value == value:
+            values.append(value)
+        else:
+            undefined += 1
+    return quantile(values, 0.025), quantile(values, 0.975), undefined
+
+
 # --- loading ------------------------------------------------------------------
 
 
@@ -246,8 +321,130 @@ def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, A
         "debrief": _read(data_dir / "debrief.csv"),
     }
     path = data_dir / "adjudication.csv"
-    tables["adjudication"] = _read(path) if adjudication_present and path.exists() else []
+    if adjudication_present and not path.exists():
+        # Schema v0.2 section 4: mandatory since VH-4 (guidance line 347). Falling
+        # back to the majority branch here would change M03, M05 and M09 without
+        # anyone having decided it.
+        raise SchemaError([f"thieu {path.name} trong khi adjudication_present = true (schema v0.2 muc 4)"])
+    tables["adjudication"] = _read(path) if adjudication_present else []
     return tables
+
+
+def _parse_date(text: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(text).strip()[:10])
+    except ValueError:
+        return None
+
+
+def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
+    """Every schema violation in the pilot tables, so they can all be fixed in one pass.
+
+    Schema v0.1 sections 2-3 and v0.3. The three the team lead asked for on
+    2026-09-11 are marked [BT]:
+
+      annotations   (case, annotator, round) unique · round in {1, 2} · ISO date
+                    [BT] round 2 at least retest_min_days after round 1 (DEV-011)
+      plausibility  (case, annotator, round, code) unique · class in the enum ·
+                    points an integer in 0..100
+                    [BT] conditional and contradicted carry 0 points (guidance l.293)
+                    [BT] the supported points of one annotation sum to 100
+                    an INSUFFICIENT annotation carries no supported code (guidance 9.3)
+      VH-5          the out_of_codebook columns exist exactly when the flag is on
+
+    Deliberately NOT checked: codes belong to the WP4 codebook (not locked yet),
+    and the primary_code rules, where schema v0.1 and guidance 9.3 disagree for a
+    case whose codes are all conditional -- raised with the data owner, not guessed.
+    """
+    problems: list[str] = []
+    try:
+        ooc_on = _ooc_denominator(config) is not None
+    except ValueError as exc:
+        problems.append(f"cau hinh: {exc}")
+        ooc_on = True
+    min_days = config.get("retest_min_days")
+    if not isinstance(min_days, int):
+        problems.append("cau hinh: thieu retest_min_days (DEV-011 chot 14)")
+    if config.get("js_p90_role", "descriptive") != "descriptive":
+        problems.append("cau hinh: js_p90_role phai la 'descriptive' - DEV-010 da go p90 khoi G1")
+
+    for table, column in (("annotations", "out_of_codebook"),
+                          ("adjudication", "out_of_codebook_final")):
+        rows = tables.get(table) or []
+        if not rows:
+            continue
+        if ooc_on and column not in rows[0]:
+            problems.append(f"{table}.csv: out_of_codebook_flag bat nhung thieu cot {column}")
+        if not ooc_on and column in rows[0]:
+            problems.append(f"{table}.csv: co cot {column} nhung out_of_codebook_flag = false "
+                            "(VH-5 chua chot) - cot nay se bi bo qua lang le")
+
+    seen: set[tuple[str, str, int]] = set()
+    insufficient: set[tuple[str, str, int]] = set()
+    dated: dict[tuple[str, str, int], date | None] = {}
+    for i, row in enumerate(tables["annotations"], start=1):
+        where = f"annotations.csv ban ghi {i}"
+        rnd = str(row.get("round", "")).strip()
+        if rnd not in ("1", "2"):
+            problems.append(f"{where}: round = {rnd!r}, phai la 1 hoac 2")
+            continue
+        key = (row["case_id"], row["annotator_id"], int(rnd))
+        if key in seen:
+            problems.append(f"{where}: trung khoa (case, annotator, round) = {key}")
+        seen.add(key)
+        if _as_bool(row["insufficient"]):
+            insufficient.add(key)
+        dated[key] = _parse_date(row.get("annotated_at", ""))
+        if dated[key] is None:
+            problems.append(f"{where}: annotated_at = {row.get('annotated_at')!r} khong phai ngay ISO")
+
+    if isinstance(min_days, int):
+        for (case, annotator, rnd), second in sorted(dated.items()):
+            if rnd != 2:
+                continue
+            if (case, annotator, 1) not in dated:
+                problems.append(f"annotations.csv: {case}/{annotator} co vong 2 ma khong co vong 1")
+                continue
+            first = dated[(case, annotator, 1)]
+            if first is not None and second is not None and (second - first).days < min_days:
+                problems.append(f"annotations.csv: {case}/{annotator} gan lai sau "
+                                f"{(second - first).days} ngay < {min_days} (DEV-011)")
+
+    pseen: set[tuple[str, str, int, str]] = set()
+    supported: dict[tuple[str, str, int], int] = defaultdict(int)
+    for i, row in enumerate(tables["plausibility"], start=1):
+        where = f"plausibility.csv ban ghi {i}"
+        rnd = str(row.get("round", "")).strip()
+        if rnd not in ("1", "2"):
+            problems.append(f"{where}: round = {rnd!r}, phai la 1 hoac 2")
+            continue
+        key = (row["case_id"], row["annotator_id"], int(rnd))
+        if key + (row["code"],) in pseen:
+            problems.append(f"{where}: trung khoa (case, annotator, round, code) = {key + (row['code'],)}")
+        pseen.add(key + (row["code"],))
+        klass = row.get("class", "")
+        if klass not in SCHEMA_CLASSES:
+            problems.append(f"{where}: class = {klass!r}, phai thuoc {SCHEMA_CLASSES}")
+            continue
+        try:
+            points = int(str(row.get("points", "")).strip())
+        except ValueError:
+            problems.append(f"{where}: points = {row.get('points')!r} khong phai so nguyen")
+            continue
+        if not 0 <= points <= 100:
+            problems.append(f"{where}: points = {points} nam ngoai 0..100")
+            continue
+        if klass != "supported" and points != 0:
+            problems.append(f"{where}: ma {klass} co {points} diem, phai la 0 (huong dan 31/07 dong 293)")
+        if klass == "supported":
+            supported[key] += points
+
+    for key, total in sorted(supported.items()):
+        if key in insufficient:
+            problems.append(f"plausibility.csv: {key} la INSUFFICIENT nhung co ma supported (huong dan 9.3)")
+        elif total != 100:
+            problems.append(f"plausibility.csv: {key} tong diem supported = {total}, phai la 100")
+    return problems
 
 
 def _truncate(code: str | None, level: str) -> str | None:
@@ -287,54 +484,133 @@ def m01_guideline_taxonomy(
     return hits, len(rows)
 
 
-def m02_kappa(
+def kappa_units(
     annotations: Sequence[dict[str, str]], level: str, config: dict[str, Any]
-) -> float:
-    """M02. Unit is (case, annotator) -> the primary code truncated to `level`."""
+) -> list[list[str]]:
+    """M02 units: per case, the round-1 primary codes truncated to `level`.
+
+    VH-5 branch (off until decided): an OUT_OF_CODEBOOK vote is a category of its
+    own, exactly like INSUFFICIENT under Q3, and it wins if both flags are set --
+    the flag exists precisely so that such a case is not read as INSUFFICIENT.
+    """
+    ooc_on = bool(config.get("out_of_codebook_flag"))
     per_case: dict[str, list[str]] = defaultdict(list)
     for row in annotations:
         if int(row["round"]) != 1:
             continue
-        if _as_bool(row["insufficient"]):
-            if config.get("insufficient_in_kappa") == "excluded":
-                continue
-            per_case[row["case_id"]].append("INSUFFICIENT_INFORMATION")
+        flagged = None
+        if ooc_on and _as_bool(row["out_of_codebook"]):
+            flagged = "OUT_OF_CODEBOOK"
+        elif _as_bool(row["insufficient"]):
+            flagged = "INSUFFICIENT_INFORMATION"
+        if flagged:
+            if config.get("insufficient_in_kappa") != "excluded":
+                per_case[row["case_id"]].append(flagged)
             continue
         code = _truncate(row["primary_code"] or None, level)
         if code:
             per_case[row["case_id"]].append(code)
-    units = list(per_case.values())
+    return list(per_case.values())
+
+
+def kappa_of(units: Sequence[Sequence[str]], config: dict[str, Any]) -> float:
     if config.get("kappa_coefficient") == "krippendorff":
         return krippendorff_alpha(units)
     return fleiss_kappa(units)
 
 
-def m03_insufficient(
-    adjudication: Sequence[dict[str, str]], annotations: Sequence[dict[str, str]]
-) -> tuple[int, int]:
-    """M03. Post-adjudication status (A1), falling back to majority if absent."""
+def m02_kappa(
+    annotations: Sequence[dict[str, str]], level: str, config: dict[str, Any]
+) -> float:
+    """M02. Unit is (case, annotator) -> the primary code truncated to `level`."""
+    return kappa_of(kappa_units(annotations, level, config), config)
+
+
+def _majority(flags: Sequence[bool]) -> bool:
+    return sum(flags) * 2 > len(flags)
+
+
+def _ooc_denominator(config: dict[str, Any]) -> str | None:
+    """VH-5. None means the protocol has no OUT_OF_CODEBOOK flag (current state).
+
+    A flag switched on without a decided denominator is refused, not defaulted:
+    the denominator moves G6, G4 and G1 (du_lieu/20260911_WP8_VH5_MAU_SO_OUTPUT_v0.1.txt),
+    so it has to be somebody's decision.
+    """
+    if not config.get("out_of_codebook_flag"):
+        return None
+    denominator = config.get("out_of_codebook_denominator")
+    if denominator not in OOC_DENOMINATORS:
+        raise ValueError(
+            f"out_of_codebook_flag = true nhung out_of_codebook_denominator = {denominator!r}"
+            f" chua chot (phai la mot trong {OOC_DENOMINATORS})"
+        )
+    return denominator
+
+
+def case_status(
+    adjudication: Sequence[dict[str, str]],
+    annotations: Sequence[dict[str, str]],
+    config: dict[str, Any],
+) -> dict[str, tuple[bool, bool]]:
+    """case -> (insufficient, out_of_codebook), adjudicated or else round-1 majority (A8)."""
+    ooc_on = _ooc_denominator(config) is not None
     if adjudication:
-        hits = sum(1 for r in adjudication if _as_bool(r["insufficient_final"]))
-        return hits, len(adjudication)
-    per_case: dict[str, list[bool]] = defaultdict(list)
+        return {
+            r["case_id"]: (_as_bool(r["insufficient_final"]),
+                           ooc_on and _as_bool(r["out_of_codebook_final"]))
+            for r in adjudication
+        }
+    votes: dict[str, list[tuple[bool, bool]]] = defaultdict(list)
     for row in annotations:
         if int(row["round"]) == 1:
-            per_case[row["case_id"]].append(_as_bool(row["insufficient"]))
-    hits = sum(1 for flags in per_case.values() if sum(flags) * 2 > len(flags))
-    return hits, len(per_case)
+            votes[row["case_id"]].append(
+                (_as_bool(row["insufficient"]), ooc_on and _as_bool(row["out_of_codebook"]))
+            )
+    return {
+        case: (_majority([a for a, _ in v]), _majority([b for _, b in v]))
+        for case, v in votes.items()
+    }
+
+
+def m03_insufficient(
+    adjudication: Sequence[dict[str, str]],
+    annotations: Sequence[dict[str, str]],
+    config: dict[str, Any] | None = None,
+) -> tuple[int, int]:
+    """M03. Post-adjudication status (A1), falling back to majority if absent.
+
+    VH-5 branch, off until the flag is decided: a case judged out of the codebook
+    never counts as INSUFFICIENT -- lumping the two can move P(G6) from about 1%
+    to about 67%. Whether it stays in the denominator is out_of_codebook_denominator.
+    """
+    config = config or {}
+    status = case_status(adjudication, annotations, config)
+    hits = sum(1 for insufficient, ooc in status.values() if insufficient and not ooc)
+    n = len(status)
+    if _ooc_denominator(config) == "in_codebook":
+        n -= sum(1 for _, ooc in status.values() if ooc)
+    return hits, n
 
 
 def _final_sets(
-    adjudication: Sequence[dict[str, str]], plausibility: Sequence[dict[str, str]]
+    adjudication: Sequence[dict[str, str]],
+    plausibility: Sequence[dict[str, str]],
+    annotations: Sequence[dict[str, str]] = (),
 ) -> dict[str, set[str]]:
-    """A_sup per case: post-adjudication, or the union across annotators if not."""
+    """A_sup per case: post-adjudication, or the union across annotators if not.
+
+    In the union branch every round-1 case starts with an empty set. Building it
+    from supported rows alone -- as v1.0 did -- silently dropped the cases with no
+    supported code from the N_ca of M05 and M09, pushing both upwards.
+    """
     if adjudication:
         return {r["case_id"]: set(_codes(r["A_sup_final"])) for r in adjudication}
-    out: dict[str, set[str]] = defaultdict(set)
+    out: dict[str, set[str]] = {r["case_id"]: set() for r in annotations if int(r["round"]) == 1}
     for row in plausibility:
         if int(row["round"]) == 1 and row["class"] == "supported":
-            out[row["case_id"]].add(row["code"])
-    return dict(out)
+            out.setdefault(row["case_id"], set()).add(row["code"])
+    return out
 
 
 def m05_multi_support(a_sup: dict[str, set[str]]) -> tuple[int, int]:
@@ -413,9 +689,10 @@ def select_retest_cases(
     Selecting after round 1 is what makes N_tr actually 20. The rule is fixed in
     advance and the list is generated, never chosen by hand: that is the whole
     difference between this and picking convenient cases.
-    """
-    import random
 
+    Wired to a command in experiments/select_retest.py, which also writes the
+    list with SHA-256 hashes so anyone can re-run it and get the same list.
+    """
     scored: set[str] = set()
     for row in plausibility:
         if (
@@ -439,23 +716,48 @@ def select_retest_cases(
     return eligible[:n]
 
 
+def spearman_units(plausibility: Sequence[dict[str, str]]) -> list[list[tuple[float, float]]]:
+    """M07 pairs (round 1, round 2) over the union of codes, grouped by retested case."""
+    q = _q_sup(plausibility)
+    units: list[list[tuple[float, float]]] = []
+    for case, ann in sorted({(c, a) for (c, a, r) in q if r == 2}):
+        first, second = q.get((case, ann, 1)), q.get((case, ann, 2))
+        if first is None or second is None:
+            continue
+        units.append([(first.get(code, 0.0), second.get(code, 0.0))
+                      for code in sorted(set(first) | set(second))])
+    return units
+
+
+def pooled_spearman(units: Sequence[Sequence[tuple[float, float]]]) -> float:
+    pairs = [pair for unit in units for pair in unit]
+    return spearman([x for x, _ in pairs], [y for _, y in pairs])
+
+
 def m07_spearman(plausibility: Sequence[dict[str, str]]) -> float:
     """M07: ONE pooled coefficient over (case, annotator, code in the union).
 
     Never a per-case coefficient averaged afterwards: those vectors are 2-6 long,
     sometimes 1, and the mean of meaningless numbers is not meaningful.
     """
-    q = _q_sup(plausibility)
-    xs: list[float] = []
-    ys: list[float] = []
-    for case, ann in sorted({(c, a) for (c, a, r) in q if r == 2}):
-        first, second = q.get((case, ann, 1)), q.get((case, ann, 2))
-        if first is None or second is None:
-            continue
-        for code in sorted(set(first) | set(second)):
-            xs.append(first.get(code, 0.0))
-            ys.append(second.get(code, 0.0))
-    return spearman(xs, ys)
+    return pooled_spearman(spearman_units(plausibility))
+
+
+def m10_units(plausibility: Sequence[dict[str, str]]) -> list[tuple[int, int]]:
+    """(agreeing codes, codes in the union) per retested case, for M10 and its bootstrap."""
+    labels: dict[tuple[str, str, int], dict[str, str]] = defaultdict(dict)
+    for row in plausibility:
+        key = (row["case_id"], row["annotator_id"], int(row["round"]))
+        labels[key][row["code"]] = row["class"]
+    units: list[tuple[int, int]] = []
+    for case, ann in sorted({(c, a) for (c, a, r) in labels if r == 2}):
+        first = labels.get((case, ann, 1), {})
+        second = labels.get((case, ann, 2), {})
+        union = set(first) | set(second)
+        agree = sum(1 for code in union
+                    if first.get(code, CLASS_ABSENT) == second.get(code, CLASS_ABSENT))
+        units.append((agree, len(union)))
+    return units
 
 
 def m10_class_label_retest(plausibility: Sequence[dict[str, str]]) -> tuple[int, int]:
@@ -465,23 +767,45 @@ def m10_class_label_retest(plausibility: Sequence[dict[str, str]]) -> tuple[int,
     switched to an entirely different code, because the codes nobody used
     'agree' on being absent. That passes the 0.80 threshold.
     """
-    labels: dict[tuple[str, str, int], dict[str, str]] = defaultdict(dict)
-    for row in plausibility:
-        key = (row["case_id"], row["annotator_id"], int(row["round"]))
-        labels[key][row["code"]] = row["class"]
-    agree = 0
-    total = 0
-    for case, ann in sorted({(c, a) for (c, a, r) in labels if r == 2}):
-        first = labels.get((case, ann, 1), {})
-        second = labels.get((case, ann, 2), {})
-        for code in set(first) | set(second):
-            total += 1
-            if first.get(code, CLASS_ABSENT) == second.get(code, CLASS_ABSENT):
-                agree += 1
-    return agree, total
+    units = m10_units(plausibility)
+    return sum(a for a, _ in units), sum(t for _, t in units)
+
+
+def _pooled_rate(units: Sequence[tuple[int, int]]) -> float:
+    total = sum(t for _, t in units)
+    return sum(a for a, _ in units) / total if total else float("nan")
+
+
+def read_g2(path: Path = DECISION_TABLE) -> dict[str, Any]:
+    """G2, read -- not recomputed -- from the confirmatory decision table (SAP 5.8).
+
+    The per-cell verdict hncs_vs_flat was produced by decision_report._cell_decision
+    on 200 paired datasets per cell. G2 is a count over the whole pre-specified
+    grid, not a sample proportion, so it has no confidence interval of its own.
+    """
+    rows = _read(path)
+    helped = [f"{r['hierarchy']}/{r['scenario']}" for r in rows if r["hncs_vs_flat"] == "beneficial"]
+    mismatch_helped = [c for c in helped if c.split("/")[1] in G2_MISMATCH_SCENARIOS]
+    return {
+        "path": path,
+        "beneficial": len(helped),
+        "cells": len(rows),
+        "helped": helped,
+        "observation": len(helped) < G2_MIN_BENEFICIAL or not mismatch_helped,
+    }
 
 
 # --- reporting ----------------------------------------------------------------
+
+POINT_ONLY = "diem uoc luong - quy tac CI chua khoa"
+DECISION_ORDER = ("G3", "G6", "G4", "G5", "G2", "G1")
+ACTIONS = {
+    "G3": "SUA PROTOCOL", "G6": "THEM TANG defer", "G4": "THU HEP",
+    "G5": "HA q_sup", "G2": "GO voi Flat dual-risk", "G1": "GO",
+}
+# Recorded, and the reading goes on: G6 'khong chan G1' (go/no-go section 2), G5
+# keeps A_sup usable 'neu G1 dat'. Any other row that matches ends the reading.
+CUMULATIVE = ("G6", "G5")
 
 
 def _fmt_rate(k: int, n: int) -> str:
@@ -491,38 +815,290 @@ def _fmt_rate(k: int, n: int) -> str:
     return f"{k}/{n} = {k/n:.3f}  CI95 [{lo:.3f}, {hi:.3f}]"
 
 
+def _num(x: float) -> str:
+    return f"{x:.4f}" if x == x else "n/a"
+
+
+def _ci(lo: float, hi: float) -> str:
+    return f"[{lo:.3f}, {hi:.3f}]" if lo == lo else "-"
+
+
+def _rate(k: int, n: int) -> tuple[str, str]:
+    if n <= 0:
+        return "n/a (mau so = 0)", "-"
+    return f"{k}/{n} = {k / n:.3f}", _ci(*wilson(k, n))
+
+
+def _m12(k: int, n: int, threshold: float) -> str:
+    """M12 for an 'at least threshold' observation, in the vocabulary of the tree."""
+    v = verdict(k, n, threshold)
+    return {"dat": "khop", "khong_dat_ro": "khong_khop"}.get(v, v)
+
+
+def _holds(value: bool | None) -> str:
+    if value is None:
+        return "khong_xac_dinh"
+    return "khop" if value else "khong_khop"
+
+
+def _clause(cid: str, label: str, estimate: str, ci: str, method: str,
+            threshold: str, reading: str, rule: str) -> dict[str, str]:
+    return {"id": cid, "label": label, "estimate": estimate, "ci": ci, "method": method,
+            "threshold": threshold, "reading": reading, "rule": rule}
+
+
+def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
+    """The six rows of go/no-go section 2, every clause with its estimate and CI.
+
+    A clause is read with the rule the locked documents give it: M12 for an 'at
+    least' rate, the own rules of G4 and G6. Where none is locked -- kappa and
+    Spearman are not rates, and section 1 was written for 'at least' conditions
+    only -- the clause is read on the point estimate, as the row text says, and
+    marked POINT_ONLY so nobody mistakes it for a CI reading.
+    """
+    t = THRESHOLDS
+    rows: list[dict[str, Any]] = []
+
+    k, n = res["M01"]
+    est, ci = _rate(k, n)
+    kap = res["M02_three_char"]
+    klo, khi, _ = res["M02_three_char_ci"]
+    rows.append({"row": "G3", "combine": "any", "clauses": [
+        _clause("G3a", "loi guideline/taxonomy tren N_bd", est, ci, "Wilson", ">= 0.50",
+                _m12(k, n, t["G3_guideline_taxonomy"]), "M12"),
+        _clause("G3b", "kappa ma 3 ky tu (Fleiss)", _num(kap), _ci(klo, khi), "bootstrap theo ca",
+                "< 0.35", _holds(None if kap != kap else kap < t["G3_kappa_3char"]), POINT_ONLY),
+    ]})
+
+    k, n = res["M03"]
+    est, ci = _rate(k, n)
+    fired = None if n == 0 else (k / n > t["G6_insufficient"]
+                                 and wilson(k, n)[0] > t["G6_insufficient_ci"])
+    rows.append({"row": "G6", "combine": "any", "clauses": [
+        _clause("G6", "INSUFFICIENT sau phan xu", est, ci, "Wilson",
+                "> 0.10 va can duoi > 0.05", _holds(fired), "rieng G6"),
+    ]})
+
+    k, n = res["M05"]
+    est, ci = _rate(k, n)
+    fired = None if n == 0 else (k / n < t["G4_multi_support"]
+                                 and wilson(k, n)[1] < t["G4_multi_support_ci"])
+    rows.append({"row": "G4", "combine": "any", "clauses": [
+        _clause("G4", "|A_sup| > 1", est, ci, "Wilson", "< 0.10 va can tren < 0.20",
+                _holds(fired), "rieng G4"),
+    ]})
+
+    k, n = res["M06_tail_g5"]
+    est, ci = _rate(k, n)
+    sp = res["M07"]
+    slo, shi, _ = res["M07_ci"]
+    rows.append({"row": "G5", "combine": "any", "clauses": [
+        _clause("G5a", "ty le JSD > 0.25 (trung vi > 0.25)", est, ci, "Wilson", "> 0.50",
+                _holds(None if n == 0 else k / n > 0.5), POINT_ONLY),
+        _clause("G5b", "Spearman gop q_sup", _num(sp), _ci(slo, shi), "bootstrap theo ca",
+                "< 0.50", _holds(None if sp != sp else sp < t["G5_spearman"]), POINT_ONLY),
+    ]})
+
+    rows.append({"row": "G2", "combine": "any", "clauses": [
+        _clause("G2", "o HNCS co loi / tong o", f"{g2['beneficial']}/{g2['cells']}",
+                "khong ap dung", "dem tren ca luoi da dinh truoc, moi o da co MCSE",
+                "< 2/12 hoac 0 o mismatch", _holds(g2["observation"]), "mo phong"),
+    ]})
+
+    k, n = res["M09"]
+    est, ci = _rate(k, n)
+    k10, n10 = res["M10"]
+    est10, ci10 = _rate(k10, n10)
+    blo, bhi, _ = res["M10_bootstrap_ci"]
+    kt, nt = res["M06_tail_g1"]
+    estt, cit = _rate(kt, nt)
+    k90, n90 = res["M11_tail"]
+    rows.append({"row": "G1", "combine": "all", "clauses": [
+        _clause("G1a", "bat dong thuc chat tren N_ca", est, ci, "Wilson", ">= 0.20",
+                _m12(k, n, t["G1_substantive_disagreement"]), "M12"),
+        _clause("G1b", "agreement nhan lop (hop hai luot)", est10, ci10,
+                f"Wilson; kiem cheo bootstrap theo ca {_ci(blo, bhi)}", ">= 0.80",
+                _m12(k10, n10, t["G1_class_label_retest"]), "M12"),
+        _clause("G1c", "ty le JSD > 0.10 (trung vi <= 0.10)", estt, cit, "Wilson", "<= 0.50",
+                _holds(None if nt == 0 else kt / nt <= 0.5), POINT_ONLY),
+        _clause("G1d", "JSD phan vi 90", _num(res["M11_p90"]), "khong co can tren huu han",
+                f"thong ke thu tu; ty le JSD > 0.25: {_rate(k90, n90)[0]}", "-", "mo_ta",
+                "mo ta (DEV-010)"),
+    ]})
+    return rows
+
+
+def _row_status(row: dict[str, Any]) -> str:
+    readings = [c["reading"] for c in row["clauses"] if c["reading"] != "mo_ta"]
+    if row["combine"] == "all":
+        if all(r == "khop" for r in readings):
+            return "khop"
+        return "khong_khop" if "khong_khop" in readings else "chua_xac_dinh"
+    if "khop" in readings:
+        return "khop"
+    return "khong_khop" if all(r == "khong_khop" for r in readings) else "chua_xac_dinh"
+
+
+def decision_path(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """SAP section 6: read top to bottom; the first matching row decides.
+
+    G2 applies only to data that pass G1 ('Du lieu dat G1 nhung ...'), so its
+    status is its simulation observation AND G1. A row that cannot be read --
+    grey zone, empty denominator -- stops the automatic reading: go/no-go
+    section 4 gives that call to the team lead, and the script does not guess it.
+    """
+    by_row = {r["row"]: r for r in rows}
+    status = {name: _row_status(by_row[name]) for name in DECISION_ORDER}
+    if "khong_khop" in (status["G2"], status["G1"]):
+        status["G2"] = "khong_khop"
+    elif status["G1"] != "khop":
+        status["G2"] = "chua_xac_dinh"
+
+    roles: dict[str, str] = {}
+    stop = None
+    recorded: list[str] = []
+    for name in DECISION_ORDER:
+        if stop is not None:
+            roles[name] = "after"
+        elif status[name] == "khop" and name in CUMULATIVE:
+            roles[name] = "recorded"
+            recorded.append(name)
+        elif status[name] == "khop":
+            roles[name] = "decides"
+            stop = name
+        elif status[name] == "chua_xac_dinh":
+            roles[name] = "undetermined"
+            if name not in CUMULATIVE:
+                stop = name
+        else:
+            roles[name] = "no_match"
+    return {"status": status, "roles": roles, "stop": stop, "recorded": recorded}
+
+
+def _role_text(name: str, path: dict[str, Any]) -> str:
+    role, stop = path["roles"][name], path["stop"]
+    if role == "decides":
+        return f"QUYET DINH: {ACTIONS[name]}"
+    if role == "recorded":
+        return f"ghi nhan {ACTIONS[name]} (cong don, doc tiep)"
+    if role == "undetermined":
+        return "CHUA XAC DINH - truong nhom quyet (go/no-go muc 4)"
+    if role == "after":
+        why = "khop" if path["status"][stop] == "khop" else "dung duong doc"
+        return f"da doc, khong dan toi quyet dinh vi dong {stop} {why} truoc"
+    return "khong khop"
+
+
+def _summary(path: dict[str, Any]) -> str:
+    stop = path["stop"]
+    if stop is None:
+        text = "KHONG DONG NAO KHOP - bo quy tac khong cho quyet dinh; truong nhom quyet (muc 4)"
+    elif path["status"][stop] == "khop":
+        text = f"{ACTIONS[stop]} (dong {stop})"
+    else:
+        text = f"CHUA XAC DINH - duong doc dung o dong {stop}"
+    return text + "".join(f" + {ACTIONS[r]} ({r})" for r in path["recorded"])
+
+
+def _entropy2(p: dict[str, float]) -> float:
+    return 0.0 - sum(v * math.log2(v) for v in p.values() if v > 0)
+
+
 def analyse(tables: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    problems = validate(tables, config)
+    if problems:
+        raise SchemaError(problems)
+
     annotations = tables["annotations"]
     plausibility = tables["plausibility"]
     adjudication = tables["adjudication"]
     debrief = tables["debrief"]
 
+    status = case_status(adjudication, annotations, config)
+    ooc_cases = {case for case, (_insufficient, ooc) in status.items() if ooc}
+    a_sup = _final_sets(adjudication, plausibility, annotations)
+    if _ooc_denominator(config) == "in_codebook":
+        a_sup = {case: codes for case, codes in a_sup.items() if case not in ooc_cases}
+
     disagreed = disagreement_cases(annotations)
-    a_sup = _final_sets(adjudication, plausibility)
     js_values = m06_js_values(plausibility)
+    resamples = int(config["bootstrap_resamples"])
+    seed = int(config["bootstrap_seed"])
+    units_k3 = kappa_units(annotations, "three_char", config)
+    units_sp = spearman_units(plausibility)
+    units_m10 = m10_units(plausibility)
+    sensitivity = dict(config, insufficient_in_kappa=config.get("kappa_sensitivity_variant"))
+
+    by_annotator: dict[str, list[bool]] = defaultdict(list)
+    for row in annotations:
+        if int(row["round"]) == 1:
+            by_annotator[row["annotator_id"]].append(_as_bool(row["insufficient"]))
+    q = _q_sup(plausibility)
+    # Round-1 votes with no primary code that are neither INSUFFICIENT nor out of the
+    # codebook. kappa_units cannot place them, so they leave kappa. Whether such a
+    # vote is legal is open (schema v0.1 section 2 vs guidance 9.3, VH-6); until it
+    # is settled they are counted and printed, not stopped on and not hidden.
+    ooc_on = _ooc_denominator(config) is not None
+    no_primary = sum(
+        1 for r in annotations
+        if int(r["round"]) == 1 and not r["primary_code"] and not _as_bool(r["insufficient"])
+        and not (ooc_on and _as_bool(r["out_of_codebook"]))
+    )
 
     out: dict[str, Any] = {
+        "N_ca": len(status),
+        "N_ooc": len(ooc_cases),
         "N_bd": len(disagreed),
+        "N_debriefed": sum(1 for r in debrief if r["case_id"] in disagreed),
+        "N_retest_rows": sum(1 for r in annotations if int(r["round"]) == 2),
+        "N_no_primary": no_primary,
+        "annotators": sorted(by_annotator),
         "M01": m01_guideline_taxonomy(debrief, disagreed),
         "M02_chapter": m02_kappa(annotations, "chapter", config),
-        "M02_three_char": m02_kappa(annotations, "three_char", config),
+        "M02_three_char": kappa_of(units_k3, config),
+        "M02_three_char_ci": bootstrap_ci(units_k3, lambda u: kappa_of(u, config), resamples, seed),
         "M02_full": m02_kappa(annotations, "full", config),
-        "M03": m03_insufficient(adjudication, annotations),
+        "M02_three_char_sensitivity": m02_kappa(annotations, "three_char", sensitivity),
+        "M03": m03_insufficient(adjudication, annotations, config),
         "M05": m05_multi_support(a_sup),
         "M09": m09_substantive(a_sup, debrief),
         "M06_values": js_values,
         "M06_tail_g1": m06_m11_tail(js_values, THRESHOLDS["G1_js_median"]),
         "M06_tail_g5": m06_m11_tail(js_values, THRESHOLDS["G5_js_median"]),
         "M11_tail": m06_m11_tail(js_values, THRESHOLDS["G1_js_p90"]),
+        "M11_p90": quantile(js_values, 0.9),
         "M07": m07_spearman(plausibility),
+        "M07_ci": bootstrap_ci(units_sp, pooled_spearman, resamples, seed),
         "M10": m10_class_label_retest(plausibility),
+        "M10_bootstrap_ci": bootstrap_ci(units_m10, _pooled_rate, resamples, seed),
+        "A_sup_sizes": dict(sorted(_count(len(c) for c in a_sup.values()).items())),
+        "A_cond_sizes": (dict(sorted(_count(len(_codes(r["A_cond_final"])) for r in adjudication).items()))
+                         if adjudication else None),
+        "contradicted_cases": (sum(1 for r in adjudication if _codes(r.get("contradicted_final", "")))
+                               if adjudication else None),
+        "insufficient_by_annotator": {a: (sum(f), len(f)) for a, f in sorted(by_annotator.items())},
+        "q_sup_entropy": [_entropy2(p) for (c, a, r), p in sorted(q.items()) if r == 1 and p],
+        "debrief_causes": dict(sorted(_count(r["cause"] for r in debrief if r["case_id"] in disagreed).items())),
     }
     return out
 
 
-def report(res: dict[str, Any], config: dict[str, Any]) -> None:
+def _count(values: Iterable[Any]) -> dict[Any, int]:
+    counts: dict[Any, int] = defaultdict(int)
+    for value in values:
+        counts[value] += 1
+    return counts
+
+
+def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str, Any]]) -> None:
     def line(label: str, text: str) -> None:
         print(f"  {label:<34}{text}")
+
+    def block(title: str) -> None:
+        print()
+        print("-" * 78)
+        print(title)
+        print("-" * 78)
 
     print("=" * 78)
     print("WP8 PILOT ANALYSIS")
@@ -530,28 +1106,29 @@ def report(res: dict[str, Any], config: dict[str, Any]) -> None:
     print(f"  SAP {config.get('sap_version')} | kappa={config.get('kappa_coefficient')}"
           f" | insufficient={config.get('insufficient_in_kappa')}"
           f" | js_unit={config.get('js_unit')}")
+    denominator = _ooc_denominator(config)
+    print("  VH-5 co OUT_OF_CODEBOOK: " + ("tat (chua chot)" if denominator is None else
+          f"BAT, mau so = {denominator}, {res['N_ooc']} ca ngoai so ma"))
+    print("  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao")
     if config.get("_status", "").startswith("DRAFT"):
         print("  !! CAU HINH DANG O TRANG THAI DRAFT - khong dung cho du lieu that.")
 
-    print()
-    print("-" * 78)
-    print("KHOI 1 - AGREEMENT")
-    print("-" * 78)
-    for level in ("chapter", "three_char", "full"):
-        k = res[f"M02_{level}"]
-        mark = "  <- G3" if level == "three_char" else "     (mo ta)"
-        line(f"M02 kappa {level}", f"{k:.4f}{mark}" if k == k else f"n/a{mark}")
+    block("KHOI 1 - AGREEMENT")
+    klo, khi, kbad = res["M02_three_char_ci"]
+    line("M02 kappa chapter", f"{_num(res['M02_chapter'])}     (mo ta)")
+    line("M02 kappa three_char", f"{_num(res['M02_three_char'])}  CI95 {_ci(klo, khi)} bootstrap  <- G3")
+    line("M02 kappa full", f"{_num(res['M02_full'])}     (mo ta)")
+    line("M02 three_char, ban nhay cam", f"{_num(res['M02_three_char_sensitivity'])}"
+         f"     (mo ta, INSUFFICIENT {config.get('kappa_sensitivity_variant')})")
+    if kbad:
+        print(f"       {kbad} resample khong xac dinh da bi loai khoi bootstrap")
+    line("phieu vong 1 khong co ma chinh", f"{res['N_no_primary']}     (khong INSUFFICIENT, nam ngoai kappa - VH-6)")
 
-    print()
-    print("-" * 78)
-    print("KHOI 2 - AMBIGUITY")
-    print("-" * 78)
+    block("KHOI 2 - AMBIGUITY")
     line("M05 ty le |A_sup| > 1", _fmt_rate(*res["M05"]) + "   <- G4")
+    line("phan bo |A_sup|", "  ".join(f"{k}:{v}" for k, v in res["A_sup_sizes"].items()))
 
-    print()
-    print("-" * 78)
-    print("KHOI 3 - STABILITY")
-    print("-" * 78)
+    block("KHOI 3 - STABILITY")
     vals = res["M06_values"]
     if vals:
         srt = sorted(vals)
@@ -563,78 +1140,311 @@ def report(res: dict[str, Any], config: dict[str, Any]) -> None:
         line("M06 JSD trung vi", "n/a (khong co ca test-retest)")
     line("M06 duoi > 0.10 (G1)", _fmt_rate(*res["M06_tail_g1"]))
     line("M06 duoi > 0.25 (G5)", _fmt_rate(*res["M06_tail_g5"]))
-    role = config.get("js_p90_role", "descriptive")
-    line("M11 phan vi 90 cua JSD", f"{_fmt_rate(*res['M11_tail'])}     ({role})")
-    if role == "descriptive":
-        print("       Chot 2026-09-10 (Phuong an A): phan vi 90 la CHI SO MO TA PHU,")
-        print("       KHONG dung lam dieu kien No-Go. Ly do: o N_tr = 20 khoang tin cay")
-        print("       95% khong co can tren huu han (do phu toi da 87.8% < 95%). KQ-1.")
-    sp = res["M07"]
-    line("M07 Spearman gop", f"{sp:.4f}" if sp == sp else "n/a (khong xac dinh)")
+    line("M11 phan vi 90 cua JSD", f"{_num(res['M11_p90'])}     (mo ta)")
+    line("M11 duoi > 0.25", f"{_fmt_rate(*res['M11_tail'])}     (mo ta)")
+    print("       DEV-010 (2026-09-11): phan vi 90 la CHI SO MO TA PHU, KHONG con la")
+    print("       dieu kien G1. O N_tr = 20 CI 95% khong co can tren huu han (KQ-1).")
+    slo, shi, sbad = res["M07_ci"]
+    line("M07 Spearman gop", f"{_num(res['M07'])}  CI95 {_ci(slo, shi)} bootstrap  <- G5")
+    blo, bhi, _ = res["M10_bootstrap_ci"]
     line("M10 agreement nhan lop", _fmt_rate(*res["M10"]) + "   <- G1")
+    line("M10 kiem cheo bootstrap theo ca", f"CI95 {_ci(blo, bhi)}  (SAP 5.10: Wilson hep hon thuc te)")
+    if sbad:
+        print(f"       {sbad} resample Spearman khong xac dinh da bi loai")
 
-    print()
-    print("-" * 78)
-    print("KHOI 4 - LABEL QUALITY")
-    print("-" * 78)
+    block("KHOI 4 - LABEL QUALITY")
     line("M03 ty le INSUFFICIENT", _fmt_rate(*res["M03"]) + "   <- G6")
+    for annotator, (k, n) in res["insufficient_by_annotator"].items():
+        line(f"  vong 1, {annotator}", f"{_fmt_rate(k, n)}     (mo ta, SAP 5.4)")
 
-    print()
-    print("-" * 78)
-    print("DOI CHIEU SAU DONG G1-G6 (doc theo thu tu go/no-go)")
-    print("-" * 78)
+    block("DOI CHIEU SAU DONG G1-G6 (doc theo thu tu go/no-go)")
     print(f"  N_bd (mau so cua G3) = {res['N_bd']}"
           + ("   !! DO_TIN_CAY_THAP (< 30)" if res["N_bd"] < 30 else ""))
+    path = decision_path(rows)
+    for row in rows:
+        print()
+        print(f"  {row['row']}  -> {path['status'][row['row']]}  | {_role_text(row['row'], path)}")
+        for c in row["clauses"]:
+            print(f"    {c['id']:<4}{c['label']:<36}{c['estimate']}")
+            print(f"        CI95 {c['ci']} ({c['method']}) | nguong {c['threshold']}"
+                  f" | doc: {c['reading']} [{c['rule']}]")
     print()
-
-    k, n = res["M01"]
-    print(f"  G3a  loi guideline/taxonomy  {_fmt_rate(k, n)}")
-    print(f"       verdict = {verdict(k, n, THRESHOLDS['G3_guideline_taxonomy'])}"
-          f"   (nguong {THRESHOLDS['G3_guideline_taxonomy']})")
-    kap = res["M02_three_char"]
-    print(f"  G3b  kappa 3 ky tu           {kap:.4f}" if kap == kap else "  G3b  kappa 3 ky tu           n/a")
-    print(f"       nguong {THRESHOLDS['G3_kappa_3char']}"
-          f" - kappa khong phai ty le, CI can bootstrap (SAP 5.3)")
-
-    k, n = res["M03"]
-    lo, _hi = wilson(k, n) if n else (float("nan"), float("nan"))
-    fired = n > 0 and k / n > THRESHOLDS["G6_insufficient"] and lo > THRESHOLDS["G6_insufficient_ci"]
-    print(f"  G6   INSUFFICIENT            {_fmt_rate(k, n)}")
-    print(f"       kich hoat THEM TANG defer = {fired}")
-
-    k, n = res["M05"]
-    _lo, hi = wilson(k, n) if n else (float("nan"), float("nan"))
-    fired = n > 0 and k / n < THRESHOLDS["G4_multi_support"] and hi < THRESHOLDS["G4_multi_support_ci"]
-    print(f"  G4   |A_sup| > 1             {_fmt_rate(k, n)}")
-    print(f"       kich hoat THU HEP = {fired}")
-
-    print(f"  G5   JSD duoi > 0.25         {_fmt_rate(*res['M06_tail_g5'])}")
-    print(f"       Spearman = " + (f"{sp:.4f}" if sp == sp else "n/a")
-          + f"   (nguong {THRESHOLDS['G5_spearman']})")
-
-    print("  G2   khong tinh o day - doc tu results/confirmatory/decision_table.csv")
-    print("       qua experiments/decision_report.py::_cell_decision (SAP 5.8)")
-
-    k, n = res["M09"]
-    print(f"  G1a  bat dong thuc chat      {_fmt_rate(k, n)}")
-    print(f"       verdict = {verdict(k, n, THRESHOLDS['G1_substantive_disagreement'])}"
-          f"   (nguong {THRESHOLDS['G1_substantive_disagreement']})")
-    k, n = res["M10"]
-    print(f"  G1b  agreement nhan lop      {_fmt_rate(k, n)}")
-    print(f"       verdict = {verdict(k, n, THRESHOLDS['G1_class_label_retest'])}"
-          f"   (nguong {THRESHOLDS['G1_class_label_retest']})")
-    print(f"  G1c  JSD trung vi <= 0.10    {_fmt_rate(*res['M06_tail_g1'])}"
-          f"   (duoi phai <= 50%)")
-    if config.get("js_p90_role", "descriptive") == "descriptive":
-        print("  G1d  JSD phan vi 90          DA HA xuong chi so mo ta 2026-09-10")
-        print("       (Phuong an A) - khong con la mot ve cua dieu kien GO")
-    else:
-        print("  G1d  JSD phan vi 90 <= 0.25  " + _fmt_rate(*res["M11_tail"]))
-
+    print(f"  KET QUA DOC TU DONG: {_summary(path)}")
+    print("  Quyet dinh cuoi do truong nhom ky (go/no-go muc 4) - script khong ky thay.")
+    point_only = [c["id"] for r in rows for c in r["clauses"] if c["rule"] == POINT_ONLY]
+    if point_only:
+        print(f"  !! Doc theo diem uoc luong vi quy tac CI chua khoa: {', '.join(point_only)}")
+    print("  !! Canh bao M12 (SAP 5.12): bien 8 pp tro o G1 (n = 100) nhung siet o G3")
+    print("     khi N_bd nho; khong nguong nao tu xac nhan duoc chinh no (P(dat) ~ 50%")
+    print("     khi gia tri that nam dung tai nguong).")
     print()
     print("  Moi dong deu duoc in ra ke ca dong khong dan toi quyet dinh -")
     print("  nguyen tac 5 cam chon loc chi bao cao ket qua thuan loi.")
     print()
+
+
+# --- pilot report skeleton (guidance 31/07 section 10.3) ----------------------
+
+_LABEL_MD = {
+    "G3a": "Ca bất đồng do lỗi guideline hoặc taxonomy (trên `N_bd`)",
+    "G3b": "κ mức mã 3 ký tự (Fleiss)",
+    "G6": "Ca `INSUFFICIENT_INFORMATION` sau phân xử",
+    "G4": "Ca có \\|`A_sup`\\| > 1",
+    "G5a": "Tỷ lệ ca có JSD > 0,25 (⟺ trung vị > 0,25)",
+    "G5b": "Spearman gộp của `q_sup` giữa hai lượt",
+    "G2": "Ô HNCS có lợi trong simulation xác nhận",
+    "G1a": "Bất đồng thực chất (trên `N_ca`)",
+    "G1b": "Test–retest agreement trên nhãn lớp",
+    "G1c": "Tỷ lệ ca có JSD > 0,10 (⟺ trung vị ≤ 0,10)",
+    "G1d": "Phân vị 90 của JSD",
+}
+_READING_MD = {"khop": "khớp", "khong_khop": "không khớp", "vung_xam": "**vùng xám**",
+               "khong_xac_dinh": "không xác định (n = 0)", "mo_ta": "mô tả"}
+_RULE_MD = {"M12": "M12 (§1 go/no-go)", "rieng G6": "quy tắc riêng G6",
+            "rieng G4": "quy tắc riêng G4", POINT_ONLY: "⚠️ điểm ước lượng — CI chưa có quy tắc khoá",
+            "mo phong": "đọc từ simulation", "mo ta (DEV-010)": "chỉ mô tả (DEV-010)"}
+_STATUS_MD = {"khop": "khớp", "khong_khop": "không khớp", "chua_xac_dinh": "**chưa xác định**"}
+_ACTION_MD = {"G3": "SỬA PROTOCOL", "G6": "THÊM TẦNG defer", "G4": "THU HẸP",
+              "G5": "HẠ `q_sup`", "G2": "GO với Flat dual-risk", "G1": "GO"}
+
+
+_VI = (
+    ("n/a (mau so = 0)", "n/a (mẫu số = 0)"), (" va can duoi ", " và cận dưới "),
+    (" va can tren ", " và cận trên "), (" hoac 0 o mismatch", " hoặc 0 ô mismatch"),
+    ("khong ap dung", "không áp dụng"), ("khong co can tren huu han", "không có cận trên hữu hạn"),
+    ("dem tren ca luoi da dinh truoc, moi o da co MCSE", "đếm trên cả lưới đã định trước, mỗi ô đã có MCSE"),
+    ("thong ke thu tu; ty le JSD > 0.25:", "thống kê thứ tự; tỷ lệ JSD > 0,25:"),
+    ("kiem cheo bootstrap theo ca", "kiểm chéo bootstrap theo ca"),
+)
+
+
+def _vi(text: str) -> str:
+    """The few ASCII phrases of the clause cells, in Vietnamese for the document."""
+    for ascii_text, vietnamese in _VI:
+        text = text.replace(ascii_text, vietnamese)
+    return text
+
+
+def _rel(path: Path) -> str:
+    try:
+        return Path(path).resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
+def _summary_md(path: dict[str, Any]) -> str:
+    stop = path["stop"]
+    if stop is None:
+        text = "không dòng nào khớp — bộ quy tắc không cho quyết định; trưởng nhóm quyết (§4)"
+    elif path["status"][stop] == "khop":
+        text = f"{_ACTION_MD[stop]} (dòng {stop})"
+    else:
+        text = f"chưa xác định — đường đọc dừng ở dòng {stop}"
+    return text + "".join(f" + {_ACTION_MD[r]} ({r})" for r in path["recorded"])
+
+
+def _role_md(name: str, path: dict[str, Any]) -> str:
+    role, stop = path["roles"][name], path["stop"]
+    if role == "decides":
+        return f"**quyết định: {_ACTION_MD[name]}**"
+    if role == "recorded":
+        return f"ghi nhận {_ACTION_MD[name]} — cộng dồn, đọc tiếp"
+    if role == "undetermined":
+        return "chưa xác định — trưởng nhóm quyết theo §4 go/no-go"
+    if role == "after":
+        why = "khớp" if path["status"][stop] == "khop" else "dừng đường đọc"
+        return f"đã đọc, không dẫn tới quyết định vì dòng {stop} {why} trước"
+    return "không khớp"
+
+
+def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str, Any]],
+              data_dir: Path, input_hashes: dict[str, str], g2: dict[str, Any],
+              note: str = "") -> str:
+    """Pilot report skeleton, the six items of guidance 31/07 section 10.3.
+
+    Every number comes from the data; nothing is typed in by hand. Narrative the
+    team has to write is left as [...] -- the script does not invent it.
+    """
+    path = decision_path(rows)
+    denominator = _ooc_denominator(config)
+    vals = res["M06_values"]
+    retest_n = config.get("retest_n")
+    primary = config.get("retest_primary_annotator") or "*chưa chốt trong cấu hình*"
+    k3lo, k3hi, _ = res["M02_three_char_ci"]
+    slo, shi, _ = res["M07_ci"]
+    blo, bhi, _ = res["M10_bootstrap_ci"]
+    ent = sorted(res["q_sup_entropy"])
+    out: list[str] = []
+    add = out.append
+
+    add("# Báo cáo pilot WP8 — [ngày]")
+    add("")
+    if note:
+        add(f"> 🔴 **{note}**")
+        add("")
+    add("> **Khung sinh tự động** bởi `experiments/analyze_pilot.py --report-md`, theo sáu mục của")
+    add("> mục 10.3 hướng dẫn 31/07. Mọi con số lấy thẳng từ các tệp đầu vào dưới đây — **không")
+    add("> chép tay, không sửa tay**. Chỗ `[…]` là phần nhóm tự viết; script không bịa phần đó.")
+    add("")
+    add("| Nguồn | Giá trị |")
+    add("|---|---|")
+    add(f"| Thư mục dữ liệu | `{_rel(data_dir)}` |")
+    for name, digest in input_hashes.items():
+        add(f"| SHA-256 `{name}` | `{digest}` |")
+    add(f"| Cấu hình | SAP {config.get('sap_version')} · `_status` = {config.get('_status')} |")
+    add(f"| Bảng đọc G2 | `{_rel(g2['path'])}` |")
+    add("")
+
+    add("## 1. Nguồn ca, sổ mã và người gán nhãn")
+    add("")
+    add("| Mục | Giá trị |")
+    add("|---|---|")
+    add(f"| Số ca `N_ca` | {res['N_ca']} |")
+    add(f"| Bác sĩ ở vòng 1 | {', '.join(res['annotators'])} |")
+    add(f"| Bác sĩ chính (test–retest) | {primary} |")
+    add(f"| Bước phân xử | {'có' if config.get('adjudication_present') else 'không'} |")
+    add(f"| Cỡ sổ mã trong cấu hình | {config.get('codebook_size')} (A7 — chờ sổ mã WP4 v1.0) |")
+    add("| Cờ `OUT_OF_CODEBOOK` (VH-5) | " + ("tắt — chưa chốt" if denominator is None else
+        f"bật · mẫu số `{denominator}` · {res['N_ooc']} ca ngoài sổ mã") + " |")
+    add("")
+    add("- Nguồn ca: […hồ sơ dữ liệu WP6, tiêu chí chọn ca, thời gian thu…]")
+    add("- Sổ mã: […phiên bản sổ mã WP4 đã khoá, ngày khoá, danh sách mã…]")
+    add("- Người gán nhãn: […chuyên khoa, số năm kinh nghiệm, đào tạo 20 ca WP5 — không ghi danh tính…]")
+    add("")
+
+    add("## 2. Flowchart số ca qua từng bước")
+    add("")
+    sizes = res["A_sup_sizes"]
+    add("```")
+    add(f"{res['N_ca']} ca vào vòng 1 ({len(res['annotators'])} bác sĩ)")
+    add(f" ├─ INSUFFICIENT sau phân xử ............... {res['M03'][0]}")
+    add(" ├─ ngoài sổ mã (cờ VH-5) .................. " + ("cờ tắt" if denominator is None else str(res["N_ooc"])))
+    add(" ├─ |A_sup| = " + " / ".join(str(k) for k in sizes) + " ............... "
+        + " / ".join(str(v) for v in sizes.values()))
+    add(f" ├─ bất đồng mức 3 ký tự (N_bd) ............ {res['N_bd']}  → đã debrief {res['N_debriefed']}")
+    add(f" └─ test–retest: kế hoạch {retest_n} → gán lại {res['N_retest_rows']} (ca × bác sĩ)"
+        f" → vào mẫu JSD {len(vals)}")
+    add("```")
+    add("")
+
+    add("## 3. Bảng agreement và stability")
+    add("")
+    add("| Chỉ số | Giá trị | CI 95 % | Vai trò |")
+    add("|---|---|---|---|")
+    add(f"| κ mức chương | {_num(res['M02_chapter'])} | — | mô tả |")
+    add(f"| κ mức mã 3 ký tự | {_num(res['M02_three_char'])} | {_ci(k3lo, k3hi)} bootstrap | **G3** |")
+    add(f"| κ mức mã đầy đủ | {_num(res['M02_full'])} | — | mô tả |")
+    add(f"| κ 3 ký tự — bản nhạy cảm ({config.get('kappa_sensitivity_variant')}) "
+        f"| {_num(res['M02_three_char_sensitivity'])} | — | mô tả |")
+    k10, n10 = res["M10"]
+    add(f"| Agreement nhãn lớp (`M10`) | {_rate(k10, n10)[0]} | {_rate(k10, n10)[1]} Wilson · "
+        f"{_ci(blo, bhi)} bootstrap | **G1** |")
+    if vals:
+        srt = sorted(vals)
+        add(f"| JSD trung vị | {quantile(srt, 0.5):.4f} | xem G1c, G5a | **G1 · G5** |")
+        add(f"| JSD trung bình | {sum(vals) / len(vals):.4f} | — | mô tả |")
+    add(f"| JSD phân vị 90 | {_num(res['M11_p90'])} | không có cận trên hữu hạn ở `N_tr` = 20 | mô tả (DEV-010) |")
+    add(f"| Spearman gộp `q_sup` | {_num(res['M07'])} | {_ci(slo, shi)} bootstrap | **G5** |")
+    add("")
+    add(f"Phiếu vòng 1 **không có mã chính** mà không `INSUFFICIENT`: {res['N_no_primary']} — nằm ngoài κ.")
+    add("Phiếu loại này hợp lệ hay không đang chờ VH-6 (schema v0.3 §4).")
+    add("")
+    add("⏳ Chưa cài (SAP §7, chỉ số mô tả): raw agreement mã chính ở ba mức · test–retest mã chính ·")
+    add("Jaccard `A_sup` giữa hai lượt.")
+    add("")
+
+    add("## 4. Phân bố `A_sup`, `A_cond`, `q_sup` và insufficient")
+    add("")
+    add("| \\|`A_sup`\\| | " + " | ".join(str(k) for k in sizes) + " |")
+    add("|---|" + "---|" * len(sizes))
+    add("| số ca | " + " | ".join(str(v) for v in sizes.values()) + " |")
+    add("")
+    if res["A_cond_sizes"] is not None:
+        cond = res["A_cond_sizes"]
+        add("| \\|`A_cond`\\| | " + " | ".join(str(k) for k in cond) + " |")
+        add("|---|" + "---|" * len(cond))
+        add("| số ca | " + " | ".join(str(v) for v in cond.values()) + " |")
+        add("")
+        add(f"Ca có mã contradicted sau phân xử: {res['contradicted_cases']}/{res['N_ca']}.")
+        add("")
+    if ent:
+        add(f"Entropy (log₂) của `q_sup`, vòng 1, {len(ent)} phiếu có mã supported: nhỏ nhất "
+            f"{ent[0]:.3f} · trung vị {quantile(ent, 0.5):.3f} · lớn nhất {ent[-1]:.3f}.")
+        add("")
+    add("`INSUFFICIENT` theo từng bác sĩ, vòng 1, **trước** phân xử (SAP §5.4):")
+    add("")
+    add("| Bác sĩ | Tỷ lệ | CI 95 % |")
+    add("|---|---|---|")
+    for annotator, (k, n) in res["insufficient_by_annotator"].items():
+        est, ci = _rate(k, n)
+        add(f"| {annotator} | {est} | {ci} |")
+    add("")
+    add("⏳ Entropy `q_vote` chưa cài — SAP v1.0 chưa định nghĩa `q_vote` bằng công thức.")
+    add("")
+
+    add("## 5. Phân tích các ca bất đồng điển hình")
+    add("")
+    add(f"`N_bd` = {res['N_bd']}" + (" — **`DO_TIN_CAY_THAP`** (< 30, SAP §2)" if res["N_bd"] < 30 else "")
+        + f". Nguyên nhân debrief trên {res['N_debriefed']} ca đã debrief:")
+    add("")
+    add("| Nguyên nhân | Số ca |")
+    add("|---|---|")
+    for cause, count in res["debrief_causes"].items():
+        add(f"| `{cause}` | {count} |")
+    add("")
+    add("[…3–5 ca điển hình: mã chính từng bác sĩ, nguyên nhân debrief, điều cần sửa ở protocol")
+    add("hay sổ mã. **Không** chép cột `notes` — schema cấm đưa vào phân tích và vào commit…]")
+    add("")
+
+    add("## 6. Quyết định go/no-go")
+    add("")
+    add("Đọc theo thứ tự **G3 → G6 → G4 → G5 → G2 → G1** (go/no-go §2, SAP §6). Mọi dòng đều in,")
+    add("kể cả dòng nằm sau dòng đã khớp.")
+    add("")
+    add("| Dòng | Vế | Đại lượng | Ước lượng | CI 95 % | Cách tính CI | Ngưỡng | Đọc | Quy tắc đọc |")
+    add("|---|---|---|---|---|---|---|---|---|")
+    for row in rows:
+        for c in row["clauses"]:
+            add(f"| {row['row']} | {c['id']} | {_LABEL_MD[c['id']]} | {_vi(c['estimate'])} "
+                f"| {_vi(c['ci'])} | {_vi(c['method'])} | {_vi(c['threshold'])} "
+                f"| {_READING_MD.get(c['reading'], c['reading'])} | {_RULE_MD.get(c['rule'], c['rule'])} |")
+    add("")
+    add("**Đường đọc**")
+    add("")
+    add("| Dòng | Trạng thái | Vai trò |")
+    add("|---|---|---|")
+    for name in DECISION_ORDER:
+        add(f"| {name} | {_STATUS_MD[path['status'][name]]} | {_role_md(name, path)} |")
+    add("")
+    add(f"**Kết quả đọc tự động:** {_summary_md(path)}")
+    add("")
+    point_only = [c["id"] for r in rows for c in r["clauses"] if c["rule"] == POINT_ONLY]
+    if point_only:
+        add(f"⚠️ **Đọc theo điểm ước lượng** vì chưa có quy tắc CI khoá: {', '.join(point_only)}. κ và")
+        add("Spearman không phải tỷ lệ; §1 go/no-go viết cho điều kiện «vượt ngưỡng». Phải chốt trước")
+        add("khi có dữ liệu thật.")
+        add("")
+    add("⚠️ **Hai cảnh báo M12** (SAP §5.12): biên 8 điểm phần trăm trơ ở G1 (n = 100) nhưng siết mạnh")
+    add("ở G3 khi `N_bd` nhỏ; và không ngưỡng nào tự xác nhận được chính nó — khi giá trị thật nằm")
+    add("đúng tại ngưỡng, P(đạt) ≈ 50 %.")
+    add("")
+    add("**Quyết định của trưởng nhóm** (go/no-go §4 — script không ký thay):")
+    add("")
+    add("- Quyết định: […]")
+    add("- Dòng vùng xám hoặc chưa xác định, và cách xử (thu thêm ca / theo hướng thận trọng hơn): […]")
+    add("")
+    add("| Vai trò | Người | Ngày | Chữ ký |")
+    add("|---|---|---|---|")
+    add("| Trưởng nhóm | Bá Thành | | |")
+    add("| Statistics | Minh Hiền | | |")
+    add("| Data + Annotation QC | Văn Hoàng | | |")
+    add("")
+    return "\n".join(out)
+
+
+def sha256_file(path: Path) -> str:
+    """Raw bytes, no line-ending normalisation: the hash names exactly this file."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def main() -> None:
@@ -644,11 +1454,29 @@ def main() -> None:
                              "adjudication.csv, debrief.csv")
     parser.add_argument("--config", type=Path,
                         default=ROOT / "configs" / "pilot_analysis.json")
+    parser.add_argument("--decision-table", type=Path, default=DECISION_TABLE,
+                        help="Bang quyet dinh xac nhan, nguon doc G2 (SAP 5.8)")
+    parser.add_argument("--report-md", type=Path,
+                        help="Ghi khung bao cao pilot (muc 10.3 huong dan 31/07) ra tep nay")
+    parser.add_argument("--note", default="",
+                        help="Dong canh bao in dam o dau khung, vd. khi chay tren du lieu gia")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    tables = load_pilot(args.data, config.get("adjudication_present", True))
-    report(analyse(tables, config), config)
+    try:
+        tables = load_pilot(args.data, config.get("adjudication_present", True))
+        res = analyse(tables, config)
+    except SchemaError as exc:
+        sys.exit(f"DUNG PHAN TICH - du lieu vi pham schema, khong bo qua dong nao.\n{exc}")
+    g2 = read_g2(args.decision_table)
+    rows = go_nogo(res, g2)
+    report(res, config, rows)
+    if args.report_md:
+        names = ["annotations.csv", "plausibility.csv", "adjudication.csv", "debrief.csv"]
+        hashes = {n: sha256_file(args.data / n) for n in names if (args.data / n).exists()}
+        args.report_md.write_text(report_md(res, config, rows, args.data, hashes, g2, args.note),
+                                  encoding="utf-8", newline="\n")
+        print(f"Da ghi khung bao cao pilot: {args.report_md}")
 
 
 if __name__ == "__main__":
