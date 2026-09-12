@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/6Gj7tTVfadP0SRI4uiuoCtn3xLU</id>
+  <title>arXiv Query: search_query=( (all:"selective prediction" AND all:"medical text") ) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-11T05:46:18Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22selective+prediction%22+AND+all:%22medical+text%22)+AND+submittedDate:%22199101010000+TO+202609092359%22&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2502.18050v1</id>
+    <title>Uncertainty-aware abstention in medical diagnosis based on medical texts</title>
+    <updated>2025-02-25T10:15:21Z</updated>
+    <link href="https://arxiv.org/abs/2502.18050v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.18050v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study addresses the critical issue of reliability for AI-assisted medical diagnosis. We focus on the selection prediction approach that allows the diagnosis system to abstain from providing the decision if it is not confident in the diagnosis. Such selective prediction (or abstention) approaches are usually based on the modeling predictive uncertainty of machine learning models involved.
+  This study explores uncertainty quantification in machine learning models for medical text analysis, addressing diverse tasks across multiple datasets. We focus on binary mortality prediction from textual data in MIMIC-III, multi-label medical code prediction using ICD-10 codes from MIMIC-IV, and multi-class classification with a private outpatient visits dataset. Additionally, we analyze mental health datasets targeting depression and anxiety detection, utilizing various text-based sources, such as essays, social media posts, and clinical descriptions.
+  In addition to comparing uncertainty methods, we introduce HUQ-2, a new state-of-the-art method for enhancing reliability in selective prediction tasks. Our results provide a detailed comparison of uncertainty quantification methods. They demonstrate the effectiveness of HUQ-2 in capturing and evaluating uncertainty, paving the way for more reliable and interpretable applications in medical text analysis.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-25T10:15:21Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Artem Vazhentsev</name>
+    </author>
+    <author>
+      <name>Ivan Sviridov</name>
+    </author>
+    <author>
+      <name>Alvard Barseghyan</name>
+    </author>
+    <author>
+      <name>Gleb Kuzmin</name>
+    </author>
+    <author>
+      <name>Alexander Panchenko</name>
+    </author>
+    <author>
+      <name>Aleksandr Nesterov</name>
+    </author>
+    <author>
+      <name>Artem Shelmanov</name>
+    </author>
+    <author>
+      <name>Maxim Panov</name>
+    </author>
+  </entry>
+</feed>

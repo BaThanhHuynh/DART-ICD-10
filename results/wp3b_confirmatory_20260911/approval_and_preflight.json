@@ -1,0 +1,26 @@
+{
+  "recorded_at_utc": "2026-09-11T05:39:22.701736+00:00",
+  "approval_source": "User relayed BaThanh approval in this task on 2026-09-11; DEV-008 approved with conditions. Repository pending annotations are historical.",
+  "conditions": [
+    "200 seeds 0..199; calibration 150; test 300; locked gamma; new output only",
+    "CP versus dual CRC: side-by-side with intersection_coverage and missed_expert_mass; no set-size superiority claim",
+    "CP excluded from G2; any verdict must reuse decision_report._verdict",
+    "Check automatic exploratory status and metadata before closing DEV-006"
+  ],
+  "git_commit": "1bd202606ff4aa16e7fdc2d5a7fb5bace25c51e7",
+  "locked_parameters_sha256": "b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29",
+  "configs_sha256": {
+    "configs\\wp3b\\unbalanced_30__high_ambiguity.json": "d651535813af90d1d8ba60ec5121e8b197dd895eeeb01dc8a00ea4f799058bd5",
+    "configs\\wp3b\\unbalanced_30__id_moderate.json": "1f8750c47f34b84d9cc4098e7bab8510344dff281aa449d025d2d197857e727f",
+    "configs\\wp3b\\unbalanced_30__long_tail.json": "a268955577081f0a0e5fd3aea79ce60a1e903d5e1b3b8a676938007befcb9ffa",
+    "configs\\wp3b\\unbalanced_30__ood_cross_chapter.json": "91da529487316af4d08219e9de41022f652afd0923692d82a35f703c586d63e4",
+    "configs\\wp3b\\unbalanced_30__overconfident_shift.json": "7e7e5112920cc35d44ca619b8a0a45676b7ad969e24c7c9054d0a7f4bfcaf1bf",
+    "configs\\wp3b\\unbalanced_30__q_mismatch.json": "17bb735f28304ff7a52a604161c693e2b126c64ae0a7ead87829db3347786772",
+    "configs\\wp3b\\unbalanced_40__high_ambiguity.json": "1d722d5587a87a1d892a7e593dcf4a657263fca5e947d2cdd05f98d9f196f989",
+    "configs\\wp3b\\unbalanced_40__id_moderate.json": "30e40a657d9b9c1514c44d83e6bc2126fddc94f906920f7e30f4bbac0ffd7f35",
+    "configs\\wp3b\\unbalanced_40__long_tail.json": "1aef989a7022eb146655d066634be6f0c1d3edefb0a53cf03c623e0548421569",
+    "configs\\wp3b\\unbalanced_40__ood_cross_chapter.json": "f6a47aafcce3cd155da0d210e14ae8f7c20401c968228556dbd69753a4c74765",
+    "configs\\wp3b\\unbalanced_40__overconfident_shift.json": "17c446483a0f95ca4599ad4c25b9bb27dd49df6ed29b24b393c379853395b7c9",
+    "configs\\wp3b\\unbalanced_40__q_mismatch.json": "094f72a727976cf49877c6a68d0281fa936ab3e0f5a2961a2c75dc9b8abaef7a"
+  }
+}

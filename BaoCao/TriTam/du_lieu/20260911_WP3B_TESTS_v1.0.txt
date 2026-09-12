@@ -1,0 +1,159 @@
+test_m09_divides_by_all_cases_while_m01_divides_by_disagreements (test_analyze_pilot.DenominatorTests.test_m09_divides_by_all_cases_while_m01_divides_by_disagreements) ... ok
+test_no_disagreement_gives_an_empty_denominator_not_a_zero_rate (test_analyze_pilot.DenominatorTests.test_no_disagreement_gives_an_empty_denominator_not_a_zero_rate) ... ok
+test_retest_rounds_are_not_counted_as_a_second_opinion (test_analyze_pilot.DenominatorTests.test_retest_rounds_are_not_counted_as_a_second_opinion)
+Round 2 is the same annotator changing their mind, not disagreement. ... ok
+test_disjoint_support_gives_the_maximum_of_one (test_analyze_pilot.JsDivergenceTests.test_disjoint_support_gives_the_maximum_of_one)
+log base 2 is what puts the maximum at 1.0 and on the locked scale. ... ok
+test_empty_support_is_not_a_number (test_analyze_pilot.JsDivergenceTests.test_empty_support_is_not_a_number) ... ok
+test_identical_rounds_give_exactly_zero_not_nan (test_analyze_pilot.JsDivergenceTests.test_identical_rounds_give_exactly_zero_not_nan) ... ok
+test_never_returns_a_small_negative_from_rounding (test_analyze_pilot.JsDivergenceTests.test_never_returns_a_small_negative_from_rounding) ... ok
+test_the_scale_is_log2_not_natural_log (test_analyze_pilot.JsDivergenceTests.test_the_scale_is_log2_not_natural_log)
+With ln the maximum would be ln 2 = 0.693 and every locked threshold ... ok
+test_a_single_annotator_yields_no_agreement_information (test_analyze_pilot.KappaTests.test_a_single_annotator_yields_no_agreement_information) ... ok
+test_empty_input_is_undefined (test_analyze_pilot.KappaTests.test_empty_input_is_undefined) ... ok
+test_krippendorff_agrees_with_fleiss_on_perfect_agreement (test_analyze_pilot.KappaTests.test_krippendorff_agrees_with_fleiss_on_perfect_agreement) ... ok
+test_krippendorff_handles_unequal_rater_counts (test_analyze_pilot.KappaTests.test_krippendorff_handles_unequal_rater_counts)
+This is the whole reason it is the branch for a rotating panel. ... ok
+test_perfect_agreement_across_two_categories_is_one (test_analyze_pilot.KappaTests.test_perfect_agreement_across_two_categories_is_one) ... ok
+test_systematic_disagreement_is_negative (test_analyze_pilot.KappaTests.test_systematic_disagreement_is_negative) ... ok
+test_unanimity_on_a_single_category_is_undefined_not_one (test_analyze_pilot.KappaTests.test_unanimity_on_a_single_category_is_undefined_not_one)
+Everyone said 'A' for every case. There is no chance-agreement ... ok
+test_falls_back_to_a_majority_when_there_is_no_adjudication_step (test_analyze_pilot.M03Tests.test_falls_back_to_a_majority_when_there_is_no_adjudication_step) ... ok
+test_prefers_the_adjudicated_status (test_analyze_pilot.M03Tests.test_prefers_the_adjudicated_status) ... ok
+test_a_code_present_in_only_one_round_counts_as_a_mismatch (test_analyze_pilot.M10UnitTests.test_a_code_present_in_only_one_round_counts_as_a_mismatch)
+Dropping it would hide exactly the instability G1 is looking for. ... ok
+test_completely_changed_mind_scores_zero_not_a_pass (test_analyze_pilot.M10UnitTests.test_completely_changed_mind_scores_zero_not_a_pass) ... ok
+test_identical_rounds_score_perfectly (test_analyze_pilot.M10UnitTests.test_identical_rounds_score_perfectly) ... ok
+test_no_retest_rounds_gives_an_empty_denominator (test_analyze_pilot.M10UnitTests.test_no_retest_rounds_gives_an_empty_denominator) ... ok
+test_the_whole_codebook_unit_would_have_passed_the_same_case (test_analyze_pilot.M10UnitTests.test_the_whole_codebook_unit_would_have_passed_the_same_case)
+Documents the trap rather than implementing it. ... ok
+test_an_insufficient_case_contributes_nothing_to_the_js_sample (test_analyze_pilot.RetestSampleTests.test_an_insufficient_case_contributes_nothing_to_the_js_sample)
+Found on the synthetic data: N_tr falls below 20 by exactly the number ... ok
+test_the_quantile_criteria_reduce_to_a_proportion (test_analyze_pilot.RetestSampleTests.test_the_quantile_criteria_reduce_to_a_proportion) ... ok
+test_a_different_seed_gives_a_different_list (test_analyze_pilot.RetestSelectionTests.test_a_different_seed_gives_a_different_list)
+Otherwise 'chosen by seed' would be decoration, not a commitment. ... ok
+test_is_reproducible_from_the_seed (test_analyze_pilot.RetestSelectionTests.test_is_reproducible_from_the_seed) ... ok
+test_never_picks_an_unusable_case (test_analyze_pilot.RetestSelectionTests.test_never_picks_an_unusable_case)
+These are exactly the cases that contribute nothing to the JS sample. ... ok
+test_returns_exactly_n_cases (test_analyze_pilot.RetestSelectionTests.test_returns_exactly_n_cases) ... ok
+test_returns_what_it_can_when_too_few_are_usable (test_analyze_pilot.RetestSelectionTests.test_returns_what_it_can_when_too_few_are_usable)
+Fewer than n usable cases is a finding to report, not a crash. ... ok
+test_a_constant_variable_is_undefined_not_zero (test_analyze_pilot.SpearmanTests.test_a_constant_variable_is_undefined_not_zero)
+Reading q_sup over a mostly-zero codebook hits this constantly. ... ok
+test_fewer_than_three_pairs_is_undefined (test_analyze_pilot.SpearmanTests.test_fewer_than_three_pairs_is_undefined)
+The single-code case: a union vector of length 1 or 2. ... ok
+test_perfectly_monotone_is_one (test_analyze_pilot.SpearmanTests.test_perfectly_monotone_is_one) ... ok
+test_ties_use_average_ranks (test_analyze_pilot.SpearmanTests.test_ties_use_average_ranks) ... ok
+test_clearly_above_threshold_passes (test_analyze_pilot.VerdictTests.test_clearly_above_threshold_passes) ... ok
+test_clearly_below_threshold_is_a_clear_miss (test_analyze_pilot.VerdictTests.test_clearly_below_threshold_is_a_clear_miss) ... ok
+test_empty_denominator_is_not_a_verdict (test_analyze_pilot.VerdictTests.test_empty_denominator_is_not_a_verdict)
+N_bd can legitimately be 0: no case disagreed. That is not 'fail'. ... ok
+test_sitting_on_the_threshold_is_grey_or_pass_but_never_a_clear_miss (test_analyze_pilot.VerdictTests.test_sitting_on_the_threshold_is_grey_or_pass_but_never_a_clear_miss) ... ok
+test_the_eight_point_margin_binds_at_small_n_but_not_at_n_100 (test_analyze_pilot.VerdictTests.test_the_eight_point_margin_binds_at_small_n_but_not_at_n_100)
+Same written rule, opposite behaviour by sample size. Report KQ-7. ... ok
+test_empty_denominator_is_not_a_number (test_analyze_pilot.WilsonTests.test_empty_denominator_is_not_a_number) ... ok
+test_matches_the_half_width_quoted_in_the_go_no_go_rules (test_analyze_pilot.WilsonTests.test_matches_the_half_width_quoted_in_the_go_no_go_rules)
+Section 1 claims ~8 pp half-width at p = 0.20, n = 100. ... ok
+test_zero_successes_gives_a_lower_bound_of_zero (test_analyze_pilot.WilsonTests.test_zero_successes_gives_a_lower_bound_of_zero) ... ok
+test_cp_comparators_are_kept_but_do_not_get_dual_verdicts (test_baseline_comparison.BaselineComparisonTests.test_cp_comparators_are_kept_but_do_not_get_dual_verdicts) ... ok
+test_incomplete_pairing_fails_instead_of_using_seed_intersection (test_baseline_comparison.BaselineComparisonTests.test_incomplete_pairing_fails_instead_of_using_seed_intersection) ... ok
+test_dp_matches_bruteforce (test_core_regression.CoreRegressionTests.test_dp_matches_bruteforce) ... ok
+test_sequences_and_dual_calibration (test_core_regression.CoreRegressionTests.test_sequences_and_dual_calibration) ... ok
+test_split_conformal_reaches_nominal_coverage (test_crsvp.CrsvpConformalValidityTests.test_split_conformal_reaches_nominal_coverage) ... ok
+test_complexity_one_walks_from_mode_to_root (test_crsvp.CrsvpNestedSequenceTests.test_complexity_one_walks_from_mode_to_root) ... ok
+test_each_step_contains_the_next_ranked_label (test_crsvp.CrsvpNestedSequenceTests.test_each_step_contains_the_next_ranked_label)
+Eq. 8 constrains A_r(S_k) to contain the top-k labels. ... ok
+test_representation_complexity_respects_the_bound (test_crsvp.CrsvpNestedSequenceTests.test_representation_complexity_respects_the_bound) ... ok
+test_sequence_is_nested (test_crsvp.CrsvpNestedSequenceTests.test_sequence_is_nested) ... ok
+test_sequence_spans_the_standard_index_space (test_crsvp.CrsvpNestedSequenceTests.test_sequence_spans_the_standard_index_space) ... ok
+test_complexity_one_returns_lowest_containing_node (test_crsvp.LowestCommonAncestorTests.test_complexity_one_returns_lowest_containing_node) ... ok
+test_dp_attains_bruteforce_optimum_across_all_required_sets (test_crsvp.LowestCommonAncestorTests.test_dp_attains_bruteforce_optimum_across_all_required_sets) ... ok
+test_dp_attains_optimum_on_a_deeper_tree (test_crsvp.LowestCommonAncestorTests.test_dp_attains_optimum_on_a_deeper_tree) ... ok
+test_raising_complexity_never_enlarges_the_set (test_crsvp.LowestCommonAncestorTests.test_raising_complexity_never_enlarges_the_set) ... ok
+test_rejects_non_positive_complexity (test_crsvp.LowestCommonAncestorTests.test_rejects_non_positive_complexity) ... ok
+test_all_runs_is_rejected_before_parsing (test_decision_input.DecisionInputTests.test_all_runs_is_rejected_before_parsing) ... ok
+test_changed_gamma_across_seeds_is_rejected (test_decision_input.DecisionInputTests.test_changed_gamma_across_seeds_is_rejected) ... ok
+test_complete_paired_cell (test_decision_input.DecisionInputTests.test_complete_paired_cell) ... ok
+test_duplicates_cannot_silently_overwrite (test_decision_input.DecisionInputTests.test_duplicates_cannot_silently_overwrite) ... ok
+test_missing_method_seed_is_rejected (test_decision_input.DecisionInputTests.test_missing_method_seed_is_rejected) ... ok
+test_mixed_risk_or_sample_size_is_rejected (test_decision_input.DecisionInputTests.test_mixed_risk_or_sample_size_is_rejected) ... ok
+test_no_hncs_cannot_be_reported_as_neutral (test_decision_input.DecisionInputTests.test_no_hncs_cannot_be_reported_as_neutral) ... ok
+test_nonfinite_metric_is_rejected (test_decision_input.DecisionInputTests.test_nonfinite_metric_is_rejected) ... ok
+test_ten_seed_file_does_not_pass_confirmatory_default (test_decision_input.DecisionInputTests.test_ten_seed_file_does_not_pass_confirmatory_default) ... ok
+test_two_methods_mapping_to_one_role_are_rejected (test_decision_input.DecisionInputTests.test_two_methods_mapping_to_one_role_are_rejected) ... ok
+test_a_precision_regression_also_denies_the_win (test_decision_logic.BeatsBaselineTests.test_a_precision_regression_also_denies_the_win)
+Precision must count: tree complexity alone must not carry a claim. ... ok
+test_better_somewhere_and_worse_nowhere_is_a_win (test_decision_logic.BeatsBaselineTests.test_better_somewhere_and_worse_nowhere_is_a_win) ... ok
+test_no_resolvable_difference_is_not_a_win (test_decision_logic.BeatsBaselineTests.test_no_resolvable_difference_is_not_a_win) ... ok
+test_one_regression_denies_the_win (test_decision_logic.BeatsBaselineTests.test_one_regression_denies_the_win) ... ok
+test_verdict_order_does_not_change_the_answer (test_decision_logic.BeatsBaselineTests.test_verdict_order_does_not_change_the_answer) ... ok
+test_complexity_gain_paid_for_by_bigger_sets_is_not_beneficial (test_decision_logic.CellDecisionTests.test_complexity_gain_paid_for_by_bigger_sets_is_not_beneficial)
+The high_ambiguity pattern the report insists must not be hidden. ... ok
+test_multi_objective_gain_is_beneficial (test_decision_logic.CellDecisionTests.test_multi_objective_gain_is_beneficial) ... ok
+test_no_resolvable_difference_is_neutral (test_decision_logic.CellDecisionTests.test_no_resolvable_difference_is_neutral) ... ok
+test_pure_regression_is_harmful (test_decision_logic.CellDecisionTests.test_pure_regression_is_harmful) ... ok
+test_smaller_sets_do_not_excuse_a_precision_collapse (test_decision_logic.CellDecisionTests.test_smaller_sets_do_not_excuse_a_precision_collapse) ... ok
+test_ablation_modes_are_excluded_from_pairings (test_decision_logic.MethodRoleTests.test_ablation_modes_are_excluded_from_pairings) ... ok
+test_crsvp_role_carries_its_complexity_bound (test_decision_logic.MethodRoleTests.test_crsvp_role_carries_its_complexity_bound) ... ok
+test_randomized_and_plain_score_families_are_distinct_roles (test_decision_logic.MethodRoleTests.test_randomized_and_plain_score_families_are_distinct_roles) ... ok
+test_beneficial_everywhere_keeps_hncs_primary (test_decision_logic.OverallVerdictTests.test_beneficial_everywhere_keeps_hncs_primary) ... ok
+test_beneficial_somewhere_and_harmful_nowhere_is_conditional (test_decision_logic.OverallVerdictTests.test_beneficial_somewhere_and_harmful_nowhere_is_conditional)
+Regression: this fell through to 'no resolvable difference'. ... ok
+test_harm_outweighing_benefit_demotes_hncs (test_decision_logic.OverallVerdictTests.test_harm_outweighing_benefit_demotes_hncs) ... ok
+test_harm_without_benefit_demotes_hncs (test_decision_logic.OverallVerdictTests.test_harm_without_benefit_demotes_hncs) ... ok
+test_mixed_benefit_and_harm_is_conditional (test_decision_logic.OverallVerdictTests.test_mixed_benefit_and_harm_is_conditional) ... ok
+test_nothing_resolvable_prefers_the_simpler_method (test_decision_logic.OverallVerdictTests.test_nothing_resolvable_prefers_the_simpler_method) ... ok
+test_no_shared_seeds_reports_nothing (test_decision_logic.PairedDifferenceTests.test_no_shared_seeds_reports_nothing) ... ok
+test_pairing_is_not_a_difference_of_means (test_decision_logic.PairedDifferenceTests.test_pairing_is_not_a_difference_of_means)
+Same marginal means, but the pairing is perfectly anti-correlated. ... ok
+test_uses_only_shared_seeds (test_decision_logic.PairedDifferenceTests.test_uses_only_shared_seeds) ... ok
+test_clear_reduction_is_better_when_lower_is_better (test_decision_logic.VerdictTests.test_clear_reduction_is_better_when_lower_is_better) ... ok
+test_clear_reduction_is_worse_when_higher_is_better (test_decision_logic.VerdictTests.test_clear_reduction_is_worse_when_higher_is_better) ... ok
+test_exactly_zero_difference_is_never_a_regression (test_decision_logic.VerdictTests.test_exactly_zero_difference_is_never_a_regression)
+Regression: an identical-on-every-seed metric was reported worse. ... ok
+test_small_relative_to_noise_is_indistinguishable (test_decision_logic.VerdictTests.test_small_relative_to_noise_is_indistinguishable) ... ok
+test_statistically_clear_but_tiny_is_negligible (test_decision_logic.VerdictTests.test_statistically_clear_but_tiny_is_negligible) ... ok
+test_unanimous_nonzero_difference_from_a_zero_baseline_still_counts (test_decision_logic.VerdictTests.test_unanimous_nonzero_difference_from_a_zero_baseline_still_counts)
+A metric that goes from never happening to sometimes happening. ... ok
+test_zero_difference_against_a_nonzero_baseline_is_not_a_regression (test_decision_logic.VerdictTests.test_zero_difference_against_a_nonzero_baseline_is_not_a_regression) ... ok
+test_build_family_sequence_supports_crsvp (test_families_extended.CrsvpFamilyWiringTests.test_build_family_sequence_supports_crsvp) ... ok
+test_max_complexity_is_passed_through (test_families_extended.CrsvpFamilyWiringTests.test_max_complexity_is_passed_through) ... ok
+test_unknown_family_still_rejected (test_families_extended.CrsvpFamilyWiringTests.test_unknown_family_still_rejected) ... ok
+test_both_variants_remain_conformally_valid (test_families_extended.RandomizedScoreFamilyTests.test_both_variants_remain_conformally_valid)
+Split conformal on APS: both variants must hold nominal coverage. ... ok
+test_randomization_changes_the_sequence (test_families_extended.RandomizedScoreFamilyTests.test_randomization_changes_the_sequence) ... ok
+test_randomization_is_deterministic_given_u (test_families_extended.RandomizedScoreFamilyTests.test_randomization_is_deterministic_given_u) ... ok
+test_randomized_sequence_stays_nested (test_families_extended.RandomizedScoreFamilyTests.test_randomized_sequence_stays_nested) ... ok
+test_u_outside_unit_interval_rejected (test_families_extended.RandomizedScoreFamilyTests.test_u_outside_unit_interval_rejected) ... ok
+test_clean_checkout (test_run_provenance.ProvenanceTests.test_clean_checkout) ... ok
+test_commit_and_dirty_state_are_independent (test_run_provenance.ProvenanceTests.test_commit_and_dirty_state_are_independent) ... ok
+test_git_timeout_is_explicit (test_run_provenance.ProvenanceTests.test_git_timeout_is_explicit) ... ok
+test_missing_git_is_explicit_not_a_fake_commit (test_run_provenance.ProvenanceTests.test_missing_git_is_explicit_not_a_fake_commit) ... ok
+test_real_runner_records_effective_overrides_and_timing (test_run_provenance.ProvenanceTests.test_real_runner_records_effective_overrides_and_timing) ... ok
+test_crsvp_methods_run_through_the_runner (test_runner_integration.RunnerIntegrationTests.test_crsvp_methods_run_through_the_runner) ... ok
+test_crsvp_runs_on_the_forty_label_unbalanced_tree (test_runner_integration.RunnerIntegrationTests.test_crsvp_runs_on_the_forty_label_unbalanced_tree) ... ok
+test_randomized_run_is_reproducible_from_its_seed (test_runner_integration.RunnerIntegrationTests.test_randomized_run_is_reproducible_from_its_seed) ... ok
+test_randomized_variants_run_and_differ_from_plain (test_runner_integration.RunnerIntegrationTests.test_randomized_variants_run_and_differ_from_plain) ... ok
+test_risk_ablations_select_their_own_thresholds (test_runner_integration.RunnerIntegrationTests.test_risk_ablations_select_their_own_thresholds) ... ok
+test_target_methods_share_data_and_are_order_independent (test_runner_integration.RunnerIntegrationTests.test_target_methods_share_data_and_are_order_independent) ... ok
+test_test_targets_never_influence_calibration_or_set_size (test_runner_integration.RunnerIntegrationTests.test_test_targets_never_influence_calibration_or_set_size) ... ok
+test_all_families_run (test_simulation_v2.GeneratorV2Tests.test_all_families_run) ... ok
+test_ood_mode_changes_rank_behavior (test_simulation_v2.GeneratorV2Tests.test_ood_mode_changes_rank_behavior) ... ok
+test_support_sizes_include_three (test_simulation_v2.GeneratorV2Tests.test_support_sizes_include_three) ... ok
+test_probability_family_nested (test_simulation_v2.HierarchyV2Tests.test_probability_family_nested) ... ok
+test_requested_hierarchy_sizes (test_simulation_v2.HierarchyV2Tests.test_requested_hierarchy_sizes) ... ok
+test_different_cases_share_absolute_thresholds (test_target_baselines.LacFamilyTests.test_different_cases_share_absolute_thresholds) ... ok
+test_exhaustive_probability_simplex_and_thresholds (test_target_baselines.LacFamilyTests.test_exhaustive_probability_simplex_and_thresholds) ... ok
+test_exhaustive_scores_against_dependent_pvalue_formula (test_target_baselines.MonteCarloQuantileTests.test_exhaustive_scores_against_dependent_pvalue_formula) ... ok
+test_n_times_m_iid_correction_would_fail (test_target_baselines.MonteCarloQuantileTests.test_n_times_m_iid_correction_would_fail) ... ok
+test_all_nonempty_targets_against_direct_loss_enumeration (test_target_baselines.TargetCalibrationTests.test_all_nonempty_targets_against_direct_loss_enumeration) ... ok
+test_bad_targets_and_sequences_fail (test_target_baselines.TargetCalibrationTests.test_bad_targets_and_sequences_fail) ... ok
+test_mc_onehot_labels_reduce_to_single_label_cp_for_m1 (test_target_baselines.TargetCalibrationTests.test_mc_onehot_labels_reduce_to_single_label_cp_for_m1) ... ok
+test_mc_sample_rng_does_not_change_global_data_rng (test_target_baselines.TargetCalibrationTests.test_mc_sample_rng_does_not_change_global_data_rng) ... ok
+test_set_min_matches_binary_crc_when_feasible (test_target_baselines.TargetCalibrationTests.test_set_min_matches_binary_crc_when_feasible) ... ok
+test_small_n_falls_back_to_full_space (test_target_baselines.TargetCalibrationTests.test_small_n_falls_back_to_full_space) ... ok
+
+----------------------------------------------------------------------
+Ran 130 tests in 14.976s
+
+OK

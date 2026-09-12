@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "matrix_rows": 18,
+  "matrix_columns": 9,
+  "each_screening_rows": 606,
+  "new_blank_decisions_per_sheet": 586,
+  "original_decisions_preserved": true,
+  "same_ids_both_sheets": true,
+  "original_notes_csv_repair": "TriTam WP2-016 comma overflow rejoined; trailing unmatched quote removed; historical source unchanged",
+  "consensus_preserved_and_confirmed": true,
+  "fulltext_urls_and_hashes_linked": true,
+  "independent_human_reads_established": false,
+  "outputs_sha256": {
+    "20260912_WP2_NOVELTY_MATRIX_v0.3.csv": "b1c405a195c04f0df0f2d4cc4a3109c82d7778377ba56a944ec18e794a1afa28",
+    "20260912_WP2_SCREENING_BaThanh_v0.3.csv": "653e68f0fc41a9f8210fc16e96decf6ab62dcc8c6f73f5f16518435d26fc70ba",
+    "20260912_WP2_SCREENING_TriTam_v0.3.csv": "fca3a050d6a4ce81616d1fd1a7bc0d3e8c0016e58d43e68ba6c2e4026ec061a3"
+  }
+}

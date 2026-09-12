@@ -1,0 +1,337 @@
+hierarchy,scenario,comparison,question,metric,better_when,n_paired,baseline_mean,mean_difference,mcse,relative_change_pct,verdict
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,4.05,0.01935,0.00084,0.4778,negligible
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,3.959933,-0.037017,0.001572,-0.9348,negligible
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,2.485333,0.018117,0.000789,0.7289,negligible
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.390972,-0.001527,6.2e-05,-0.3907,negligible
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.9789,0.0,0.0,0.0,indistinguishable
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.169285,-0.000344,4.6e-05,-0.2035,negligible
+unbalanced_30,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,8.511067,-4.441717,0.11383,-52.1875,better
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.7952,1.127717,0.036278,40.3448,worse
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,6.787617,-4.284167,0.109517,-63.1174,better
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.26645,0.122994,0.003398,46.1603,better
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.983583,-0.004683,0.000371,-0.4762,negligible
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.117039,0.051902,0.001686,44.3461,worse
+unbalanced_30,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.062833,-0.062833,0.001833,-100.0,better
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,4.05,4.461067,0.114051,110.1498,worse
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,3.959933,-1.164733,0.037335,-29.413,better
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,2.485333,4.302283,0.109739,173.1069,worse
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.390972,-0.124522,0.003413,-31.8493,worse
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.9789,0.004683,0.000371,0.4784,negligible
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.169285,-0.052246,0.001684,-30.863,better
+unbalanced_30,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.062833,0.001833,,worse
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,5.1325,-1.359867,0.030182,-26.4952,better
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,4.95925,-1.28685,0.028429,-25.9485,better
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,3.5367,-1.27135,0.027013,-35.9474,better
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.361982,0.145056,0.002042,40.0728,better
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.926983,0.037983,0.001242,4.0975,negligible
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.188115,0.010643,0.001785,5.6575,worse
+unbalanced_30,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,1.98,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,1.95195,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,0.805817,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.596425,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.975483,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.137277,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,1.98,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,1.95195,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,0.805817,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.596425,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.975483,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.137277,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,1.98,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,1.95195,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,0.805817,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.596425,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.975483,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.137277,0.0,0.0,0.0,indistinguishable
+unbalanced_30,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,6.579717,-4.555467,0.071026,-69.235,better
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,6.280533,-4.296367,0.065427,-68.4077,better
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,5.228117,-4.30565,0.067819,-82.3557,better
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.2532,0.383182,0.002416,151.3359,better
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.905417,-0.019317,0.002677,-2.1335,negligible
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.121425,0.098669,0.0033,81.259,worse
+unbalanced_30,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,1.995,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,1.93225,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,0.749983,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.624892,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.979767,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.138763,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,1.995,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,1.93225,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,0.749983,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.624892,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.979767,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.138763,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,1.995,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,1.93225,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,0.749983,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.624892,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.979767,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.138763,0.0,0.0,0.0,indistinguishable
+unbalanced_30,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,7.176967,-5.080167,0.076124,-70.7843,better
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,6.561,-4.53785,0.06429,-69.164,better
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,5.719767,-4.8,0.072353,-83.9195,better
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.253578,0.40916,0.002509,161.3546,better
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.904017,-0.006817,0.00235,-0.754,negligible
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.119056,0.098528,0.003073,82.7574,worse
+unbalanced_30,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,2.075,0.03955,0.0077,1.906,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,2.068283,-0.0373,0.007104,-1.8034,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,1.5346,0.040383,0.006414,2.6315,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.261297,-0.001188,0.000202,-0.4547,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.53305,-0.001,0.000889,-0.1876,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.662051,0.000639,0.00078,0.0966,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,2.075,0.03955,0.0077,1.906,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.068283,-0.0373,0.007104,-1.8034,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,1.5346,0.040383,0.006414,2.6315,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.261297,-0.001188,0.000202,-0.4547,negligible
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.53305,-0.001,0.000889,-0.1876,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.662051,0.000639,0.00078,0.0966,indistinguishable
+unbalanced_30,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,2.075,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,2.068283,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,1.5346,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.261297,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.53305,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.662051,0.0,0.0,0.0,indistinguishable
+unbalanced_30,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,2.659667,-1.591717,0.042084,-59.8465,better
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,2.594983,-1.5303,0.04027,-58.9715,better
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,2.226683,-1.29125,0.036476,-57.9898,better
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.112578,-0.042016,0.001091,-37.322,worse
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.380017,-0.251283,0.004867,-66.1243,worse
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.72553,0.192567,0.003822,26.5416,worse
+unbalanced_30,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,2.655,0.00355,0.000305,0.1337,negligible
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,2.611567,-0.00705,0.000594,-0.27,negligible
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,1.457033,0.003183,0.000285,0.2185,negligible
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.463663,-0.000484,4.5e-05,-0.1044,negligible
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.958483,1.7e-05,1.7e-05,0.0017,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.167648,-0.000142,3.6e-05,-0.0847,negligible
+unbalanced_30,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,2.683017,-0.024467,0.027902,-0.9119,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.605667,-0.00115,0.005746,-0.0441,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,1.484333,-0.024117,0.027183,-1.6247,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.462992,0.000186,0.000661,0.0402,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.958533,-3.3e-05,5.3e-05,-0.0035,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.167387,0.000119,0.000264,0.0712,indistinguishable
+unbalanced_30,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.000433,-0.000433,0.000433,-100.0,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,2.655,0.028017,0.028017,1.0552,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,2.611567,-0.0059,0.0059,-0.2259,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,1.457033,0.0273,0.0273,1.8737,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.463663,-0.00067,0.00067,-0.1446,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.958483,5e-05,5e-05,0.0052,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.167648,-0.000261,0.000261,-0.1558,indistinguishable
+unbalanced_30,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.000433,0.000433,,indistinguishable
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,0.544267,0.187533,0.006895,34.4561,worse
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,0.539783,0.1905,0.00682,35.2919,worse
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,0.264883,-0.076417,0.003452,-28.8492,better
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.201339,0.306219,0.002818,152.0909,better
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.254533,0.278483,0.0035,109.4094,better
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.831818,-0.229852,0.002933,-27.6324,better
+unbalanced_30,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,5.855,-0.98835,0.064725,-16.8804,better
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,5.530167,-3.027033,0.05456,-54.7367,better
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,4.265917,-1.01945,0.060703,-23.8976,better
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.27723,0.082622,0.002963,29.8026,better
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.995317,-0.002917,0.000317,-0.293,negligible
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.180739,-0.014768,0.002209,-8.1711,better
+unbalanced_30,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,7.20465,-2.338,0.058156,-32.4513,better
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.703417,-0.200283,0.023747,-7.4085,better
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,5.41515,-2.168683,0.053873,-40.0484,better
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.29104,0.068812,0.002988,23.6436,better
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.997,-0.0046,0.000328,-0.4614,negligible
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.084076,0.081895,0.0022,97.4061,worse
+unbalanced_30,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.029683,-0.029683,0.000668,-100.0,better
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,5.855,1.34965,0.068314,23.0512,worse
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,5.530167,-2.82675,0.06127,-51.1151,better
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,4.265917,1.149233,0.064909,26.9399,worse
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.27723,0.013809,0.002637,4.9812,negligible
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.995317,0.001683,0.00025,0.1691,negligible
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.180739,-0.096663,0.002022,-53.4823,better
+unbalanced_30,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.029683,0.000668,,worse
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,9.3342,-2.33225,0.063297,-24.9861,better
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,8.406033,-1.975833,0.054522,-23.5049,better
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,7.72635,-2.30725,0.060662,-29.8621,better
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.230391,0.135073,0.003106,58.6277,better
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.9422,0.0471,0.001249,4.9989,negligible
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.185086,0.005508,0.001634,2.9761,negligible
+unbalanced_30,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,4.82,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,4.744617,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,3.25775,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.329262,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.977267,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.173126,0.0,0.0,0.0,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,11.520817,-6.700817,0.066866,-58.1627,better
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.774033,1.970583,0.049016,71.0368,worse
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,9.808883,-6.551133,0.063277,-66.7878,better
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.195465,0.133797,0.002572,68.4508,better
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.97885,-0.001583,0.000619,-0.1618,negligible
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.125706,0.047419,0.001785,37.7224,worse
+unbalanced_40,high_ambiguity,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.06155,-0.06155,0.001018,-100.0,better
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,4.82,6.700817,0.066866,139.0211,worse
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,4.744617,-1.970583,0.049016,-41.533,better
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,3.25775,6.551133,0.063277,201.0938,worse
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.329262,-0.133797,0.002572,-40.6355,worse
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.977267,0.001583,0.000619,0.162,negligible
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.173126,-0.047419,0.001785,-27.3902,better
+unbalanced_40,high_ambiguity,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.06155,0.001018,,worse
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,5.980817,-1.497767,0.039745,-25.0428,better
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,5.850667,-1.44615,0.038242,-24.7177,better
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,4.39155,-1.416667,0.036159,-32.2589,better
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.31657,0.123251,0.001972,38.9333,better
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.9346,0.031233,0.001094,3.3419,negligible
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.188101,0.011226,0.001863,5.9679,worse
+unbalanced_40,high_ambiguity,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,2.02,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,2.001133,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,0.86775,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.573056,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.96725,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.148858,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,2.02,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.001133,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,0.86775,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.573056,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.96725,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.148858,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,2.02,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,2.001133,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,0.86775,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.573056,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.96725,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.148858,0.0,0.0,0.0,indistinguishable
+unbalanced_40,id_moderate,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,7.370883,-5.032467,0.085012,-68.2749,better
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,7.16875,-4.861833,0.080555,-67.8198,better
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,6.033017,-4.809183,0.082124,-79.7144,better
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.228001,0.361321,0.002527,158.4733,better
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.902767,-0.012733,0.002362,-1.4105,negligible
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.12824,0.085559,0.002889,66.718,worse
+unbalanced_40,id_moderate,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,2.01,0.03525,0.000825,1.7537,negligible
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,1.95805,-0.035117,0.000779,-1.7935,negligible
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,0.793067,0.029083,0.000788,3.6672,negligible
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.6063,-0.007436,0.000185,-1.2265,negligible
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.973967,1.7e-05,1.7e-05,0.0017,indistinguishable
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.149985,-0.001804,0.000106,-1.2029,negligible
+unbalanced_40,long_tail,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,2.01,0.03525,0.000825,1.7537,negligible
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,1.95805,-0.035117,0.000779,-1.7935,negligible
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,0.793067,0.029083,0.000788,3.6672,negligible
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.6063,-0.007436,0.000185,-1.2265,negligible
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.973967,1.7e-05,1.7e-05,0.0017,indistinguishable
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.149985,-0.001804,0.000106,-1.2029,negligible
+unbalanced_40,long_tail,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,2.01,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,1.95805,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,0.793067,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.6063,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.973967,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.149985,0.0,0.0,0.0,indistinguishable
+unbalanced_40,long_tail,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,8.44145,-6.117683,0.09868,-72.4719,better
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,7.909567,-5.65575,0.08874,-71.5052,better
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,6.991667,-5.841433,0.095392,-83.5485,better
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.221095,0.401885,0.002427,181.7705,better
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.904367,-0.01245,0.002439,-1.3767,negligible
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.119263,0.100551,0.003055,84.3102,worse
+unbalanced_40,long_tail,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,2.31,0.000133,4.6e-05,0.0058,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,2.303883,-0.000267,9.3e-05,-0.0116,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,1.7713,0.000133,4.6e-05,0.0075,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.235381,-7e-06,4e-06,-0.003,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.521817,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.665236,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,2.31,0.000133,4.6e-05,0.0058,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.303883,-0.000267,9.3e-05,-0.0116,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,1.7713,0.000133,4.6e-05,0.0075,negligible
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.235381,-7e-06,4e-06,-0.003,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.521817,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.665236,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,2.31,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,2.303883,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,1.7713,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.235381,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.521817,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.665236,0.0,0.0,0.0,indistinguishable
+unbalanced_40,ood_cross_chapter,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,3.008633,-1.86135,0.0468,-61.867,better
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,2.959767,-1.815717,0.045455,-61.3466,better
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,2.579167,-1.577533,0.041761,-61.1645,better
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.102906,-0.031297,0.001006,-30.4129,worse
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.378833,-0.238983,0.004478,-63.084,worse
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.72874,0.181283,0.003509,24.8763,worse
+unbalanced_40,ood_cross_chapter,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,3.085,0.016733,0.008674,0.5424,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,3.049983,-0.046733,0.008652,-1.5322,negligible
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,1.888933,0.014783,0.007811,0.7826,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.395009,-0.001429,0.000997,-0.3617,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.954867,-0.0004,0.000262,-0.0419,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.169166,-0.000365,0.000418,-0.2157,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,4.226767,-1.125033,0.196805,-26.6169,better
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.869,0.13425,0.030893,4.6793,negligible
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,3.00905,-1.105333,0.193079,-36.7336,better
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.372821,0.02076,0.00394,5.5682,better
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.95605,-0.001583,0.000351,-0.1656,negligible
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.161492,0.007309,0.001401,4.5258,negligible
+unbalanced_40,overconfident_shift,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.01,-0.01,0.001757,-100.0,better
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,3.085,1.141767,0.196911,37.0103,worse
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,3.049983,-0.180983,0.031941,-5.9339,better
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,1.888933,1.120117,0.193175,59.2989,worse
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.395009,-0.022188,0.003838,-5.6171,worse
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.954867,0.001183,0.000242,0.1239,negligible
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.169166,-0.007674,0.001353,-4.5363,negligible
+unbalanced_40,overconfident_shift,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.01,0.001757,,worse
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,0.52155,0.1947,0.006801,37.331,worse
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,0.519267,0.195917,0.006751,37.7295,worse
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,0.275333,-0.056717,0.003466,-20.5993,better
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.179945,0.281765,0.002789,156.5846,better
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.227483,0.260667,0.003445,114.5871,better
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.849399,-0.215119,0.002762,-25.326,better
+unbalanced_40,overconfident_shift,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_set_size,lower,200,6.675,-0.78145,0.09093,-11.7071,better
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,average_tree_complexity,lower,200,6.406317,-4.026017,0.074731,-62.8445,better
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,extraneous_burden,lower,200,5.09455,-0.831133,0.087136,-16.3142,better
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,set_precision,higher,200,0.242713,0.083929,0.003165,34.5797,better
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,intersection_coverage,higher,200,0.995783,-0.004817,0.00041,-0.4837,negligible
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,missed_expert_mass,lower,200,0.187202,-0.023218,0.002162,-12.4024,better
+unbalanced_40,q_mismatch,hncs_minus_flat,Does the tree-aware family beat the flat baseline?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_set_size,lower,200,8.7795,-2.88595,0.072488,-32.8715,better
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,average_tree_complexity,lower,200,2.685683,-0.305383,0.019865,-11.3708,better
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,extraneous_burden,lower,200,6.986317,-2.7229,0.068869,-38.9748,better
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,set_precision,higher,200,0.250625,0.076018,0.002664,30.3314,better
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,intersection_coverage,higher,200,0.99665,-0.005683,0.000336,-0.5702,negligible
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,missed_expert_mass,lower,200,0.085204,0.07878,0.001881,92.4605,worse
+unbalanced_40,q_mismatch,hncs_minus_crsvp_r3,Does HNCS beat the nearest published hierarchical baseline?,whole_label_rate,lower,200,0.021017,-0.021017,0.000663,-100.0,better
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_set_size,lower,200,6.675,2.1045,0.085867,31.5281,worse
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,average_tree_complexity,lower,200,6.406317,-3.720633,0.077885,-58.0776,better
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,extraneous_burden,lower,200,5.09455,1.891767,0.082746,37.1331,worse
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,set_precision,higher,200,0.242713,0.007912,0.002583,3.2596,negligible
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,intersection_coverage,higher,200,0.995783,0.000867,0.000296,0.087,negligible
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,missed_expert_mass,lower,200,0.187202,-0.101998,0.001921,-54.4854,better
+unbalanced_40,q_mismatch,crsvp_r3_minus_flat,Does the published hierarchical baseline beat flat?,whole_label_rate,lower,200,0.0,0.021017,0.000663,,worse
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_set_size,lower,200,11.119483,-2.9375,0.081772,-26.4176,better
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,average_tree_complexity,lower,200,10.417117,-2.668733,0.07471,-25.6187,better
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,extraneous_burden,lower,200,9.527083,-2.914583,0.0791,-30.5926,better
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,set_precision,higher,200,0.201136,0.138477,0.003233,68.8475,better
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,intersection_coverage,higher,200,0.936983,0.050833,0.00138,5.4252,better
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,missed_expert_mass,lower,200,0.194453,0.004494,0.001679,2.3114,negligible
+unbalanced_40,q_mismatch,aps_rand_minus_aps,Does randomization change the score-family behaviour?,whole_label_rate,lower,200,0.0,0.0,0.0,,indistinguishable

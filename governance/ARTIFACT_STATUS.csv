@@ -7,9 +7,11 @@ DART-ICD prototype v1.0,complete,software_verification,Implementation consistenc
 Annotation protocol v1.1,complete,protocol,Training-round rehearsal with clinicians,The 100-case pilot before a 20-case rehearsal is done,2026-09-01
 Pilot workbook v1.1,complete,tooling,Managing rehearsal data,Real patient data before ethics approval is documented,2026-09-01
 Expert pilot data,not_started,none,Nothing,Any empirical claim about expert disagreement,2026-09-01
-Novelty matrix (WP2),draft,protocol,Choosing which of the 20 screened candidates to read in full text,Any novelty or "first" claim,2026-09-11
+"Novelty matrix (WP2)","draft_fulltext_v0.3","AI_assisted_literature_review","Reviewing 18 full-text comparisons with source URLs; see 20260912_WP2_NOVELTY_MATRIX_v0.3.csv","Any novelty claim; completed seven-database systematic review; claiming two independent human reads","2026-09-12"
 WP8 go/no-go rules v1.0,complete,protocol,Deciding whether to expand the benchmark after the pilot,Being changed after pilot data is seen without a deviation entry,2026-09-05
 WP2 gap statement v0.1,draft,protocol,"Claim discipline: the allowed/not-allowed table is binding from 2026-09-05",Paper positioning or any novelty claim before the WP2 novelty matrix exists,2026-09-05
 WP3B grid CP implementations 2026-09-10,complete,software_verification,Review of equations and exhaustive tests,Claim of exact end-to-end published reproduction or clinical validity,2026-09-10
 results/wp3b_smoke_20260910,complete,smoke_test,Integration and paired-data verification only,Confirmatory inference or input to the primary 200-seed decision report,2026-09-10
 configs/wp3b,complete,configuration,Running the 200-seed supplementary grid with locked gamma (DEV-008 approved 2026-09-11),Claim that supplementary confirmatory runs have completed,2026-09-11
+"results/wp3b_confirmatory_20260911","complete_pending_scientific_review","supplementary_simulation","Within-grid paired/descriptive analysis under DEV-008 conditions; CP side-by-side with both risks","Replacing of-record results before DEV-012 review; CP in G2; CP-vs-dual set-size superiority claims; OOD guarantees","2026-09-12"
+"WP2 direct exports and screening v0.3","partial_3_of_7_sources","search_records","Tracing actual export counts and screening new IDs in both sheets","Final PRISMA totals or claiming new records already read; counts of unavailable databases treated as zero","2026-09-12"

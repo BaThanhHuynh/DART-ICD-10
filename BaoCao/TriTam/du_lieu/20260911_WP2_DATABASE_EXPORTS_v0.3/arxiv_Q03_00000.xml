@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/gxrsEfhA5UBVIXcx4eV3+w2YO6Y</id>
+  <title>arXiv Query: search_query=( (all:"ambiguous ground truth" AND all:"conformal") ) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-11T05:45:26Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22ambiguous+ground+truth%22+AND+all:%22conformal%22)+AND+submittedDate:%22199101010000+TO+202609092359%22&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>4</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2307.09302v2</id>
+    <title>Conformal prediction under ambiguous ground truth</title>
+    <updated>2023-10-24T10:34:22Z</updated>
+    <link href="https://arxiv.org/abs/2307.09302v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.09302v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal Prediction (CP) allows to perform rigorous uncertainty quantification by constructing a prediction set $C(X)$ satisfying $\mathbb{P}(Y \in C(X))\geq 1-α$ for a user-chosen $α\in [0,1]$ by relying on calibration data $(X_1,Y_1),...,(X_n,Y_n)$ from $\mathbb{P}=\mathbb{P}^{X} \otimes \mathbb{P}^{Y|X}$. It is typically implicitly assumed that $\mathbb{P}^{Y|X}$ is the "true" posterior label distribution. However, in many real-world scenarios, the labels $Y_1,...,Y_n$ are obtained by aggregating expert opinions using a voting procedure, resulting in a one-hot distribution $\mathbb{P}_{vote}^{Y|X}$. For such ``voted'' labels, CP guarantees are thus w.r.t. $\mathbb{P}_{vote}=\mathbb{P}^X \otimes \mathbb{P}_{vote}^{Y|X}$ rather than the true distribution $\mathbb{P}$. In cases with unambiguous ground truth labels, the distinction between $\mathbb{P}_{vote}$ and $\mathbb{P}$ is irrelevant. However, when experts do not agree because of ambiguous labels, approximating $\mathbb{P}^{Y|X}$ with a one-hot distribution $\mathbb{P}_{vote}^{Y|X}$ ignores this uncertainty. In this paper, we propose to leverage expert opinions to approximate $\mathbb{P}^{Y|X}$ using a non-degenerate distribution $\mathbb{P}_{agg}^{Y|X}$. We develop Monte Carlo CP procedures which provide guarantees w.r.t. $\mathbb{P}_{agg}=\mathbb{P}^X \otimes \mathbb{P}_{agg}^{Y|X}$ by sampling multiple synthetic pseudo-labels from $\mathbb{P}_{agg}^{Y|X}$ for each calibration example $X_1,...,X_n$. In a case study of skin condition classification with significant disagreement among expert annotators, we show that applying CP w.r.t. $\mathbb{P}_{vote}$ under-covers expert annotations: calibrated for $72\%$ coverage, it falls short by on average $10\%$; our Monte Carlo CP closes this gap both empirically and theoretically.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-18T14:40:48Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>David Stutz</name>
+    </author>
+    <author>
+      <name>Abhijit Guha Roy</name>
+    </author>
+    <author>
+      <name>Tatiana Matejovicova</name>
+    </author>
+    <author>
+      <name>Patricia Strachan</name>
+    </author>
+    <author>
+      <name>Ali Taylan Cemgil</name>
+    </author>
+    <author>
+      <name>Arnaud Doucet</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.04852v2</id>
+    <title>Conformalized Credal Regions for Classification with Ambiguous Ground Truth</title>
+    <updated>2025-01-27T21:41:03Z</updated>
+    <link href="https://arxiv.org/abs/2411.04852v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.04852v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An open question in \emph{Imprecise Probabilistic Machine Learning} is how to empirically derive a credal region (i.e., a closed and convex family of probabilities on the output space) from the available data, without any prior knowledge or assumption. In classification problems, credal regions are a tool that is able to provide provable guarantees under realistic assumptions by characterizing the uncertainty about the distribution of the labels. Building on previous work, we show that credal regions can be directly constructed using conformal methods. This allows us to provide a novel extension of classical conformal prediction to problems with ambiguous ground truth, that is, when the exact labels for given inputs are not exactly known. The resulting construction enjoys desirable practical and theoretical properties: (i) conformal coverage guarantees, (ii) smaller prediction sets (compared to classical conformal prediction regions) and (iii) disentanglement of uncertainty sources (epistemic, aleatoric). We empirically verify our findings on both synthetic and real datasets.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-07T16:39:29Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>TMLR 2025</arxiv:journal_ref>
+    <author>
+      <name>Michele Caprio</name>
+    </author>
+    <author>
+      <name>David Stutz</name>
+    </author>
+    <author>
+      <name>Shuo Li</name>
+    </author>
+    <author>
+      <name>Arnaud Doucet</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.13050v3</id>
+    <title>E-Values Expand the Scope of Conformal Prediction</title>
+    <updated>2025-05-06T12:07:00Z</updated>
+    <link href="https://arxiv.org/abs/2503.13050v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.13050v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction is a powerful framework for distribution-free uncertainty quantification. The standard approach to conformal prediction relies on comparing the ranks of prediction scores: under exchangeability, the rank of a future test point cannot be too extreme relative to a calibration set. This rank-based method can be reformulated in terms of p-values. In this paper, we explore an alternative approach based on e-values, known as conformal e-prediction. E-values offer key advantages that cannot be achieved with p-values, enabling new theoretical and practical capabilities. In particular, we present three applications that leverage the unique strengths of e-values: batch anytime-valid conformal prediction, fixed-size conformal sets with data-dependent coverage, and conformal prediction under ambiguous ground truth. Overall, these examples demonstrate that e-value-based constructions provide a flexible expansion of the toolbox of conformal prediction.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-17T10:54:30Z</published>
+    <arxiv:comment>Code available at: https://github.com/GauthierE/evalues-expand-cp</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Etienne Gauthier</name>
+    </author>
+    <author>
+      <name>Francis Bach</name>
+    </author>
+    <author>
+      <name>Michael I. Jordan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.20000v1</id>
+    <title>Monte Carlo conformal prediction for quantifying uncertainty in radio galaxy classification under ambiguous ground truth</title>
+    <updated>2026-03-20T14:48:55Z</updated>
+    <link href="https://arxiv.org/abs/2603.20000v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.20000v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Dramatically increasing data volumes are forcing astronomers to adopt automated methods for the identification and classification of astronomical objects. Although deep-learning models are often well-suited to this task, obtaining a measure of uncertainty on their predictions is challenging. Here we consider the suitability of Monte Carlo conformal prediction (MCCP) set size and confidence as measures of model uncertainty for the astronomical classification of radio galaxies. We demonstrate this approach using model predictions from a pre-trained radio galaxy foundation model, fine-tuned on a smaller set of labelled radio galaxies. We calibrate the MCCP by obtaining annotator-derived soft label distributions, i.e. probability distributions over classes instead of single class assignments, for each of these labelled radio galaxies and compare the resulting set sizes and confidence scores to predictive entropy measures for each galaxy obtained using a supervised Bayesian deep-learning model trained using Hamiltonian Monte Carlo (HMC). The comparison reveals only a weak correlation between the measures.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-20T14:48:55Z</published>
+    <arxiv:comment>Accepted to RAS Techniques &amp; Instruments</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Alex Walls</name>
+    </author>
+    <author>
+      <name>James Barry</name>
+    </author>
+    <author>
+      <name>Devina Mohan</name>
+    </author>
+    <author>
+      <name>Anna M. M. Scaife</name>
+    </author>
+  </entry>
+</feed>

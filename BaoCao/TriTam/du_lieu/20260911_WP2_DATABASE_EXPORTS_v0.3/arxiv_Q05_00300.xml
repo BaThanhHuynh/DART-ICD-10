@@ -1,0 +1,1147 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/J8pPnVz6zwpgALVEIKCILOR5m2g</id>
+  <title>arXiv Query: search_query=( (all:"hierarchical" AND all:"conformal") ) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=300&amp;max_results=100</title>
+  <updated>2026-09-11T05:45:47Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22hierarchical%22+AND+all:%22conformal%22)+AND+submittedDate:%22199101010000+TO+202609092359%22&amp;start=300&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>341</opensearch:totalResults>
+  <opensearch:startIndex>300</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2602.06160v1</id>
+    <title>On Uniformly Perfect Morse Boundaries</title>
+    <updated>2026-02-05T19:57:32Z</updated>
+    <link href="https://arxiv.org/abs/2602.06160v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.06160v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce and geometrically characterize the notion of uniformly perfect Morse boundary for proper geodesic metric spaces. As a unifying result, we prove that the Morse boundary of any finitely generated, non-elementary group is uniformly perfect whenever it is nonempty. This theorem applies to a broad class of groups, including all acylindrically hyperbolic groups, Artin groups, and hierarchically hyperbolic groups.
+  Furthermore, we establish a rigidity theorem for homeomorphisms between such boundaries: for any two spaces with uniformly perfect Morse boundaries, a homeomorphism is induced by a quasi-isometry if and only if it satisfies any one of several natural geometric conditions. These conditions include being bi-Hölder, quasi-conformal, quasi-symmetric, or $2$-stable and quasi-Möbius.</summary>
+    <category term="math.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-05T19:57:32Z</published>
+    <arxiv:comment>28 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="math.GR"/>
+    <author>
+      <name>Suzhen Han</name>
+    </author>
+    <author>
+      <name>Qing Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.12825v1</id>
+    <title>Reliable Hierarchical Operating System Fingerprinting via Conformal Prediction</title>
+    <updated>2026-02-13T11:20:48Z</updated>
+    <link href="https://arxiv.org/abs/2602.12825v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.12825v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Operating System (OS) fingerprinting is critical for network security, but conventional methods do not provide formal uncertainty quantification mechanisms. Conformal Prediction (CP) could be directly wrapped around existing methods to obtain prediction sets with guaranteed coverage. However, a direct application of CP would treat OS identification as a flat classification problem, ignoring the natural taxonomic structure of OSs and providing brittle point predictions. This work addresses these limitations by introducing and evaluating two distinct structured CP strategies: level-wise CP (L-CP), which calibrates each hierarchy level independently, and projection-based CP (P-CP), which ensures structural consistency by projecting leaf-level sets upwards. Our results demonstrate that, while both methods satisfy validity guarantees, they expose a fundamental trade-off between level-wise efficiency and structural consistency. L-CP yields tighter prediction sets suitable for human forensic analysis but suffers from taxonomic inconsistencies. Conversely, P-CP guarantees hierarchically consistent, nested sets ideal for automated policy enforcement, albeit at the cost of reduced efficiency at coarser levels.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-13T11:20:48Z</published>
+    <arxiv:comment>Submitted as a preprint (not peer reviewed). 16 pages, 10 figures. Code and datasets available at: https://github.com/rubenpjove/CP-HOSfing</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Rubén Pérez-Jove</name>
+    </author>
+    <author>
+      <name>Osvaldo Simeone</name>
+    </author>
+    <author>
+      <name>Alejandro Pazos</name>
+    </author>
+    <author>
+      <name>Jose Vázquez-Naya</name>
+    </author>
+    <arxiv:doi>10.1007/s10207-026-01293-3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/s10207-026-01293-3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.22694v1</id>
+    <title>Robust optimal reconciliation for hierarchical time series forecasting with M-estimation</title>
+    <updated>2026-02-26T07:16:18Z</updated>
+    <link href="https://arxiv.org/abs/2602.22694v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.22694v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Aggregation constraints, arising from geographical or sectoral division, frequently emerge in a large set of time series. Coherent forecasts of these constrained series are anticipated to conform to their hierarchical structure organized by the aggregation rules. To enhance its resilience against potential irregular series, we explore the robust reconciliation process for hierarchical time series (HTS) forecasting. We incorporate M-estimation to obtain the reconciled forecasts by minimizing a robust loss function of transforming a group of base forecasts subject to the aggregation constraints. The related minimization procedure is developed and implemented through a modified Newton-Raphson algorithm via local quadratic approximation. Extensive numerical experiments are carried out to evaluate the performance of the proposed method, and the results suggest its feasibility in handling numerous abnormal cases (for instance, series with non-normal errors). The proposed robust reconciliation also demonstrates excellent efficiency when no outliers exist in HTS. Finally, we showcase the practical application of the proposed method in a real-data study on Australian domestic tourism.</summary>
+    <category term="stat.AP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-26T07:16:18Z</published>
+    <arxiv:primary_category term="stat.AP"/>
+    <author>
+      <name>Zhichao Wang</name>
+    </author>
+    <author>
+      <name>Shanshan Wang</name>
+    </author>
+    <author>
+      <name>Wei Cao</name>
+    </author>
+    <author>
+      <name>Fei Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.23720v1</id>
+    <title>The Auton Agentic AI Framework</title>
+    <updated>2026-02-27T06:42:08Z</updated>
+    <link href="https://arxiv.org/abs/2602.23720v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.23720v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The field of Artificial Intelligence is undergoing a transition from Generative AI -- probabilistic generation of text and images -- to Agentic AI, in which autonomous systems execute actions within external environments on behalf of users. This transition exposes a fundamental architectural mismatch: Large Language Models (LLMs) produce stochastic, unstructured outputs, whereas the backend infrastructure they must control -- databases, APIs, cloud services -- requires deterministic, schema-conformant inputs. The present paper describes the Auton Agentic AI Framework, a principled architecture for standardizing the creation, execution, and governance of autonomous agent systems. The framework is organized around a strict separation between the Cognitive Blueprint, a declarative, language-agnostic specification of agent identity and capabilities, and the Runtime Engine, the platform-specific execution substrate that instantiates and runs the agent. This separation enables cross-language portability, formal auditability, and modular tool integration via the Model Context Protocol (MCP). The paper formalizes the agent execution model as an augmented Partially Observable Markov Decision Process (POMDP) with a latent reasoning space, introduces a hierarchical memory consolidation architecture inspired by biological episodic memory systems, defines a constraint manifold formalism for safety enforcement via policy projection rather than post-hoc filtering, presents a three-level self-evolution framework spanning in-context adaptation through reinforcement learning, and describes runtime optimizations -- including parallel graph execution, speculative inference, and dynamic context pruning -- that reduce end-to-end latency for multi-step agent workflows.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-27T06:42:08Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sheng Cao</name>
+    </author>
+    <author>
+      <name>Zhao Chang</name>
+    </author>
+    <author>
+      <name>Chang Li</name>
+    </author>
+    <author>
+      <name>Hannan Li</name>
+    </author>
+    <author>
+      <name>Liyao Fu</name>
+    </author>
+    <author>
+      <name>Ji Tang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.10093v2</id>
+    <title>Equivariant Asynchronous Diffusion: An Adaptive Denoising Schedule for Accelerated Molecular Conformation Generation</title>
+    <updated>2026-04-24T02:26:48Z</updated>
+    <link href="https://arxiv.org/abs/2603.10093v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.10093v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent 3D molecular generation methods primarily use asynchronous auto-regressive or synchronous diffusion models. While auto-regressive models build molecules sequentially, they're limited by a short horizon and a discrepancy between training and inference. Conversely, synchronous diffusion models denoise all atoms at once, offering a molecule-level horizon but failing to capture the causal relationships inherent in hierarchical molecular structures. We introduce Equivariant Asynchronous Diffusion (EAD) to overcome these limitations. EAD is a novel diffusion model that combines the strengths of both approaches: it uses an asynchronous denoising schedule to better capture molecular hierarchy while maintaining a molecule-level horizon. Since these relationships are often complex, we propose a dynamic scheduling mechanism to adaptively determine the denoising timestep. Experimental results show that EAD achieves state-of-the-art performance in 3D molecular generation.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-10T16:05:39Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Junyi An</name>
+    </author>
+    <author>
+      <name>Chao Qu</name>
+    </author>
+    <author>
+      <name>Yun-Fei Shi</name>
+    </author>
+    <author>
+      <name>Zhijian Zhou</name>
+    </author>
+    <author>
+      <name>Fenglei Cao</name>
+    </author>
+    <author>
+      <name>Yuan Qi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.22342v1</id>
+    <title>Neutrino Oscillation Parameter Estimation Using Structured Hierarchical Transformers</title>
+    <updated>2026-03-21T18:40:08Z</updated>
+    <link href="https://arxiv.org/abs/2603.22342v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.22342v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutrino oscillations encode fundamental information about neutrino masses and mixing parameters, offering a unique window into physics beyond the Standard Model. Estimating these parameters from oscillation probability maps is, however, computationally challenging due to the maps' high dimensionality and nonlinear dependence on the underlying physics. Traditional inference methods, such as likelihood-based or Monte Carlo sampling approaches, require extensive simulations to explore the parameter space, creating major bottlenecks for large-scale analyses. In this work, we introduce a data-driven framework that reformulates atmospheric neutrino oscillation parameter inference as a supervised regression task over structured oscillation maps. We propose a hierarchical transformer architecture that explicitly models the two-dimensional structure of these maps, capturing angular dependencies at fixed energies and global correlations across the energy spectrum. To improve physical consistency, the model is trained using a surrogate simulation constraint that enforces agreement between the predicted parameters and the reconstructed oscillation patterns. Furthermore, we introduce a neural network-based uncertainty quantification mechanism that produces distribution-free prediction intervals with formal coverage guarantees. Experiments on simulated oscillation maps under Earth-matter conditions demonstrate that the proposed method is comparable to a Markov Chain Monte Carlo baseline in estimation accuracy, with substantial improvements in computational cost (around 240$\times$ fewer FLOPs and 33$\times$ faster in average processing time). Moreover, the conformally calibrated prediction intervals remain narrow while achieving the target nominal coverage of 90%, confirming both the reliability and efficiency of our approach.</summary>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-21T18:40:08Z</published>
+    <arxiv:comment>Paper accepted to appear in the IEEE International Joint Conference on Neural Networks 2026</arxiv:comment>
+    <arxiv:primary_category term="hep-ph"/>
+    <author>
+      <name>Giorgio Morales</name>
+    </author>
+    <author>
+      <name>Gregory Lehaut</name>
+    </author>
+    <author>
+      <name>Antonin Vacheret</name>
+    </author>
+    <author>
+      <name>Frederic Jurie</name>
+    </author>
+    <author>
+      <name>Jalal Fadili</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.01275v3</id>
+    <title>Descending into the Modular Bootstrap</title>
+    <updated>2026-08-02T21:09:17Z</updated>
+    <link href="https://arxiv.org/abs/2604.01275v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.01275v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we attempt to explore the landscape of two-dimensional conformal field theories (2d CFTs) by efficiently searching for numerical solutions to the modular bootstrap equation using machine-learning-style optimization. The torus partition function of a 2d CFT is fixed by the spectrum of its primary operators and its chiral algebra, which we take to be the Virasoro algebra with $c&gt;1$. We translate the requirement that this partition function is modular invariant into a loss function, which we then minimize to identify possible primary spectra. Our approach involves two technical innovations that facilitate finding reliable candidate CFTs. The first is a strategy to estimate the uncertainty associated with truncating the spectrum to the lowest dimension operators. The second is the use of a new singular-value-based optimizer (Sven) that is more effective than gradient descent at navigating the hierarchical structure of the loss landscape. We numerically construct candidate truncated CFT partition functions with central charges between 1 and $\frac{8}{7}$, a range devoid of known examples, and argue that these candidates likely come from a continuous space of modular bootstrap solutions. We also provide evidence for a more stringent constraint on the spectral gap near $c = 1$ than the existing bound of $Δ_{\rm gap} \le \frac{c}{6} + \frac{1}{3}$.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="hep-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-01T18:00:03Z</published>
+    <arxiv:comment>57 pages, 21 figures, 4 tables; v2: updated references, acknowledgments, and formatting; v3: additional discussions, bug fixed in Figure 1a, conclusions unchanged, approximate version to appear in JHEP; code available at http://github.com/jdthaler/modular-bootstrap</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Nathan Benjamin</name>
+    </author>
+    <author>
+      <name>A. Liam Fitzpatrick</name>
+    </author>
+    <author>
+      <name>Wei Li</name>
+    </author>
+    <author>
+      <name>Jesse Thaler</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07162v2</id>
+    <title>Cut Finite Element Methods for Convection-Diffusion in Mixed-Dimensional Domains</title>
+    <updated>2026-09-01T13:01:47Z</updated>
+    <link href="https://arxiv.org/abs/2604.07162v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07162v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a cut finite element method (CutFEM) for convection--diffusion problems posed on mixed-dimensional domains, i.e., unions of manifolds of different dimensions arranged in a hierarchical structure where lower-dimensional components form parts of the boundaries of higher-dimensional ones. Such domains arise, for instance, in the modeling of fractured porous media with intersecting fractures. The model problem is formulated in a compact abstract form using mixed-dimensional directional derivative and divergence operators, which allows the problem to be expressed in a way that closely resembles the classical convection--diffusion equation. The proposed CutFEM is based on a fixed background mesh that does not conform to the geometry, with each manifold component represented through its associated active mesh. The method employs continuous piecewise linear elements together with weak enforcement of coupling conditions and suitable stabilization. We prove a priori energy norm error estimates under a global uniform-diffusion assumption, with corresponding extensions to solutions of reduced regularity $u\in H^s$, $1\le s&lt;2$, and derive conditional estimates for the globally pure-convection case. Partially degenerate configurations, in which diffusion is present only on selected components, are explored numerically. The experiments report convergence in both the energy and $L^2$-norms and illustrate the performance of the method.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-08T14:53:29Z</published>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Erik Burman</name>
+    </author>
+    <author>
+      <name>Peter Hansbo</name>
+    </author>
+    <author>
+      <name>Mats G. Larson</name>
+    </author>
+    <author>
+      <name>Karl Larsson</name>
+    </author>
+    <author>
+      <name>Shantiram Mahata</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07667v1</id>
+    <title>From Debate to Decision: Conformal Social Choice for Safe Multi-Agent Deliberation</title>
+    <updated>2026-04-09T00:15:20Z</updated>
+    <link href="https://arxiv.org/abs/2604.07667v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07667v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent debate improves LLM reasoning, yet agreement among agents is not evidence of correctness. When agents converge on a wrong answer through social reinforcement, consensus-based stopping commits that error to an automated action with no recourse. We introduce Conformal Social Choice, a post-hoc decision layer that converts debate outputs into calibrated act-versus-escalate decisions. Verbalized probability distributions from heterogeneous agents are aggregated via a linear opinion pool and calibrated with split conformal prediction, yielding prediction sets with a marginal coverage guarantee: the correct answer is included with probability ${\geq}\,1{-}α$, without assumptions on individual model calibration. A hierarchical action policy maps singleton sets to autonomous action and larger sets to human escalation. On eight MMLU-Pro domains with three agents (Claude Haiku, DeepSeek-R1, Qwen-3 32B), coverage stays within 1--2 points of the target. The key finding is not that debate becomes more accurate, but that the conformal layer makes its failures actionable: 81.9% of wrong-consensus cases are intercepted at $α{=}0.05$. Because the layer refuses to act on cases where debate is confidently wrong, the remaining conformal singletons reach 90.0--96.8% accuracy (up to 22.1pp above consensus stopping) -- a selection effect, not a reasoning improvement. This safety comes at the cost of automation, but the operating point is user-adjustable via $α$.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-09T00:15:20Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Mengdie Flora Wang</name>
+    </author>
+    <author>
+      <name>Haochen Xie</name>
+    </author>
+    <author>
+      <name>Guanghui Wang</name>
+    </author>
+    <author>
+      <name>Aijing Gao</name>
+    </author>
+    <author>
+      <name>Guang Yang</name>
+    </author>
+    <author>
+      <name>Ziyuan Li</name>
+    </author>
+    <author>
+      <name>Qucy Wei Qiu</name>
+    </author>
+    <author>
+      <name>Fangwei Han</name>
+    </author>
+    <author>
+      <name>Hengzhi Qiu</name>
+    </author>
+    <author>
+      <name>Yajing Huang</name>
+    </author>
+    <author>
+      <name>Bing Zhu</name>
+    </author>
+    <author>
+      <name>Jae Oh Woo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.16911v1</id>
+    <title>Skilldex: A Package Manager and Registry for Agent Skill Packages with Hierarchical Scope-Based Distribution</title>
+    <updated>2026-04-18T08:42:11Z</updated>
+    <link href="https://arxiv.org/abs/2604.16911v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.16911v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Model (LLM) agents are increasingly extended at runtime via skill packages, structured natural-language instruction bundles loaded from a well-known directory. Community install tooling and registries exist, but two gaps persist: no public tool scores skill packages against Anthropic's published format specification, and no mechanism bundles related skills with the shared context they need to remain mutually coherent. We present Skilldex, a package manager and registry for agent skill packages addressing both gaps. The two novel contributions are: (1) compiler-style format conformance scoring against Anthropic's skill specification, producing line-level diagnostics on description specificity, frontmatter validity, and structural adherence; and (2) the skillset abstraction, a bundled collection of related skills with shared assets (vocabulary files, templates, reference documents) that enforce cross-skill behavioral coherence. Skilldex also provides supporting infrastructure: a three-tier hierarchical scope system, a human-in-the-loop agent suggestion loop, a metadata-only community registry, and a Model Context Protocol (MCP) server. The system is implemented as a TypeScript CLI (skillpm / spm) with a Hono/Supabase registry backend, and is open-source.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-18T08:42:11Z</published>
+    <arxiv:comment>8 pages, 1 figure, 5 tables. IEEE conference format</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sampriti Saha</name>
+    </author>
+    <author>
+      <name>Pranav Hemanth</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.20448v4</id>
+    <title>Forward--Inverse Interplay in FEM-Based EEG Source Imaging: Distributional Signatures of Advanced Source Models and Inverse Solvers</title>
+    <updated>2026-07-29T08:53:11Z</updated>
+    <link href="https://arxiv.org/abs/2604.20448v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.20448v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Electroencephalography (EEG) source imaging aims to infer brain activity from electrical potentials measured on the scalp. This is a difficult problem because many different source patterns can explain the same measurements. The result depends strongly on two things: the forward model and the inverse method. In this work, we study how these two parts work together. We focus not only on where the activity is located, but also on how the reconstructed activity is distributed in space. We suggest that different source models create different signatures in the reconstructed activity. We use realistic head models and compute forward solutions with the finite element method using Zeffiro Interface and DUNEuro. We test different source models, including 2 implementations of a divergence-conforming model, and one implementation of Local subtraction approach. For inverse methods, we use advanced methods such as standardized hierarchical adaptive L1 regression (SHAL1R), standardized Kalman filtering (SKF), and classical dipole scanning. To understand the complex interplay between the forward and inverse approaches, we analyze the inverse source localization results using distributional quantitative measures, including Earth Mover's Distance and depth bias scatter plot, and qualitatively assess the amplitude distribution and focality. The results show that there is a strong dependence between the choice of source model and the success rate of a given inverse method: a source model that corresponds well with a single point-like source is a good match with an inverse method that presupposes such a source.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-22T11:12:39Z</published>
+    <arxiv:comment>6 pages, 5 figures. Submitted to conference IEEE MetroXRAINE 2026. Updated units of flow F to the ones of current density in the definition of EMD. Copyright (c) 2026 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Santtu Söderholm</name>
+    </author>
+    <author>
+      <name>Joonas Lahtinen</name>
+    </author>
+    <author>
+      <name>Sampsa Pursiainen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.04524v1</id>
+    <title>High-Fidelity Single-Image Head Modeling with Industry-Grade Topology</title>
+    <updated>2026-05-06T06:07:35Z</updated>
+    <link href="https://arxiv.org/abs/2605.04524v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.04524v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a single-image head mesh reconstruction framework that addresses the longstanding challenge of simultaneously preserving facial identity and producing industry-grade topology. Our framework adopts a coarse-to-fine optimization pipeline that refines a rigged template across three stages -- rig, joint, and vertex -- achieving stable convergence and consistent topology. To mitigate the ill-posed nature of single-image 3D face reconstruction and ensure identity preservation, we employ a normal consistency objective jointly with landmark alignment. To further preserve local surface structure and enforce topological regularity, we introduce geometry-aware constraints based on Gaussian curvature and conformal consistency, along with auxiliary regularizations that correct fine artifacts such as lip seams and eyelid discontinuities. Our hierarchical optimization with geometry-aware regularization yields meshes with semantically meaningful edge flow and industry-grade topology. After geometry reconstruction, we extract UV-space texture and normal maps to preserve appearance details for visualization and downstream use. In a user study with 22 professional technical artists, our results were assessed as approaching industry-grade usability, and 95% of participants ranked our method as the top-performing approach, underscoring its effectiveness for real-world digital human production.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.GR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-06T06:07:35Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yunmu Wang</name>
+    </author>
+    <author>
+      <name>Zoubin Bi</name>
+    </author>
+    <author>
+      <name>Bowen Cai</name>
+    </author>
+    <author>
+      <name>Chenchu Rong</name>
+    </author>
+    <author>
+      <name>Jinlong Wang</name>
+    </author>
+    <author>
+      <name>Junchen Deng</name>
+    </author>
+    <author>
+      <name>Aocheng Huang</name>
+    </author>
+    <author>
+      <name>Jidong Jia</name>
+    </author>
+    <author>
+      <name>Huan Fu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.10429v1</id>
+    <title>Physical probes expose and alleviate chemical-environment collapse in molecular representations</title>
+    <updated>2026-05-11T12:03:51Z</updated>
+    <link href="https://arxiv.org/abs/2605.10429v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.10429v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear magnetic resonance (NMR) spectroscopy provides an experimental readout of local chemical environments, but its use in molecular representation learning has been constrained by heterogeneous data and incomplete atom-level assignments. Here we construct complementary high-fidelity experimental and computational 13C NMR resources, which reveal a recurrent form of representational collapse: atoms that are equivalent in molecular topology can remain experimentally distinct in their real chemical environments, whereas explicit 3D descriptions are further limited by static conformations in dynamic regimes. To alleviate this bottleneck, we develop CLAIM (Contrastive Learning for Atom-to-molecule Inference of Molecular NMR), a framework that aligns efficient topological molecular inputs with atom-resolved NMR observables. Through hierarchical chemical priors and cross-level contrastive learning, CLAIM restores lost chemical resolution and markedly improves atom-level molecule-spectrum retrieval. CLAIM remains robust in flexible and tautomeric systems for 13C NMR prediction, improves stereoisomer discrimination without explicit 3D modelling, and transfers to broader molecular property tasks including ADMET prediction and fluorescence estimation. These results establish physically grounded spectral alignment as an effective strategy for alleviating chemical-environment collapse and for guiding experimentally grounded molecular representation learning.</summary>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-11T12:03:51Z</published>
+    <arxiv:primary_category term="physics.chem-ph"/>
+    <author>
+      <name>Jiebin Fang</name>
+    </author>
+    <author>
+      <name>Zidi Yan</name>
+    </author>
+    <author>
+      <name>Churu Mao</name>
+    </author>
+    <author>
+      <name>Yongjun Jiang</name>
+    </author>
+    <author>
+      <name>Xinyi Tang</name>
+    </author>
+    <author>
+      <name>Lei Miao</name>
+    </author>
+    <author>
+      <name>Dan Lu</name>
+    </author>
+    <author>
+      <name>Yun Huang</name>
+    </author>
+    <author>
+      <name>Wanjing Ding</name>
+    </author>
+    <author>
+      <name>Zhongjun Ma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.11602v3</id>
+    <title>A Unified Theory of Conditional Coverage in Conformal Prediction with Applications</title>
+    <updated>2026-06-02T03:52:51Z</updated>
+    <link href="https://arxiv.org/abs/2605.11602v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.11602v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction provides prediction sets with finite-sample marginal coverage, but many applications require coverage guarantees that adapt to individual test points, a subpopulation, or a structural component of the data. Existing methods targeting conditional coverage are largely analyzed case by case, leaving limited general theory for understanding where conditional miscoverage comes from, how different procedures should be compared, and how such guarantees can be extended beyond i.i.d.~data. We address these gaps through a unified framework and theory for conformal methods targeting conditional coverage. Our central contribution is a non-asymptotic decomposition of conditional miscoverage into three interpretable components: score-estimation error, finite-sample calibration error, and intrinsic conditional-mismatch error. This decomposition clarifies the mechanisms behind asymptotic conditional validity and places existing methods within a common analytical lens. Building on this framework, we derive principled guidance for conditional-coverage-oriented model selection, and develop localized methods with asymptotic conditional guarantees under covariate shift. Finally, we extend the framework to structured data, with concrete applications to graph-structured and hierarchical settings. Numerical experiments corroborate the theory and demonstrate the effectiveness of the proposed procedures.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-12T06:31:43Z</published>
+    <arxiv:comment>Upload Supplementary Materials</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Yinjie Min</name>
+    </author>
+    <author>
+      <name>Liuhua Peng</name>
+    </author>
+    <author>
+      <name>Changliang Zou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.19902v1</id>
+    <title>Hierarchical Contrastive Learning for Multi-Domain Protein-Ligand Binding</title>
+    <updated>2026-05-19T14:33:02Z</updated>
+    <link href="https://arxiv.org/abs/2605.19902v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.19902v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Predicting protein-ligand binding affinity remains intractable for multi-domain proteins, where inter-domain dynamics govern molecular recognition. Existing geometric deep learning methods typically treat proteins as monolithic static graphs, suffering from rigid-body assumptions and aleatoric noise in flexible regions. To address this, we introduced HCLBind, a self-supervised framework that decouples geometric representation learning from affinity regression. HCLBind leverages a general-to-specific pre-training paradigm on the Q-BioLiP database to learn a robust physical grammar of binding. We propose a novel hierarchical decoy strategy: the model learns local physicochemical constraints through protein coordinate perturbation in single-domain proteins and global conformational geometry through inter-domain rotation in multi-domain complexes. Our hybrid architecture integrates a domain-gated graph attention network and cross-modal attention to explicitly prioritize domain interfaces. Furthermore, we employ LoRA on protein and ligand foundation models, ensuring efficient optimization while preserving evolutionary knowledge. Experiments on PDBBind demonstrate that HCLBind effectively learns discriminative interface features and provides robust uncertainty estimation, overcoming the limitations of standard supervised learning. The code is available at https://github.com/jiankliu/HCLBind.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-19T14:33:02Z</published>
+    <arxiv:comment>Accepted by ISBRA2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shuo Zhang</name>
+    </author>
+    <author>
+      <name>Rongqi Hong</name>
+    </author>
+    <author>
+      <name>Huifeng Zhang</name>
+    </author>
+    <author>
+      <name>Jian K. Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.25376v2</id>
+    <title>KYA: A Framework-Agnostic Trust Layer for Autonomous Systems with Verifiable Provenance and Hierarchical Policy Composition</title>
+    <updated>2026-05-28T17:04:16Z</updated>
+    <link href="https://arxiv.org/abs/2605.25376v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.25376v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>KYA (Know Your Agents) is an open-source, framework-agnostic trust and governance layer for autonomous systems, composed of five primitives: (1) a four-gate inbound apply pipeline; (2) an only-tighten composition algebra over a three-channel multi-tenant hierarchy; (3) KYP (Know Your Principal), a schema-level unification of trust scoring across human users, AI agents, and service accounts; (4) auditable interaction-multiplier amplification over an AIVSS-shaped additive baseline; and (5) two-axis delegation attribution: a static premium for risky delegates and a runtime debit for actual delegate misbehavior in multi-agent fan-out. Together these span three pillars (trust, governance, and evidentiary assurance), making an autonomous system's actions authorized, policy-conforming, and post-hoc verifiable: where observability answers how long, how much, and what path, KYA answers was it authorized, did it conform, and can it be verified; it composes with observability rather than replacing it. It ships native adapters for 15+ agent frameworks. On a 4 by 9 cross-backend matrix all 36 cells pass; the pure-function scorer runs sub-millisecond at p99 and the system sustains ~ 1,800 ops/sec at 20 concurrent workers with HMAC chain integrity preserved end-to-end. KYA detects 89% of 1,200 adversarial probes from PyRIT and Garak, including the recently-published topology-guided multi-agent attack. The system is available under Apache 2.0 as the veldt-kya package on PyPI.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-25T02:59:54Z</published>
+    <arxiv:comment>26 pages including appendix. Code available under Apache 2.0 at https://github.com/veldtlabs/veldt-kya (pip install veldt-kya). Two-domain worked examples (loan decisioning under NYDFS/ECOA/CFPB; clinical triage under HIPAA/21 CFR Part 11/FDA SaMD).Reproducibility artifacts in-tree</arxiv:comment>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Kolawole Quadri</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.25577v1</id>
+    <title>Geometric Flow Matching for Molecular Conformation Generation via Manifold Decomposition</title>
+    <updated>2026-05-25T08:30:47Z</updated>
+    <link href="https://arxiv.org/abs/2605.25577v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.25577v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The generation of accurate 3D molecular conformations is a pivotal challenge in computational chemistry and drug discovery. Recently, diffusion and flow matching models have achieved remarkable success. However, there is a critical misalignment between their mathematical formulation and the physical reality of molecules. Existing approaches predominantly treat molecules as unstructured point clouds in Cartesian space, overlooking the intrinsic hierarchical mechanics where bond lengths and bond angles are relatively stiff, whereas torsion angles constitute the dominant flexible degrees of freedom. This lack of manifold awareness forces models to relearn fundamental geometric constraints from scratch, often leading to physically implausible intermediate structures. To address this, we propose GO-Flow that aligns generative modeling with molecular geometry via manifold decomposition. Instead of forcing motion through Euclidean space, GO-Flow decomposes the generation process into three physically motivated subspaces: translation space with linear optimal transport, rotation space with geodesic flows on $SO(3)$, and conformation space with entropic optimal transport. This decomposition injects geometric inductive biases and makes the generative paths better aligned with molecular degrees of freedom. When combined with equivariant neural architectures, it encourages rotation-consistent generation and improves geometric validity. Extensive experiments on GEOM-Drugs and GEOM-QM9 demonstrate that GO-Flow achieves state-of-the-art generation quality. Notably, by learning straighter probability paths on the correct manifolds naturally, our method enables high-fidelity sampling with as few as 50 steps, effectively bridging the gap between structural precision and computational efficiency.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-25T08:30:47Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yunqing Liu</name>
+    </author>
+    <author>
+      <name>Yi Zhou</name>
+    </author>
+    <author>
+      <name>Wenqi Fan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08341v1</id>
+    <title>Uncertainty-Aware Intention Prediction for Human-to-Robot Assembly Teleoperation</title>
+    <updated>2026-06-06T21:13:57Z</updated>
+    <link href="https://arxiv.org/abs/2606.08341v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08341v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In assisted teleoperation for human-robot collaboration, accurate intention prediction is critical for enabling timely and reliable robotic assistance during long-horizon manipulation and assembly tasks. These systems require continuous understanding of user behavior to recognize actions, anticipate intentions, and detect mistakes in real time. However, robot teleoperation demonstrations are costly and hardware-limited, whereas human demonstrations are easier to collect and provide rich temporal structure. To address this challenge, we propose an uncertainty-aware human-to-robot intention prediction framework that combines: (1) hierarchical transfer learning, where MS-TCN++ is pretrained on human hand demonstrations and fine-tuned on limited robot teleoperation data to capture low-level actions and high-level task intentions; (2) a conformal prediction module that provides frame-level prediction sets with statistical coverage guarantees for reliable uncertainty quantification and early intention estimation; and (3) VLM-guided segment correction, which selectively reviews low-confidence or temporally uncertain segments using visual and temporal context. The framework supports action recognition, temporal segmentation, intention anticipation, and mistake detection for assisted teleoperation. Experiments on robot assembly demonstrations with 22 action classes show that human-to-robot fine-tuning improves the robot test-set Edit score from 70.50 to 80.70 using only 16 robot demonstrations. Edit-safe VLM correction further improves frame accuracy from 45.21% to 46.42% and increases F1@25 and F1@50 while preserving the Edit score. These results show that human demonstrations provide scalable pretraining data for robust, uncertainty-aware robot action segmentation. Code and data: project website.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-06T21:13:57Z</published>
+    <arxiv:comment>7 pages, 6 figures. Preprint version</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Fnu Heman</name>
+    </author>
+    <author>
+      <name>Yixuan Wang</name>
+    </author>
+    <author>
+      <name>Kolin Xu</name>
+    </author>
+    <author>
+      <name>Conner Wallace</name>
+    </author>
+    <author>
+      <name>John Dang</name>
+    </author>
+    <author>
+      <name>Akhil Joshi</name>
+    </author>
+    <author>
+      <name>Jun Sheng</name>
+    </author>
+    <author>
+      <name>Pinhas Ben-Tzvi</name>
+    </author>
+    <author>
+      <name>Mingyu Cai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08679v1</id>
+    <title>Rank Intervals for Leaderboards: A Hierarchical Framework for Model Evaluation</title>
+    <updated>2026-06-07T15:31:29Z</updated>
+    <link href="https://arxiv.org/abs/2606.08679v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08679v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pretrained models are often evaluated on multi-task leaderboards to measure their applicability in diverse contexts. However, current methods for aggregating performance across tasks into leaderboard-level rankings do not address the uncertainty and variability at the task level. While recent works have proposed interval-based model rankings, the principled aggregation of uncertainty from individual tasks to leaderboard-level rankings remains unaddressed, and variation in models' performance across tasks is frequently obscured. In this work, we introduce a hierarchical framework that constructs model rank intervals with statistical guarantees at both levels: task-level rank confidence intervals from pairwise comparisons, and leaderboard-level rank prediction intervals using a conformal approach. This enables reliable quantification of model rank for each observed task and for new potential tasks. Experiments on simulated data and the TabArena and PromptEval (MMLU) benchmarks show that our method yields statistically valid and informative intervals, enabling reliable, uncertainty-aware model ranking on leaderboards.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-07T15:31:29Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Bitya Neuhof</name>
+    </author>
+    <author>
+      <name>Yuval Benjamini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.14217v1</id>
+    <title>Curvature-Informed Potential Energy Surface for Protein-Ligand Binding Affinity Prediction</title>
+    <updated>2026-06-12T07:53:26Z</updated>
+    <link href="https://arxiv.org/abs/2606.14217v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.14217v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurate prediction of protein-ligand binding affinity is essential for structure-based drug discovery. Recent geometric deep learning methods have achieved promising performance by representing protein-ligand complexes as three-dimensional graphs. However, most existing approaches mainly rely on static interaction geometry from a single bound conformation, while neglecting molecular flexibility and binding-induced conformational changes. To address this limitation, we propose a curvature-informed potential energy surface (CPES) graph neural network for protein-ligand binding affinity prediction, which incorporates physics-informed curvature representations to model conformational flexibility. CPES first derives curvature spectral descriptors from the Hessian of the potential energy surface evaluated at equilibrium configurations, whose eigenvalues define the local principal curvatures of the potential energy surface. It then uses spectral cross-attention to compare the unbound ligand and protein with the bound complex, thereby capturing binding-induced changes in conformational dynamics. In parallel, hierarchical protein-ligand interaction representations are learned from static structural features through geometry-aware message passing, soft clustering, and bidirectional cross-attention. Finally, CPES fuses the curvature-informed dynamic representations with static interaction representations for affinity regression. Extensive evaluations on multiple benchmark datasets demonstrate that CPES achieves improved predictive performance and offers physical interpretability.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.BM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-12T07:53:26Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Peng-Fei Sun</name>
+    </author>
+    <author>
+      <name>Chuan-Xian Ren</name>
+    </author>
+    <author>
+      <name>Hong Yan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.22200v1</id>
+    <title>Neural Conjugate Aggregation: Identifiable Unsupervised Multi-Sensor Regression under Heterogeneous Sensor Bias</title>
+    <updated>2026-06-20T19:30:21Z</updated>
+    <link href="https://arxiv.org/abs/2606.22200v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.22200v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study regression-based data fusion under uncertainty, where multiple noisy and biased measurement sources are available but ground-truth labels are absent during training. This setting arises in sensor networks, simulation ensembles, and scientific monitoring systems where supervision is costly or infeasible. We propose the Neural Conjugate Aggregation Model (NCAM), a hierarchical Bayesian framework that combines neural networks with conjugate Gaussian inference for unsupervised multi-source fusion. NCAM learns source-specific bias and reliability conditioned on contextual covariates, yielding an analytically tractable posterior over a latent target variable with decomposed epistemic and aleatoric uncertainty. Structural non-identifiability is resolved through sensor anchoring and variance regularization, enabling stable and interpretable posterior aggregation. To complement Bayesian uncertainty with finite-sample guarantees, we integrate locally adaptive Monte Carlo conformal prediction, producing heteroscedastic prediction intervals with coverage guarantees under exchangeability assumptions. Experiments on synthetic and real-world air-quality datasets demonstrate improved predictive accuracy and well-calibrated uncertainty compared to unsupervised baselines, including mean aggregation, probabilistic PCA, and Kalman filtering.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-20T19:30:21Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Muhammed Faruk Aytin</name>
+    </author>
+    <author>
+      <name>Zehra Demir</name>
+    </author>
+    <author>
+      <name>Alper Ünal</name>
+    </author>
+    <author>
+      <name>Julian Marshall</name>
+    </author>
+    <author>
+      <name>Gözde Ünal</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.23830v1</id>
+    <title>Deciphering Fingerprints of 3D Molecular Surfaces for Accurate Epitope Prediction</title>
+    <updated>2026-06-22T18:14:14Z</updated>
+    <link href="https://arxiv.org/abs/2606.23830v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.23830v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Molecular surfaces encode the geometric and physicochemical patterns that determine antibody-antigen recognition, central to epitope prediction. However, existing methods rely on sequences or backbone structures and struggle to capture discontinuous, surface-driven epitopes. This study presents SurfBind, a surface-centric learning framework for epitope prediction that operates directly on molecular surface representations. SurfBind integrates geometric and physicochemical cues through a Transformer-based architecture with patch-level surface modeling, binder-aware cross-attention, and a hierarchical coarse-to-fine prediction paradigm. Experiments on challenging epitope identification benchmarks, including SAbDab and DB5.5, demonstrate that SurfBind achieves state-of-the-art performance and strong generalization across unseen antibodies and conformational states, highlighting the value of interaction-aware surface modeling for understanding the crucial mechanisms of protein-protein interactions.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-22T18:14:14Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>KDD 2026 AI4Science</arxiv:journal_ref>
+    <author>
+      <name>Fang Wu</name>
+    </author>
+    <author>
+      <name>Weihao Xuan</name>
+    </author>
+    <author>
+      <name>Jure Leskovec</name>
+    </author>
+    <author>
+      <name>Yejin Choi</name>
+    </author>
+    <author>
+      <name>Li Erran Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.25600v1</id>
+    <title>Two-dimensional Hyperbolic RNN Neural Quantum State</title>
+    <updated>2026-06-24T09:07:07Z</updated>
+    <link href="https://arxiv.org/abs/2606.25600v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.25600v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the first part of this work, we construct the first type of two-dimensional (2D) hyperbolic neural quantum state (NQS) in the form of the Lorentz 2DRNN (Recurrent Neural Network) and benchmark its performance against the Euclidean 2DRNN in the paradigmatic $N\times N$ 2D Transverse Field Ising Model (2DTFIM) setting with different lattice sizes up to $N=12$ and at different transverse magnetic field strengths. We find that hyperbolic Lorentz 2DRNN NQS definitively outperform Euclidean 2DRNN NQS when the system is at the phase transition point when the physics can be described by a conformal field theory (CFT), which is known to be dual to an Anti-de-Sitter (AdS) space whose spatial geometry is hyperbolic. In the second part of this work, we benchmark the performances of the recently introduced one-dimensional (1D) hyperbolic NQS including Poincaré RNN/GRU and Lorentz RNN/GRU against their Euclidean NQS versions in $N\times N$ 2DTFIM, which has to be converted to a one-dimensional setting to allow for the use of 1D NQS. The findings in this case extend our previous results that 1D hyperbolic NQS definitively outperform 1D Euclidean NQS, thanks to the combined effects of the hierarchical structure comprising the first and $N^{th}$ neighbor interactions present in the 1D system arising from the 2D lattice and the CFT physics at the critical point. While more studies with larger system sizes are required, our work serves as a proof-of-concept for the utility, effectiveness as well as the superior performances of one- and two-dimensional hyperbolic NQS ansatzes compared to the existing Euclidean NQS in many-body quantum physics systems, especially when these systems exhibit structural hierarchy or when they are at criticality, or a combination of both.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.dis-nn" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-24T09:07:07Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>H. L. Dao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.28625v1</id>
+    <title>In-Vehicle Digital Twin-Based Collision Warning Framework with Sybil Attack Detection</title>
+    <updated>2026-06-26T21:56:42Z</updated>
+    <link href="https://arxiv.org/abs/2606.28625v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.28625v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Connected Vehicles (CVs) rely extensively on communication technologies to enable data-driven predictive analyses for enhancing performance and safety. These communication channels can be exploited by adversaries to launch cyberattacks such as Sybil attacks, which could threaten both safety-critical and mobility applications, leaving CVs vulnerable and putting human lives at risk. As CV deployment continues to expand, the need to detect and mitigate cyberattacks in real-time becomes increasingly urgent. This study presents an in-vehicle Digital Twin (DT)-based collision warning framework with built-in capabilities for Sybil attacks detection. The framework integrates a Temporal Convolutional Network (TCN) for learning temporal dependencies in vehicle trajectory data and Hierarchical Navigable Small World (HNSW) algorithms for efficient similarity-based classification. Our framework is evaluated on real-world Sybil attack data, collected through field experiments. The framework achieved accuracy, recall, and F1 scores of 0.984, 1.00, and 0.944, respectively, in detecting Sybil-generated fake vehicles. During the safety evaluation, the framework reduced the mean Time Exposed Time-To-Collision (TET) and mean Time Integrated Time-To-Collision (TIT) of near-collision events by 88% and 72%, respectively. Furthermore, real-world feasibility evaluation shows that the framework conformed to the standardized maximum allowable latency for safety applications and operated well within the capacity of modern processors -- demonstrating the promise of an in-vehicle DT-based framework as an attack mitigation mechanism against Sybil attacks for next-generation CVs.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-26T21:56:42Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Mohammad Imtiaz Hasan</name>
+    </author>
+    <author>
+      <name>Abyad Enan</name>
+    </author>
+    <author>
+      <name>Jean Michel Tine</name>
+    </author>
+    <author>
+      <name>Araf Rahman</name>
+    </author>
+    <author>
+      <name>M Sabbir Salek</name>
+    </author>
+    <author>
+      <name>Mashrur Chowdhury</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.08044v1</id>
+    <title>Catching Disguised Transients with ASTRANet: Anomaly-Aware Spectroscopic Classification and Conformal Calibration</title>
+    <updated>2026-07-09T01:40:10Z</updated>
+    <link href="https://arxiv.org/abs/2607.08044v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.08044v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Time-domain surveys discover thousands of transients per year, but the spectroscopic identification of rare and physically peculiar objects remains rate-limited by closed-set classifiers that confidently assign every input to a known class -- including spectra that genuinely belong to no known class. We present the \texttt{ASTRANet} framework, a confidence-aware infrastructure for spectroscopic transient classification built around three coupled modules: a hierarchical spectral classifier that operates directly on observer-frame spectra without requiring host-galaxy redshift or spectral phase as inputs; an anomaly detection layer (\texttt{ASTRANet-Sentinel}) that non-linearly combines $16$ embedding-space anomaly scores spanning four physically motivated families; and a conformal uncertainty quantification layer (\texttt{ASTRANet-CP}). We validate the framework on a held-out evaluation set of $289$ rare and out-of-taxonomy transients spanning $11$ classes deliberately excluded from training, chosen to span the full physical diversity of the rare-anomaly population: AGN-related outliers, GRB-related events, gap transients, novae, and peculiar supernovae. Through five astrophysically distinct failure modes of closed-set classifiers, we show that classifier-internal uncertainty and embedding-based anomaly detection are structurally complementary axes of confidence rather than alternative implementations of the same estimator. We further introduce AD-stratified Mondrian conformal prediction (AD-MCP) within \texttt{ASTRANet-CP}, achieving uniform conditional coverage across anomaly-score strata where vanilla Mondrian under-covers in the operational regime. This establishes the methodological infrastructure for confidence-aware spectroscopic discovery in the Vera C.\ Rubin Observatory era.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-09T01:40:10Z</published>
+    <arxiv:comment>31 pages, 6 figures, 19 tables</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Argyro Sasli</name>
+    </author>
+    <author>
+      <name>Maojie Xu</name>
+    </author>
+    <author>
+      <name>Alexandra Junell</name>
+    </author>
+    <author>
+      <name>Hailey Markoff</name>
+    </author>
+    <author>
+      <name>Avyukt Raghuvanshi</name>
+    </author>
+    <author>
+      <name>Felipe F. Nunes</name>
+    </author>
+    <author>
+      <name>Theophile Jegou Du Laz</name>
+    </author>
+    <author>
+      <name>Jesper Sollerman</name>
+    </author>
+    <author>
+      <name>Christoffer Fremling</name>
+    </author>
+    <author>
+      <name>Drew Oldag</name>
+    </author>
+    <author>
+      <name>Antoine Le Calloch</name>
+    </author>
+    <author>
+      <name>Sushant Sharma Chaudhary</name>
+    </author>
+    <author>
+      <name>Sneha Maharjan</name>
+    </author>
+    <author>
+      <name>Maxine West</name>
+    </author>
+    <author>
+      <name>Benny Border</name>
+    </author>
+    <author>
+      <name>Nabeel Rehemtulla</name>
+    </author>
+    <author>
+      <name>Richard Dekany</name>
+    </author>
+    <author>
+      <name>Joahan Castaneda Jaimes</name>
+    </author>
+    <author>
+      <name>Russ R. Laher</name>
+    </author>
+    <author>
+      <name>Reed Riddle</name>
+    </author>
+    <author>
+      <name>Mansi M. Kasliwal</name>
+    </author>
+    <author>
+      <name>Matthew J. Graham</name>
+    </author>
+    <author>
+      <name>Ashish A. Mahabal</name>
+    </author>
+    <author>
+      <name>Michael W. Coughlin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.08087v1</id>
+    <title>Helically Enhanced Chiroptical Response and Symmetry Breaking in Conjugated Polymers</title>
+    <updated>2026-07-09T03:47:42Z</updated>
+    <link href="https://arxiv.org/abs/2607.08087v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.08087v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chiral $π$-conjugated polymers are an attractive material platform for spin polarized carrier-transport and spectroscopy, but fundamental considerations for how torsional disorder influences the response properties of the material have not been considered. Here we combine atomistic electronic structure modeling with with experimental spectroscopic measurements to examine symmetry breaking in the prototypical $π$-conjugated polymer polyacetylene, (CH)$_x$. Chiral (CH)$_x$ oligomers are generated in distinct conformations which differ in their out-of-plane tonsorial ordering. We find that a \textit{helical }conformation introduces orders of magnitude enhanced chiroptical activity due to a solenoid effect. This effect is visualized by the Transition Chiral Tensor analysis which shows signatures of domain ordering which eliminates destructive interference between electric and magnetic contributions. These findings highlight the capability to develop a hierarchical interpretation relating local, fragment symmetry breaking to global, nonlocal interactions governing chiroptical response in emerging chiral materials.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-09T03:47:42Z</published>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Aaron Forde</name>
+    </author>
+    <author>
+      <name>Braden M. Weight</name>
+    </author>
+    <author>
+      <name>Prashanna Poudel</name>
+    </author>
+    <author>
+      <name>Avadh Saxena</name>
+    </author>
+    <author>
+      <name>Zeev Valy Vardeny</name>
+    </author>
+    <author>
+      <name>Christoph Boehme</name>
+    </author>
+    <author>
+      <name>Alan Bishop</name>
+    </author>
+    <author>
+      <name>Sergei Tretiak</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.21386v1</id>
+    <title>High-Order Pole-Skipping in Near-Extremal Holography</title>
+    <updated>2026-07-23T14:47:48Z</updated>
+    <link href="https://arxiv.org/abs/2607.21386v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.21386v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a systematic analytic method for studying high-order pole-skipping in near-extremal holographic black holes. In the near-extremal regime, approaching the limit $T\to0$, the near-horizon geometry develops an approximately $\mathrm{AdS}_2 \times \mathbb{R}^{d-1}$ structure; we show that the mode index $q$ labeling pole-skipping points is identified with the IR conformal dimension $Δ_{\mathrm{IR}} = q$ in the emergent $\mathrm{AdS}_2/\mathrm{CFT}_1$ correspondence, providing a concrete physical interpretation of the subleading pole-skipping tower. The method reorganizes the near-horizon Frobenius expansion according to powers of temperature. This reveals a temperature-graded hierarchical structure that reduces the $n$-th-order pole-skipping condition to a factorized algebraic equation:each pole-skipping momentum depends only on the mode index $q$, not on the order $n$. This $n$-independence produces a high degeneracy as $T\to 0$, where pole-skipping momenta at all orders collapse onto a discrete set of values determined by near-horizon geometry and the scalar field mass; these values can be expressed in terms of thermodynamic quantities such as entropy density and specific heat. In the limit $n \gg 1$ (with $nT$ remaining small), the leading pole-skipping momenta grow asymptotically as $k_{n,n} \propto n$. We compute leading temperature corrections and verify our predictions through numerical analysis of the Dyonic Gubser--Rocha model. The results confirm that high-order pole-skipping at low temperature is governed by near-horizon physics. This provides analytic access to pole-skipping points well beyond those accessible by standard determinant methods and clarifies the structure of holographic Green's functions in the low-temperature regime.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-23T14:47:48Z</published>
+    <arxiv:comment>17 pages, many figures,2 tables, Phys. Rev.D in press</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Xiang Li</name>
+    </author>
+    <author>
+      <name>Haiming Yuan</name>
+    </author>
+    <author>
+      <name>Xian-Hui Ge</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24562v1</id>
+    <title>Hierarchical Group-Conditional Conformal Risk Control for Selective Prediction in Language Models</title>
+    <updated>2026-07-27T15:31:59Z</updated>
+    <link href="https://arxiv.org/abs/2607.24562v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24562v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models serve heterogeneous populations structured by domain, topic difficulty, and linguistic style. Conformal risk control (CRC) gives rigorous marginal risk guarantees for selective prediction with abstention, but marginal guarantees do not imply per-group ones: a model can meet the population budget while systematically over-exposing subgroups to errors. Under mild shift in group composition, standard CRC violates the budget in up to 47% of trials.
+  We propose HG-CRC (Hierarchical Group-Conditional CRC), a post-hoc calibration framework enforcing simultaneous risk guarantees across all nodes of a user-defined group hierarchy. It applies a Bonferroni correction over nodes and a leaf-first policy that uses the most specific applicable threshold, falling back to coarser nodes when a finer one is uncertified or rejects the example. It needs only a held-out calibration set, with no retraining.
+  We evaluate on three models (Qwen3-4B, Llama-3.1-8B-Instruct, Gemma-3-4B) and two benchmarks (ARC Challenge, MMLU-Pro) across eight configurations probing IID generalization, heterogeneity, mixture/domain/prompt/difficulty shift, label noise, and quantization. Main result: HG-CRC reaches an empirical 0% violation rate and WGER=0 on ARC Challenge for high-accuracy models (Qwen3-4B, Llama-3.1-8B). At 500 bootstrap trials these zeros are empirical upper bounds (true rate up to 0.6%), not certified. Results are benchmark-specific: on MMLU-Pro these models abstain entirely or (Llama) retain WGER=0.014. Gemma-3-4B, poorly calibrated here, degrades gracefully by abstaining. Participation cost vs. global CRC is 22 to 37 points. Ablations show hierarchical depth clears the budget: removing difficulty level returns violations to about 11%. Bonferroni is needed for the theoretical guarantee, though its empirical effect matters only with many nodes.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T15:31:59Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Murilo Salem</name>
+    </author>
+    <author>
+      <name>Luísa Böhm</name>
+    </author>
+    <author>
+      <name>Daniel Pontes</name>
+    </author>
+    <author>
+      <name>Anderson Ferrugem</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.25020v2</id>
+    <title>Localized Anomaly Detection via Differentiable D-vine Copulas</title>
+    <updated>2026-08-06T13:23:52Z</updated>
+    <link href="https://arxiv.org/abs/2607.25020v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.25020v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vine copulas provide a flexible framework for modeling complex multivariate distributions through a hierarchical decomposition into bivariate pair-copulas. Fitting a D-vine requires selecting a copula family and parameter configuration for each pair-copula from a set of candidates encoding different dependence patterns. As the number of variables and candidate families increases, the number of possible configurations grows combinatorially. Existing fitting procedures address this challenge through sequential greedy decisions, committing to a single locally optimal family at each step and potentially discarding configurations that would yield a better global fit. To overcome this limitation, we propose a novel estimation framework that combines gradient-based maximum likelihood estimation, enabled by our fully differentiable implementation, with a beam-search strategy that maintains multiple competing D-vine configurations throughout the fitting process. This allows a broader exploration of the configuration space while remaining computationally tractable. Building on the fitted D-vine, we introduce a localized anomaly detection framework that exploits the hierarchical decomposition to produce both global anomaly scores and edge-level explanations. Statistical guarantees are provided through Mondrian conformal prediction, while the pair-copula structure enables the localization of anomalies to specific variable relationships. We evaluate the proposed framework on both benchmark and real-world datasets, demonstrating its effectiveness for interpretable anomaly detection with uncertainty quantification.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T19:29:26Z</published>
+    <arxiv:comment>Workshop paper accepted for presentation at the CAESAR workshop within ECML-PKDD (September 2026, Naples)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Nicholas Andrea Pearson</name>
+    </author>
+    <author>
+      <name>Francesca Zanello</name>
+    </author>
+    <author>
+      <name>Davide Russo</name>
+    </author>
+    <author>
+      <name>Luca Bortolussi</name>
+    </author>
+    <author>
+      <name>Francesca Cairoli</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.26556v2</id>
+    <title>Advanced EEG Source Models from the Perspective of FEM and Inverse Solutions</title>
+    <updated>2026-07-30T07:45:58Z</updated>
+    <link href="https://arxiv.org/abs/2607.26556v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.26556v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this study, we compare forward solutions computed with finite element methods in Zeffiro Interface and DUNEuro, using the different source models they provided. We compared two of the source models from DUNEuro, called Whitney basis and Local subtraction, and the divergence-conforming model of Zeffiro Interface. For source estimation, we applied sparsity-promoting standardized hierarchical adaptive L1 regression (SHAL1R), standardized Kalman filtering (SKF), classical sLORETA, and dipole scanning. Analyses include Earth Mover's Distance, depth bias scatter plots, and qualitative assessments of amplitude distribution and focality. Preliminary experiments with source interpolation for each method revealed that Local subtraction closely matches expectations for the local behavior of the lead field at various depths. The main results reveal that the success of an inverse method depends strongly on the compatibility between its assumptions about the focality of the source and the chosen source model, with point-source models performing best when paired with methods designed for such sources, i.e., sparsity-promoting methods and methods that scan for a single source. Moreover, source models that admit patch sources with a wide distribution are more sensitive to additional noise.</summary>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-29T07:28:03Z</published>
+    <arxiv:comment>18 pages, 14 figures, an extended version of the conference paper https://arxiv.org/abs/2604.20448, fixed typo in Section 4.5 title</arxiv:comment>
+    <arxiv:primary_category term="math.NA"/>
+    <author>
+      <name>Santtu Söderholm</name>
+    </author>
+    <author>
+      <name>Joonas Lahtinen</name>
+    </author>
+    <author>
+      <name>Sampsa Pursiainen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.27980v2</id>
+    <title>Tunable Conformal Graphene Growth on Oxide Nanotube scaffolds: Towards Superwettable Hierarchical 2D-3D Architectures</title>
+    <updated>2026-07-31T09:59:50Z</updated>
+    <link href="https://arxiv.org/abs/2607.27980v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.27980v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hierarchical hybrid nanoarchitectures that integrate vertically oriented graphene nanowalls, GNWs, with metal oxide, MeOx, nanotube scaffolds offer versatile platform for smart surfaces, nanoelectronics, and electrochemical technologies. Herein we present rapid, dry, plasma-assisted fabrication route that enables direct and conformal growth of GNWs on mechanically robust MeOx nanoforests. The method combines supported single-crystalline organic nanowires as a 1D soft template with sequential plasma-enabled oxide deposition and GNW growth, all performed under mild temperature, power, and vacuum conditions. This approach yields an unprecedented 2D-3D hierarchical architecture consisting of tunable-thickness MeOx nanotubes uniformly decorated with radially oriented graphene nanosheets, forming re-entrant, multiscale surface. Resulting hierarchical roughness imparts fluorine-free, long-term omniphobicity, with contact angles exceeding 170 degree for water, bovine serum, and other complex fluids. GNWs dominate the wetting response across TiO2, Al2O3, and SiO2 nanotube scaffolds, effectively decoupling surface behavior from intrinsic oxide chemistry and maintaining robust repellency under UV irradiation and water condensation. Comprehensive SEM, TEM, XPS, angle-resolved NEXAFS, and Raman analyses elucidate growth mechanism and confirm preservation of the sp2 graphitic framework, together with controlled degree of edge functionalization. Overall, this work establishes universal, substrate-compatible, low-temperature, and scalable route for the fabrication of tunable graphene-metal oxide nano-microstructured multifunctional surfaces.</summary>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-30T10:24:43Z</published>
+    <arxiv:comment>65 pages, 7 figures, include supporting information</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.mtrl-sci"/>
+    <author>
+      <name>Fernando Nunez Galvez</name>
+    </author>
+    <author>
+      <name>Muhammad Hamza</name>
+    </author>
+    <author>
+      <name>Johannes Berndt</name>
+    </author>
+    <author>
+      <name>Thomas Strunskus</name>
+    </author>
+    <author>
+      <name>Franziska Traeger</name>
+    </author>
+    <author>
+      <name>Nicolo di Novo</name>
+    </author>
+    <author>
+      <name>Juan R. Sanchez-Valencia</name>
+    </author>
+    <author>
+      <name>Carmen Lopez-Santos</name>
+    </author>
+    <author>
+      <name>Ana Borras</name>
+    </author>
+    <author>
+      <name>Eva Kovacevic</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.06604v1</id>
+    <title>The Maunder Model and Catalog: Stellar Rotation, Bimodal Activity, and Magnetic Braking in Kepler Main-Sequence Stars</title>
+    <updated>2026-08-06T21:26:28Z</updated>
+    <link href="https://arxiv.org/abs/2608.06604v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.06604v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present The Maunder, a machine learning pipeline and resulting catalog of rotation periods for 148,746 main-sequence stars in the Kepler field. To overcome single-catalog systematics and the simulation-to-reality gap, our architecture employs a hybrid training objective: a joint-embedding self-supervised loss applied to all light curves, combined with a supervised loss trained strictly on cross-catalog consensus labels. By processing multi-scale time- and frequency-domain inputs over rolling windows, the model leverages conformalized quantile regression to output calibrated predictive intervals, providing statistically robust per-star rotation uncertainty metrics. This rolling-window inference reveals that 31,953 stars (21.5$\%$) exhibit bimodal rotational signals. By incorporating APOGEE $v \sin i$ measurements, we demonstrate that for distinct (non-harmonic) bimodals, the longer mode represents the true rotation, exposing a systematic failure mode wherein classical single-pass periodograms lock onto shorter aliases. Filtering by our calibrated confidence intervals yields a highly reliable subset of 119,428 stars. The catalog resolves various rotation-related phenomena: the metallicity dependence of rotation at fixed stellar mass, pointing on the role of metallicity in magnetic braking processes; tracing equatorial velocity and specific angular momentum directly across the Kraft break; recovery of empirical gyrochronology sequences and identification of hierarchical triple candidates among the synchronized-binary population. \emph{The Maunder} provides reliable rotation periods for the largest main-sequence population in \textit{Kepler}, allowing for population-level studies of rotation-based phenomena.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-06T21:26:28Z</published>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Ilay Kamai</name>
+    </author>
+    <author>
+      <name>Lavi Somers</name>
+    </author>
+    <author>
+      <name>Hagai B. Perets</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.06676v1</id>
+    <title>Latent space models for networks with nodal multiplicative effects</title>
+    <updated>2026-08-07T00:49:38Z</updated>
+    <link href="https://arxiv.org/abs/2608.06676v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.06676v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Latent space models represent network nodes as points in a geometric space, with connection probabilities determined by distances between latent positions under a fixed metric, typically Euclidean, spherical, or hyperbolic. We generalize the classical formulation by introducing nodal multiplicative effects motivated by a local deformation of the latent metric. This modification approximates a conformal deformation of the metric tensor while preserving the logistic predictor and the geometric interpretability of the model, thereby capturing additional structural heterogeneity without altering the global reference geometry. We study the generative behavior of the proposed model through simulation experiments and develop an optimization-based inference scheme derived from a hierarchical Bayesian formulation with parameter regularization. Applications to eight real networks show that the proposed approach increases the generative flexibility of classical latent space models and more accurately reproduces several topological properties observed in real networks.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.OT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-07T00:49:38Z</published>
+    <arxiv:comment>41 pages, 3 tables, 14 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Carlos Nosa</name>
+    </author>
+    <author>
+      <name>Juan Sosa</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.08078v1</id>
+    <title>PATH: Next-Interval Prediction via Autoregressive Tree Hierarchy on Tabular Data</title>
+    <updated>2026-08-08T11:57:20Z</updated>
+    <link href="https://arxiv.org/abs/2608.08078v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.08078v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Interval prediction aims to achieve a target coverage level while producing intervals that are as short as possible. Many conformal regression pipelines first predict an uncertainty surrogate and then convert it into an interval through calibration or selection. This separation supports coverage calibration, but post hoc rules largely determine the final interval and do not fully use the learned output distribution. We observe that the resulting intervals have inherently hierarchical geometry: an interval can be recursively refined into nested subintervals, and binary trees naturally represent this structure. We formulate this hierarchy as next-interval prediction and propose PATH, which learns how probability mass flows from each interval to its next nested subintervals. PATH predicts a base leaf distribution and uses an autoregressive decoder to refine branch probabilities. Matching the distribution to the interval hierarchy aligns learning with extraction: PATH accumulates probability over adjacent output intervals and returns the shortest contiguous range reaching a selected mass. We compare PATH with 24 baselines for interval prediction on PATHBench, comprising 56 OpenML regression datasets. PATH substantially shortens the resulting intervals, achieving the lowest mean normalized length, 0.1473, while maintaining mean coverage of 0.9144. These results establish hierarchical output modeling as an effective approach for compact interval prediction on tabular data. Code is publicly available at https://github.com/pxcai/PATH.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-08T11:57:20Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Pengxiang Cai</name>
+    </author>
+    <author>
+      <name>Wanchen Lian</name>
+    </author>
+    <author>
+      <name>Chenyang Liu</name>
+    </author>
+    <author>
+      <name>Xiaohan Li</name>
+    </author>
+    <author>
+      <name>Qingyuan Zeng</name>
+    </author>
+    <author>
+      <name>Jinhong Wang</name>
+    </author>
+    <author>
+      <name>Jintai Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.10289v1</id>
+    <title>SeFaR: Semantic Feature-aware Robustness Testing of Deep Neural Networks</title>
+    <updated>2026-08-10T22:50:17Z</updated>
+    <link href="https://arxiv.org/abs/2608.10289v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.10289v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep neural networks are increasingly deployed in safety-critical domains as perception modules, where failures are often caused due to rare and under-represented scenarios. This necessitates the need to evaluate the semantic robustness of perception models; conformance of behavior to high-level requirements over real-world perceptual variability. To address this, we propose SeFaR, a framework for systematic semantic-feature-centric testing of vision models. Given a natural-language requirement and a set of satisfying inputs, SeFaR evaluates robustness with respect to diverse realistic semantic variations that preserve requirement satisfaction. The approach employs a novel hierarchical concept model enabling structured exploration of the feature space and incorporation of domain knowledge via user-defined concepts. State-of-the-art diffusion and vision-language models are leveraged to generate photorealistic semantics-preserving perturbations and identification of previously unknown features impacting behavior. A feedback-driven adaptive process is adopted to generate interpretable failure-inducing semantic concepts along with corresponding test inputs. Evaluation on case studies demonstrates that the proposed framework effectively satisfies requirement preconditions while identifying requirement-independent features that influence model decisions, enabling it to both uncover faults and relate them to such features.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-10T22:50:17Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Nusrat Jahan Mozumder</name>
+    </author>
+    <author>
+      <name>Divya Gopinath</name>
+    </author>
+    <author>
+      <name>Corina Pasareanu</name>
+    </author>
+    <author>
+      <name>Matthew Dwyer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.11489v1</id>
+    <title>A Runtime Decentralized Attestation and Coordinated Repair Framework for Securing Automotive ECUs</title>
+    <updated>2026-08-11T23:02:49Z</updated>
+    <link href="https://arxiv.org/abs/2608.11489v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.11489v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The evolution of automotive technology increasingly integrates components, transforming vehicles into interconnected systems of systems. Modern vehicles are controlled by a distributed system of computing devices, known as electronic control units (ECUs). However, this interconnectedness means that any error poses significant risks to the vehicle operator. In particular, malware can be injected into ECUs, threatening vehicle safety. To address this, we need mechanisms to detect compromised ECUs then repair them to a benign state. Existing approaches mainly focus on detection and do not address the challenge of integrating detection with runtime ECU repair. This integration is nontrivial because runtime repair involves both local rollback and reboot with timing determined from global vehicle context to avoid unsafe behavior.
+  In this work, we have designed DACER, a runtime decentralized attestation and coordinated repair framework for automotive ECUs. DACER is the first approach that co-designs attestation and repair to unify the ``local'' nature of firmware rollback with the ``global'' nature of ECU reboot. In DACER, each ECU performs efficient local self-attestation and self-repair functions, enabling low-overhead coordination for distributed operations. In addition, DACER takes advantage of the hierarchical vehicle computing architecture. Our resulting DACER design checks the entire state of the vehicle, resists single points of failure, conforms to real-time constraints, and enables firmware restoration during runtime. The key functions are enabled by the ARM TrustZone equipped within each ECU and the secure flash memory controller embedded in the storage device. We implemented DACER on real-world hardware and experimentally demonstrated its low overhead.</summary>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-11T23:02:49Z</published>
+    <arxiv:primary_category term="cs.CR"/>
+    <author>
+      <name>Josh Dafoe</name>
+    </author>
+    <author>
+      <name>Niusen Chen</name>
+    </author>
+    <author>
+      <name>Bo Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.14321v1</id>
+    <title>TRIAGE: Risk-Controlled Pseudo-Label Admission for Annotation-Efficient Semi-Supervised Retinal OCT Classification</title>
+    <updated>2026-08-14T14:06:48Z</updated>
+    <link href="https://arxiv.org/abs/2608.14321v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.14321v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The advanced retinal disease diagnosing imaging modality, optical coherence tomography (OCT), encounters a lack of automation because of the high expenses for annotations performed by specialists. The use of SSL solves the problem of insufficient annotations using unlabeled B-scans; however, most of the current techniques for generating pseudo-labels are based on prediction confidence without considering the asymmetry between different types of errors. This paper proposes TRIAGE, a risk-controlled semi-supervised framework for OCT scans classification, which uses the concept of a patient-level conformal risk controller with an asymmetric cost matrix. TRIAGE unites three crucial modules: a hierarchical classifier that is capable of working with partially abnormal supervision of the disease subtypes, a patient-grouped conformal risk controller with primal-dual coverage control, and a context-aware Transformer teacher for cross-slice verification. On the dataset from Noor Eye Hospital (16,822 B-scans, 161 patients, and 554 volumes) with a test set of unseen patients, TRIAGE demonstrates 89.66% scan-level accuracy, 0.8805 macro-F1, 0.9641 macro-AUC, and an 8.34% under-grading rate when using only 20% of the labeled data. With only 5% of the labeled data, TRIAGE keeps 76.88% accuracy and a 0.1656 under-grading rate. Compared with the other six state-of-the-art semi-supervised methods, TRIAGE significantly outperforms them with ablation study demonstrating the contribution of each module in the overall framework performance (by 42.7% in terms of under-grading rate comparing to fixed threshold methods). TRIAGE demonstrates 98.00% accuracy for 3-class classification with 1% labeled data and 95.94% accuracy for 8-class classification with 10% labeled data on the OCT-C8 dataset.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-14T14:06:48Z</published>
+    <arxiv:comment>38 pages, 12 figures, 13 tables. Code available at https://github.com/mdahakash/TRIAGE/</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Md Ashraful Hossen Akash</name>
+    </author>
+    <author>
+      <name>Shyla Afroge</name>
+    </author>
+    <author>
+      <name>Abdullah Al Mamun</name>
+    </author>
+    <author>
+      <name>Md. Kishor Morol</name>
+    </author>
+    <author>
+      <name>Tze Hui Liew</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.15500v1</id>
+    <title>Generalized Hierarchical Conformal Prediction</title>
+    <updated>2026-08-16T03:06:15Z</updated>
+    <link href="https://arxiv.org/abs/2608.15500v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.15500v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many prediction problems arise with data collected in groups. In this setting, hierarchical conformal prediction (HCP) (Lee et al., 2026) provides distribution-free prediction sets for a new observation from a previously unseen group under hierarchical exchangeability. In many applications, however, prediction is conducted only after a few observations from the group of interest have already been collected. Standard HCP cannot leverage these observations, as its required symmetry conditions do not hold in this setting. At the same time, the initial sample may still be too small for standard conformal prediction applied within the test group to be informative.
+  We develop predictive inference methods for this setting. Our proposed method, Generalized HCP (GHCP), restores the relevant symmetry needed for conformal inference by assigning the test group a randomly "donated" reference group size. GHCP further leverages the initial test group observations to improve the quality of the nonconformity scores for prediction within that group. To improve efficiency, we introduce a variant that restricts the set of eligible donors. We demonstrate the performance of the proposed method through simulations and an illustration on the American Community Survey dataset.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-16T03:06:15Z</published>
+    <arxiv:comment>44 pages, 13 figures. Code available at https://github.com/soham-penn/hierarchical_CP</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Soham Mallick</name>
+    </author>
+    <author>
+      <name>Eric Tchetgen Tchetgen</name>
+    </author>
+    <author>
+      <name>Edgar Dobriban</name>
+    </author>
+    <author>
+      <name>Yonghoon Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.16473v2</id>
+    <title>Reference-free logged energy-oracle recovery for neural approximations of symmetric coercive variational problems: conforming Riesz reconstruction and archive-level selection</title>
+    <updated>2026-08-23T01:24:43Z</updated>
+    <link href="https://arxiv.org/abs/2608.16473v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.16473v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural PDE training yields a finite checkpoint archive, yet its logged energy errors are inaccessible without the exact solution, while loss-based selection does not necessarily recover the logged energy oracle. For admissible neural approximations of symmetric coercive variational problems, we introduce a reference-free selection rule based on minimizing a computable conforming Riesz monitor. The exact residual-energy identity and conforming projection make the monitor an unconditional lower bound converging monotonically to each logged energy error under nested conforming refinement; under saturation, hierarchical enrichment yields a computable upper estimate and hence a lower-upper bracket. A key finding is that archive selection is order-sensitive: unresolved checkpoint-dependent components can reverse the oracle-non-oracle ranking at finite resolution, so checkpointwise recovery alone is insufficient. For finite archives, we prove uniform recovery, yielding convergence to the logged-oracle error and, without saturation, logged-oracle selection at sufficiently fine auxiliary resolution. Under saturation, the bracket gives a computable near-oracle bound and certifies unique logged-oracle selection upon interval separation. We also bound logging-resolution loss and certify oracle inclusion over prescribed comparison trajectories. The resulting criterion replaces inaccessible exact-error minimization by computable, training-independent post-training selection on the intrinsic energy-error scale, requiring only the computed candidates and the variational problem. Experiments on diffusion and elasticity, including a non-manufactured perforated plate, demonstrate energy-scale calibration, oracle-level selection, and modest post-processing cost.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-17T12:09:25Z</published>
+    <arxiv:comment>35 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Karim Bounja</name>
+    </author>
+    <author>
+      <name>Lahcen Laayouni</name>
+    </author>
+    <author>
+      <name>Boujemaa Achchab</name>
+    </author>
+    <author>
+      <name>Abdeljalil Sakat</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.29545v1</id>
+    <title>Combinatorial maps for hierarchical splines</title>
+    <updated>2026-08-30T04:30:46Z</updated>
+    <link href="https://arxiv.org/abs/2608.29545v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.29545v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hierarchical splines are an important part of multiscale and adaptive isogeometric analysis formulations. The Bézier meshes of these splines are an essential part of their definition and of several important hierarchical spline algorithms, such as adaptive refinement and Bézier extraction. Topological data associated with the Bézier mesh-such as adjacency information-can be used to improve the performance of many of these algorithms as well as downstream applications of the splines, but typical hierarchical spline formulations do not compute the topological data, storing instead just a list of elements. In this work we present algorithms to build a performant topological data structure, namely the combinatorial map, to represent Bézier meshes of hierarchical splines over cubical cell complexes where the refinement levels have conforming Bézier meshes. This includes hierarchical and truncated hierarchical B-splines, as well as subsets of other hierarchical spline formulations. We show the performance characteristics of the construction algorithms of these hierarchical combinatorial maps, as well as an example use case, showing that the topological information can provide up to an order of magnitude reduction in computation time in downstream applications of the splines.</summary>
+    <category term="cs.CG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-30T04:30:46Z</published>
+    <arxiv:primary_category term="cs.CG"/>
+    <author>
+      <name>Caleb B. Goates</name>
+    </author>
+    <author>
+      <name>Kendrick M. Shepherd</name>
+    </author>
+    <author>
+      <name>Derek C. Thomas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.09954v1</id>
+    <title>The Geometry of Gravitational Radiation</title>
+    <updated>2026-09-09T09:44:40Z</updated>
+    <link href="https://arxiv.org/abs/2609.09954v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.09954v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider 4-dimensional asymptotically flat vacuum spacetimes near future null infinity endowed with the most general allowable Carroll geometry. We show that the near-boundary radial expansion (to a certain order) can be organised in terms of connections that can be obtained by gauging the conformal Carroll algebra. The only non-vanishing curvatures in this gauging procedure are those that are associated with the special conformal generators and we will refer to these as the $K$-curvatures. The vanishing of these $K$-curvatures defines an asymptotic vacuum spacetime and we use this to construct a boundary (i.e. Carroll) covariant expression for the vacuum (soft) shear in terms of two boundary Carroll scalar fields. The $K$-curvatures transform in a hierarchical fashion into one another under Carroll boosts. This leads to a classification of 4 types of spacetimes: vacuum, strongly and weakly non-radiative, and radiative spacetimes. It is shown that the $K$-curvatures correspond to 5 of the 10 Weyl tensor components at leading order in their $1/r$ expansion. We furthermore observe that one of the $K$-curvatures is equal to the recently found Carroll boost anomaly. Finally, we show that the Bondi loss equations for the boundary energy-momentum-news complex can be cast into a form involving another energy-momentum tensor with vanishing energy flux that is traceless and whose non-conservation is entirely captured by the $K$-curvatures. The BMS currents can be obtained by contracting this latter energy-momentum tensor with a Carroll conformal Killing vector.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-09T09:44:40Z</published>
+    <arxiv:comment>76 pages, 6 appendices</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <author>
+      <name>Jelle Hartong</name>
+    </author>
+  </entry>
+</feed>

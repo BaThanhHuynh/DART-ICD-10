@@ -1,0 +1,222 @@
+[
+  {
+    "record_id": "WP2-001",
+    "requested_url": "https://proceedings.mlr.press/v204/javanmardi23a/javanmardi23a.pdf",
+    "retrieved_at_utc": "2026-09-11T05:46:50.742086+00:00",
+    "final_url": "https://proceedings.mlr.press/v204/javanmardi23a/javanmardi23a.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "2eb208f1c91266f58aef18a1fef120c6330a4416b0678e577f5637f0b0e2ff2f",
+    "pages": 16,
+    "text_characters": 38446
+  },
+  {
+    "record_id": "WP2-002",
+    "requested_url": "https://arxiv.org/pdf/2307.09302v2",
+    "retrieved_at_utc": "2026-09-11T05:46:50.744088+00:00",
+    "final_url": "https://arxiv.org/pdf/2307.09302v2",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "a4aaa65a194a2cb0a03602a2010334517ef3051f561235e588f1a23d78b802e8",
+    "pages": 25,
+    "text_characters": 86187
+  },
+  {
+    "record_id": "WP2-003",
+    "requested_url": "https://arxiv.org/pdf/2411.04852v2",
+    "retrieved_at_utc": "2026-09-11T05:46:50.745598+00:00",
+    "final_url": "https://arxiv.org/pdf/2411.04852v2",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "6568bd946c7e2f55536d6bcf96ae3f4020ba5b8ea654e2f699b1b897239860be",
+    "pages": 21,
+    "text_characters": 73057
+  },
+  {
+    "record_id": "WP2-004",
+    "requested_url": "https://arxiv.org/pdf/2501.19038v3",
+    "retrieved_at_utc": "2026-09-11T05:46:52.551562+00:00",
+    "final_url": "https://arxiv.org/pdf/2501.19038v3",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "c9b093a61cbe6ca1cfd5e30b96389abce2489d29a425537b1e1fcb4f459fbcf2",
+    "pages": 14,
+    "text_characters": 55912
+  },
+  {
+    "record_id": "WP2-005",
+    "requested_url": "https://arxiv.org/pdf/2208.02814v4",
+    "retrieved_at_utc": "2026-09-11T05:46:56.672569+00:00",
+    "final_url": "https://arxiv.org/pdf/2208.02814v4",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "32c3b9689cb69dbec96ce87ba8b0fe98293bb1c9a59247480b16dbae6aa37df2",
+    "pages": 19,
+    "text_characters": 48600
+  },
+  {
+    "record_id": "WP2-006",
+    "requested_url": "https://arxiv.org/pdf/2101.02703v3",
+    "retrieved_at_utc": "2026-09-11T05:46:57.468761+00:00",
+    "final_url": "https://arxiv.org/pdf/2101.02703v3",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "082cb7f952b4a4f91ad184a394ebe3766e66a1ccc4c7bbb295b2f7b7994a7983",
+    "pages": 34,
+    "text_characters": 94300
+  },
+  {
+    "record_id": "WP2-007",
+    "requested_url": "https://arxiv.org/pdf/2110.01052v5",
+    "retrieved_at_utc": "2026-09-11T05:46:59.475307+00:00",
+    "final_url": "https://arxiv.org/pdf/2110.01052v5",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "a43d0f089add075ecb4c74f71c9eb6a648e020edc70139b19360d6e717ddc0e2",
+    "pages": 35,
+    "text_characters": 94257
+  },
+  {
+    "record_id": "WP2-008",
+    "requested_url": "https://proceedings.neurips.cc/paper/2020/file/244edd7e85dc81602b7615cd705545f5-Paper.pdf",
+    "retrieved_at_utc": "2026-09-11T05:47:00.408083+00:00",
+    "final_url": "https://proceedings.neurips.cc/paper/2020/file/244edd7e85dc81602b7615cd705545f5-Paper.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "8aba157b6e4a6b3ff539053014c4d9e8aee832856bf74e9c3166303ed899f25f",
+    "pages": 11,
+    "text_characters": 36427
+  },
+  {
+    "record_id": "WP2-009",
+    "requested_url": "https://arxiv.org/pdf/2009.14193v5",
+    "retrieved_at_utc": "2026-09-11T05:47:03.724948+00:00",
+    "final_url": "https://arxiv.org/pdf/2009.14193v5",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "ca78c0ab20b95151db93e75f0fed5ef88faf180023b80d36c9e671034bc43f85",
+    "pages": 18,
+    "text_characters": 56898
+  },
+  {
+    "record_id": "WP2-010",
+    "requested_url": "https://raw.githubusercontent.com/mlresearch/v286/main/assets/fuchs25a/fuchs25a.pdf",
+    "retrieved_at_utc": "2026-09-11T05:47:04.273388+00:00",
+    "final_url": "https://raw.githubusercontent.com/mlresearch/v286/main/assets/fuchs25a/fuchs25a.pdf",
+    "content_type": "application/octet-stream",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "ed14a25d67b984de272cf022bed0ebe5b1bc0f7cfc8efd7a5db05ec043b01ad4",
+    "pages": 21,
+    "text_characters": 73311
+  },
+  {
+    "record_id": "WP2-011",
+    "requested_url": "https://proceedings.mlr.press/v204/lienen23a/lienen23a.pdf",
+    "retrieved_at_utc": "2026-09-11T05:47:07.832599+00:00",
+    "final_url": "https://proceedings.mlr.press/v204/lienen23a/lienen23a.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "8dfb1ca5d4fc35a0f2df2c4f1d62a3b320f510541ebdbf7bbe77a45b2198be0e",
+    "pages": 20,
+    "text_characters": 60168
+  },
+  {
+    "record_id": "WP2-012",
+    "requested_url": "https://ojs.aaai.org/index.php/AAAI/article/view/33853/36008",
+    "retrieved_at_utc": "2026-09-11T05:47:09.421496+00:00",
+    "final_url": "https://ojs.aaai.org/index.php/AAAI/article/download/33853/36008",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "e70620b2fe02b35d129661483cf9f69744b59a51610f7c830789bb8b8df18d80",
+    "pages": 9,
+    "text_characters": 37758
+  },
+  {
+    "record_id": "WP2-013",
+    "requested_url": "https://arxiv.org/pdf/2508.13288v1",
+    "retrieved_at_utc": "2026-09-11T05:47:11.974359+00:00",
+    "final_url": "https://arxiv.org/pdf/2508.13288v1",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "1383d72ffcc1be7bc5bca71cf24a51fcb480c89617c9ecf798b89bc63f25b7cf",
+    "pages": 15,
+    "text_characters": 55861
+  },
+  {
+    "record_id": "WP2-014",
+    "requested_url": "https://arxiv.org/pdf/2602.20151v1",
+    "retrieved_at_utc": "2026-09-11T05:47:12.394967+00:00",
+    "final_url": "https://arxiv.org/pdf/2602.20151v1",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "099ff363853ea8150dfafb2b23e17a5137c4b5dbdb911db9b1e193b9de4d42dd",
+    "pages": 22,
+    "text_characters": 52559
+  },
+  {
+    "record_id": "WP2-015",
+    "requested_url": "https://arxiv.org/pdf/2608.26529v1",
+    "retrieved_at_utc": "2026-09-11T05:47:16.505323+00:00",
+    "final_url": "https://arxiv.org/pdf/2608.26529v1",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "578593e3d76ef97ca96fc137f7a63d652c0b95ca0085a5970e2d8b1473621662",
+    "pages": 15,
+    "text_characters": 58875
+  },
+  {
+    "record_id": "WP2-016",
+    "requested_url": "https://www.jmlr.org/papers/volume25/23-0253/23-0253.pdf",
+    "retrieved_at_utc": "2026-09-11T05:47:20.801724+00:00",
+    "final_url": "https://www.jmlr.org/papers/volume25/23-0253/23-0253.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "f0fbdf4bff0c55738d71ce72bb1946cb7ab02ae21668730de408530b4290048c",
+    "pages": 46,
+    "text_characters": 112844
+  },
+  {
+    "record_id": "WP2-017",
+    "requested_url": "https://arxiv.org/pdf/2007.03114",
+    "retrieved_at_utc": "2026-09-11T05:47:21.652847+00:00",
+    "final_url": "https://arxiv.org/pdf/2007.03114",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "5d88a7e84fcb0d43ed7ecdef9e80b7b279caef0dad2d836180fb9e5ce3664326",
+    "pages": 21,
+    "text_characters": 75900
+  },
+  {
+    "record_id": "WP2-018",
+    "requested_url": "https://arxiv.org/pdf/2202.13415v5",
+    "retrieved_at_utc": "2026-09-11T05:47:22.489707+00:00",
+    "final_url": "https://arxiv.org/pdf/2202.13415v5",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "7d09be24289de9a91d90e1ce6331ce28e229f067bea9cdb095cebfa067e3416f",
+    "pages": 63,
+    "text_characters": 123771
+  },
+  {
+    "record_id": "WP2-019",
+    "requested_url": "https://aclanthology.org/2021.naacl-main.204.pdf",
+    "retrieved_at_utc": "2026-09-11T05:47:25.663187+00:00",
+    "final_url": "https://aclanthology.org/2021.naacl-main.204.pdf",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "15303184378362dde6d1d4b5ce775daa57ce88e4174e511757bfc29c78be88ce",
+    "pages": 7,
+    "text_characters": 30210
+  },
+  {
+    "record_id": "WP2-020",
+    "requested_url": "https://arxiv.org/pdf/2502.18050v1",
+    "retrieved_at_utc": "2026-09-11T05:47:29.921029+00:00",
+    "final_url": "https://arxiv.org/pdf/2502.18050v1",
+    "content_type": "application/pdf",
+    "status": "retrieved_not_yet_reviewed",
+    "sha256": "adcc63ef446dd94538d15d9b1f4a8be0d006f921900fce19a15bbca82be12e73",
+    "pages": 34,
+    "text_characters": 83118
+  }
+]

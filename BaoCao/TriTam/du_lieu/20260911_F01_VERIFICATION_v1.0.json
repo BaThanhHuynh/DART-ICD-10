@@ -1,0 +1,81 @@
+{
+  "git_commit": "1bd202606ff4aa16e7fdc2d5a7fb5bace25c51e7",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "comparisons": {
+    "decision_table.csv": {
+      "original": "results\\confirmatory\\decision_table.csv",
+      "replay": "results\\scratch\\wp3b_f01_20260911\\decision_table.csv",
+      "raw_sha256": [
+        "24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14",
+        "3dd666f4c6c00d81aa60d6e7e3917391da711bd1388074847ca7215df7e46e2e"
+      ],
+      "raw_equal": false,
+      "lf_sha256": [
+        "24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14",
+        "24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14"
+      ],
+      "lf_equal": true,
+      "row_count": 12,
+      "keyed_string_differences": []
+    },
+    "paired_comparisons.csv": {
+      "original": "results\\confirmatory\\paired_comparisons.csv",
+      "replay": "results\\scratch\\wp3b_f01_20260911\\paired_comparisons.csv",
+      "raw_sha256": [
+        "a4d04706a44a430c6916bdbcda899a290fa9154dd2983b44c6623cf63f2c94e4",
+        "34b9ec85dbe4229d921014d51183939179d6e92d8f2bc1b49cee15647ff404e3"
+      ],
+      "raw_equal": false,
+      "lf_sha256": [
+        "a4d04706a44a430c6916bdbcda899a290fa9154dd2983b44c6623cf63f2c94e4",
+        "a4d04706a44a430c6916bdbcda899a290fa9154dd2983b44c6623cf63f2c94e4"
+      ],
+      "lf_equal": true,
+      "row_count": 336,
+      "keyed_string_differences": []
+    }
+  },
+  "rounding_probe": {
+    "file_order": {
+      "mean": 0.4633625,
+      "rounded": 0.463363
+    },
+    "ascending_value": {
+      "mean": 0.4633625,
+      "rounded": 0.463363
+    },
+    "descending_value": {
+      "mean": 0.4633625,
+      "rounded": 0.463363
+    },
+    "ascending_seed": {
+      "mean": 0.4633625,
+      "rounded": 0.463363
+    },
+    "fsum": {
+      "mean": 0.4633625,
+      "rounded": 0.463363
+    },
+    "naive_left_fold_pre312_probe": {
+      "mean": 0.46336249999999984,
+      "rounded": 0.463362
+    }
+  },
+  "raw_input_sha256": {
+    "results\\confirmatory\\unbalanced_30__high_ambiguity\\simulation_v2_runs.csv": "e6db788c3d30d6809e74a5ab7a44537a19019e8acdc915b220afbb034ed2de0d",
+    "results\\confirmatory\\unbalanced_30__id_moderate\\simulation_v2_runs.csv": "a82a23e76b08417c39cc5145503c842b1fcfdef4129fb92457834056b1c6bbec",
+    "results\\confirmatory\\unbalanced_30__long_tail\\simulation_v2_runs.csv": "f14e56dab8b983ea147ffd0f9a8ad6557b21a9cb1a5f88b874ddbf064d98ead7",
+    "results\\confirmatory\\unbalanced_30__ood_cross_chapter\\simulation_v2_runs.csv": "9a88e2e7e6a520e67939e38ab0dca4341f6eadb5fdad0773f6ff65f1a2919d4f",
+    "results\\confirmatory\\unbalanced_30__overconfident_shift\\simulation_v2_runs.csv": "b14c69201df775273db62eac08bfedb7eb831b87e72e0170629d191903742213",
+    "results\\confirmatory\\unbalanced_30__q_mismatch\\simulation_v2_runs.csv": "3b24d81986e8bef8f7571030dfe96bcf3cb3331a3545ff25212298fc65349a02",
+    "results\\confirmatory\\unbalanced_40__high_ambiguity\\simulation_v2_runs.csv": "6d0ac27ad4d4c96e78584406efcce2025422d8fae9248bf3e1fb3fe043d20731",
+    "results\\confirmatory\\unbalanced_40__id_moderate\\simulation_v2_runs.csv": "9a87bacc37fc34cb63fea621bb3d5c832fb6ae1133d0c90e692fd72df3b6f36f",
+    "results\\confirmatory\\unbalanced_40__long_tail\\simulation_v2_runs.csv": "95e5106128d782a362720d16510d3f8de34fa96f13d20736b53eb09595011932",
+    "results\\confirmatory\\unbalanced_40__ood_cross_chapter\\simulation_v2_runs.csv": "544c695456acfbce3a0f83548623503ce86996676ca2496b1274d8f1f30835bf",
+    "results\\confirmatory\\unbalanced_40__overconfident_shift\\simulation_v2_runs.csv": "148e89eb39aacab3c1bcb9168ed7096000e2ddb6c4f6580011c94d57fd2686be",
+    "results\\confirmatory\\unbalanced_40__q_mismatch\\simulation_v2_runs.csv": "edfc8b5a1f70dfe92dd5adcb46568297524a5d593d2b5949958aeb416b23706a"
+  },
+  "comparison_rule": "Raw byte equality for immutable artifacts; CRLF-to-LF only for portable serialization comparison; keyed strings with no numeric tolerance for content. Report all three separately.",
+  "agreement_status": "Proposed common rule; MinhHien acknowledgement not received. No official artifact or analysis code changed."
+}

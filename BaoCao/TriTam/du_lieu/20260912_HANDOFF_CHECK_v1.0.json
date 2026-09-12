@@ -1,0 +1,17 @@
+{
+  "computational_code_configs_lock_unchanged": true,
+  "governance_existing_changes": [
+    [
+      "DEV-006",
+      "impact"
+    ],
+    [
+      "DEV-008",
+      "impact"
+    ]
+  ],
+  "new_deviation_pending": "pending scientific review; recorded by TriTam",
+  "agents_ignored": true,
+  "grid_files": 89,
+  "grid_bytes": 20945282
+}

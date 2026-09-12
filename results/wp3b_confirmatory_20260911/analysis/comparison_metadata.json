@@ -1,0 +1,20 @@
+{
+  "expected_repetitions": 200,
+  "seed_offset": 0,
+  "sources": {
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__high_ambiguity\\simulation_v2_runs.csv": "72dbc6ebc131f639144f254b2c9fcc7e2923e42966752f813157923a170b1a06",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__id_moderate\\simulation_v2_runs.csv": "61d7f3b07015078924703fb44c813d9123111ef3f9de7df14d3678e4819c4173",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__long_tail\\simulation_v2_runs.csv": "0c4bb34866ee5cc9d7dcedba70ec4b84335669f70592170423615ec5bcd287a6",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__ood_cross_chapter\\simulation_v2_runs.csv": "2f47ecdd51e821dd57e2b6ff8a0b4e0f3043860d96ca8467ade9c7cc57779429",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__overconfident_shift\\simulation_v2_runs.csv": "47ca562aeef4e2bc861f3999cac175f0507f24324ce931dcd25b2b4593a9e66f",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_30__q_mismatch\\simulation_v2_runs.csv": "55041ff9ed199bfdcb097c18ae3d835de14028e0b7cf7e8733454caf68580937",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__high_ambiguity\\simulation_v2_runs.csv": "75676d9836bf1711761b1d0cfdaae4d3cd546e5b6038ac711731b2f7e6f5ea18",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__id_moderate\\simulation_v2_runs.csv": "18ab5586b91af604260e36a46812cf6539563a972c8998390d4c03937cf3a3bc",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__long_tail\\simulation_v2_runs.csv": "5876c24458f5951f95c4b85153e0e5037e3046740c388765defe20ba7e48db1b",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__ood_cross_chapter\\simulation_v2_runs.csv": "23b4f182c1fd79adcbbb6b9914941eb0d9e888194d3c9fc2a8ac14bf9293131e",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__overconfident_shift\\simulation_v2_runs.csv": "68ef91beffaaf96f8f06104eb6c2f3aacdecc1681d291fdae3ef6b57c96f7d9b",
+    "D:\\Dart-ICD\\DART-ICD-10\\results\\wp3b_confirmatory_20260911\\unbalanced_40__q_mismatch\\simulation_v2_runs.csv": "e0a3de7b1956105e8e1e4f5c092394c0b410cf979fb0027f0fb8af906c56092d"
+  },
+  "report_source_sha256": "9c88b517a830abdc1fdd711ec8e3dfa5fbaa549c89b292ac156c0cb32661e1d4",
+  "decision_source_sha256": "fe7ba376a1bf4604bed0c569f12669fb7fda6a40fbac018ff4cd568b2e97152e"
+}
