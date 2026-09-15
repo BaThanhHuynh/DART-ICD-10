@@ -116,11 +116,17 @@ ca — thì cờ để tắt, và không cần deviation nào.
 
 ### 4.2. Bản nháp dòng deviation — dùng khi bật cờ
 
-Mã trống tiếp theo tại thời điểm soạn là **DEV-012** (đã kiểm sổ ngày 11/09). **Anh kiểm lại sổ
-trước khi dán** — tôi từng đặt trùng mã một lần (DEV-008).
+> **Đính chính 15/09/2026:** bản ngày 11/09 ghi **DEV-012**. Ngày 12/09, Trí Tâm đã dùng DEV-012
+> cho lỗi phụ thuộc hash seed. Mã của dòng dưới vì vậy đổi thành **DEV-013** (đã kiểm trên mọi
+> nhánh ngày 15/09). Đây là lần thứ hai tôi vấp đúng chỗ này: dù đã ghi «kiểm lại sổ trước khi
+> dán», một mã soạn sẵn vẫn có thể bị người khác dùng trước khi được dán. Chi tiết:
+> `20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md` §6.
+
+Mã trống tiếp theo tại thời điểm đính chính (15/09) là **DEV-013**. **Anh kiểm lại sổ trước khi
+dán.**
 
 ```csv
-DEV-012,<ngày>,WP8,analysis,"VH-5: OUT_OF_CODEBOOK flag added to the pilot protocol (configs/pilot_analysis.json out_of_codebook_flag=true). A case adjudicated out of the codebook never counts as INSUFFICIENT_INFORMATION in M03; in M02 an OUT_OF_CODEBOOK vote is its own category in the main analysis and is excluded in the sensitivity variant, as for INSUFFICIENT under Q3; the denominator of every N_ca-based quantity (M03/G6, M05/G4, M09/G1) is <all_cases|in_codebook>","Lumping out-of-codebook cases into INSUFFICIENT moves P(G6 fires) from 1.1% to 66.6% when 5% of cases are genuinely insufficient and 7% are out of the codebook (BaoCao/MinhHien/du_lieu/20260911_WP8_VH5_MAU_SO_OUTPUT_v0.1.txt): G6 would fire on codebook scope, not on missing information","SAP v1.0 M03 changes and M02 gains a category; the chosen denominator moves P(G6), P(G4) and P(G1a) as tabulated in the same output. Both branches installed and tested before any pilot data (tests/test_analyze_pilot.py::OutOfCodebookTests); switching is a config change",pending,<ngày>
+DEV-013,<ngày>,WP8,analysis,"VH-5: OUT_OF_CODEBOOK flag added to the pilot protocol (configs/pilot_analysis.json out_of_codebook_flag=true). A case adjudicated out of the codebook never counts as INSUFFICIENT_INFORMATION in M03; in M02 an OUT_OF_CODEBOOK vote is its own category in the main analysis and is excluded in the sensitivity variant, as for INSUFFICIENT under Q3; the denominator of every N_ca-based quantity (M03/G6, M05/G4, M09/G1) is <all_cases|in_codebook>","Lumping out-of-codebook cases into INSUFFICIENT moves P(G6 fires) from 1.1% to 66.6% when 5% of cases are genuinely insufficient and 7% are out of the codebook (BaoCao/MinhHien/du_lieu/20260911_WP8_VH5_MAU_SO_OUTPUT_v0.1.txt): G6 would fire on codebook scope, not on missing information","SAP v1.0 M03 changes and M02 gains a category; the chosen denominator moves P(G6), P(G4) and P(G1a) as tabulated in the same output. Both branches installed and tested before any pilot data (tests/test_analyze_pilot.py::OutOfCodebookTests); switching is a config change",pending,<ngày>
 ```
 
 ### 4.3. Câu hỏi: mẫu số

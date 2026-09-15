@@ -1,0 +1,75 @@
+
+==============================================================================
+A. CHECKLIST F4 TREN LUOI 200 SEED  results/wp3b_confirmatory_20260911
+==============================================================================
+  45600 dong run-level; bang primary 336 dong; bang bo sung 1512 dong
+  [DAT ] O 1 MCSE: 0 dong thieu MCSE; tinh lai bang primary: 672 o khop chuoi, 0 lech dung 1 chu so cuoi (lam tron), 0 lech that; bang bo sung: 0/1512 lech
+  [DAT ] O 2 ghep cap: validate_runs dat; 12 o, 0 o co tap seed khac nhau giua phuong phap; MCSE ghep cap / SE khong ghep (hncs-flat, kich thuoc) trung vi 0.016
+  [DAT ] O 3 cung ma nguon, qua build_family_sequence: 12 o, 1 bo source hash; so voi checkout: 11/11 khop byte, 11/11 khop sau LF; tep co build_family_sequence: families.py, simulation.py
+       (ho, calibration_mode) trong luoi: [('aps', 'dual'), ('crsvp', 'dual'), ('crsvp', 'intersection'), ('crsvp', 'mass'), ('flat', 'dual'), ('flat', 'intersection'), ('flat', 'mass'), ('hncs', 'dual'), ('hncs', 'intersection'), ('hncs', 'mass'), ('lac', 'dual'), ('lac', 'mc_cp'), ('lac', 'partial_max_cp'), ('lac', 'set_min_cp'), ('raps', 'dual')]
+  [DAT ] O 4 gamma khoa: 0/7200 dong hncs lech gamma khoa; LOCKED_PARAMETERS so voi preflight: khop byte
+  [DAT ] O 5 du seed: 0 dong n_paired != 200; analysis_status = ['supplementary_estimates_pending_scientific_review']
+  [DAT ] O 6 chenh lech bang 0: 119/336 dong primary bang 0 chinh xac, 0 dong khong phai 'indistinguishable'; bang bo sung co cot verdict: False
+  [DAT ] O 7 du lieu tho: 12 khoi, so dong moi khoi [3800]; hash so voi comparison_metadata: {'chi khop khi doi sang CRLF': 12, 'lech': 0}
+  [DAT ] O 8 nguong: SIGNIFICANCE_MCSE_MULTIPLE = 2.0, RELATIVE_THRESHOLD = 0.05
+  [DAT ] O 9 bac tu do: n_paired nho nhat 200 -> df = 199: P(|T| < 2) = 0.9531 (doi chieu: df = 1 cho 0.7048)
+  [DAT ] O 10 CP ngoai G2, doc theo 4.3: 0 dong khong-dual co vai tro G2; so sanh primary = ['aps_rand_minus_aps', 'crsvp_r3_minus_flat', 'hncs_minus_crsvp_r3', 'hncs_minus_flat']; 12/12 bang side-by-side co ca intersection lan missed
+       CP (calibration_mode *_cp): ['mc_cp_m1', 'mc_cp_m10', 'partial_max_cp', 'set_min_cp']
+       tong so phuong phap khong-dual (CP + ablation mot rui ro): 20
+       tieu de bang side-by-side dau tien: | Method | Calibration | intersection_coverage | missed_expert_mass | average_set_size | average_tree_complexi
+
+==============================================================================
+B. G2 QUA HAI LUOT: of-record (hash seed khong ro) vs luoi moi (PYTHONHASHSEED=0)
+==============================================================================
+  of-record: HNCS co loi 2/12 o ['unbalanced_30/q_mismatch', 'unbalanced_40/q_mismatch'] -> G2 khop = False
+  luoi moi : HNCS co loi 2/12 o ['unbalanced_30/q_mismatch', 'unbalanced_40/q_mismatch'] -> G2 khop = False
+  Bang quyet dinh: 5 gia tri khac, tren 2 o:
+    unbalanced_30/high_ambiguity        verdict_missed_expert_mass         indistinguishable -> negligible
+    unbalanced_40/overconfident_shift   verdict_average_set_size                  negligible -> indistinguishable  <- dau vao cua _cell_decision
+    unbalanced_40/overconfident_shift   verdict_extraneous_burden                 negligible -> indistinguishable  <- dau vao cua _cell_decision
+    unbalanced_40/overconfident_shift   verdict_set_precision                     negligible -> indistinguishable  <- dau vao cua _cell_decision
+    unbalanced_40/overconfident_shift   verdict_missed_expert_mass                negligible -> indistinguishable
+  Bang ghep cap: 9/336 verdict doi; z = (moi - cu)/sqrt(mcse_cu^2 + mcse_moi^2) tren 228 dong: |z| > 2 o 0 dong (0.0 %), |z| > 3 o 0 dong
+  Bien an toan cua hai o co loi (hncs_minus_flat), cac metric _cell_decision doc:
+    o                           metric                    luot             mean      mcse  |mean|/mcse    % doi  verdict
+    unbalanced_30/q_mismatch    average_set_size          cu           -0.98793   0.06368         15.5 -16.8446  better
+    unbalanced_30/q_mismatch    average_set_size          moi          -0.98835   0.06473         15.3 -16.8804  better
+    unbalanced_30/q_mismatch    average_tree_complexity   cu           -3.03423   0.05466         55.5 -54.7664  better
+    unbalanced_30/q_mismatch    average_tree_complexity   moi          -3.02703   0.05456         55.5 -54.7367  better
+    unbalanced_30/q_mismatch    extraneous_burden         cu           -1.01670   0.06006         16.9 -23.7774  better
+    unbalanced_30/q_mismatch    extraneous_burden         moi          -1.01945   0.06070         16.8 -23.8976  better
+    unbalanced_30/q_mismatch    set_precision             cu            0.08234   0.00289         28.5  29.7497  better
+    unbalanced_30/q_mismatch    set_precision             moi           0.08262   0.00296         27.9  29.8026  better
+    unbalanced_30/q_mismatch    whole_label_rate          cu            0.00000   0.00000          inf           indistinguishable
+    unbalanced_30/q_mismatch    whole_label_rate          moi           0.00000   0.00000          inf           indistinguishable
+    unbalanced_40/q_mismatch    average_set_size          cu           -0.74145   0.09397          7.9 -11.0664  better
+    unbalanced_40/q_mismatch    average_set_size          moi          -0.78145   0.09093          8.6 -11.7071  better
+    unbalanced_40/q_mismatch    average_tree_complexity   cu           -4.02235   0.07678         52.4 -62.5514  better
+    unbalanced_40/q_mismatch    average_tree_complexity   moi          -4.02602   0.07473         53.9 -62.8445  better
+    unbalanced_40/q_mismatch    extraneous_burden         cu           -0.79237   0.09005          8.8 -15.4707  better
+    unbalanced_40/q_mismatch    extraneous_burden         moi          -0.83113   0.08714          9.5 -16.3142  better
+    unbalanced_40/q_mismatch    set_precision             cu            0.08174   0.00320         25.5  33.8021  better
+    unbalanced_40/q_mismatch    set_precision             moi           0.08393   0.00316         26.5  34.5797  better
+    unbalanced_40/q_mismatch    whole_label_rate          cu            0.00000   0.00000          inf           indistinguishable
+    unbalanced_40/q_mismatch    whole_label_rate          moi           0.00000   0.00000          inf           indistinguishable
+
+==============================================================================
+C. F-01: DOI CHIEU THEO QUY TAC BA TANG CUA TAM, TREN RUNTIME NAY
+==============================================================================
+  git HEAD  : e16ecaa4cce7b753a82de4f334a2e1786d2a33e9
+  Python    : 3.10.6   (Windows-10-10.0.26200-SP0)
+  Tam       : Python 3.13.0, commit 1bd2026
+  decision_table.csv       tang 1 byte: lech | tang 2 LF: khop | tang 3 theo khoa: 0 truong khac / 12 dong
+  paired_comparisons.csv   tang 1 byte: lech | tang 2 LF: lech | tang 3 theo khoa: 2 truong khac / 336 dong
+    unbalanced_30/overconfident_shift/crsvp_r3_minus_flat/set_precision  baseline_mean: of-record 0.463363  ->  replay 0.463362
+    unbalanced_30/overconfident_shift/hncs_minus_flat/set_precision  baseline_mean: of-record 0.463363  ->  replay 0.463362
+  12 tep dau vao so voi hash cua Tam: 12/12 khop byte, 12/12 khop sau LF
+  Phep cong 200 gia tri set_precision (flat_dual, 30/overconfident_shift):
+    sum() tren runtime nay : 0.46336249999999984      -> 0.463362
+    math.fsum             : 0.4633625                -> 0.463363
+    cong tuan tu          : 0.46336249999999984      -> 0.463362
+
+==============================================================================
+TONG KET CHECKLIST F4
+==============================================================================
+  10/10 o dat

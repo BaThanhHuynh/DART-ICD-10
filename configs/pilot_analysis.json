@@ -48,7 +48,7 @@
   "_retest_primary_annotator": "CHUA CHOT - ma an danh cua bac si chinh (Q4). Phai dien TRUOC khi vong 1 ket thuc. experiments/select_retest.py tu choi chay khi con null: cho chon bac si tren dong lenh la de ai do thu D01, D02, D03 roi giu danh sach vua y.",
 
   "out_of_codebook_flag": false,
-  "_out_of_codebook_flag": "VH-5 CHUA CHOT (Van Hoang / Ba Thanh). false = protocol hien hanh, khong co co. true = annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final; ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), va la mot hang muc rieng trong kappa (M02, nhu Q3). Bat len = doi SAP da khoa -> can dong DEVIATION_LOG TRUOC (ban nhap: 20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md muc 3).",
+  "_out_of_codebook_flag": "VH-5 CHUA CHOT (Van Hoang / Ba Thanh). false = protocol hien hanh, khong co co. true = annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final; ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), va la mot hang muc rieng trong kappa (M02, nhu Q3). Bat len = doi SAP da khoa -> can dong DEVIATION_LOG TRUOC (ban nhap: 20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md muc 4.2, ma DEV-013 - DEV-012 da thuoc Tri Tam tu 12/09).",
 
   "out_of_codebook_denominator": null,
   "_out_of_codebook_denominator": "CHO BA THANH CHOT. 'all_cases' = N_ca; 'in_codebook' = N_ca tru so ca ngoai so ma. Ap cho MOI dai luong chia cho N_ca: M03 (G6), M05 (G4), M09 (G1). Con null thi bat co se bi tu choi, khong mac dinh.",

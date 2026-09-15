@@ -137,12 +137,17 @@ def js_divergence(p: dict[str, float], q: dict[str, float]) -> float:
     Support is the union of the two rounds, missing coordinates padded with 0,
     under the convention 0*log0 = 0. Two identical distributions give exactly
     0.0, never NaN.
+
+    The support is summed in sorted order. Iterating the set itself made the
+    float sum depend on PYTHONHASHSEED, so the same data gave JSD values that
+    differed in the last bits from one process to the next -- the class of
+    problem behind F-01 and DEV-012 (found 2026-09-15).
     """
     support = set(p) | set(q)
     if not support:
         return float("nan")
     total = 0.0
-    for code in support:
+    for code in sorted(support):
         pi = p.get(code, 0.0)
         qi = q.get(code, 0.0)
         m = 0.5 * (pi + qi)
