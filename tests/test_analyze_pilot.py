@@ -15,6 +15,8 @@ import hashlib
 import importlib.util
 import json
 import math
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -679,6 +681,38 @@ class GoNoGoReportTests(unittest.TestCase):
         for row in self.rows:
             for c in row["clauses"]:
                 self.assertIn(f"| {row['row']} | {c['id']} |", md)
+
+
+_HASHSEED_PROBE = """
+import hashlib, json, sys
+sys.path.insert(0, sys.argv[1])
+from experiments import analyze_pilot as ap, make_fake_pilot as fk
+built = fk.build(100, 3, 20, 20260909)
+tables = {n: [{k: str(v) for k, v in r.items()} for r in rows] for n, rows in built.items()}
+config = json.load(open(sys.argv[2], encoding="utf-8"))
+config["bootstrap_resamples"] = 50
+res = ap.analyse(tables, config)
+print(hashlib.sha256(repr(sorted((k, repr(v)) for k, v in res.items())).encode()).hexdigest())
+"""
+
+
+class HashSeedInvarianceTests(unittest.TestCase):
+    """DEV-012 (Tri Tam, 2026-09-12): the same NumPy seed gave different data under
+    another PYTHONHASHSEED. The pilot analysis must not share that property. It
+    did, in the last bits: js_divergence summed floats while iterating a set. The
+    printed report hid it because it rounds to four decimals (fixed 2026-09-15)."""
+
+    def test_every_analysed_number_is_identical_under_any_hash_seed(self):
+        digests = set()
+        for seed in ("0", "1", "7"):
+            run = subprocess.run(
+                [sys.executable, "-c", _HASHSEED_PROBE, str(ROOT),
+                 str(ROOT / "configs" / "pilot_analysis.json")],
+                env=dict(os.environ, PYTHONHASHSEED=seed), capture_output=True, text=True,
+            )
+            self.assertEqual(run.returncode, 0, run.stderr)
+            digests.add(run.stdout.strip())
+        self.assertEqual(len(digests), 1)
 
 
 class SelectRetestCommandTests(unittest.TestCase):
