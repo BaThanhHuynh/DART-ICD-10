@@ -1,0 +1,14 @@
+Chay: .venv/Scripts/python.exe governance/generate_manifest.py --check
+Ngay: 2026-09-16 (TRUOC khi sinh lai)
+
+python.exe : 
+...
+added: results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/simulation_v2_summary.csv
+changed: BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md
+changed: BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md
+changed: configs/pilot_analysis.json
+changed: experiments/analyze_pilot.py
+changed: experiments/make_fake_pilot.py
+changed: governance/ARTIFACT_STATUS.csv
+changed: governance/DEVIATION_LOG.csv
+changed: tests/test_analyze_pilot.py

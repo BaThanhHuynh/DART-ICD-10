@@ -3,7 +3,7 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
-## Unreleased — 2026-09-11
+## Unreleased — 2026-09-16
 
 Locked or approved items are marked as such; everything else is still a draft.
 
@@ -17,15 +17,30 @@ Locked or approved items are marked as such; everything else is still a draft.
 - `experiments/decision_report.py` rejects `all_runs.csv`, partial checkpoints,
   duplicate rows, mixed settings and incomplete seed streams (DEV-009).
 - `experiments/analyze_pilot.py` and `experiments/make_fake_pilot.py` (WP8 H3).
+- `experiments/analyze_pilot.py` validates the pilot schema before computing any
+  statistic and stops on a violation; both VH-5 branches are installed behind
+  `out_of_codebook_flag`; a float-summation-over-a-set defect of the same class as
+  DEV-012 was found and fixed in `js_divergence`.
+- `experiments/select_retest.py`: M13 retest selection. Refuses to run while
+  `retest_primary_annotator` is unset, so the 20-case list cannot be hand-picked.
+- `tests/test_analyze_pilot.py`: the out-of-codebook guard test now sets the
+  denominator itself instead of borrowing the value shipped in
+  `configs/pilot_analysis.json`, which holds a decided value from DEV-013 onward.
 
 ### Tests
 
-- 59 to 130 passing.
+- 59 to 181 passing.
 
 ### Results
 
-- `results/wp3b_smoke_20260910/`: 12 cells × 2 seeds, `smoke_test` only. The
-  200-seed supplementary grid has not been run.
+- `results/wp3b_smoke_20260910/`: 12 cells × 2 seeds, `smoke_test` only.
+- `results/wp3b_confirmatory_20260911/`: the supplementary grid, 12 cells × seeds
+  0..199, calibration 150, test 300, locked gamma, `PYTHONHASHSEED=0`.
+  Scientifically accepted 2026-09-16 (DEV-008) after an independent re-check by
+  Minh Hiền: checklist F4 10/10, paired MCSE 0.016× the unpaired SE, 12/12 blocks
+  byte-identical source, 0 of 7200 `hncs` rows off the locked gamma. CP
+  comparators stay out of G2. G2 reads **2/12** on this grid and on the of-record
+  pass, on the same two `q_mismatch` cells.
 
 ### Protocol and docs
 
@@ -47,6 +62,24 @@ Locked or approved items are marked as such; everything else is still a draft.
 - WP4/WP5/WP6: AI-prepared drafts for Văn Hoàng in `BaoCao/VanHoang/`: 23
   candidate codes, MedicalGraph coverage audit, codebook draft, 20 synthetic
   training cases, data/ethics dossier. Not reviewed by Văn Hoàng or clinicians.
+  **Unchanged since 2026-09-11.** No codebook v1.0, no clinician has annotated a
+  case, and the ethics dossier has not been submitted.
+- WP2 continued: direct exports from **3 of 7** databases (arXiv, PubMed, ACL
+  Anthology), 18 full texts compared, novelty matrix v0.3, partial PRISMA. Scopus,
+  Web of Science, IEEE and ACM are null, and 586 new records are not yet screened,
+  so no novelty claim is permitted and the matrix is not at v1.0.
+- WP3-supplement: baseline report **v1.0** and a side-by-side table printing both
+  `intersection_coverage` and `missed_expert_mass` for all 12 cells.
+- WP8 go/no-go v1.0 amended a second time on 2026-09-16, still before any pilot
+  data: new §1.1 reads G3b, G5a, G5b and G1c by confidence interval only, without
+  the 8-point margin of §1 (DEV-014); every threshold moved to
+  `governance/WP8_THRESHOLDS.json` as the single machine-readable source
+  (DEV-015). Decision record:
+  `BaoCao/BaThanh/file_nop/20260916_WP8_BIEN_BAN_QUYET_DINH_v1.1.md`.
+- `configs/pilot_analysis.json`: `out_of_codebook_denominator` locked to
+  `in_codebook` (DEV-013). The flag itself stays `false` pending Văn Hoàng, so no
+  current behaviour changes.
+- `docs/KNOWN_LIMITATIONS.md`: open limitation 11 added for DEV-012.
 
 ### Governance
 
@@ -56,6 +89,18 @@ Locked or approved items are marked as such; everything else is still a draft.
 - DEV-010 and DEV-011 added and approved. DEV-001 to DEV-007 approved; no
   deviation is pending.
 - `ARTIFACT_STATUS.csv`: novelty matrix moved from `not_started` to `draft`.
+- DEV-012 recorded by Trí Tâm: synthetic case generation consumes RNG draws in
+  unsorted `frozenset` order, so one NumPy seed can yield different cases across
+  Python hash seeds. Decided 2026-09-16: keep the of-record results, leave the
+  generator alone, and carry it as a permanent limitation, because the two passes
+  flip no decision.
+- DEV-013 to DEV-016 added and approved on 2026-09-16, all before any pilot data.
+- DEV-008 moved from conditional approval to scientific acceptance.
+- `ARTIFACT_STATUS.csv`: `Annotation protocol v1.1` and `Pilot workbook v1.1`
+  corrected from `complete` to `not_found` — neither file exists in the repository
+  or in the handover zip (DEV-016). New row for `governance/WP8_THRESHOLDS.json`.
+- `MANIFEST.csv` regenerated after drifting to 186 added and 8 changed: **650
+  files**, `--check` clean.
 - `governance/MANIFEST.csv` regenerated; `--check` passes.
 
 ## v2.1.1 — 2026-09-05

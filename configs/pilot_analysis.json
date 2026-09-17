@@ -6,7 +6,9 @@
     "Doi bat ky gia tri nao sau ngay nay = doi ke hoach phan tich sau khi ke hoach",
     "da khoa -> phai ghi governance/DEVIATION_LOG.csv TRUOC, khong sua lang le.",
     "2026-09-11: THEM 4 khoa, KHONG doi gia tri khoa cu nao - retest_min_days (DEV-011),",
-    "retest_primary_annotator (chua chot), out_of_codebook_flag / _denominator (VH-5, tat)."
+    "retest_primary_annotator (chua chot), out_of_codebook_flag / _denominator (VH-5, tat).",
+    "2026-09-16: CHOT out_of_codebook_denominator = in_codebook (DEV-013). Khong doi khoa",
+    "nao khac. Con cho Van Hoang: retest_primary_annotator va out_of_codebook_flag."
   ],
 
   "_status": "OFFICIAL",
@@ -50,8 +52,8 @@
   "out_of_codebook_flag": false,
   "_out_of_codebook_flag": "VH-5 CHUA CHOT (Van Hoang / Ba Thanh). false = protocol hien hanh, khong co co. true = annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final; ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), va la mot hang muc rieng trong kappa (M02, nhu Q3). Bat len = doi SAP da khoa -> can dong DEVIATION_LOG TRUOC (ban nhap: 20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md muc 4.2, ma DEV-013 - DEV-012 da thuoc Tri Tam tu 12/09).",
 
-  "out_of_codebook_denominator": null,
-  "_out_of_codebook_denominator": "CHO BA THANH CHOT. 'all_cases' = N_ca; 'in_codebook' = N_ca tru so ca ngoai so ma. Ap cho MOI dai luong chia cho N_ca: M03 (G6), M05 (G4), M09 (G1). Con null thi bat co se bi tu choi, khong mac dinh.",
+  "out_of_codebook_denominator": "in_codebook",
+  "_out_of_codebook_denominator": "CHOT 2026-09-16 theo DEV-013: in_codebook. 'all_cases' = N_ca; 'in_codebook' = N_ca tru so ca ngoai so ma. Ap cho MOI dai luong chia cho N_ca: M03 (G6), M05 (G4), M09 (G1). Con null thi bat co se bi tu choi, khong mac dinh.",
 
   "adjudication_present": true,
   "_adjudication_present": "CO CAN CU (doi chieu 2026-09-11): huong dan 31/07 dong 347 'To chuc adjudication; giu nguyen toan bo nhan ca nhan'. Gia tri true GIU NGUYEN, chi cap nhat chu thich nay. Nhanh false van cai san, khong chay.",

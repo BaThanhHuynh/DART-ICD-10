@@ -497,7 +497,9 @@ class OutOfCodebookTests(unittest.TestCase):
 
     def test_the_flag_without_a_decided_denominator_is_refused(self):
         """It moves G6, G4 and G1, so it must be a decision, not a default."""
-        config = _config(out_of_codebook_flag=True)
+        # The denominator is set explicitly rather than borrowed from the shipped
+        # config, which has held a decided value since DEV-013 (2026-09-16).
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator=None)
         with self.assertRaises(ValueError):
             ap.m03_insufficient(self.ADJ, [], config)
         self.assertTrue(any("chua chot" in p for p in ap.validate(_tables([], []), config)))

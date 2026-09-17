@@ -1,20 +1,25 @@
 path,version,size_bytes,sha256,owner,description
 .gitattributes,2.1.1,356,c095e2465b9218dc231cbee244a77afb5e4a6bfae01cc2221f2689972bdd6c3f,research lead,Repository-level file
 .gitignore,2.1.1,185,c3da179e3d8b7578c75c529541d7a954e0220583ec66e0cb861ba62cfa1b0913,research lead,Repository-level file
-AGENTS.md,2.1.1,22151,05dbadd96f91db58cf4e1c30af5038373e54cc291de3f55cd16203cb0b57a4f7,research lead,Repository-level file
+AGENTS.md,2.1.1,23127,b8677bf577ee4d7145eedf4224b28c6208535f15cc122ee40a12e5d3e2c27d2d,research lead,Repository-level file
 AGENTS_example.md,2.1.1,12388,5dacfed8a6e85c2ecf883ad979095ccdfa2261ae5aecb62be76411179009b141,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP1_verification_log_v1.0.txt,2.1.1,360,dd5eba402edd472eb4062475cb7f0be3dc007e02b7b57f45169ba78f2f079f3e,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP3_locked_parameters_v1.0.json,2.1.1,5677,b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP8_decision_table_v1.0.csv,2.1.1,2028,24045beffa167ba2c9f2ace3816e2432a8a22a9f31ec515ba2a0e524f20e8d14,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP8_paired_comparisons_v1.0.csv,2.1.1,57808,a4d04706a44a430c6916bdbcda899a290fa9154dd2983b44c6623cf63f2c94e4,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20260916_TONGHOP_MANIFEST_CHECK_truoc_v1.0.txt,2.1.1,592,aa893d1472df028ed1c3ea5fec5e2267e3a7693a70da6b1a89b1219e6c8eed97,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20260916_TONGHOP_TESTS_v1.0.txt,2.1.1,608,4674a03493aca9bd14648ceb22016ff63eb509a21380c30f61f3ef6f679ea1be,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20260916_TONGHOP_TIEN_DO_v1.0.csv,2.1.1,2939,aa5fcee7042044ede8fd643920604d25e66d531b82f3312a90fd4cbe1855affd,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/README.md,2.1.1,1571,b2b8bc2568abc8718e43e632d18bbbebe5e8c70940c56b3cc608ed0218beda35,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/20260911_WP8_BIEN_BAN_QUYET_DINH_v1.0.md,2.1.1,3815,44adcc0d88f89dfe46e3030e3cc0b7a4e37cf9fa6edbf13c6095b0c4877cddec,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/20260916_WP8_BIEN_BAN_QUYET_DINH_v1.1.md,2.1.1,9988,679147355f7fcc92886fb51a06026d3ce23e7970dfd07ed0446dad0dc74d3c5a,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-05.md,2.1.1,9105,538eca5161d45ff190b1430b832118193988eb035842573af51417670bc26b7a,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-16.md,2.1.1,12576,3b2fe5fa52e5b75d8a898e8f1bf81b32d521f3a6079cb4332cbcf959859262fe,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md,2.1.1,7029,d75593d351d488ec6c99c98c66332f52181167b5a4088ddb19ba0d3da34c0912,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md,2.1.1,7764,1a2e8583e02d2d96045c5e1abdb713e1cc230bb0598a37b13def9314404d9bef,research lead,Repository-level file
-BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md,2.1.1,9102,4e17e5e7256d377fd9d205a491df7fb0e40f60a5e14ee8d026b6388af2d420f4,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md,2.1.1,11998,78b3b1117cfda7878eb24754bd9eb41a8a1472219665fc6d701affc75f8166b4,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md,2.1.1,8504,5bfe5e8373f23e60ab4c5c27efda20b4f80baa6cf51c3e288164fd0892146fd6,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260909_WP8_POWER_OUTPUT_v0.1.txt,2.1.1,7749,6b956832075bbc1e8b6d1b3bcabc0406cbaec47c4b24bac736cd1d47fddeedad,research lead,Repository-level file
@@ -23,17 +28,32 @@ BaoCao/MinhHien/du_lieu/20260909_WP8_SAP_MAPPING_v0.1.md,2.1.1,9378,44a9b24c7705
 BaoCao/MinhHien/du_lieu/20260909_WP8_UNIT_CHOICE_OUTPUT_v0.1.txt,2.1.1,3212,3aa0f1d68466d3ddf2ce3f983b7a6eab456f7cf5c8100aedeb72e8ed70f8ab61,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260909_WP8_unit_choice_v0.1.py,2.1.1,4163,a4f5214abdb0d9f7c8dd75d4825be8da91ef575769b1f0912558932c118f97ea,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260909_WP8_VERIFICATION_v0.1.txt,2.1.1,8733,af300d5399fd038ac3b7d630c46e8a03e061b87cb88c1970e2d241f67a81796b,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260911_WP8_KET_QUA_PILOT_GIA_v0.2.txt,2.1.1,5814,533614310ac503d6ccee2aa08bf6dc46e2942e227d02de9c209e62c712ea3d79,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260911_WP8_KHUNG_BAO_CAO_PILOT_DEMO_v0.1.md,2.1.1,8522,bc086651923a2c5a0653600ef2919f5a69311e747b83615c01b31b93b21da4a1,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260911_WP8_PILOT_SCHEMA_v0.2.md,2.1.1,8797,6f82f1cdcf9d31fb3ff8115e1dfe7b448ad4aa4671da582fdfb4e9dfd86e1382,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260911_WP8_PILOT_SCHEMA_v0.3.md,2.1.1,8556,9c1ec32e3279e075808c3820f90c24261d28d15a225dbb42e8a34c6d6c034240,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260911_WP8_VH5_MAU_SO_OUTPUT_v0.1.txt,2.1.1,2406,e53251b42167b423a6d0e1e22a212bb2cd98a4ae277bff58290b5416dc88bb94,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260911_WP8_vh5_mau_so_v0.1.py,2.1.1,4757,21fc6ac1361062ba2be06ce134caf32c1db51dc284fe4ec4ae4fc24802ec25b0,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260915_WP8_H4_CONFIRMATORY_CHECK_OUTPUT_v0.1.txt,2.1.1,7731,76c3ec8b4d97c039881b4109ffaacf5e8b50da7473afa8b276f6cfbca7626bf8,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/20260915_WP8_h4_confirmatory_check_v0.1.py,2.1.1,19725,02edb237d2f0327ce60f017feb699141e5769980e09058354afc149773c080ea,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/pilot_gia_v0.1/adjudication.csv,2.1.1,4639,ba3d3b4c8ca4aa77bff2f505782f7574718379375d6e94d9883a91aab78a9455,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/pilot_gia_v0.1/annotations.csv,2.1.1,12543,16b3c3e6d819eadb82bef55a30d4e7218709b7622f9b75585760de1e954da1b0,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/pilot_gia_v0.1/debrief.csv,2.1.1,2420,10004c97037e01e6a2525a581b795fa604b417caeecf528bdde32cac2b106787,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/pilot_gia_v0.1/plausibility.csv,2.1.1,26250,60cdcc467c5a8549aa9bf98cf10c23478707c2626a13141540687079109759a6,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/adjudication.csv,2.1.1,4639,ba3d3b4c8ca4aa77bff2f505782f7574718379375d6e94d9883a91aab78a9455,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/annotations.csv,2.1.1,12543,90c36ed8c4299b7b2e85c63256d9f5e4892016762d0234c14b0491ab954cfab5,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/cau_hinh_demo.json,2.1.1,4644,86a0bd5c09e27590411e7769a33be6d4bc809ee73bc58d3a2887e43ac8a5c3c0,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/danh_sach_retest_demo.json,2.1.1,946,91896c43b55e32ba56a87f807c3151c6c49e1fa6cad910c87331ceaa5c736cbe,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/debrief.csv,2.1.1,2420,10004c97037e01e6a2525a581b795fa604b417caeecf528bdde32cac2b106787,research lead,Repository-level file
+BaoCao/MinhHien/du_lieu/pilot_gia_v0.2/plausibility.csv,2.1.1,26250,a96561b696c36fafa0537cf41ac97e7558f94f410076df03d6f90488e2126b85,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/20260909_WP8_H4_CHECKLIST_v0.1.md,2.1.1,9981,adba2af0c3db5faaefa6c9fac51a493dc13e6058db76d185e5aaad0a92532b15,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/20260909_WP8_POWER_v0.1.md,2.1.1,20729,f739ecf1dbbc0e462968a125903fe021bb2f11e415356daaa80262902d11e562,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/20260909_WP8_STATISTICAL_ANALYSIS_PLAN_v0.1.md,2.1.1,30141,2ef1caae5aa8f98cded89e43301cf416e4db02b86a5dae20d4266914c0851cf1,research lead,Repository-level file
-BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md,2.1.1,25415,99539f7c9729ee7b111d29760fa1e09590b34a93026529dd3ed79a24cdba8e1a,research lead,Repository-level file
+BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md,2.1.1,26028,a4be155a3af2e58fb1a34618dbe91bd2bb5075d056c82a922a4d804cb8fd3db1,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md,2.1.1,12147,cbf03602a782497e0884a14b29cf19c947afbd94dbc8deffefa94adb92f260d6,research lead,Repository-level file
+BaoCao/MinhHien/file_nop/20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md,2.1.1,20111,3939b032a2985abf950a85af92d1ee441115586bf39315d46d89fd6f62326906,research lead,Repository-level file
+BaoCao/MinhHien/file_nop/20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md,2.1.1,14196,00a04749bda162254ebc4c06703a0923ddf21c91dffc1c9e3b491bf06bc81224,research lead,Repository-level file
 BaoCao/MinhHien/file_nop/BAOCAO_MinhHien_2026-09-10.md,2.1.1,22128,d2120f1afb607ca29088552a3ecec0f660a6683c46499b3a265dc77554426206,research lead,Repository-level file
 BaoCao/README.md,2.1.1,1612,3be9ac1871f8652bde3fc25d8a382148101ad3f2543ef66fd9885e6d360dfc1f,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
@@ -57,8 +77,78 @@ BaoCao/TriTam/du_lieu/20260910_WP3B_TESTS_red_v0.1.txt,2.1.1,2831,77195ac4c79203
 BaoCao/TriTam/du_lieu/20260910_WP3B_VERIFICATION_first_attempt_v0.1.txt,2.1.1,1507,35232e2783cc381923ab352d0a5855b452d436d71c62ee0a0f61bf794b5495e1,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20260910_WP3B_VERIFICATION_v0.1.txt,2.1.1,1070,e9d4fd42b1f5b6355d7222e10b65ab5add6112c79f834b29eb7a9216cb9307bd,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20260910_WP3B_verify_v0.1.py,2.1.1,7469,ab9b48ba8f18867c376f9fbfa3be06491593d52316ef5806c5ba8fa49e243b79,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_F01_VERIFICATION_v1.0.json,2.1.1,4242,f1a4b832fce342f39d0941b552cfdb8e62aaedd132145ba01274aed323c45b1e,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_F01_verify_v1.0.py,2.1.1,3815,4b0b21c933e85737fe510e6155825dd269d3cc19a33b46bf5ddacefdeb588d44,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q01_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q02_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q03_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q04_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q05_records.json,2.1.1,4326,868caeb05f8e4f39da1d8523ec54320574d46fe4ec971ab3bffcf5c554da6b1c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q06_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q07_records.json,2.1.1,3660,ce7bf92ce823646ff45b225dd21c1d981efe698f9551e266b50f72c399633d24,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q08_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q09_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q10_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q11_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/Q12_records.json,2.1.1,3,37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_ACL_EXPORT_v0.3/search_log.json,2.1.1,157304,76f8b695a5f92e990a05838a8f482fcca884ab3a217f83afcbc93f526c446b84,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q01_00000.xml,2.1.1,7272,f3abb60b2581e1604e80fd40151f8daa174f8fc9c20f8d75fa56885a1faf7db6,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q02_00000.xml,2.1.1,4773,866962defc9b7d82502fdb0b370f22c4948efdf89d44b60d25478fbf80856446,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q03_00000.xml,2.1.1,9829,fe4a4ee76655068e54243292493da24cc9caf7230bb533464740dd88f4d24c7c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q04_00000.xml,2.1.1,18019,a17c1c3077c4c27a9a2f4815402133e3f48ee86dcac5197dc207bb43e1dbdcd2,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q05_00000.xml,2.1.1,215402,840edc15498da21cedecbd050b7198de81684952938b03c9eb41b98fd8d45da1,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q05_00100.xml,2.1.1,245653,b397434d4b4d318d1326cf008549f9ced917994146d44be79ebe4755c526883e,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q05_00200.xml,2.1.1,237152,483d77e5915188ef115ab9c76daa48e29a5e9c350600832077db1e6309c8d099,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q05_00300.xml,2.1.1,103772,8433134a6918c4b83b33ffb74382579388207939318fe4e12a867445d7c8eee4,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q06_00000.xml,2.1.1,2689,bb9ad9421e99e0dc1b85448f0435f355497620c61ffc4df452235b1c86d8622f,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q07_00000.xml,2.1.1,203736,da46661f7393b9dd14b3661d3a428a14b2fc8bb9a83c7ab8f9f86aaa0cfb32c3,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q08_00000.xml,2.1.1,26655,4b11d40353b1a2c46e74451e77ce410d91918737d552b4094d282534b612abd9,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q09_00000.xml,2.1.1,3334,a4eb32f120c4163a196c85f1d32058ae2bb26288293c7f4e142b3a8bf32bacb7,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q10_00000.xml,2.1.1,903,a772968dc3252e3790fbe67cc001de578ba038cd04cebe47b2300f115fa5f310,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q11_00000.xml,2.1.1,4204,41c92955ea2f0b24fd617ca12ae38ee5d868abfc17d9b1fa1c988a8a73d4510c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/arxiv_Q12_00000.xml,2.1.1,24656,36a695228379ecc9d6190830157d7bc4f35409962dd640d0020d7d92f318616b,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q01_esearch.json,2.1.1,372,3e2723d444bfb049cb7d71bfc6d001c67947e39ea884f7edd90476ee0e189b29,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q02_esearch.json,2.1.1,386,adf76f8c213e1dbc9b24e04a73a7a6eb3f303b4b548bb889dddf3abf4e579be1,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q03_esearch.json,2.1.1,380,494d8dcfe0b8868cbb9cf7b398ba58f815b1115392a065570e4343cb1f3eeb4b,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q04_esearch.json,2.1.1,364,1589f0963ce6de114b3e3942d6197fefee1058c595dfcf5d309871481e736173,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q05_esearch.json,2.1.1,1835,c3b924dd5667a885495ec93e3a197302bf521ee2427dd3c0c98b2270ed41d6f7,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q05_records.xml,2.1.1,2213574,dcc9a24297d4855b57d9091687cedcb24010c39a95661798add1ceabe93cd1a6,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q06_esearch.json,2.1.1,394,771296519ef5a6f871d664d2c8be1510be5a06c39d0ed0e6efe19c415e517d85,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q07_esearch.json,2.1.1,322,f6f0fd11b739ad59c663fb632f1161dc12dd24052936b9307a38f56c4a847f53,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q07_records.xml,2.1.1,93488,4150f7fadd644748c58b113dfe5863e61f4af6747bccc12588be99f03e3c9683,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q08_esearch.json,2.1.1,398,fca50d5eb21dcffa2150e9bb874255295ea570c4bb872de085a750aa6343e88d,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q09_esearch.json,2.1.1,381,b81e5f567d4e0c2e296f5b3761d7425dc29c27879facf6dadd796ea680f58a7c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q10_esearch.json,2.1.1,386,22635819a9293805564977f21f9225b5fa995c2c80bc7953c5959ec60cff1fe3,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q11_esearch.json,2.1.1,637,95a4d523ab414975e0025870b94a0f93a07ef5a8f66bb48eb569e4a9cc21c06e,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q12_esearch.json,2.1.1,617,23e9968d46bbe4ee38d9bfa970515f7cf3161c65979acf0299c5e891456be750,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/pubmed_Q12_records.xml,2.1.1,9848,b3417d7040daca26b4d74d3ec94335205b52260d98d0392b450bd6c8e8fd8246,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/search_log.json,2.1.1,46204,9b79ae15b9da09091d8d99ee3ebe502e2782e478abb27a735d303ba0d41bd78f,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_DATABASE_EXPORTS_v0.3/sha256.json,2.1.1,2939,2eb2812736192240aa574528a3dab948dd0be54cb2cd04ed3424800783a6f321,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_export_acl_v0.3.py,2.1.1,3974,b3f69e66e500a28f867bd77e75cdb3a31c53b8ed65878d27c260a08fcc2c2464,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_export_public_v0.3.py,2.1.1,5357,98be729ae244b2edf876d341dc0553e3de43a67146805f20b70a8d87406e78ea,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_fetch_fulltext_v0.3.py,2.1.1,3087,4fccd5e29804853c8f605f1145cb4b11961de9855a22672f3d737e3619df4dc5,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_FULLTEXT_RETRIEVAL_v0.3.json,2.1.1,8896,a92202f63e2c061f6d2f8062fe73fb721a5d750b2bde9d73c2870971c1f7fb53,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20260911_WP2_NOVELTY_MATRIX_v0.2.csv,2.1.1,7725,cdfcb23bfbfcf845e81c1f1084bc28f1f3550b8bf9c36d328035925fba82d414,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_PRISMA_PARTIAL_v0.3.json,2.1.1,7973,52dd51aa82edb84ff8f6dbbdfd4e25a2b8bbf5d29bc9cc3f971e52219f6c444e,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_reconcile_exports_v0.3.py,2.1.1,8322,77ec66af5e4e6b6cb934d29cf4ac9daef21410df2fbd9cf163f1086b910ce1ac,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_RECORD_REGISTRY_v0.3.json,2.1.1,1465619,a3feeb93bba25e7ea1ea9ee0ae6e468b4e64b04fb9983ccadcea35537957e145,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20260911_WP2_SCREENING_CONSENSUS_v1.0.csv,2.1.1,4424,24da419b22a03c5b8ca87bf027e87aad891af6cf88ba60b8398abcfc20ff46c1,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP2_SCREENING_INPUTS_v0.3.json,2.1.1,739999,54c77281603fe60378374f2c2678dcf0428aa36a68271b76cf2431db320ab957,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP3B_MANIFEST_CHECK_v1.0.txt,2.1.1,13185,140d697e50fc47f1870ae4f9e8c74402798e10a8cc4696ec4e6d65079d972092,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP3B_run_v1.0.py,2.1.1,3582,f360fd99920b40c22b226e01a438549d5eafb39bf7578b96edb0e7122bffbf6c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260911_WP3B_TESTS_v1.0.txt,2.1.1,19621,ee28bc23d21d5074861e5f0d4cf92f9a6aa90d3b46560d5c688633748627fe22,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_HANDOFF_CHECK_v1.0.json,2.1.1,333,00d17ae769f2cac3a6c151103f8830d152cbb0064cb6fe6488cf33433e03cac7,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_MANIFEST_CHECK_v1.0.txt,2.1.1,20081,7d04e3a9f4546914f00e9b841cbe395126fcdd3f41777585f491d9a0fe2290da,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_fulltext_notes_v0.3.json,2.1.1,13538,d1948efa6982dad242465c9651f71f92740187bbd331e5af71fb1c01d5d88d7f,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_NOVELTY_MATRIX_v0.3.csv,2.1.1,14106,b1c405a195c04f0df0f2d4cc4a3109c82d7778377ba56a944ec18e794a1afa28,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_SCREENING_BaThanh_v0.3.csv,2.1.1,232528,653e68f0fc41a9f8210fc16e96decf6ab62dcc8c6f73f5f16518435d26fc70ba,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_SCREENING_TriTam_v0.3.csv,2.1.1,234913,fca3a050d6a4ce81616d1fd1a7bc0d3e8c0016e58d43e68ba6c2e4026ec061a3,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_VERIFICATION_v0.3.json,2.1.1,850,ac76f27720cd4cf1103e4e2467c2f785207992a37a30a734e3fc3c4e2a909fc8,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP2_verify_v0.3.py,2.1.1,4405,4aa827cdbb99b8c992a36ba2bc28aedb9c4e8327af8c783af1dfa15e860bbbe1,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP3B_HASHSEED_PROBE_v1.0.json,2.1.1,6250,210b901fdfd2d2985af2e8b255630c10e5674033af3a96dbb82ca2b3eae6a58d,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP3B_hashseed_probe_v1.0.py,2.1.1,3690,605186b905a44233649f0f06c693db1bff59e811fc2dfbcd8c3662f065383a20,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP3B_VERIFICATION_v1.0.json,2.1.1,237340,7a90ced27c724327cf3fdabed35fedaaac7bc73e257c52d995ae5b490a6a32ea,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20260912_WP3B_verify_report_v1.0.py,2.1.1,9445,52ea8f6dc92ef73639c311eddad38a91e5d19e48ad17368e18fac7153c9607b4,research lead,Repository-level file
 BaoCao/TriTam/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260909_WP2_BAOCAO_TriTam_v0.1.md,2.1.1,8538,c2854249d9752a9ece795a907cc09ab48a733ed9158fe2e90bb6d951976bcd2f,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260909_WP2_NOVELTY_MATRIX_v0.1.md,2.1.1,10688,cb81020acf80346187a1b81411e3abfad63b4b9b1024c4f84c66056a4ff33e88,research lead,Repository-level file
@@ -68,6 +158,11 @@ BaoCao/TriTam/file_nop/20260909_WP3B_BASELINE_AUDIT_v0.1.md,2.1.1,5545,aad17f0e8
 BaoCao/TriTam/file_nop/20260910_WP2_SCREENING_REPORT_TriTam_v0.2.md,2.1.1,3946,2176e00576e4aba10bf7526511e6392b6f556dfb0dc43bebb0091f330200d495,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md,2.1.1,9642,14fb464dfd601e7ff3987b0a64ef62d886619fce62b21e666c291a06dacfcc72,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_SPEC_v0.1.md,2.1.1,6014,fb06c8e9e83204bd74d78b2438e4d19dcba2fa05dfaa5f6c6b37ab83501b0f4f,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20260911_F01_COMPARISON_PROTOCOL_v1.0.md,2.1.1,4234,310680762b953ed3108de879f717c28e9b708690a79d5b7ec593d09b68616484,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20260912_WP2_BAOCAO_TriTam_v0.3.md,2.1.1,8544,27b3ceceea9864a09ec63f73dccbf17939492bbe6afef0e0baee599c0e243d8e,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20260912_WP2_FULLTEXT_REVIEW_v0.3.md,2.1.1,18173,a637b7cc64d2d74ea87d3d59a28970c04217501b43ce21a3306eb9e5d9726262,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md,2.1.1,10602,3b148263a91af5454612fbab68b960b0ad381b161ef04fc530f53dea711a331e,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20260912_WP3B_SIDE_BY_SIDE_v1.0.md,2.1.1,29963,6fef94755b530386051327a4a0620b020bec238242c1f9ec7decf35deeda6c6c,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260910_WP4_audit_medicalgraph_v0.1.py,2.1.1,21843,ffb781e08415113a228fff3199e143f9f8bc1e0d41b23703c3d655adeff98434,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260910_WP4_AUDIT_OUTPUT_v0.1.txt,2.1.1,1744,c711e27e3fbb2db2aaa981455d5a7ae923a1858f690d011e2aac6abb817d73e2,research lead,Repository-level file
@@ -84,8 +179,14 @@ BaoCao/VanHoang/du_lieu/20260910_WP5_TRAINING_CASES_BLIND_v0.1.csv,2.1.1,5681,e7
 BaoCao/VanHoang/du_lieu/20260910_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.1.csv,2.1.1,4976,25f223a72dbbf02fc57d2cb46d08ec8dfe7f31a3436e8e5c6d9abc5c23dc6a7e,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20260910_BAN_NHAP_TroLy_cho_VanHoang_v0.1.md,2.1.1,11710,27ffb50605976c7fd45ef6e0cd9125e5cfbb93bb5300ee4f891598383eb6316c,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260910_WP4_AUDIT_MEDICALGRAPH_v0.1.md,2.1.1,4938,bc82986f6ca47a812aade6227f231001b2f899fb46c25b1689548745975dd2ae,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260910_WP4_BAOCAO_VanHoang_v0.1,2.1.1,18558,b7995570d75d842c0752d16eda8bb719b3e1a6744a788d298bc7bfa805291817,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260910_WP4_CANDIDATE_CODES_v0.1.md,2.1.1,9457,b110891671eb888289ebdefe23b47058de24cca3c3c2b6880feeb1f264fd67d8,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260910_WP4_SO_MA_NHAP_v0.1.md,2.1.1,31661,641fab6345d77b59bd8b924137b939f81ca878e0ddc0bf2ca9bd5e9b48dd6689,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20260910_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.1.md,2.1.1,12252,a59f7fef737894b17fbef3c5f211e34dc35e108e657ae18735ba191667ac424b,research lead,Repository-level file
-CHANGELOG.md,2.1.1,7194,8da8575a1fff4185cf7866252846bb451f74245205c89934cf16c45aefa4aada,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260911_WP5_CA_DAO_TAO_THU_GUIDELINE.md,2.1.1,10656,3ba8778d985c0685a23e2d25722b1c70e4ff103e6d6e2fc3b6f8dc7c05e1a9bc,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20260911_WP6_HO_SO_DU_LIEU_DAO_DUC_v0_1.md,2.1.1,15430,a824c2bdab3c6f0bf8917bc0b353806172553b8f79bd14042a3a434e7210b3b9,research lead,Repository-level file
+CHANGELOG.md,2.1.1,10428,4f9d18bfb729c72335b8eaac21eb634fb696d39a7e01a758d81de57aa5ab499c,research lead,Repository-level file
 configs/confirm_high_ambiguity.json,2.1.1,799,46cc99c3b81c5424ba0d4584e565f0db0d96ecf1fd16f2d909b9bed71687deda,algorithm team,Simulation configuration
 configs/confirm_high_ambiguity_12.json,2.1.1,797,e28d2eb8f2c477863b5d01e7e965c31365795ba3c170c91c5a77fda2b093c3fc,algorithm team,Simulation configuration
 configs/confirm_high_ambiguity_30.json,2.1.1,920,7f581275ed429bc7425a699e2f6cc2fd63baefd41916e93f3c924422d8a01a05,algorithm team,Simulation configuration
@@ -118,7 +219,7 @@ configs/full_paper_grid.json,2.1.1,2155,a2c5fa38fff6622f2bf4024a66a10db823826f51
 configs/paper_blocks/block_A_primary.json,2.1.1,1295,26258b8664e992b244fe5a8cc324d0f98f2e6023479f71dc55a70547c20d8208,algorithm team,Simulation configuration
 configs/paper_blocks/block_B_risk_sensitivity.json,2.1.1,778,33597ab52dcef2042fdd0c1b7c675c34d1649c38409554753203314269042f87,algorithm team,Simulation configuration
 configs/paper_blocks/block_C_shift_and_calibration.json,2.1.1,788,6b65c77c6d3df35ae6b95a41bb5d7464b658791e2dcfb6425a874e9011874afe,algorithm team,Simulation configuration
-configs/pilot_analysis.json,2.1.1,3023,3880a560f489719abbddaa14c2e181d97e466cceac82b15aad3c7ddf462834c3,algorithm team,Simulation configuration
+configs/pilot_analysis.json,2.1.1,4718,bc4005a70f34cf4ce91c38c65a4798b5040857ae4520821b62de1a2181138708,algorithm team,Simulation configuration
 configs/scenarios.json,2.1.1,2772,dd9eddeb6c168935d23cd05a1339bd0466e350c3e9a7518760bf057a787301bb,algorithm team,Simulation configuration
 configs/validation.json,2.1.1,1418,d296f9a568e24a25e40ed7a33300528cf260625b0ac28c50eb58b27d9eef8441,algorithm team,Simulation configuration
 configs/validation_gamma.json,2.1.1,1637,5ba898ab49bd20e09920a5cfe16a182fc6eb291f574b6d051f803cf99da97dc7,algorithm team,Simulation configuration
@@ -155,29 +256,31 @@ docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx,2.1.1,5
 docs/document/DART_ICD_Simulation_v2.0.zip,2.1.1,4168745,2490b38afb6a91e696015876e4cd132ebe55304dd4528760bf3fbf86dd00eeda,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_All_Summary.csv,2.1.1,54162,c344ebf3780b1bac78be9b43df3e33991e04dbf712dd1d3838eb5873828f433c,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_Key_Comparisons.csv,2.1.1,2615,46bd0ee7552c8430504b2700dc1dee0788d880af3530fd8c6a6f76e016362e63,algorithm team,Technical documentation
-docs/KNOWN_LIMITATIONS.md,2.1.1,2767,6a4357c8c47dd706ae31dfe0b8ff6ad7e7bd7fcf4597eb6ddf3d70234b488328,algorithm team,Technical documentation
+docs/KNOWN_LIMITATIONS.md,2.1.1,3722,13665fa9bcdba302e6ff6e067e9c2c00d9eb07c3196e3b785accd5afb7b0a60b,algorithm team,Technical documentation
 docs/SIMULATION_PROTOCOL_V2.md,2.1.1,2052,0029bd3858f811cbdcf3373e1034cb4a18ec7cbe097a02d2cacb5842b35ff3c1,algorithm team,Technical documentation
 docs/SIMULATION_V2_README.md,2.1.1,2874,5bbd339d727e15f8d6832aa8e69a3c1cbc9c0a1f4f439dc666a8e3553d3b67e0,algorithm team,Technical documentation
 docs/SIMULATION_V2_RESULTS_REVIEW.md,2.1.1,8658,b37f5a89a6a49eac16c60a9ba8b51cd5723dcf29bef335f576da123d4605d124,algorithm team,Technical documentation
 docs/superpowers/specs/2026-09-01-wp1-wp3-design.md,2.1.1,7191,d006a48092b7f7adc0b636613b383ccc120c299a3bbeb436913be83f5fc08af2,algorithm team,Locked design and analysis protocol
-experiments/analyze_pilot.py,2.1.1,25006,62b2ac8cdf4b40cbb60464ef623bb789ea8c9314a17436e8ed75e3702afc05de,algorithm team,Experiment runner or analysis script
+experiments/analyze_pilot.py,2.1.1,64958,e70f3fbaa9ff1563a451dbc07b589fc92ab792b744d0eb33718bf1b77cf3ff81,algorithm team,Experiment runner or analysis script
 experiments/compare_baselines.py,2.1.1,3787,9c88b517a830abdc1fdd711ec8e3dfa5fbaa549c89b292ac156c0cb32661e1d4,algorithm team,Experiment runner or analysis script
 experiments/decision_report.py,2.1.1,17505,fe7ba376a1bf4604bed0c569f12669fb7fda6a40fbac018ff4cd568b2e97152e,algorithm team,Experiment runner or analysis script
 experiments/make_confirmatory_configs.py,2.1.1,5264,45ea6bb08be1767164e592f2bb3c11b0631d2b2a95d0ce124c7952c12418c3d9,algorithm team,Experiment runner or analysis script
-experiments/make_fake_pilot.py,2.1.1,8250,801121d6f9aed61f42303a4872911b27d3c8cf739670a52e0daa4f63140afad6,algorithm team,Experiment runner or analysis script
+experiments/make_fake_pilot.py,2.1.1,9054,aa0f81f4f63055529694d3d69524d94eb5094acde6d6bfa7da13e4cf4d18e29a,algorithm team,Experiment runner or analysis script
 experiments/merge_shards.py,2.1.1,2235,acc5fb518096c2c2181b033a468a9b95a2101e29d980b509b23cce65f8603cf8,algorithm team,Experiment runner or analysis script
 experiments/prepare_wp3b.py,2.1.1,2398,5dbddb53092a2b7c59c2b85e2d45ba34b8e3cd8547424300b6ac0f83e6b71b43,algorithm team,Experiment runner or analysis script
 experiments/run_confirmatory.sh,2.1.1,807,567d6d131764d365896301271450307987f465b49280eaa4d8a1e00172a2e1ab,algorithm team,Experiment runner or analysis script
 experiments/run_v2.py,2.1.1,16720,e71982aa9b3047a04e083a0de3bc78d86e93ef6b3c425b48c6c1e28d3a4a613b,algorithm team,Experiment runner or analysis script
 experiments/select_gamma.py,2.1.1,5415,2f1ae61952a6b70abf4aa05d471f96ca15fd2c2ebb75a6a8b324d7fee0ca1a0b,algorithm team,Experiment runner or analysis script
-governance/ARTIFACT_STATUS.csv,2.1.1,2329,e5a6a05a4b5a0c58992f1041369ebf56742e1e32ea3711fbb1f9af9048f64245,research lead,"Version lock, manifest and deviation records"
-governance/DEVIATION_LOG.csv,2.1.1,5897,00f8c557c947c37bfa5fc753aa501d2a7a97b613db4c060682afa5f480d44367,research lead,"Version lock, manifest and deviation records"
+experiments/select_retest.py,2.1.1,4887,d4c30a88b6dbfeff86951f5fe1dec6be329aecff15f2845e8978c68c002970b8,algorithm team,Experiment runner or analysis script
+governance/ARTIFACT_STATUS.csv,2.1.1,3626,45df5189fe42616e12ba9df4e70664a29e9d4b3d75fa5faf65f9e8aa4d99f584,research lead,"Version lock, manifest and deviation records"
+governance/DEVIATION_LOG.csv,2.1.1,11890,48a9f1095f98930a41d53e66e18eec85bdbb68d4114154eb1235c95e8cc59682,research lead,"Version lock, manifest and deviation records"
 governance/generate_manifest.py,2.1.1,6352,18947a5ba37da95e8b6df5476668c12f7e7c148eeaf290a666682161b9893451,research lead,"Version lock, manifest and deviation records"
 governance/LOCKED_PARAMETERS.json,2.1.1,5677,b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29,research lead,"Version lock, manifest and deviation records"
+governance/WP8_THRESHOLDS.json,2.1.1,5096,9e4fcff52fbc5181068de73c2160b2b7b05cadbb9ce7d13cdf11cb6e2f6c7b92,research lead,"Version lock, manifest and deviation records"
 LICENSE,2.1.1,1067,ffa4cfe92869b5671db49c0d6f096a46f8c1c18e6733ecb45279012920617975,research lead,Repository-level file
 MANIFEST_SHA256.txt,2.1.1,17154,97db97619682b642beb85dbae13e917dfe6e49c8be1bb06f266a7e4ff774548f,research lead,Repository-level file
 pyproject.toml,2.1.1,433,c501192d56bf90299d0d38d25bba5906e8788a503720a82205f164439190de6b,research lead,Repository-level file
-README.md,2.1.1,3923,73cba37571bf377c9e73057c373d9381de06e08ace50d38436b4c9d0d0ac7d44,research lead,Repository-level file
+README.md,2.1.1,3923,01780f88dea03c67897743a6e805bde28d2c9314ba6601f75776cbb5f424b6e3,research lead,Repository-level file
 requirements.txt,2.1.1,28,7ce1d52cb0e7309fa50fdf82f058db2c2d7bc7537efceb8949b94762411191a4,research lead,Repository-level file
 results/combined/all_runs.csv,2.1.1,1654200,8a9a25ea2ed8427313c23006343d06addfecede220a97a8606c6f1e400aba750,algorithm team,"Simulation output, immutable once written"
 results/combined/all_summary.csv,2.1.1,54162,c344ebf3780b1bac78be9b43df3e33991e04dbf712dd1d3838eb5873828f433c,algorithm team,"Simulation output, immutable once written"
@@ -370,6 +473,95 @@ results/validation_gamma/risk_overview.png,2.1.1,191452,d44c79b686e26db6e83dd4c5
 results/validation_gamma/run_metadata.json,2.1.1,318,f7ef838df8f50b77227a583979e86c8e3f988679ecc3bc39dcb31ca6a92266b2,algorithm team,"Simulation output, immutable once written"
 results/validation_gamma/simulation_v2_runs.csv,2.1.1,1760021,9cd46c16d8850db49a2f3f820e727f557b31a2175bf18d53ad7ead3b3e3e63ae,algorithm team,"Simulation output, immutable once written"
 results/validation_gamma/simulation_v2_summary.csv,2.1.1,196853,af27cc577e75a82df1be7649e1f918b8b04c71e8ae7c5558016fd3e9a8bba398,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/analysis/baseline_paired_comparisons.csv,2.1.1,268465,dc1c48d671ceb85d618a134dab4dfddf5db6dc515c3f278e04d156000bcd1892,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/analysis/comparison_metadata.json,2.1.1,2571,437ecf4926e759c3ac7026443572481aef12f55ad90fc76878bcf2584a5179a3,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/approval_and_preflight.json,2.1.1,2278,28e635b4d153b6abcc5f715cb035df5bec1178949283129bfaa0295c3ebb303f,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/primary_decision/decision_table.csv,2.1.1,2049,dd4b9d25a31a7a0e754bba1e8f2a4aec8d45dcdcb78a5307df3b14a9760d7419,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/primary_decision/paired_comparisons.csv,2.1.1,57604,c277d6d8eb0278b211f7538deef46c990a302f679a840c72c117f50ff1284fb6,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/pareto_frontier.csv,2.1.1,6146,2bd422da5f98b5f44d5836d230eb621faf6ea178f0c6fe0f56d3c842b61b330b,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/pareto_high_ambiguity_unbalanced_30.png,2.1.1,64596,f510b4482d3a9a4608a4aac2e7043d802330d006dd6889b1d64ffde19b550df5,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/risk_overview.png,2.1.1,85100,e5dcc1037c984f39fefb7cbfb7a6ed760a8843b76ba4c13e9a47e5ba4df225dd,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/run_metadata.json,2.1.1,11230,73ed8ae692df2eff07389ee62389c66ce38751ec602f0d347711f43b42efe041,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/simulation_v2_runs.csv,2.1.1,1546269,06686c109fbed93d808adbee5220998a42c5a152d32444cac02b081e54deec58,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/simulation_v2_summary.csv,2.1.1,34388,ee159e1d92fa9a212a6c50737483ed0f160d0f92faeec3986ea39a77cac05ef2,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity.log,2.1.1,774,534b0451e90e3d19a7f30ff73f0d9792c29af0fe575539eb8d76e36bcc81b539,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/pareto_frontier.csv,2.1.1,6173,0ac823c19db71cf1ec7b455d7494bd1c164f903c76ac7c51e254b16ae1ae37bb,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/pareto_id_moderate_unbalanced_30.png,2.1.1,56638,4f48fa7933ce942ffc57d718562011ca9cc458339c90f36da7a866d1784d3f82,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/risk_overview.png,2.1.1,82813,b164282f35cb346c8d71c6529f2bd66651262c160c6a32c3f25c81ee76ca8641,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/run_metadata.json,2.1.1,11208,b47d388cddc500f99160d275238841d56b3436dd86c151dabc0dc3c52f9af2ea,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/simulation_v2_runs.csv,2.1.1,1512761,e2ae60cc9370f7940657a59f7d2dd336f4d53f21cf6b8649f857270be12fd16b,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/simulation_v2_summary.csv,2.1.1,34122,90722082b47c78dddbf1da680863681b5a052231e1b101b382e1dc34f638d678,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate.log,2.1.1,708,e31ac9fa754705394ca5865964b0f641c12c354748485c1e53140d00805e3d7c,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/pareto_frontier.csv,2.1.1,9599,4c48c775e4c5e67feb91208939c30a459bc8dd80524e12f72348d8f622ced7fc,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/pareto_long_tail_unbalanced_30.png,2.1.1,57097,b5885183711c4a9934aac7f8703bc62f5c9e6632f1e0fdf9928c180f7b96b466,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/risk_overview.png,2.1.1,83063,280ae1b45998f316fe9ac697d8a054a9c8656a2b4ac6553195f87bfd20691e47,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/run_metadata.json,2.1.1,11203,7e9176e36afbe35da460bc9b3e5eb61b80ccdbf8e968589b05cc20621a35d008,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/simulation_v2_runs.csv,2.1.1,1462348,348bda2cc9e4c0e349c8261c54941a11ea7d9dab418de0df1598fdc343051862,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/simulation_v2_summary.csv,2.1.1,33370,c26f3c0bb3269a0cce41cd594180c0369193a17d55b05cf218a5219f032ed107,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__long_tail.log,2.1.1,706,f3414d854b3d21c1edb9f2ca432ff544f1e2d14db92ef837318fc419b6a9c9a6,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/pareto_frontier.csv,2.1.1,6256,f9ee82bbe9c8693049d314c5202bfff0e0e1f53ee7a94cad87b2cd3a08ecc068,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/pareto_ood_cross_chapter_unbalanced_30.png,2.1.1,63934,19f5d5c47f1e597b0c7d774d4285c42543f0578e8bdf6a7d256931af78e105af,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/risk_overview.png,2.1.1,74020,e892beb13d1ac10c737521c644900b991822b45f723a1e79c4c0753ccb246cce,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/run_metadata.json,2.1.1,11227,3dd2a8fe355285eb901bd90bf19a05e118e8e53d27061c3ee6b6d9f51ad971f5,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/simulation_v2_runs.csv,2.1.1,1613333,3e40ea1d02289e20ad000125394ef689bb587ba659cdcfc014f4bcfc933487b5,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/simulation_v2_summary.csv,2.1.1,35086,6b527f7a6ea00a440800e1558c866c8f6d93d9855622bf9682629cf73d4d65ca,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter.log,2.1.1,714,a15150ccc9239b399441576d9e831755be4d2475f4213148513d4bcd170b73c6,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/pareto_frontier.csv,2.1.1,4554,41fc86b69c5d93eeace6fc02b9ac20c4d5bff077645c98d8ca856481796a9d90,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/pareto_overconfident_shift_unbalanced_30.png,2.1.1,62576,feaba346c387b079386d921bad7cd12d7ec27f9edae4ebeeaaee19f6f2f4db42,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/risk_overview.png,2.1.1,77101,5e96bd0aa14b7507ab6dd5b04fea7b7adaac953822e393ad6ff5473b7a87f14e,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/run_metadata.json,2.1.1,11246,b09471cfcff5a15fe640b9ae2d1ced8a47b57e162865316af6f2f1cc3af2c570,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/simulation_v2_runs.csv,2.1.1,1598065,3d1b5efd921710eaaf773644ee0901628594418d71ea6ea7ebe7cff844d4f906,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/simulation_v2_summary.csv,2.1.1,35008,0ce34fc28bae2ec0c713a6d1ab331e5f3434b66dbed72c357f5d83f0d02f1d9c,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift.log,2.1.1,716,6a1eaf2b2a1e0abdd3d177b4786308a783495fb19f5d8799ae5a7ba1818a3e98,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/pareto_frontier.csv,2.1.1,6132,3748b89f1fd436f4de5a7d7a2b0886fc14189a5fd8e5751eae4f7d5ecfdbdf62,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/pareto_q_mismatch_unbalanced_30.png,2.1.1,65324,de0e7726728e595e0737ea5bb6a490559d0621bec51519e1a40f1ff32651fd8f,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/risk_overview.png,2.1.1,83806,c8452814b23ff29e0187c1807f65469a24c52cdadfd347b6c154ff406e11bb22,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/run_metadata.json,2.1.1,11206,81b8eab40a84796485ff4f893a463b56814b0d444e13858f7e871be160442c0f,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/simulation_v2_runs.csv,2.1.1,1383390,5a1e355cf5e5d64ab3bdecbd365a2834c32b76fa3a0c4a9041bfd83c0f5487db,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/simulation_v2_summary.csv,2.1.1,31918,f42574c0e523614818289116c1abea9fa397a28379d4751e2aef8eb145eb476c,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch.log,2.1.1,707,5efca34be81ed7109f3eac3e1773a0539583db6fea923dbe38354c4a9df567fb,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/pareto_frontier.csv,2.1.1,6195,4dd827bd0845167e99d9b26a5893a988b2c7c5fdfbfcc4aa7159d537cf02e58d,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/pareto_high_ambiguity_unbalanced_40.png,2.1.1,62246,e5e48c78776370532306ab806a34497f06451d6fee91c7cb2e3a2ae3e27541ab,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/risk_overview.png,2.1.1,84392,22f8562d651ea6fa15f99a214eb1683d26a1082b60aa6cab4ca3f732cdda439e,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/run_metadata.json,2.1.1,11217,138e2c33aaeb4840ecd25b661555d94628446a92642daeae4d8efa6f9083a4a7,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/simulation_v2_runs.csv,2.1.1,1543227,6912bc3134ca03bb1f97c37f58c1ba7ad031369ba5c90ea42e1edc00d13f3827,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/simulation_v2_summary.csv,2.1.1,34159,df998722a3101e0276cb72627a477f5985f821e6e4785125f7acd70172cc780b,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity.log,2.1.1,711,09196ad8d180f928758a0cf7fd090d2d7f2c55877cd452d48c5a506239113c13,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/pareto_frontier.csv,2.1.1,6160,0b28f45af162e9a5a86a70aa2c1f0ce52e26b95b5928a82dae86ce12879eb650,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/pareto_id_moderate_unbalanced_40.png,2.1.1,54587,c2bc7e99e3ce7d7fb8c7cbd6e89d086c2a89872d82e2ee7a9fc44f2f9a3e0ac2,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/risk_overview.png,2.1.1,82185,73e8bbe8023fce64910a7d64c9d632107c1c5732405e15e5a5e13c6f4b6e5221,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/run_metadata.json,2.1.1,11208,96453054c31ceb72e3b94b876a52c6fd7eebbc1e57f4b362ffdfc27e09b019cd,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/simulation_v2_runs.csv,2.1.1,1514593,2ceedc6e43981f0865f3368bd5b1f429da0471a773d278422f69e0591b4dc6a4,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/simulation_v2_summary.csv,2.1.1,33843,2a929ada905dc66e5bb6d4631f27b370b3a51d717c9a923b73b7eddbac31e3ef,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate.log,2.1.1,708,b05e8604fb75cc3a87315e3d986778c6f9ef23f8cc243e5232e2bb6e1700013e,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/pareto_frontier.csv,2.1.1,6097,a5e8696fbb9905768708320da9691e9bdf869f12e91340a5be2471fdcc01d6e5,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/pareto_long_tail_unbalanced_40.png,2.1.1,56654,613bc12417452052aa4c5f636fc698bf09d801266809d1707dafcf079c3e562d,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/risk_overview.png,2.1.1,81717,a9fdb9aa6ea9fb67b437451cb98b33f59d0e0d2c2233c76e38bdbb9ed110a62f,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/run_metadata.json,2.1.1,11202,698f37be1e6ed2db2b8c83846ae0aff017fd871fb01bc7934491f070a9fcaf94,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/simulation_v2_runs.csv,2.1.1,1474626,9a9baea76c8ca536d53582922ea0cddbd5f18730166985f7f05b6da38e5b4bc1,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/simulation_v2_summary.csv,2.1.1,33545,1eb8f6ab4a673ee582e7119360f0b026e55e8b02a2ca9df28d076c5a480215dc,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__long_tail.log,2.1.1,706,a7f45bb55f9ee8367301373394d1b89df6abfef146115a9f59aafbd17ef55413,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/pareto_frontier.csv,2.1.1,6128,3d207cd219c2a9428ffa6be7a3dbb5625650e8d8565d64ec6387cb34b3b21912,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/pareto_ood_cross_chapter_unbalanced_40.png,2.1.1,59175,6dac9e8c47565fc31d68d5f905985e4fb29a817123ef646630ea25cf4d8194ad,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/risk_overview.png,2.1.1,74115,f33c8b65c4a49cf81ed5614235e8ce397ba8c18c44bf2e3b3b4a90c15251f75d,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/run_metadata.json,2.1.1,11236,e369f32a28b2cbc1429d55b4f02307b82d56d74deafeedbeab0b1d4d77567a68,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/simulation_v2_runs.csv,2.1.1,1602388,71fd3826b331f22002654e2933bb68e8e9a6d1e5b56b61d158a4f96c7177c16d,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/simulation_v2_summary.csv,2.1.1,35035,0be07247d2ad9f420d91725513a7ffc2aa24ec017479d8e14a2218693afb51ee,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter.log,2.1.1,714,60978756045131ef725fd969c236b24ac9fb2df11e93da7f711f4e0bc2ab5c5b,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/pareto_frontier.csv,2.1.1,4522,22d1551a90ea0737b2c11cd75da1dda8fabfcc03acc12a6ed9e5bf0cc67f725b,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/pareto_overconfident_shift_unbalanced_40.png,2.1.1,67674,bb2cff00f4f1381be97c110393507c912609c4bdc97b51b442e15a82a90cbd73,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/risk_overview.png,2.1.1,79077,f9e06e95be2f9a0fecf71a12c1bb5d17fe97687bb2127b28f0d9773ce250e8df,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/run_metadata.json,2.1.1,11232,e5a126a3ddae404a731895abb2778356d870fd95e73c2b23ce2bfbd4ce7e52e5,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/simulation_v2_runs.csv,2.1.1,1605002,439874ba9a6e101450cf91a2169beb750fb0c3e40f60b95f0a5d80094ec45f1f,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/simulation_v2_summary.csv,2.1.1,34928,198a552badb8ab9578143304211fbcc58ede8312edc558b70a8888a619863d66,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift.log,2.1.1,716,05275e8ec3d90d24f0d46d47c7e2a3f41dcda325148d0d9be264f85335e11408,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/pareto_frontier.csv,2.1.1,6125,a9f4554b1593b76660a8a37716838ad0a534a091450f4ca7dbce2474961920e2,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/pareto_q_mismatch_unbalanced_40.png,2.1.1,65063,826ac0f95290954c95eb5aac90e84eafc7f61e241f953607ac7d3e9949a2ca7e,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/risk_overview.png,2.1.1,78882,d85814c2986bd4ca16f99d4e0561c29ae853752f76df1f8ee0e10a3fec19f060,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/run_metadata.json,2.1.1,11205,edf590c2fd9622a601bdad1845dde950ecb71018edc6be690a97a0885b48eb17,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/simulation_v2_runs.csv,2.1.1,1376269,738c861168ee0933224a0a02ba9ae75ae293de085bd1a65ffe51b0a2930f8dcc,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/simulation_v2_summary.csv,2.1.1,32183,d411ba628bd33aba8fe2bb313ba6565c91b17f9a9948d3d7ea394b2c060a318e,algorithm team,"Simulation output, immutable once written"
+results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch.log,2.1.1,707,4ec1872d035f2914ca6f95805816e2b760dbe125ad580e171137cd1b5a4882b4,algorithm team,"Simulation output, immutable once written"
 results/wp3b_smoke_20260910/analysis/baseline_paired_comparisons.csv,2.1.1,198038,35538c76df2923bc2508e0be8592da4346850f6b2046044a7d2ea474595f2a8b,algorithm team,"Simulation output, immutable once written"
 results/wp3b_smoke_20260910/analysis/comparison_metadata.json,2.1.1,2166,ccbf597a034aef63345698457297c0081edb16393c9490ff601ffc31b713e019,algorithm team,"Simulation output, immutable once written"
 results/wp3b_smoke_20260910/README.md,2.1.1,2284,c107506ad85c7ae790e42b52edf024035a7625857eb76a083496f2b789ef6a15,algorithm team,"Simulation output, immutable once written"
@@ -445,7 +637,7 @@ results/wp3b_smoke_20260910/unbalanced_40__q_mismatch/risk_overview.png,2.1.1,79
 results/wp3b_smoke_20260910/unbalanced_40__q_mismatch/run_metadata.json,2.1.1,11200,7ba5114c90e19474c1e1a36bae3b98f098bb40589882bc6e05bd2031289c80e9,algorithm team,"Simulation output, immutable once written"
 results/wp3b_smoke_20260910/unbalanced_40__q_mismatch/simulation_v2_runs.csv,2.1.1,11987,5c2087e3f9e8c772a9c64d7101f44848134599e43b0a8897806da023940caa18,algorithm team,"Simulation output, immutable once written"
 results/wp3b_smoke_20260910/unbalanced_40__q_mismatch/simulation_v2_summary.csv,2.1.1,21452,b96411a4f6dbbef719723303f55f9a1bb491380d19d51b6c567fa0fdd08aaed6,algorithm team,"Simulation output, immutable once written"
-tests/test_analyze_pilot.py,2.1.1,14417,abecfbb2fecde443414d92f3dbedcba83bcf5727c10253ee39d625910e1096cb,algorithm team,Automated test
+tests/test_analyze_pilot.py,2.1.1,37571,979063a148c7530d9cbe0743352b18c169088400b45f7d3602424ab27533702c,algorithm team,Automated test
 tests/test_baseline_comparison.py,2.1.1,975,e21c23af56e2b21218c3d46402d06edcfb395eeb034c48401d1d6e6de67b67fc,algorithm team,Automated test
 tests/test_core_regression.py,2.1.1,2727,e665618e99f0cf207aeee25c368fbc398880902a06e47729e9dfaca2b6d50062,algorithm team,Automated test
 tests/test_crsvp.py,2.1.1,11035,e0fef145ead528aa86e3f70b0a97dce9925767155861ed30beabc1a0527e8b51,algorithm team,Automated test

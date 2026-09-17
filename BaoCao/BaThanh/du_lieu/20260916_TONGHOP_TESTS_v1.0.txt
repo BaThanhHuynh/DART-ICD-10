@@ -1,0 +1,14 @@
+Chay: .venv/Scripts/python.exe -m unittest discover -s tests
+Ngay: 2026-09-16, SAU khi ap DEV-013..DEV-016
+Nhanh: main
+
+Ran 181 tests in 11.879s
+OK
+
+Chay: .venv/Scripts/python.exe experiments/analyze_pilot.py --data BaoCao/MinhHien/du_lieu/pilot_gia_v0.2
+==============================================================================
+WP8 PILOT ANALYSIS
+==============================================================================
+  SAP 1.0 | kappa=fleiss | insufficient=own_category | js_unit=case
+  VH-5 co OUT_OF_CODEBOOK: tat (chua chot)
+  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao

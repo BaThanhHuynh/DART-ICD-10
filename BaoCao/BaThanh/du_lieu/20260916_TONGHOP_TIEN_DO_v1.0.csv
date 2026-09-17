@@ -1,0 +1,33 @@
+nguoi,goi,san_pham_yeu_cau,phien_ban_hien_tai,trang_thai,vuong_ai,ghi_chu
+Ba Thanh,T1,WP2_GAP_STATEMENT_v1.0.md,v0.1,bi_chan,Tri Tam,ARTIFACT_STATUS cam dinh vi bai truoc khi co ma tran tinh moi
+Ba Thanh,T2,WP8_GO_NOGO_RULES_v1.0.md,v1.0,xong,-,Khoa 2026-09-05; sua doi DEV-010 DEV-011 DEV-014 DEV-015
+Ba Thanh,T3,WP11_MANUSCRIPT_OUTLINE_v1.0.md,v0.1,bi_chan,Tri Tam,Cung ly do voi T1
+Ba Thanh,T4,BAOCAO_TONGHOP_2026-09-16.md,2026-09-16,xong,-,Ky nay; ky truoc la 2026-09-05
+Ba Thanh,T4,20260916_WP8_BIEN_BAN_QUYET_DINH_v1.1.md,v1.1,xong,-,Bon quyet dinh DEV-013 den DEV-016
+Ba Thanh,WP1,governance/WP8_THRESHOLDS.json,v1.0,xong,-,Nguon duy nhat cua nguong; DEV-015
+Ba Thanh,WP1,governance/MANIFEST.csv,-,xong,-,Sinh lai 2026-09-16 sau khi lech 186 them 8 doi
+Tri Tam,WP2,WP2_SEARCH_PROTOCOL_v1.0.md,v1.0,xong,-,
+Tri Tam,WP2,WP2_NOVELTY_MATRIX_v1.0.csv,v0.3,chua_xong,Tri Tam,Moi 3/7 nguon; 586 bai moi chua sang
+Tri Tam,WP2,WP2_NOVELTY_MATRIX_v1.0.md,v0.3,chua_xong,Tri Tam,Cung ly do
+Tri Tam,WP3B,WP3B_BASELINE_REPORT_v1.0.md,v1.0,xong,-,Nghiem thu 2026-09-16; DEV-008
+Tri Tam,WP3B,results/wp3b_confirmatory_20260911,-,xong,-,Luoi 200 seed day du seed 0-199
+Tri Tam,WP3B,F-01 quyet dinh tai lap,-,chua_xong,Tri Tam,Tam de xuat Thanh ky
+Tri Tam,-,BAOCAO_TriTam_2026-09-16.md,-,thieu,Tri Tam,Chua co bao cao dinh ky dung khung ten
+Minh Hien,WP8,WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md,v1.0,xong,-,Khoa 2026-09-10
+Minh Hien,WP8,experiments/analyze_pilot.py,-,xong,-,Con no DEV-014 va DEV-015
+Minh Hien,WP8,WP8_POWER_v1.0.md,v0.1,chua_xong,Minh Hien,San pham duoc giao; can de bao cao thay
+Minh Hien,WP8,20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md,v0.1,xong,-,Ra doc lap luoi 200 seed; F4 10/10
+Minh Hien,-,BAOCAO_MinhHien_2026-09-16.md,-,thieu,Minh Hien,Ban gan nhat la 2026-09-10
+Van Hoang,WP4,WP4_CANDIDATE_CODES_v0.1.csv,v0.1,xong,-,23 ma ung vien
+Van Hoang,WP4,WP4_MEDICALGRAPH_AUDIT_v0.1.csv,v0.1,xong,-,Bang kiem do phu
+Van Hoang,WP4,WP4_CODEBOOK_v1.0.csv,v0.1_draft,chua_xong,Van Hoang,Hoi dong chua chon 12-15 ma
+Van Hoang,WP4,WP4_CODEBOOK_v1.0.md,v0.1_draft,chua_xong,Van Hoang,Cung ly do
+Van Hoang,WP5,WP5_TRAINING_CASES_BLIND_v0.1.csv,v0.1,xong,-,20 ca; chua bac si nao duyet
+Van Hoang,WP5,Pilot workbook v1.1,khong_ton_tai,bi_chan,Van Hoang,DEV-016; phai dung moi
+Van Hoang,WP5,Annotation protocol v1.1,khong_ton_tai,bi_chan,Van Hoang,DEV-016; phai dung moi
+Van Hoang,WP5,WP5_TRAINING_REPORT_v1.0.md,-,chua_xong,Van Hoang,Chua thu guideline voi 3 bac si
+Van Hoang,WP5,annotation_protocol_v1.2,-,chua_xong,Van Hoang,Sau khi thu guideline
+Van Hoang,WP6,Ho so du lieu va dao duc,v0.2_draft,chua_xong,Van Hoang,Chua nop hoi dong dao duc
+Van Hoang,WP8,Tra loi out_of_codebook_flag,-,chua_xong,Van Hoang,Buoc 2 cua DEV-013
+Van Hoang,WP8,Tra loi retest_primary_annotator,-,chua_xong,Van Hoang,select_retest.py tu choi chay khi con trong
+Van Hoang,WP8,Tra loi VH-6 primary_code,-,chua_xong,Van Hoang,Minh Hien hoi; schema v0.3 muc 4

@@ -12,6 +12,10 @@
 - **Sửa đổi:** 2026-09-11, trước khi có dữ liệu pilot — DEV-010 (vế phân vị 90 của G1) và
   DEV-011 (khoảng cách và cách chọn ca test–retest). Biên bản:
   `20260911_WP8_BIEN_BAN_QUYET_DINH_v1.0.md`.
+- **Sửa đổi:** 2026-09-16, trước khi có dữ liệu pilot — DEV-014 (quy tắc đọc khoảng tin
+  cậy cho bốn vế không phải tỷ lệ, §1.1 dưới đây) và DEV-015 (`governance/WP8_THRESHOLDS.json`
+  thành nguồn duy nhất của mọi ngưỡng). Biên bản:
+  `20260916_WP8_BIEN_BAN_QUYET_DINH_v1.1.md`.
 
 > 🔴 **Luật sửa đổi.** Sau ngày khoá, mọi thay đổi ngưỡng trong tài liệu này phải có một
 > dòng trong `governance/DEVIATION_LOG.csv` ghi rõ ngưỡng cũ, ngưỡng mới, lý do và ngày —
@@ -36,6 +40,35 @@ ngưỡng tỷ lệ đọc trên n = 100 ca.
 - Nằm giữa hai trường hợp = **vùng xám**, xử theo §4.
 - Công thức tính từng chỉ số do WP8 SAP (Minh Hiền) định nghĩa. Tài liệu này khoá **ngưỡng
   và hệ quả quyết định**, không khoá công thức.
+
+### 1.1. Bốn vế không phải tỷ lệ — quy tắc riêng *(DEV-014, 2026-09-16)*
+
+Quy tắc ở §1 viết cho **tỷ lệ đọc trên n = 100**, và biên 8 điểm của nó được hiệu chỉnh
+cho đúng độ rộng đó. Bốn vế dưới đây không thuộc dạng ấy, nên §1 không áp thẳng được:
+
+| Vế | Đại lượng | Vì sao §1 không áp thẳng |
+|---|---|---|
+| **G3b** | κ mức mã 3 ký tự < 0,35 | κ không phải tỷ lệ |
+| **G5b** | Spearman của `q_sup` < 0,50 | không phải tỷ lệ |
+| **G5a** | JSD trung vị > 0,25 | là tỷ lệ, nhưng đọc trên N_tr = 20 chứ không phải n = 100 |
+| **G1c** | JSD trung vị ≤ 0,10 | như trên, và điều kiện theo chiều «dưới ngưỡng» |
+
+**Quy tắc áp cho đúng bốn vế này — phương án (B), chỉ theo khoảng tin cậy:**
+
+- **Khớp** khi **cả** khoảng tin cậy 95% nằm phía khớp.
+- **Không khớp rõ ràng** khi **cả** khoảng tin cậy 95% nằm phía không khớp.
+- Còn lại = **vùng xám**, xử theo §4.
+- **Không** áp biên 8 điểm của §1 cho bốn vế này.
+
+**Vì sao.** Đọc theo điểm ước lượng là giấu mất độ bất định. Trên dữ liệu giả, khoảng tin
+cậy của κ là [0,310 ; 0,468] và của Spearman là [0,242 ; 0,908] — cả hai đều **chứa** ngưỡng
+của chính mình. Đọc theo điểm ở đó là ra kết luận cứng trên dữ liệu gần như không có thông
+tin. Hệ quả chấp nhận được: nhiều vế sẽ rơi vào vùng xám hơn, và vùng xám xử bằng cách thu
+thêm ca hoặc quyết theo hướng thận trọng hơn — **không bao giờ** bằng cách nới ngưỡng.
+
+🔴 **Chưa xong:** `experiments/analyze_pilot.py` hiện vẫn đọc bốn vế này theo điểm ước
+lượng và gắn nhãn ⚠️. Việc sửa mã thuộc Minh Hiền, chưa làm. Tới khi sửa xong, tài liệu này
+và mã **lệch nhau ở đúng bốn vế đó**.
 
 **Định nghĩa dùng chung**
 
@@ -104,7 +137,7 @@ Khi một dòng rơi vào vùng xám theo quy tắc CI ở §1:
 
 | Vai trò | Người | Ngày | Ghi chú |
 |---|---|---|---|
-| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot. **2026-09-11:** sửa G1 và định nghĩa test–retest qua DEV-010, DEV-011 — xử lý việc Minh Hiền nêu ở dòng dưới |
+| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot. **2026-09-11:** sửa G1 và định nghĩa test–retest qua DEV-010, DEV-011 — xử lý việc Minh Hiền nêu ở dòng dưới. **2026-09-16:** thêm §1.1 (quy tắc đọc CI cho bốn vế không phải tỷ lệ) qua DEV-014, và chuyển mọi ngưỡng sang `governance/WP8_THRESHOLDS.json` qua DEV-015 — xử lý việc 3 và việc 4 Minh Hiền nêu trong `20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md`. Vẫn chưa có dữ liệu pilot nào |
 | Statistics | Minh Hiền | **2026-09-10** | Ký sau khi `M11` được chốt theo **Phương án A** (hạ phân vị 90 của JSD xuống chỉ số mô tả) và Q1–Q5 có trả lời. Căn cứ: `BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` · `20260909_WP8_POWER_v0.1.md`. 🔴 **Còn một việc chưa xong, không thuộc phần tôi:** dòng **G1** ở §2 vẫn còn câu «phân vị 90 ≤ 0,25» như một vế của điều kiện GO. Cần cập nhật câu chữ **và** ghi `governance/DEVIATION_LOG.csv` theo luật sửa đổi ở đầu tài liệu. Tới lúc đó, SAP v1.0 và tài liệu này **lệch nhau ở đúng vế đó**. **2026-09-11 — xác nhận lại:** DEV-010 và DEV-011 đã xử lý việc trên. Tôi đã đọc lại dòng G1 và định nghĩa test–retest: SAP v1.0 và tài liệu này **đã khớp** ở cả hai chỗ. |
 | Data + Annotation QC | Văn Hoàng | *(chờ)* | Xác nhận mọi chỉ số đều đo được từ workbook |
 

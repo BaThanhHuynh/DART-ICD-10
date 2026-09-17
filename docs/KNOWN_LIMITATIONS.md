@@ -31,6 +31,18 @@ once true remains auditable.
    compared in deterministic form in the primary tables.
 10. The validation utility weights (lambda_T = lambda_E = 1.0) are an assumption.
     The source report gives the functional form but not the coefficients.
+11. **Synthetic case generation is sensitive to the Python hash seed (DEV-012).** The
+    annotator generator consumes RNG draws while walking an unsorted `frozenset`, so the
+    same NumPy seed can yield different cases under different hash seeds. The hash seed of
+    the of-record runs is unknown; the supplementary grid
+    `results/wp3b_confirmatory_20260911` pins `PYTHONHASHSEED=0`. Decided 2026-09-16: keep
+    the of-record results and leave the generator unchanged. The two passes were compared
+    directly and no decision flips - G2 is 2/12 on both, on the same two `q_mismatch` cells,
+    and the five changed decision-table values only move between `negligible` and
+    `indistinguishable`. Any run-level number quoted across the two passes must say which
+    pass it came from. Evidence:
+    `BaoCao/TriTam/du_lieu/20260912_WP3B_HASHSEED_PROBE_v1.0.json` and
+    `BaoCao/MinhHien/file_nop/20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md`.
 
 ## Resolved in the 2026-09-01 release
 

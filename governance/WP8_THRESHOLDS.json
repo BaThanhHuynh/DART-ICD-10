@@ -1,0 +1,110 @@
+{
+  "_comment": [
+    "NGUON DUY NHAT cua moi nguong go/no-go WP8. Tao 2026-09-16 theo DEV-015.",
+    "Chu so hoan toan chep tu BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md bang 2,",
+    "SAU khi ap DEV-010 (go ve phan vi 90 khoi G1) va DEV-011 (test-retest 14 ngay).",
+    "Quy tac doc CI cho bon ve khong phai ty le: DEV-014.",
+    "LUAT SUA: doi mot nguong o day thi phai doi ca WP8_GO_NOGO_RULES_v1.0.md va ghi",
+    "governance/DEVIATION_LOG.csv trong CUNG MOT commit. Lech nhau la loi.",
+    "Tep nay khoa NGUONG va HE QUA QUYET DINH. Cong thuc tung chi so do WP8 SAP dinh nghia.",
+    "CHUA XONG (viec cua Minh Hien): analyze_pilot.py van dung hang THRESHOLDS dong 61,",
+    "chua doc tep nay; va chua co test kiem tep nay khop bang 2 cua tai lieu go/no-go."
+  ],
+
+  "_status": "OFFICIAL",
+  "source": "BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md",
+  "locked_on": "2026-09-05",
+  "transcribed_on": "2026-09-16",
+  "transcribed_by": "Ba Thanh",
+  "amended_by": ["DEV-010", "DEV-011", "DEV-014"],
+
+  "reading_order": ["G3", "G6", "G4", "G5", "G2", "G1"],
+  "_reading_order": "Doc tu tren xuong; dong dau tien khop la dong quyet dinh. Thu tu la mot phan cua luat: G3 va G4 mo ta hong hoc o tang du lieu, phai chan truoc khi doc toi ket luan thuan loi o G1.",
+
+  "reading_rule": {
+    "ci": "wilson_95_no_continuity_correction",
+    "proportion_rule": {
+      "applies_to": ["G3a", "G6a", "G4a", "G2a", "G1a", "G1b"],
+      "n_assumed": 100,
+      "grey_margin": 0.08,
+      "match": "diem uoc luong vuot nguong VA can CI phia khong khop khong vuot nguong qua 0.08",
+      "clear_fail": "ca CI nam phia khong khop",
+      "otherwise": "vung xam, xu theo muc 4 cua tai lieu go/no-go"
+    },
+    "ci_only_rule": {
+      "since": "DEV-014",
+      "applies_to": ["G3b", "G5a", "G5b", "G1c"],
+      "match": "CA khoang tin cay 95% nam phia khop",
+      "clear_fail": "CA khoang tin cay 95% nam phia khong khop",
+      "otherwise": "vung xam, xu theo muc 4 cua tai lieu go/no-go",
+      "grey_margin": null,
+      "_grey_margin": "KHONG ap bien 0.08 cho bon ve nay. Bien do hieu chinh cho ty le doc tren n = 100; kappa va Spearman khong phai ty le."
+    }
+  },
+
+  "rows": {
+    "G3": {
+      "decision": "SUA PROTOCOL",
+      "fires_when": "any",
+      "clauses": {
+        "G3a": {"metric": "guideline_taxonomy_error_share", "op": "at_least", "value": 0.50},
+        "G3b": {"metric": "kappa_3char", "op": "below", "value": 0.35}
+      }
+    },
+    "G6": {
+      "decision": "THEM TANG defer",
+      "fires_when": "all",
+      "blocks_G1": false,
+      "clauses": {
+        "G6a": {"metric": "insufficient_share", "op": "above", "value": 0.10},
+        "G6b": {"metric": "insufficient_share_ci_lower", "op": "above", "value": 0.05}
+      }
+    },
+    "G4": {
+      "decision": "THU HEP",
+      "fires_when": "all",
+      "clauses": {
+        "G4a": {"metric": "multi_support_share", "op": "below", "value": 0.10},
+        "G4b": {"metric": "multi_support_share_ci_upper", "op": "below", "value": 0.20}
+      }
+    },
+    "G5": {
+      "decision": "HA q_sup",
+      "fires_when": "any",
+      "clauses": {
+        "G5a": {"metric": "js_divergence_median", "op": "above", "value": 0.25},
+        "G5b": {"metric": "spearman_q_sup", "op": "below", "value": 0.50}
+      }
+    },
+    "G2": {
+      "decision": "GO voi Flat dual-risk",
+      "fires_when": "any",
+      "requires": "du lieu da dat G1",
+      "clauses": {
+        "G2a": {"metric": "hncs_beneficial_cells", "op": "below", "value": 2, "of_cells": 12},
+        "G2b": {"metric": "hncs_beneficial_in_mismatch_group", "op": "none_of", "mismatch_group": ["q_mismatch"]}
+      }
+    },
+    "G1": {
+      "decision": "GO",
+      "fires_when": "all",
+      "clauses": {
+        "G1a": {"metric": "substantive_disagreement_share", "op": "at_least", "value": 0.20},
+        "G1b": {"metric": "class_label_retest_agreement", "op": "at_least", "value": 0.80},
+        "G1c": {"metric": "js_divergence_median", "op": "at_most", "value": 0.10}
+      }
+    }
+  },
+
+  "kappa_acceptance_band": {"low": 0.35, "high": 0.75, "level": "3char"},
+  "_kappa_acceptance_band": "Duoi 0.35 kich hoat G3. Tren 0.75 nghia la ca qua de - phai kiem G4. Ky vong dat theo MedicalGraph cung muc ma 3 ky tu: kappa = 0.4706 tren n = 189.",
+
+  "descriptive_only": {"js_p90_cut": 0.25, "since": "DEV-010"},
+  "_descriptive_only": "Phan vi 90 cua JSD CHI bao cao mo ta. KHONG con la ve cua dieu kien G1. O N_tr = 20, khoang tin cay 95% cho phan vi 90 khong co can tren huu han (do phu toi da 1 - 0.9^20 = 87.8% < 95%), nen dieu kien nay khong the kiem chung duoc.",
+
+  "protocol": {"retest_min_days": 14, "retest_n": 20, "since": "DEV-011"},
+  "_protocol": "Gan lai sau it nhat 14 ngay. Quy tac chon 20 ca khoa TRUOC pilot (seed 20260909, 20 ca hop le dau tien sau vong 1 - SAP v1.0 M13); DANH SACH sinh ra SAU vong 1.",
+
+  "grey_zone_resolution": ["thu them ca cho toi khi CI du hep", "quyet theo huong than trong hon"],
+  "_grey_zone_resolution": "Muc 4 tai lieu go/no-go. KHONG duoc tu noi nguong. Quyet dinh do truong nhom ky, ghi ngay, dan vao bao cao pilot."
+}
