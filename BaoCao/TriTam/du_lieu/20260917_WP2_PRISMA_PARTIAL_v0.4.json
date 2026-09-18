@@ -1,0 +1,86 @@
+{
+  "created_at_utc": "2026-09-16T12:28:35.845485+00:00",
+  "status": "partial_v1.1_export",
+  "query_count_planned": 30,
+  "query_count_complete": 21,
+  "fresh_query_occurrences": 220,
+  "fresh_database_unique_counts": {
+    "PubMed": 39,
+    "arXiv": 175
+  },
+  "fresh_unique_mapped_records": 213,
+  "database_query_completion": {
+    "PubMed": {
+      "complete": 15,
+      "planned": 15
+    },
+    "arXiv": {
+      "complete": 6,
+      "planned": 15
+    }
+  },
+  "database_unique_counts_scope": "Observed unique records in completed queries only; incomplete database totals remain unknown",
+  "complete_database_unique_totals": {
+    "PubMed": 39,
+    "arXiv": null
+  },
+  "matched_old_ids": 189,
+  "new_ids": 24,
+  "registry_total": 630,
+  "legacy_registry_count": 606,
+  "legacy_records_not_rediscovered": 417,
+  "ai_suggestions_approved_records": 20,
+  "independent_human_reads_verified": 0,
+  "decision_pending": 610,
+  "core_count": 185,
+  "cp_vocabulary_old_new_021_606": 142,
+  "priority_counts": {
+    "old20": 20,
+    "remaining": 445,
+    "near_domain8": 8,
+    "CP_vocabulary": 157
+  },
+  "blind_sample_count": 30,
+  "manual_10_percent_check_status": "not_started_no_new_human_excluded_set",
+  "scopus_identified": null,
+  "web_of_science_identified": null,
+  "ieee_identified": null,
+  "acm_identified": null,
+  "acl_v1_1_identified": null,
+  "acl_legacy_v0_3_preserved": true,
+  "systematic_review_final_included": null,
+  "identity_conflicts": [],
+  "cp_regex": "\\bconformal[\\s-]+(?:prediction|inference|risk|classification|regression)\\b|\\b(?:prediction|predictive)[\\s-]+sets?\\b|\\brisk[\\s-]+controlling[\\s-]+prediction\\b",
+  "source_sha256_lf": {
+    "BaoCao/TriTam/du_lieu/20260911_WP2_RECORD_REGISTRY_v0.3.json": "a3feeb93bba25e7ea1ea9ee0ae6e468b4e64b04fb9983ccadcea35537957e145",
+    "BaoCao/TriTam/du_lieu/20260916_WP2_PARTIAL_CHECKPOINT/20260917_WP2_RECORD_REGISTRY_v0.4.json": "c9b1dbc783d5bbbd14680c775534d726ee57a2b25dd35583a92efb43755d27fb",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q01_00000.xml": "b4525700564e0083a023fb044f212aa92098e825a54829eb7be9e1cb050157ae",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q02_00000.xml": "562d83fdd1ed9c8fa063a50cdf2b3bdcb8b0c764ac72d4986fd1b628726e190d",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q03_00000.xml": "7b01c5fd2a93327d304eec0038cbf901885f5c8c17d06823a8741141a1207937",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q04_00000.xml": "e5d3524067fffa9daed89c380d7021bc490eadf7f7fc3108e2cf98d3b6b1a525",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q05_00000.xml": "8e797936ed6bcf4909fe58451614061763ba36312d1d62a7e3d48b3d49462cec",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q05_00100.xml": "a7c87b000993fed1d8271d19403c501c13d61afc4e126f78e1f19015c101d12c",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/arxiv_Q06_00000.xml": "07553ca75df1d49008fdf45767b80be842844a3b94fe9db119f6331ef3fb4f78",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q05_records.xml": "c0a571cc963e79793133599b46d66fb82f4d255d7056baf5a3d38e0ecadd3db5",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q07_records.xml": "4150f7fadd644748c58b113dfe5863e61f4af6747bccc12588be99f03e3c9683",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q08_records.xml": "b3c526a0a0eeff28c6276953201c93b494244acf587b2484f6f3ce1f1430e3b4",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q12_records.xml": "b3417d7040daca26b4d74d3ec94335205b52260d98d0392b450bd6c8e8fd8246",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q13_records.xml": "306326bed7337c6ac6d140ccd3bc618eb59e1424e7e240e7f2c3f4b81ef20930",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q14_records.xml": "ae8c79cb90e15d80c5429904ef1feb40b5dce63098f00ab3c22949863ba11fb6",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q01_esearch.json": "c3e2fe7ca99367b56dcecb925a817587a674b6f172bcab904f172dd3164e5420",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q02_esearch.json": "adf76f8c213e1dbc9b24e04a73a7a6eb3f303b4b548bb889dddf3abf4e579be1",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q03_esearch.json": "e589300e6299f9fbc43d2391c2e289e90d28f5f4df29df0f924371b974e7428f",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q04_esearch.json": "31ce2004d5142f9577cb33c1bf324df007d6e3b31c0cc0165ebe6688d5b4ab78",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q05_esearch.json": "1c50551ca634ead8795a0f321a1f55cc62eea9b5262d105805178866fcba82fd",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q06_esearch.json": "771296519ef5a6f871d664d2c8be1510be5a06c39d0ed0e6efe19c415e517d85",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q07_esearch.json": "f6f0fd11b739ad59c663fb632f1161dc12dd24052936b9307a38f56c4a847f53",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q08_esearch.json": "b507e27353f2c0df94aa31cfba4a9a956b894666f2ff61acc6dc2ffa3b1d9948",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q09_esearch.json": "b81e5f567d4e0c2e296f5b3761d7425dc29c27879facf6dadd796ea680f58a7c",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q10_esearch.json": "22635819a9293805564977f21f9225b5fa995c2c80bc7953c5959ec60cff1fe3",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q11_esearch.json": "29f05f7843abbcd441005a627ef1dfb0b1d55875e397f1fd3eed0f346ccd8908",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q12_esearch.json": "1b8d5e331564f19cc749183e56fbe65ccde15fb1855122954755a70721e2a7d0",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q13_esearch.json": "ed785483685b319cedbef1dd123a7b2f56c60e3d465598c0620e13c3da755c6c",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q14_esearch.json": "4dcbe34f1b3d4a4fde3cce174073ba9af9d36424c4a40352ff0f33a8a2dd7799",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_DATABASE_EXPORTS_v0.4/pubmed_Q15_esearch.json": "3fef8a55c13fd597d335976760282f942b03c44b91aa20e8d5197f439586dbae"
+  }
+}

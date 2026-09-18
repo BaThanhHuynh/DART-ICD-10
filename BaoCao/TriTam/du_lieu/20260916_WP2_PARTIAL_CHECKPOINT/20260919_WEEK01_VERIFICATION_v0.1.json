@@ -1,0 +1,26 @@
+{
+  "checked_at_utc": "2026-09-16T12:25:45.537824+00:00",
+  "status": "passed",
+  "registry": 629,
+  "old_ids_preserved": 606,
+  "new_ids": 23,
+  "decisions_approved": 20,
+  "decision_pending": 609,
+  "draft_suggestions_pending": 8,
+  "blind_records": 30,
+  "BaThanh_historical_rows_unchanged": true,
+  "consensus_historical_columns_unchanged": true,
+  "governance_and_production_hashes_unchanged": true,
+  "raw_grids_hashes_unchanged": true,
+  "blind_sampling_reproduced": true,
+  "ab_pairing_and_summary_recomputed": true,
+  "tracked_modifications": [
+    ".gitignore"
+  ],
+  "csv_sha256_lf": {
+    "20260919_WP2_SCREENING_TriTam_v0.4.csv": "8f23c9e50f77d1ce269843b76e171f77d0a416e638863026b1cdcde4245ee281",
+    "20260919_WP2_SCREENING_BaThanh_v0.4.csv": "3ffbe010584e53d50e4c3cacd7d51d04126db10edf05ba8f264cb6d6148fd71f",
+    "20260917_WP2_SCREENING_CONSENSUS_v1.1.csv": "190edbec7f79444b70c631dadb6b87ae279ac5e2eb823a25d8454a7f124b87b6",
+    "20260917_WP2_BLIND_READING_30_v0.1.csv": "0b40f04eda6c798887ad711fc48dd4a79d766af581c801625da42596db45ebf6"
+  }
+}

@@ -1,0 +1,512 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/SKc9atLAdOOXWuc+JFiwxPWkDDs</id>
+  <title>arXiv Query: search_query=( (all:"label noise" AND all:"conformal") OR (all:"noisy labels" AND all:"conformal") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:42Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22label+noise%22+AND+all:%22conformal%22)+OR+(all:%22noisy+labels%22+AND+all:%22conformal%22))+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>20</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2101.04558v1</id>
+    <title>Fine-grained Semantic Constraint in Image Synthesis</title>
+    <updated>2021-01-12T15:51:49Z</updated>
+    <link href="https://arxiv.org/abs/2101.04558v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.04558v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we propose a multi-stage and high-resolution model for image synthesis that uses fine-grained attributes and masks as input. With a fine-grained attribute, the proposed model can detailedly constrain the features of the generated image through rich and fine-grained semantic information in the attribute. With mask as prior, the model in this paper is constrained so that the generated images conform to visual senses, which will reduce the unexpected diversity of samples generated from the generative adversarial network. This paper also proposes a scheme to improve the discriminator of the generative adversarial network by simultaneously discriminating the total image and sub-regions of the image. In addition, we propose a method for optimizing the labeled attribute in datasets, which reduces the manual labeling noise. Extensive quantitative results show that our image synthesis model generates more realistic images.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-12T15:51:49Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Pengyang Li</name>
+    </author>
+    <author>
+      <name>Donghui Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.14295v3</id>
+    <title>Label Noise Robustness of Conformal Prediction</title>
+    <updated>2024-11-26T07:18:47Z</updated>
+    <link href="https://arxiv.org/abs/2209.14295v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.14295v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the robustness of conformal prediction, a powerful tool for uncertainty quantification, to label noise. Our analysis tackles both regression and classification problems, characterizing when and how it is possible to construct uncertainty sets that correctly cover the unobserved noiseless ground truth labels. We further extend our theory and formulate the requirements for correctly controlling a general loss function, such as the false negative proportion, with noisy labels. Our theory and experiments suggest that conformal prediction and risk-controlling techniques with noisy labels attain conservative risk over the clean ground truth labels whenever the noise is dispersive and increases variability. In other adversarial cases, we can also correct for noise of bounded size in the conformal prediction algorithm in order to ensure achieving the correct risk of the ground truth labels without score or data regularity.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-28T17:59:35Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Bat-Sheva Einbinder</name>
+    </author>
+    <author>
+      <name>Shai Feldman</name>
+    </author>
+    <author>
+      <name>Stephen Bates</name>
+    </author>
+    <author>
+      <name>Anastasios N. Angelopoulos</name>
+    </author>
+    <author>
+      <name>Asaf Gendler</name>
+    </author>
+    <author>
+      <name>Yaniv Romano</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.05126v1</id>
+    <title>Tackling Instance-Dependent Label Noise with Dynamic Distribution Calibration</title>
+    <updated>2022-10-11T03:50:52Z</updated>
+    <link href="https://arxiv.org/abs/2210.05126v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.05126v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Instance-dependent label noise is realistic but rather challenging, where the label-corruption process depends on instances directly. It causes a severe distribution shift between the distributions of training and test data, which impairs the generalization of trained models. Prior works put great effort into tackling the issue. Unfortunately, these works always highly rely on strong assumptions or remain heuristic without theoretical guarantees. In this paper, to address the distribution shift in learning with instance-dependent label noise, a dynamic distribution-calibration strategy is adopted. Specifically, we hypothesize that, before training data are corrupted by label noise, each class conforms to a multivariate Gaussian distribution at the feature level. Label noise produces outliers to shift the Gaussian distribution. During training, to calibrate the shifted distribution, we propose two methods based on the mean and covariance of multivariate Gaussian distribution respectively. The mean-based method works in a recursive dimension-reduction manner for robust mean estimation, which is theoretically guaranteed to train a high-quality model against label noise. The covariance-based method works in a distribution disturbance manner, which is experimentally verified to improve the model robustness. We demonstrate the utility and effectiveness of our methods on datasets with synthetic label noise and real-world unknown noise.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-11T03:50:52Z</published>
+    <arxiv:comment>Accepted at ACM MM2022</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Manyi Zhang</name>
+    </author>
+    <author>
+      <name>Yuxin Ren</name>
+    </author>
+    <author>
+      <name>Zihao Wang</name>
+    </author>
+    <author>
+      <name>Chun Yuan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.10955v3</id>
+    <title>When Noisy Labels Meet Long Tail Dilemmas: A Representation Calibration Method</title>
+    <updated>2023-11-07T04:51:00Z</updated>
+    <link href="https://arxiv.org/abs/2211.10955v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.10955v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Real-world large-scale datasets are both noisily labeled and class-imbalanced. The issues seriously hurt the generalization of trained models. It is hence significant to address the simultaneous incorrect labeling and class-imbalance, i.e., the problem of learning with noisy labels on long-tailed data. Previous works develop several methods for the problem. However, they always rely on strong assumptions that are invalid or hard to be checked in practice. In this paper, to handle the problem and address the limitations of prior works, we propose a representation calibration method RCAL. Specifically, RCAL works with the representations extracted by unsupervised contrastive learning. We assume that without incorrect labeling and class imbalance, the representations of instances in each class conform to a multivariate Gaussian distribution, which is much milder and easier to be checked. Based on the assumption, we recover underlying representation distributions from polluted ones resulting from mislabeled and class-imbalanced data. Additional data points are then sampled from the recovered distributions to help generalization. Moreover, during classifier training, representation learning takes advantage of representation robustness brought by contrastive learning, which further improves the classifier performance. We derive theoretical results to discuss the effectiveness of our representation calibration. Experiments on multiple benchmarks justify our claims and confirm the superiority of the proposed method.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-20T11:36:48Z</published>
+    <arxiv:comment>Accepted as an ICCV 2023 oral paper</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Manyi Zhang</name>
+    </author>
+    <author>
+      <name>Xuyang Zhao</name>
+    </author>
+    <author>
+      <name>Jun Yao</name>
+    </author>
+    <author>
+      <name>Chun Yuan</name>
+    </author>
+    <author>
+      <name>Weiran Huang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.05092v2</id>
+    <title>Adaptive conformal classification with noisy labels</title>
+    <updated>2024-02-22T01:33:11Z</updated>
+    <link href="https://arxiv.org/abs/2309.05092v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.05092v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper develops novel conformal prediction methods for classification tasks that can automatically adapt to random label contamination in the calibration sample, leading to more informative prediction sets with stronger coverage guarantees compared to state-of-the-art approaches. This is made possible by a precise characterization of the effective coverage inflation (or deflation) suffered by standard conformal inferences in the presence of label contamination, which is then made actionable through new calibration algorithms. Our solution is flexible and can leverage different modeling assumptions about the label contamination process, while requiring no knowledge of the underlying data distribution or of the inner workings of the machine-learning classifier. The advantages of the proposed methods are demonstrated through extensive simulations and an application to object classification with the CIFAR-10H image data set.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-10T17:35:43Z</published>
+    <arxiv:comment>28 pages (127 pages including references and appendices)</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Matteo Sesia</name>
+    </author>
+    <author>
+      <name>Y. X. Rachel Wang</name>
+    </author>
+    <author>
+      <name>Xin Tong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.02648v2</id>
+    <title>A Conformal Prediction Score that is Robust to Label Noise</title>
+    <updated>2024-05-21T13:06:56Z</updated>
+    <link href="https://arxiv.org/abs/2405.02648v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.02648v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal Prediction (CP) quantifies network uncertainty by building a small prediction set with a pre-defined probability that the correct class is within this set. In this study we tackle the problem of CP calibration based on a validation set with noisy labels. We introduce a conformal score that is robust to label noise. The noise-free conformal score is estimated using the noisy labeled data and the noise level. In the test phase the noise-free score is used to form the prediction set. We applied the proposed algorithm to several standard medical imaging classification datasets. We show that our method outperforms current methods by a large margin, in terms of the average size of the prediction set, while maintaining the required coverage.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-04T12:22:02Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Coby Penso</name>
+    </author>
+    <author>
+      <name>Jacob Goldberger</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.02281v2</id>
+    <title>Conformal-in-the-Loop for Learning with Imbalanced Noisy Data</title>
+    <updated>2025-01-15T04:51:48Z</updated>
+    <link href="https://arxiv.org/abs/2411.02281v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.02281v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Class imbalance and label noise are pervasive in large-scale datasets, yet much of machine learning research assumes well-labeled, balanced data, which rarely reflects real world conditions. Existing approaches typically address either label noise or class imbalance in isolation, leading to suboptimal results when both issues coexist. In this work, we propose Conformal-in-the-Loop (CitL), a novel training framework that addresses both challenges with a conformal prediction-based approach. CitL evaluates sample uncertainty to adjust weights and prune unreliable examples, enhancing model resilience and accuracy with minimal computational cost. Our extensive experiments include a detailed analysis showing how CitL effectively emphasizes impactful data in noisy, imbalanced datasets. Our results show that CitL consistently boosts model performance, achieving up to a 6.1% increase in classification accuracy and a 5.0 mIoU improvement in segmentation. Our code is publicly available: CitL.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-04T17:09:58Z</published>
+    <arxiv:comment>Under Review</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>John Brandon Graham-Knight</name>
+    </author>
+    <author>
+      <name>Jamil Fayyad</name>
+    </author>
+    <author>
+      <name>Nourhan Bayasi</name>
+    </author>
+    <author>
+      <name>Patricia Lasserre</name>
+    </author>
+    <author>
+      <name>Homayoun Najjaran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.12749v2</id>
+    <title>Conformal Prediction of Classifiers with Many Classes based on Noisy Labels</title>
+    <updated>2025-08-13T16:54:25Z</updated>
+    <link href="https://arxiv.org/abs/2501.12749v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.12749v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal Prediction (CP) controls the prediction uncertainty of classification systems by producing a small prediction set, ensuring a predetermined probability that the true class lies within this set. This is commonly done by defining a score, based on the model predictions, and setting a threshold on this score using a validation set. In this study, we address the problem of CP calibration when we only have access to a calibration set with noisy labels. We show how we can estimate the noise-free conformal threshold based on the noisy labeled data. We derive a finite sample coverage guarantee for uniform noise that remains effective even in tasks with a large number of classes. We dub our approach Noise-Aware Conformal Prediction (NACP). We illustrate the performance of the proposed results on several standard image classification datasets with a large number of classes.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-22T09:35:58Z</published>
+    <arxiv:comment>Accepted by COPA 2025. Proceedings of Machine Learning Research 26, 2025 Conformal and Probabilistic Prediction with Applications</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Coby Penso</name>
+    </author>
+    <author>
+      <name>Jacob Goldberger</name>
+    </author>
+    <author>
+      <name>Ethan Fetaya</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.18060v2</id>
+    <title>Noise-Adaptive Conformal Classification with Marginal Coverage</title>
+    <updated>2026-09-12T18:15:57Z</updated>
+    <link href="https://arxiv.org/abs/2501.18060v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.18060v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal inference provides a rigorous statistical framework for uncertainty quantification in machine learning, enabling well-calibrated prediction sets with precise coverage guarantees for any classification model. However, its reliance on the idealized assumption of perfect data exchangeability limits its effectiveness in the presence of real-world complications, such as low-quality labels---a widespread issue in modern large-scale data sets. This work tackles this open problem by introducing an adaptive conformal inference method capable of efficiently handling deviations from exchangeability caused by random label noise, leading to informative prediction sets with tight marginal coverage guarantees even in those challenging scenarios. We validate our method through extensive numerical experiments demonstrating its effectiveness on synthetic and real data sets, including BigEarthNet and CIFAR-10H.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-29T23:55:23Z</published>
+    <arxiv:primary_category term="stat.ME"/>
+    <author>
+      <name>Teresa Bortolotti</name>
+    </author>
+    <author>
+      <name>Y. X. Rachel Wang</name>
+    </author>
+    <author>
+      <name>Xin Tong</name>
+    </author>
+    <author>
+      <name>Alessandra Menafoglio</name>
+    </author>
+    <author>
+      <name>Simone Vantini</name>
+    </author>
+    <author>
+      <name>Matteo Sesia</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.18363v3</id>
+    <title>Exploring the Noise Robustness of Online Conformal Prediction</title>
+    <updated>2025-10-16T12:37:37Z</updated>
+    <link href="https://arxiv.org/abs/2501.18363v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.18363v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction is an emerging technique for uncertainty quantification that constructs prediction sets guaranteed to contain the true label with a predefined probability. Recent work develops online conformal prediction methods that adaptively construct prediction sets to accommodate distribution shifts. However, existing algorithms typically assume perfect label accuracy which rarely holds in practice. In this work, we investigate the robustness of online conformal prediction under uniform label noise with a known noise rate, in both constant and dynamic learning rate schedules. We show that label noise causes a persistent gap between the actual mis-coverage rate and the desired rate $α$, leading to either overestimated or underestimated coverage guarantees. To address this issue, we propose Noise Robust Online Conformal Prediction (dubbed NR-OCP) by updating the threshold with a novel robust pinball loss, which provides an unbiased estimate of clean pinball loss without requiring ground-truth labels. Our theoretical analysis shows that NR-OCP eliminates the coverage gap in both constant and dynamic learning rate schedules, achieving a convergence rate of $\mathcal{O}(T^{-1/2})$ for both empirical and expected coverage errors under uniform label noise. Extensive experiments demonstrate the effectiveness of our method by achieving both precise coverage and improved efficiency.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-30T14:08:26Z</published>
+    <arxiv:comment>Accepted by NIPS2025</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Huajun Xi</name>
+    </author>
+    <author>
+      <name>Kangdao Liu</name>
+    </author>
+    <author>
+      <name>Hao Zeng</name>
+    </author>
+    <author>
+      <name>Wenguang Sun</name>
+    </author>
+    <author>
+      <name>Hongxin Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.15120v2</id>
+    <title>Efficient Conformal Prediction for Regression Models under Label Noise</title>
+    <updated>2026-07-14T06:04:31Z</updated>
+    <link href="https://arxiv.org/abs/2509.15120v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.15120v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In high-stakes scenarios, such as medical imaging applications, it is critical to equip the predictions of a regression model with reliable confidence intervals. Recently, Conformal Prediction (CP) has emerged as a powerful statistical framework that, based on a labeled calibration set, generates intervals that include the true labels with a pre-specified probability. In this paper, we address the problem of applying CP for regression models when the calibration set contains noisy labels. We begin by establishing a mathematically grounded procedure for estimating the noise-free CP threshold. Then, we turn it into a practical algorithm that overcomes the challenges arising from the continuous nature of the regression problem. We evaluate the proposed method on two medical imaging regression datasets with Gaussian label noise. Our method significantly outperforms the existing alternative, achieving performance close to the clean-label setting.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-18T16:27:09Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yahav Cohen</name>
+    </author>
+    <author>
+      <name>Jacob Goldberger</name>
+    </author>
+    <author>
+      <name>Tom Tirer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.08808v1</id>
+    <title>Effects of label noise on the classification of outlier observations</title>
+    <updated>2025-11-11T22:22:54Z</updated>
+    <link href="https://arxiv.org/abs/2511.08808v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.08808v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study investigates the impact of adding noise to the training set classes in classification tasks using the BCOPS algorithm (Balanced and Conformal Optimized Prediction Sets), proposed by Guan &amp; Tibshirani (2022). The BCOPS algorithm is an application of conformal prediction combined with a machine learning method to construct prediction sets such that the probability of the true class being included in the prediction set for a test observation meets a specified coverage guarantee. An observation is considered an outlier if its true class is not present in the training set. The study employs both synthetic and real datasets and conducts experiments to evaluate the prediction abstention rate for outlier observations and the model's robustness in this previously untested scenario. The results indicate that the addition of noise, even in small amounts, can have a significant effect on model performance.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-11T22:22:54Z</published>
+    <arxiv:comment>10 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Matheus Vinícius Barreto de Farias</name>
+    </author>
+    <author>
+      <name>Mario de Castro</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.18722v1</id>
+    <title>Generating Risky Samples with Conformity Constraints via Diffusion Models</title>
+    <updated>2025-12-21T12:47:14Z</updated>
+    <link href="https://arxiv.org/abs/2512.18722v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.18722v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Although neural networks achieve promising performance in many tasks, they may still fail when encountering some examples and bring about risks to applications. To discover risky samples, previous literature attempts to search for patterns of risky samples within existing datasets or inject perturbation into them. Yet in this way the diversity of risky samples is limited by the coverage of existing datasets. To overcome this limitation, recent works adopt diffusion models to produce new risky samples beyond the coverage of existing datasets. However, these methods struggle in the conformity between generated samples and expected categories, which could introduce label noise and severely limit their effectiveness in applications. To address this issue, we propose RiskyDiff that incorporates the embeddings of both texts and images as implicit constraints of category conformity. We also design a conformity score to further explicitly strengthen the category conformity, as well as introduce the mechanisms of embedding screening and risky gradient guidance to boost the risk of generated samples. Extensive experiments reveal that RiskyDiff greatly outperforms existing methods in terms of the degree of risk, generation quality, and conformity with conditioned categories. We also empirically show the generalization ability of the models can be enhanced by augmenting training data with generated samples of high conformity.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-21T12:47:14Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Han Yu</name>
+    </author>
+    <author>
+      <name>Hao Zou</name>
+    </author>
+    <author>
+      <name>Xingxuan Zhang</name>
+    </author>
+    <author>
+      <name>Zhengyi Wang</name>
+    </author>
+    <author>
+      <name>Yue He</name>
+    </author>
+    <author>
+      <name>Kehan Li</name>
+    </author>
+    <author>
+      <name>Peng Cui</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.20153v1</id>
+    <title>JUCAL: Jointly Calibrating Aleatoric and Epistemic Uncertainty in Classification Tasks</title>
+    <updated>2026-02-23T18:59:10Z</updated>
+    <link href="https://arxiv.org/abs/2602.20153v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.20153v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study post-calibration uncertainty for trained ensembles of classifiers. Specifically, we consider both aleatoric (label noise) and epistemic (model) uncertainty. Among the most popular and widely used calibration methods in classification are temperature scaling (i.e., pool-then-calibrate) and conformal methods. However, the main shortcoming of these calibration methods is that they do not balance the proportion of aleatoric and epistemic uncertainty. Not balancing these uncertainties can severely misrepresent predictive uncertainty, leading to overconfident predictions in some input regions while being underconfident in others. To address this shortcoming, we present a simple but powerful calibration algorithm Joint Uncertainty Calibration (JUCAL) that jointly calibrates aleatoric and epistemic uncertainty. JUCAL jointly calibrates two constants to weight and scale epistemic and aleatoric uncertainties by optimizing the negative log-likelihood (NLL) on the validation/calibration dataset. JUCAL can be applied to any trained ensemble of classifiers (e.g., transformers, CNNs, or tree-based methods), with minimal computational overhead, without requiring access to the models' internal parameters. We experimentally evaluate JUCAL on various text classification tasks, for ensembles of varying sizes and with different ensembling strategies. Our experiments show that JUCAL significantly outperforms SOTA calibration methods across all considered classification tasks, reducing NLL and predictive set size by up to 15% and 20%, respectively. Interestingly, even applying JUCAL to an ensemble of size 5 can outperform temperature-scaled ensembles of size up to 50 in terms of NLL and predictive set size, resulting in up to 10 times smaller inference costs. Thus, we propose JUCAL as a new go-to method for calibrating ensembles in classification.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-23T18:59:10Z</published>
+    <arxiv:comment>11 pages + appendix. Preliminary version of an ongoing project that will be expanded with furhter evaluations</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Jakob Heiss</name>
+    </author>
+    <author>
+      <name>Sören Lambrecht</name>
+    </author>
+    <author>
+      <name>Jakob Weissteiner</name>
+    </author>
+    <author>
+      <name>Hanna Wutte</name>
+    </author>
+    <author>
+      <name>Žan Žurič</name>
+    </author>
+    <author>
+      <name>Josef Teichmann</name>
+    </author>
+    <author>
+      <name>Bin Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.15681v1</id>
+    <title>Flood Risk Follows Valleys, Not Grids: Graph Neural Networks for Flash Flood Susceptibility Mapping in Himachal Pradesh with Conformal Uncertainty Quantification</title>
+    <updated>2026-03-15T02:54:24Z</updated>
+    <link href="https://arxiv.org/abs/2603.15681v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.15681v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Flash floods are the most destructive natural hazard in Himachal Pradesh (HP), India, causing over 400 fatalities and $1.2 billion in losses in the 2023 monsoon season alone. Existing risk maps treat every pixel independently, ignoring the basic fact that flooding upstream raises risk downstream. We address this with a Graph Neural Network (GraphSAGE) trained on a watershed connectivity graph (460 sub-watersheds, 1,700 directed edges), built from a six-year Sentinel-1 SAR flood inventory (2018-2023, 3,000 events) and 12 environmental variables at 30 m resolution. Four pixel-based ML models (RF, XGBoost, LightGBM, stacking ensemble) serve as baselines. All models are evaluated with leave-one-basin-out spatial cross-validation to avoid the 5-15% AUC inflation of random splits. Conformal prediction produces the first HP susceptibility maps with statistically guaranteed 90% coverage intervals.
+  The GNN achieved AUC = 0.978 +/- 0.017, outperforming the best baseline (AUC = 0.881) and the published HP benchmark (AUC = 0.88). The +0.097 gain confirms that river connectivity carries predictive signal that pixel-based models miss. High-susceptibility zones overlap 1,457 km of highways (including 217 km of the Manali-Leh corridor), 2,759 bridges, and 4 major hydroelectric installations. Conformal intervals achieved 82.9% empirical coverage on the held-out 2023 test set; lower coverage in high-risk zones (45-59%) points to SAR label noise as a target for future work.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-15T02:54:24Z</published>
+    <arxiv:comment>28 pages, 10 figures, 2 tables. Code and data at https://github.com/Parassharmaa/flash-flood-zones-hp</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Paras Sharma</name>
+    </author>
+    <author>
+      <name>Swastika Sharma</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.06468v2</id>
+    <title>Conformal Margin Risk Minimization: An Envelope Framework for Robust Learning under Label Noise</title>
+    <updated>2026-04-09T23:19:31Z</updated>
+    <link href="https://arxiv.org/abs/2604.06468v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.06468v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Most methods for learning with noisy labels require privileged knowledge such as noise transition matrices, clean subsets or pretrained feature extractors, resources typically unavailable when robustness is most needed. We propose Conformal Margin Risk Minimization (CMRM), a plug-and-play envelope framework that improves any classification loss under label noise by adding a single quantile-calibrated regularization term, with no privileged knowledge or training pipeline modification. CMRM measures the confidence margin between the observed label and competing labels, and thresholds it with a conformal quantile estimated per batch to focus training on high-margin samples while suppressing likely mislabeled ones. We derive a learning bound for CMRM under arbitrary label noise requiring only mild regularity of the margin distribution. Across five base methods and six benchmarks with synthetic and real-world noise, CMRM consistently improves accuracy (up to +3.39%), reduces conformal prediction set size (up to -20.44%) and does not hurt under 0% noise, showing that CMRM captures a method-agnostic uncertainty signal that existing mechanisms did not exploit.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-07T21:12:21Z</published>
+    <arxiv:comment>Accepted for Publication at the 29th International Conference on Artificial Intelligence and Statistics (AISTATS), 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yuanjie Shi</name>
+    </author>
+    <author>
+      <name>Peihong Li</name>
+    </author>
+    <author>
+      <name>Zijian Zhang</name>
+    </author>
+    <author>
+      <name>Janardhan Rao Doppa</name>
+    </author>
+    <author>
+      <name>Yan Yan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.19830v1</id>
+    <title>Set-Valued Policy Learning</title>
+    <updated>2026-05-19T13:24:26Z</updated>
+    <link href="https://arxiv.org/abs/2605.19830v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.19830v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conventional treatment policies map patient covariates to a single recommended intervention in order to maximize expected clinical outcomes. Although a rich body of causal inference methods has been developed to estimate such policies, point-valued recommendations can be highly sensitive to estimation uncertainty, model specification, and finite-sample variability, while typically providing little guidance about how confident one should be in the recommended action. In this work, we propose a set-valued policy learning paradigm for the multiple-treatment setting, in which policies output a set of plausible treatments rather than a single recommendation. This formulation enables intrinsic uncertainty quantification, with the size of the predicted set reflecting the degree of decision ambiguity. We extend the learning-to-defer framework to multiple treatments via a novel \textit{greatest Lower Bound} method, and introduce \textit{conformal policy learning}, which bridges the gap between unobserved ground-truth optimal treatments and estimated optimal treatment rules. Drawing on insights from the noisy-label literature, we develop a randomness-injection approach that guarantees marginal coverage without requiring assumptions on underlying black-box optimal treatment rules. Through experiments on synthetic data and a real-world application to In-Vitro Fertilization (IVF), we demonstrate that our methods produce robust and actionable policies that naturally incorporate clinical considerations while effectively balancing performance and reliability.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.ST" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-19T13:24:26Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Laura Fuentes-Vicente</name>
+    </author>
+    <author>
+      <name>Mathieu Even</name>
+    </author>
+    <author>
+      <name>Gaëlle Dormion</name>
+    </author>
+    <author>
+      <name>Antoine Chambaz</name>
+    </author>
+    <author>
+      <name>Uri Shalit</name>
+    </author>
+    <author>
+      <name>Julie Josse</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.22985v1</id>
+    <title>Robust Conformalized Selection with Noisy Responses</title>
+    <updated>2026-07-25T01:51:46Z</updated>
+    <link href="https://arxiv.org/abs/2607.22985v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.22985v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformalized selection has been widely applied to select high-quality candidates from large datasets with rigorous uncertainty quantification, such as reliable labeling, drug discovery, and the alignment of large language models. Nevertheless, existing methods assume clean responses on calibration data, an assumption that rarely holds in practice. In this paper, we formulate the above tasks as selecting candidates with true predicted labels or with responses exceeding certain values. We demonstrate that existing conformal selection methods fail to control the false discovery rate (FDR) or suffer from severe power loss under contaminated calibration data. To that end, we propose Robust Conformalized Selection (RCS), a unified framework for selective classification with valid FDR control under general label contamination. The key insight of RCS lies in a novel statistical reduction: by separately conditioning on different classes, we translate the intractable label noise into a localized covariate shift problem, which then enables a covariate-adjusted empirical-Bayes-type estimate of the number of false selections. Statistical properties such as the asymptotic FDR control, power optimality, and robustness of RCS are established. We further develop an instantiation of RCS under randomized response model, and also apply RCS to the task of selecting candidates with large response values. Extensive experiments on both simulated and real-world datasets demonstrate the effectiveness of RCS.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-25T01:51:46Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Chengyao Yu</name>
+    </author>
+    <author>
+      <name>Hongxin Wei</name>
+    </author>
+    <author>
+      <name>Bingyi Jing</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24562v1</id>
+    <title>Hierarchical Group-Conditional Conformal Risk Control for Selective Prediction in Language Models</title>
+    <updated>2026-07-27T15:31:59Z</updated>
+    <link href="https://arxiv.org/abs/2607.24562v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24562v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models serve heterogeneous populations structured by domain, topic difficulty, and linguistic style. Conformal risk control (CRC) gives rigorous marginal risk guarantees for selective prediction with abstention, but marginal guarantees do not imply per-group ones: a model can meet the population budget while systematically over-exposing subgroups to errors. Under mild shift in group composition, standard CRC violates the budget in up to 47% of trials.
+  We propose HG-CRC (Hierarchical Group-Conditional CRC), a post-hoc calibration framework enforcing simultaneous risk guarantees across all nodes of a user-defined group hierarchy. It applies a Bonferroni correction over nodes and a leaf-first policy that uses the most specific applicable threshold, falling back to coarser nodes when a finer one is uncertified or rejects the example. It needs only a held-out calibration set, with no retraining.
+  We evaluate on three models (Qwen3-4B, Llama-3.1-8B-Instruct, Gemma-3-4B) and two benchmarks (ARC Challenge, MMLU-Pro) across eight configurations probing IID generalization, heterogeneity, mixture/domain/prompt/difficulty shift, label noise, and quantization. Main result: HG-CRC reaches an empirical 0% violation rate and WGER=0 on ARC Challenge for high-accuracy models (Qwen3-4B, Llama-3.1-8B). At 500 bootstrap trials these zeros are empirical upper bounds (true rate up to 0.6%), not certified. Results are benchmark-specific: on MMLU-Pro these models abstain entirely or (Llama) retain WGER=0.014. Gemma-3-4B, poorly calibrated here, degrades gracefully by abstaining. Participation cost vs. global CRC is 22 to 37 points. Ablations show hierarchical depth clears the budget: removing difficulty level returns violations to about 11%. Bonferroni is needed for the theoretical guarantee, though its empirical effect matters only with many nodes.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T15:31:59Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Murilo Salem</name>
+    </author>
+    <author>
+      <name>Luísa Böhm</name>
+    </author>
+    <author>
+      <name>Daniel Pontes</name>
+    </author>
+    <author>
+      <name>Anderson Ferrugem</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.12100v1</id>
+    <title>Confidence Calibration of Deep Learning Systems</title>
+    <updated>2026-08-12T14:23:14Z</updated>
+    <link href="https://arxiv.org/abs/2608.12100v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.12100v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In high-stakes applications, reliable confidence estimates are as important as the predictions themselves. Confidence calibration ensures that predicted probabilities reflect the likelihood of correctness, making it essential for safe deployment of deep learning models. However, existing methods typically assume access to clean validation data, which is often unrealistic due to label noise and domain shifts. This thesis develops methods for improving calibration under these conditions.
+  First, we address calibration under label noise. Standard methods can produce misleading confidence estimates when labels are unreliable. We propose a framework that uses an estimated noise model to reconstruct noise-free confidence estimates by modeling the relationship between noisy and clean label distributions. We extend this approach to Conformal Prediction (CP), which provides set-valued predictions with guaranteed coverage. Our noise-aware CP method estimates clean conformity scores despite label noise, enabling reliable uncertainty quantification. Next, we study calibration in unsupervised domain adaptation, where a model trained on a labeled source domain is adapted to an unlabeled target domain. Since labeled target data are unavailable, we estimate target-domain accuracy from source performance and domain discrepancies, enabling calibration without target labels. We also consider privacy-preserving settings in which user labels and model outputs must remain protected. We propose a locally differentially private conformal prediction framework that provides valid uncertainty quantification while maintaining privacy guarantees and balancing privacy, computational feasibility, and prediction reliability.
+  Our results bridge calibration theory and practical deployment in safety-critical applications, contributing to reliable, privacy-preserving, and noise-resilient neural network predictions.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-12T14:23:14Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Coby Penso</name>
+    </author>
+  </entry>
+</feed>

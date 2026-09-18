@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/wGboGpFrvzjefbdHfeftycwaabI</id>
+  <title>arXiv Query: search_query=( (all:"multiple risks" AND all:"conformal") OR (all:"multi-risk" AND all:"conformal") OR (all:"risk controlling prediction sets" AND all:"conformal") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:31Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22multiple+risks%22+AND+all:%22conformal%22)+OR+((all:%22multi-risk%22+AND+all:%22conformal%22)+OR+(all:%22risk+controlling+prediction+sets%22+AND+all:%22conformal%22)))+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>10</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2205.09095v7</id>
+    <title>Achieving Risk Control in Online Learning Settings</title>
+    <updated>2023-01-27T07:10:01Z</updated>
+    <link href="https://arxiv.org/abs/2205.09095v7" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.09095v7" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To provide rigorous uncertainty quantification for online learning models, we develop a framework for constructing uncertainty sets that provably control risk -- such as coverage of confidence intervals, false negative rate, or F1 score -- in the online setting. This extends conformal prediction to apply to a larger class of online learning problems. Our method guarantees risk control at any user-specified level even when the underlying data distribution shifts drastically, even adversarially, over time in an unknown fashion. The technique we propose is highly flexible as it can be applied with any base online learning algorithm (e.g., a deep neural network trained online), requiring minimal implementation effort and essentially zero additional computational cost. We further extend our approach to control multiple risks simultaneously, so the prediction sets we generate are valid for all given risks. To demonstrate the utility of our method, we conduct experiments on real-world tabular time-series data sets showing that the proposed method rigorously controls various natural risks. Furthermore, we show how to construct valid intervals for an online image-depth estimation problem that previous sequential calibration schemes cannot handle.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-18T17:41:37Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shai Feldman</name>
+    </author>
+    <author>
+      <name>Liran Ringel</name>
+    </author>
+    <author>
+      <name>Stephen Bates</name>
+    </author>
+    <author>
+      <name>Yaniv Romano</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.02424v2</id>
+    <title>Conformal Loss-Controlling Prediction</title>
+    <updated>2024-01-23T00:48:54Z</updated>
+    <link href="https://arxiv.org/abs/2301.02424v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.02424v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction is a learning framework controlling prediction coverage of prediction sets, which can be built on any learning algorithm for point prediction. This work proposes a learning framework named conformal loss-controlling prediction, which extends conformal prediction to the situation where the value of a loss function needs to be controlled. Different from existing works about risk-controlling prediction sets and conformal risk control with the purpose of controlling the expected values of loss functions, the proposed approach in this paper focuses on the loss for any test object, which is an extension of conformal prediction from miscoverage loss to some general loss. The controlling guarantee is proved under the assumption of exchangeability of data in finite-sample cases and the framework is tested empirically for classification with a class-varying loss and statistical postprocessing of numerical weather forecasting applications, which are introduced as point-wise classification and point-wise regression problems. All theoretical analysis and experimental results confirm the effectiveness of our loss-controlling approach.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-06T08:58:49Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Di Wang</name>
+    </author>
+    <author>
+      <name>Ping Wang</name>
+    </author>
+    <author>
+      <name>Zhong Ji</name>
+    </author>
+    <author>
+      <name>Xiaojun Yang</name>
+    </author>
+    <author>
+      <name>Hongyue Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.03791v3</id>
+    <title>How to Trust Your Diffusion Model: A Convex Optimization Approach to Conformal Risk Control</title>
+    <updated>2023-12-27T14:48:05Z</updated>
+    <link href="https://arxiv.org/abs/2302.03791v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.03791v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Score-based generative modeling, informally referred to as diffusion models, continue to grow in popularity across several important domains and tasks. While they provide high-quality and diverse samples from empirical distributions, important questions remain on the reliability and trustworthiness of these sampling procedures for their responsible use in critical scenarios. Conformal prediction is a modern tool to construct finite-sample, distribution-free uncertainty guarantees for any black-box predictor. In this work, we focus on image-to-image regression tasks and we present a generalization of the Risk-Controlling Prediction Sets (RCPS) procedure, that we term $K$-RCPS, which allows to $(i)$ provide entrywise calibrated intervals for future samples of any diffusion model, and $(ii)$ control a certain notion of risk with respect to a ground truth image with minimal mean interval length. Differently from existing conformal risk control procedures, ours relies on a novel convex optimization approach that allows for multidimensional risk control while provably minimizing the mean interval length. We illustrate our approach on two real-world image denoising problems: on natural images of faces as well as on computed tomography (CT) scans of the abdomen, demonstrating state of the art performance.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-07T23:01:16Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>International Conference on Machine Learning (2023)</arxiv:journal_ref>
+    <author>
+      <name>Jacopo Teneggi</name>
+    </author>
+    <author>
+      <name>Matthew Tivnan</name>
+    </author>
+    <author>
+      <name>J. Webster Stayman</name>
+    </author>
+    <author>
+      <name>Jeremias Sulam</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.17769v3</id>
+    <title>Two-stage Risk Control with Application to Ranked Retrieval</title>
+    <updated>2025-02-01T11:49:02Z</updated>
+    <link href="https://arxiv.org/abs/2404.17769v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.17769v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Practical machine learning systems often operate in multiple sequential stages, as seen in ranking and recommendation systems, which typically include a retrieval phase followed by a ranking phase. Effectively assessing prediction uncertainty and ensuring effective risk control in such systems pose significant challenges due to their inherent complexity. To address these challenges, we developed two-stage risk control methods based on the recently proposed learn-then-test (LTT) and conformal risk control (CRC) frameworks. Unlike the methods in prior work that address multiple risks, our approach leverages the sequential nature of the problem, resulting in reduced computational burden. We provide theoretical guarantees for our proposed methods and design novel loss functions tailored for ranked retrieval tasks. The effectiveness of our approach is validated through experiments on two large-scale, widely-used datasets: MSLR-Web and Yahoo LTRC.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-27T03:37:12Z</published>
+    <arxiv:comment>20 pages, 3 figures, 2 tables; 7 supplementary pages</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Yunpeng Xu</name>
+    </author>
+    <author>
+      <name>Mufang Ying</name>
+    </author>
+    <author>
+      <name>Wenge Guo</name>
+    </author>
+    <author>
+      <name>Zhi Wei</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.01570v1</id>
+    <title>Single Trajectory Conformal Prediction</title>
+    <updated>2024-06-03T17:51:33Z</updated>
+    <link href="https://arxiv.org/abs/2406.01570v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.01570v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the performance of risk-controlling prediction sets (RCPS), an empirical risk minimization-based formulation of conformal prediction, with a single trajectory of temporally correlated data from an unknown stochastic dynamical system. First, we use the blocking technique to show that RCPS attains performance guarantees similar to those enjoyed in the iid setting whenever data is generated by asymptotically stationary and contractive dynamics. Next, we use the decoupling technique to characterize the graceful degradation in RCPS guarantees when the data generating process deviates from stationarity and contractivity. We conclude by discussing how these tools could be used toward a unified analysis of online and offline conformal prediction algorithms, which are currently treated with very different tools.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-03T17:51:33Z</published>
+    <arxiv:comment>16 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Brian Lee</name>
+    </author>
+    <author>
+      <name>Nikolai Matni</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.08831v2</id>
+    <title>Distribution-free uncertainty quantification for inverse problems: application to weak lensing mass mapping</title>
+    <updated>2025-01-14T12:28:21Z</updated>
+    <link href="https://arxiv.org/abs/2410.08831v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.08831v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In inverse problems, distribution-free uncertainty quantification (UQ) aims to obtain error bars with coverage guarantees that are independent of any prior assumptions about the data distribution. In the context of mass mapping, uncertainties could lead to errors that affects our understanding of the underlying mass distribution, or could propagate to cosmological parameter estimation, thereby impacting the precision and reliability of cosmological models. Current surveys, such as Euclid or Rubin, will provide new weak lensing datasets of very high quality. Accurately quantifying uncertainties in mass maps is therefore critical to perform reliable cosmological parameter inference. In this paper, we extend the conformalized quantile regression (CQR) algorithm, initially proposed for scalar regression, to inverse problems. We compare our approach with another distribution-free approach based on risk-controlling prediction sets (RCPS). Both methods are based on a calibration dataset, and offer finite-sample coverage guarantees that are independent of the data distribution. Furthermore, they are applicable to any mass mapping method, including blackbox predictors. In our experiments, we apply UQ on three mass-mapping method: the Kaiser-Squires inversion, iterative Wiener filtering, and the MCALens algorithm. Our experiments reveal that RCPS tends to produce overconservative confidence bounds with small calibration sets, whereas CQR is designed to avoid this issue. Although the expected miscoverage rate is guaranteed to stay below a user-prescribed threshold regardless of the mass mapping method, selecting an appropriate reconstruction algorithm remains crucial for obtaining accurate estimates, especially around peak-like structures, which are particularly important for inferring cosmological parameters. Additionally, the choice of mass mapping method influences the size of the error bars.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-11T14:08:17Z</published>
+    <arxiv:comment>Accepted for publication in Astronomy &amp; Astrophysics</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <arxiv:journal_ref>A&amp;A 694, A267 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Hubert Leterme</name>
+    </author>
+    <author>
+      <name>Jalal Fadili</name>
+    </author>
+    <author>
+      <name>Jean-Luc Starck</name>
+    </author>
+    <arxiv:doi>10.1051/0004-6361/202451756</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1051/0004-6361/202451756" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.04112v3</id>
+    <title>Synthetic Counterfactual Labels for Efficient Conformal Counterfactual Inference</title>
+    <updated>2026-05-07T15:16:20Z</updated>
+    <link href="https://arxiv.org/abs/2509.04112v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.04112v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work addresses the problem of constructing reliable prediction intervals for individual counterfactual outcomes. Existing conformal counterfactual inference (CCI) methods provide marginal coverage guarantees but often produce overly conservative intervals, particularly under treatment imbalance when counterfactual samples are scarce. We introduce synthetic data-powered CCI (SP-CCI), a new framework that augments the calibration set with synthetic counterfactual labels generated by a pre-trained counterfactual model. To ensure validity, SP-CCI incorporates synthetic samples into a conformal calibration procedure based on risk-controlling prediction sets (RCPS) with a debiasing step informed by prediction-powered inference (PPI). We prove that SP-CCI achieves tighter prediction intervals while preserving marginal coverage, with theoretical guarantees under both exact and approximate importance weighting. Empirical results on different datasets confirm that SP-CCI consistently reduces interval width compared to standard CCI across all settings.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-04T11:22:08Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Amirmohammad Farzaneh</name>
+    </author>
+    <author>
+      <name>Matteo Zecchin</name>
+    </author>
+    <author>
+      <name>Osvaldo Simeone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.23919v1</id>
+    <title>Uncertainty-Aware Vision-based Risk Object Identification via Conformal Risk Tube Prediction</title>
+    <updated>2026-03-25T04:13:42Z</updated>
+    <link href="https://arxiv.org/abs/2603.23919v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.23919v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study object importance-based vision risk object identification (Vision-ROI), a key capability for hazard detection in intelligent driving systems. Existing approaches make deterministic decisions and ignore uncertainty, which could lead to safety-critical failures. Specifically, in ambiguous scenarios, fixed decision thresholds may cause premature or delayed risk detection and temporally unstable predictions, especially in complex scenes with multiple interacting risks. Despite these challenges, current methods lack a principled framework to model risk uncertainty jointly across space and time. We propose Conformal Risk Tube Prediction, a unified formulation that captures spatiotemporal risk uncertainty, provides coverage guarantees for true risks, and produces calibrated risk scores with uncertainty estimates. To conduct a systematic evaluation, we present a new dataset and metrics probing diverse scenario configurations with multi-risk coupling effects, which are not supported by existing datasets. We systematically analyze factors affecting uncertainty estimation, including scenario variations, per-risk category behavior, and perception error propagation. Our method delivers substantial improvements over prior approaches, enhancing vision-ROI robustness and downstream performance, such as reducing nuisance braking alerts. For more qualitative results, please visit our project webpage: https://hcis-lab.github.io/CRTP/</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-25T04:13:42Z</published>
+    <arxiv:comment>IEEE International Conference on Robotics and Automation (ICRA) 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Kai-Yu Fu</name>
+    </author>
+    <author>
+      <name>Yi-Ting Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.14157v1</id>
+    <title>Certified Domain Consistency for Multi-Domain Retrieval: Label-Free Per-Domain Contamination Control with Conformal Risk Guarantees</title>
+    <updated>2026-07-14T20:05:20Z</updated>
+    <link href="https://arxiv.org/abs/2607.14157v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.14157v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Retrieval over corpora that mix several domains often returns relevant but wrong-domain evidence that ranking metrics miss and that conformal risk control bounds only marginally, under-covering the worst domains. This work introduces C3R, a drop-in control layer that, from an inferred domain posterior and no query-time label, certifies a per-domain contamination budget where feasible and otherwise abstains rather than silently violating; on the hardest domains it guarantees a reduction, not a tight bound. The core is a two-split scheme built on risk-controlling prediction sets, whose finite-sample transfer bound crosses from the inferred to the true domain with fully estimable slack, supports heterogeneous budgets, and inverts for deployment. Population validity rests on this bound and a controlled simulation; across a thousand resampled calibrations the certificate never violates (a stability result) while marginal control violates the most-contaminated domain in every draw, and soft demotion retains more recall than the strongest calibrated cascade at equal certified contamination. The method replicates across open testbeds including an independent one from public federal regulations, and an LLM-judged downstream probe indicates wrong-authority grounding rises with contamination and falls under control. The layer is frozen-stack and reranker-agnostic.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-14T20:05:20Z</published>
+    <arxiv:comment>Submitted to ACM TOI</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jayakumar Manoharan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.18193v1</id>
+    <title>Bound-Aware Per-Organ Recall Risk Control for Multi-Organ CT Segmentation under Clinical Domain Shift</title>
+    <updated>2026-08-18T15:01:53Z</updated>
+    <link href="https://arxiv.org/abs/2608.18193v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.18193v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Distribution-free risk control adds organ-specific recall guarantees to frozen segmentation. We calibrate per-organ thresholds for an AMOS-trained nnU-Net, audit transfer to RAOS, and estimate local re-certification cost using case-level voxel false-negative rate (FNR). The AMOS control passes, but $7/12$ organs exceed $α{=}0.10$ after transfer; smaller calibration sets can mask exceedances with conservative or vacuous thresholds. Risk-Controlling Prediction Sets (RCPS) give high-probability control of population-mean risk, whereas Conformal Risk Control (CRC) gives weaker expectation control. Both require exchangeability; fixed and global thresholds give no per-organ guarantee. The Waudby--Smith--Ramdas (WSR) betting bound re-certifies six Tier-1 organs with 25 local cases, versus 30--40 for Hoeffding--Bentkus (HB). CRC needs 10--15 but has a heavier individual-case tail. No Tier-2 organ meets our illustrative precision criterion with 25 cases.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-18T15:01:53Z</published>
+    <arxiv:comment>12 pages, 4 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <arxiv:journal_ref>MICCAI-UNSURE 2026</arxiv:journal_ref>
+    <author>
+      <name>Souraj Adhikary</name>
+    </author>
+    <author>
+      <name>Negar Chabi</name>
+    </author>
+    <author>
+      <name>Andre Mastmeyer</name>
+    </author>
+  </entry>
+</feed>

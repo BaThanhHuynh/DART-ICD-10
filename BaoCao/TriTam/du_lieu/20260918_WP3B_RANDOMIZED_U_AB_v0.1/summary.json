@@ -1,0 +1,182 @@
+[
+  {
+    "method": "aps_rand_dual",
+    "metric": "intersection_coverage",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.8861,
+      "mcse": 0.0019309854049895153
+    },
+    "resampled_u": {
+      "mean": 0.9121666666666667,
+      "mcse": 0.0018560342682486914
+    },
+    "paired_difference_resampled_minus_fixed": 0.02606666666666666,
+    "paired_mcse": 0.0022605000360931197
+  },
+  {
+    "method": "aps_rand_dual",
+    "metric": "missed_expert_mass",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.22009337303460094,
+      "mcse": 0.0025805350159290017
+    },
+    "resampled_u": {
+      "mean": 0.1818461271911308,
+      "mcse": 0.002529967788011165
+    },
+    "paired_difference_resampled_minus_fixed": -0.03824724584347016,
+    "paired_mcse": 0.0030194918177606925
+  },
+  {
+    "method": "aps_rand_dual",
+    "metric": "average_set_size",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 2.02425,
+      "mcse": 0.017541160615688847
+    },
+    "resampled_u": {
+      "mean": 2.3559666666666668,
+      "mcse": 0.02609588673142329
+    },
+    "paired_difference_resampled_minus_fixed": 0.33171666666666666,
+    "paired_mcse": 0.028331805826397674
+  },
+  {
+    "method": "aps_rand_dual",
+    "metric": "average_tree_complexity",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 1.9841666666666666,
+      "mcse": 0.01705007486913159
+    },
+    "resampled_u": {
+      "mean": 2.3053166666666667,
+      "mcse": 0.02531649022977788
+    },
+    "paired_difference_resampled_minus_fixed": 0.32115,
+    "paired_mcse": 0.027373990245992935
+  },
+  {
+    "method": "aps_rand_dual",
+    "metric": "set_precision",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.6363815343915344,
+      "mcse": 0.0017046949349197535
+    },
+    "resampled_u": {
+      "mean": 0.615962175925926,
+      "mcse": 0.0025197119760847694
+    },
+    "paired_difference_resampled_minus_fixed": -0.02041935846560846,
+    "paired_mcse": 0.002613351994179067
+  },
+  {
+    "method": "aps_rand_dual",
+    "metric": "whole_label_rate",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.0,
+      "mcse": 0.0
+    },
+    "resampled_u": {
+      "mean": 0.0,
+      "mcse": 0.0
+    },
+    "paired_difference_resampled_minus_fixed": 0.0,
+    "paired_mcse": 0.0
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "intersection_coverage",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.8873333333333333,
+      "mcse": 0.0019453734719281962
+    },
+    "resampled_u": {
+      "mean": 0.9133833333333333,
+      "mcse": 0.001814926248207392
+    },
+    "paired_difference_resampled_minus_fixed": 0.02605,
+    "paired_mcse": 0.002230577501694671
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "missed_expert_mass",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.2185379674318543,
+      "mcse": 0.002565042530475756
+    },
+    "resampled_u": {
+      "mean": 0.18023033414928522,
+      "mcse": 0.002486469255459518
+    },
+    "paired_difference_resampled_minus_fixed": -0.03830763328256909,
+    "paired_mcse": 0.0029496439760358603
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "average_set_size",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 2.0272833333333335,
+      "mcse": 0.01702146766673989
+    },
+    "resampled_u": {
+      "mean": 2.3417,
+      "mcse": 0.024203030920754057
+    },
+    "paired_difference_resampled_minus_fixed": 0.3144166666666667,
+    "paired_mcse": 0.02635692111419248
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "average_tree_complexity",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 1.9875333333333334,
+      "mcse": 0.016576948469099503
+    },
+    "resampled_u": {
+      "mean": 2.2924166666666665,
+      "mcse": 0.023539801255750774
+    },
+    "paired_difference_resampled_minus_fixed": 0.30488333333333334,
+    "paired_mcse": 0.025528876780871287
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "set_precision",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.635057123015873,
+      "mcse": 0.0017473155974054102
+    },
+    "resampled_u": {
+      "mean": 0.6150052314814815,
+      "mcse": 0.002536696867491232
+    },
+    "paired_difference_resampled_minus_fixed": -0.020051891534391533,
+    "paired_mcse": 0.002659886731076177
+  },
+  {
+    "method": "raps_rand_dual",
+    "metric": "whole_label_rate",
+    "n_paired": 200,
+    "fixed_u": {
+      "mean": 0.0,
+      "mcse": 0.0
+    },
+    "resampled_u": {
+      "mean": 0.0,
+      "mcse": 0.0
+    },
+    "paired_difference_resampled_minus_fixed": 0.0,
+    "paired_mcse": 0.0
+  }
+]

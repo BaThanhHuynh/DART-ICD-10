@@ -1,0 +1,20 @@
+{
+  "registry": 668,
+  "already_approved": 28,
+  "proposals": 640,
+  "proposed_decision_counts": {
+    "exclude": 472,
+    "include": 152,
+    "uncertain": 16
+  },
+  "core_proposals": 196,
+  "evidence_basis_counts": {
+    "title_only": 373,
+    "title_abstract": 267
+  },
+  "provisional_audit_size": 48,
+  "independent_human_read_count_verified": 0,
+  "export_queries_completed": 30,
+  "export_queries_planned": 30,
+  "approved_decisions_added_this_turn": 0
+}

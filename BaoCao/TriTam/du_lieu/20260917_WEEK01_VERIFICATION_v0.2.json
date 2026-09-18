@@ -1,0 +1,73 @@
+{
+  "checked_at_utc": "2026-09-17T02:50:17.849555+00:00",
+  "status": "passed",
+  "completed_public_queries": 30,
+  "query_occurrences": {
+    "PubMed": 41,
+    "arXiv": 334
+  },
+  "unique_per_database": {
+    "PubMed": 39,
+    "arXiv": 312
+  },
+  "cross_database_mapped_unique": 347,
+  "registry": 668,
+  "prior_ids_preserved": 630,
+  "previously_approved_decisions_preserved": 28,
+  "new_approvals": 0,
+  "pending_decisions": 640,
+  "proposal_counts": {
+    "exclude": 472,
+    "include": 152,
+    "uncertain": 16
+  },
+  "approved_metadata_refresh": [
+    {
+      "record_id": "WP2-014",
+      "fields": [
+        "abstract",
+        "full_text_url",
+        "source_url"
+      ]
+    },
+    {
+      "record_id": "WP2-153",
+      "fields": [
+        "abstract",
+        "full_text_url",
+        "source_url"
+      ]
+    },
+    {
+      "record_id": "WP2-579",
+      "fields": [
+        "full_text_url",
+        "source_url"
+      ]
+    }
+  ],
+  "first_pass_evidence_basis_counts": {
+    "title_only": 371,
+    "title_abstract": 269
+  },
+  "blind_sample_reproduced": true,
+  "blind_frame_count": 215,
+  "blind_records": 30,
+  "provisional_exclusion_sample_reproduced": true,
+  "provisional_exclusion_sample": 48,
+  "ai_second_look_records": 48,
+  "human_audit_records_completed": 0,
+  "BaThanh_historical_rows_preserved": 630,
+  "new_BaThanh_decisions": 0,
+  "governance_and_production_hashes_unchanged": true,
+  "raw_grids_hashes_unchanged": true,
+  "tracked_modifications": [
+    ".gitignore"
+  ],
+  "csv_sha256_lf": {
+    "20260919_WP2_SCREENING_TriTam_v0.6.csv": "0f59d1cccb30fd42d37d92eda54f8a3180a46efd12d0e80492b332e4bb1de471",
+    "20260919_WP2_SCREENING_BaThanh_v0.5.csv": "8f342b2cba617a3e3d424ee279d99d355d2d727656a5ee49b5d0e815ae800cd1",
+    "20260917_WP2_BLIND_READING_30_v0.2.csv": "d9666ee62f1ae670c2bce901ad353fd92030413055dce0a2ec5a98f1ef7a784d",
+    "20260917_WP2_EXCLUSION_AUDIT_DRAFT_v0.2.csv": "b052fd7890f4451eec133b8cc2f38a59b60e9589d51e22b204d7826a740b90e6"
+  }
+}

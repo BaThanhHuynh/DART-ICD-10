@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/vOxWi2cyrAJ2cOK+qjKcmQ1v5oM</id>
+  <title>arXiv Query: search_query=( (all:"expert disagreement" AND all:"label distribution") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22expert+disagreement%22+AND+all:%22label+distribution%22)+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>0</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+</feed>

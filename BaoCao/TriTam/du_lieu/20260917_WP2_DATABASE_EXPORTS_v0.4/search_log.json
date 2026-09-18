@@ -1,0 +1,1533 @@
+[
+  {
+    "database": "pubmed",
+    "query_id": "Q01",
+    "query": "((\"partial labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:14.900112+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q01_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22partial+labels%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:16.206545+00:00",
+        "transport_sha256": "c3e2fe7ca99367b56dcecb925a817587a674b6f172bcab904f172dd3164e5420",
+        "lf_sha256": "c3e2fe7ca99367b56dcecb925a817587a674b6f172bcab904f172dd3164e5420",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"partial labels\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:16.206877+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q02",
+    "query": "((\"partially labeled\"[tiab] AND \"conformal prediction\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:16.609155+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q02_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22partially+labeled%22%5Btiab%5D+AND+%22conformal+prediction%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:17.713443+00:00",
+        "transport_sha256": "adf76f8c213e1dbc9b24e04a73a7a6eb3f303b4b548bb889dddf3abf4e579be1",
+        "lf_sha256": "adf76f8c213e1dbc9b24e04a73a7a6eb3f303b4b548bb889dddf3abf4e579be1",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"partially labeled\"[Title/Abstract] AND \"conformal prediction\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:17.713736+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q03",
+    "query": "((\"ambiguous ground truth\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:18.115969+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q03_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22ambiguous+ground+truth%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:18.704569+00:00",
+        "transport_sha256": "e589300e6299f9fbc43d2391c2e289e90d28f5f4df29df0f924371b974e7428f",
+        "lf_sha256": "e589300e6299f9fbc43d2391c2e289e90d28f5f4df29df0f924371b974e7428f",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"ambiguous ground truth\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:18.704817+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q04",
+    "query": "((\"credal\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:19.107219+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q04_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22credal%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:19.732100+00:00",
+        "transport_sha256": "31ce2004d5142f9577cb33c1bf324df007d6e3b31c0cc0165ebe6688d5b4ab78",
+        "lf_sha256": "31ce2004d5142f9577cb33c1bf324df007d6e3b31c0cc0165ebe6688d5b4ab78",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"credal\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:19.732312+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q05",
+    "query": "((\"hierarchical\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:20.133941+00:00",
+    "status": "complete",
+    "total_hits": 27,
+    "exported_records": 27,
+    "responses": [
+      {
+        "file": "pubmed_Q05_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22hierarchical%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:20.792585+00:00",
+        "transport_sha256": "1c50551ca634ead8795a0f321a1f55cc62eea9b5262d105805178866fcba82fd",
+        "lf_sha256": "1c50551ca634ead8795a0f321a1f55cc62eea9b5262d105805178866fcba82fd",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q05_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42691622%2C42416496%2C42375201%2C42160670%2C41611935%2C41200242%2C40899917%2C37252833%2C36617873%2C36371829%2C35751218%2C34883948%2C34399174%2C34153677%2C32750907%2C31590759%2C31529948%2C31289665%2C28070610%2C26784454%2C25739211%2C21747187%2C20685483%2C20020919%2C17605992%2C17366651%2C15804532&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:22.799855+00:00",
+        "transport_sha256": "c0a571cc963e79793133599b46d66fb82f4d255d7056baf5a3d38e0ecadd3db5",
+        "lf_sha256": "c0a571cc963e79793133599b46d66fb82f4d255d7056baf5a3d38e0ecadd3db5",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"hierarchical\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": null,
+    "errors": null,
+    "record_ids": [
+      "42691622",
+      "42416496",
+      "42375201",
+      "42160670",
+      "41611935",
+      "41200242",
+      "40899917",
+      "37252833",
+      "36617873",
+      "36371829",
+      "35751218",
+      "34883948",
+      "34399174",
+      "34153677",
+      "32750907",
+      "31590759",
+      "31529948",
+      "31289665",
+      "28070610",
+      "26784454",
+      "25739211",
+      "21747187",
+      "20685483",
+      "20020919",
+      "17605992",
+      "17366651",
+      "15804532"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:22.832006+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q06",
+    "query": "((\"representation complexity\"[tiab] AND \"conformal prediction\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:23.234472+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q06_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22representation+complexity%22%5Btiab%5D+AND+%22conformal+prediction%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:23.833037+00:00",
+        "transport_sha256": "771296519ef5a6f871d664d2c8be1510be5a06c39d0ed0e6efe19c415e517d85",
+        "lf_sha256": "771296519ef5a6f871d664d2c8be1510be5a06c39d0ed0e6efe19c415e517d85",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"representation complexity\"[Title/Abstract] AND \"conformal prediction\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:23.833255+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q07",
+    "query": "((\"conformal risk control\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:24.235298+00:00",
+    "status": "complete",
+    "total_hits": 7,
+    "exported_records": 7,
+    "responses": [
+      {
+        "file": "pubmed_Q07_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22conformal+risk+control%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:25.339232+00:00",
+        "transport_sha256": "f6f0fd11b739ad59c663fb632f1161dc12dd24052936b9307a38f56c4a847f53",
+        "lf_sha256": "f6f0fd11b739ad59c663fb632f1161dc12dd24052936b9307a38f56c4a847f53",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q07_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42712327%2C42656155%2C42639258%2C42589641%2C42427494%2C40435436%2C38289839&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:27.117553+00:00",
+        "transport_sha256": "4150f7fadd644748c58b113dfe5863e61f4af6747bccc12588be99f03e3c9683",
+        "lf_sha256": "4150f7fadd644748c58b113dfe5863e61f4af6747bccc12588be99f03e3c9683",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"conformal risk control\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": null,
+    "errors": null,
+    "record_ids": [
+      "42712327",
+      "42656155",
+      "42639258",
+      "42589641",
+      "42427494",
+      "40435436",
+      "38289839"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:27.124225+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q08",
+    "query": "((\"diagnosis\"[tiab] AND \"coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:27.526124+00:00",
+    "status": "complete",
+    "total_hits": 1,
+    "exported_records": 1,
+    "responses": [
+      {
+        "file": "pubmed_Q08_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22diagnosis%22%5Btiab%5D+AND+%22coding%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:28.632413+00:00",
+        "transport_sha256": "b507e27353f2c0df94aa31cfba4a9a956b894666f2ff61acc6dc2ffa3b1d9948",
+        "lf_sha256": "b507e27353f2c0df94aa31cfba4a9a956b894666f2ff61acc6dc2ffa3b1d9948",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q08_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16361896&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:30.122218+00:00",
+        "transport_sha256": "b3c526a0a0eeff28c6276953201c93b494244acf587b2484f6f3ce1f1430e3b4",
+        "lf_sha256": "b3c526a0a0eeff28c6276953201c93b494244acf587b2484f6f3ce1f1430e3b4",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"diagnosis\"[Title/Abstract] AND \"coding\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": null,
+    "errors": null,
+    "record_ids": [
+      "16361896"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:30.123253+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q09",
+    "query": "((\"selective prediction\"[tiab] AND \"medical text\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:30.525358+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q09_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22selective+prediction%22%5Btiab%5D+AND+%22medical+text%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:31.195578+00:00",
+        "transport_sha256": "b81e5f567d4e0c2e296f5b3761d7425dc29c27879facf6dadd796ea680f58a7c",
+        "lf_sha256": "b81e5f567d4e0c2e296f5b3761d7425dc29c27879facf6dadd796ea680f58a7c",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"selective prediction\"[Title/Abstract] AND \"medical text\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:31.195831+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q10",
+    "query": "((\"expert disagreement\"[tiab] AND \"label distribution\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:31.598744+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q10_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22expert+disagreement%22%5Btiab%5D+AND+%22label+distribution%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:32.734898+00:00",
+        "transport_sha256": "22635819a9293805564977f21f9225b5fa995c2c80bc7953c5959ec60cff1fe3",
+        "lf_sha256": "22635819a9293805564977f21f9225b5fa995c2c80bc7953c5959ec60cff1fe3",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "\"expert disagreement\"[Title/Abstract] AND \"label distribution\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:32.735042+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q11",
+    "query": "((\"set-valued target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"set target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"acceptable labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:33.137893+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q11_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22set-valued+target%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22set+target%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22acceptable+labels%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:33.904301+00:00",
+        "transport_sha256": "29f05f7843abbcd441005a627ef1dfb0b1d55875e397f1fd3eed0f346ccd8908",
+        "lf_sha256": "29f05f7843abbcd441005a627ef1dfb0b1d55875e397f1fd3eed0f346ccd8908",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "((\"set-valued target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"set target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"acceptable labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [
+        "\"set-valued target\"[tiab]",
+        "\"acceptable labels\"[tiab]"
+      ],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:33.904513+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q12",
+    "query": "((\"multiple risks\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"multi-risk\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"risk controlling prediction sets\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:34.306467+00:00",
+    "status": "complete",
+    "total_hits": 1,
+    "exported_records": 1,
+    "responses": [
+      {
+        "file": "pubmed_Q12_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22multiple+risks%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22multi-risk%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22risk+controlling+prediction+sets%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:35.425482+00:00",
+        "transport_sha256": "1b8d5e331564f19cc749183e56fbe65ccde15fb1855122954755a70721e2a7d0",
+        "lf_sha256": "1b8d5e331564f19cc749183e56fbe65ccde15fb1855122954755a70721e2a7d0",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q12_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42639258&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:36.367964+00:00",
+        "transport_sha256": "b3417d7040daca26b4d74d3ec94335205b52260d98d0392b450bd6c8e8fd8246",
+        "lf_sha256": "b3417d7040daca26b4d74d3ec94335205b52260d98d0392b450bd6c8e8fd8246",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "((\"multiple risks\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"multi-risk\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"risk controlling prediction sets\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [
+        "\"risk controlling prediction sets\"[tiab]"
+      ],
+      "outputmessages": []
+    },
+    "errors": null,
+    "record_ids": [
+      "42639258"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:36.368971+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q13",
+    "query": "((\"ICD\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"clinical coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"medical coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"differential diagnosis\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:36.773689+00:00",
+    "status": "complete",
+    "total_hits": 3,
+    "exported_records": 3,
+    "responses": [
+      {
+        "file": "pubmed_Q13_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22ICD%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22clinical+coding%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22medical+coding%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22differential+diagnosis%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:37.876635+00:00",
+        "transport_sha256": "ed785483685b319cedbef1dd123a7b2f56c60e3d465598c0620e13c3da755c6c",
+        "lf_sha256": "ed785483685b319cedbef1dd123a7b2f56c60e3d465598c0620e13c3da755c6c",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q13_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39780350%2C38687933%2C16361896&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:39.403518+00:00",
+        "transport_sha256": "306326bed7337c6ac6d140ccd3bc618eb59e1424e7e240e7f2c3f4b81ef20930",
+        "lf_sha256": "306326bed7337c6ac6d140ccd3bc618eb59e1424e7e240e7f2c3f4b81ef20930",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "((\"ICD\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract])) OR (\"clinical coding\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract])) OR (\"medical coding\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract])) OR (\"differential diagnosis\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]))) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": null,
+    "errors": null,
+    "record_ids": [
+      "39780350",
+      "38687933",
+      "16361896"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:39.406223+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q14",
+    "query": "(((\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]) AND \"multi-label\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:39.808954+00:00",
+    "status": "complete",
+    "total_hits": 2,
+    "exported_records": 2,
+    "responses": [
+      {
+        "file": "pubmed_Q14_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29+AND+%22multi-label%22%5Btiab%5D%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:40.424631+00:00",
+        "transport_sha256": "4dcbe34f1b3d4a4fde3cce174073ba9af9d36424c4a40352ff0f33a8a2dd7799",
+        "lf_sha256": "4dcbe34f1b3d4a4fde3cce174073ba9af9d36424c4a40352ff0f33a8a2dd7799",
+        "attempt": 1
+      },
+      {
+        "file": "pubmed_Q14_records.xml",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42656157%2C42548800&retmode=xml",
+        "retrieved_at_utc": "2026-09-16T03:05:41.698916+00:00",
+        "transport_sha256": "ae8c79cb90e15d80c5429904ef1feb40b5dce63098f00ab3c22949863ba11fb6",
+        "lf_sha256": "ae8c79cb90e15d80c5429904ef1feb40b5dce63098f00ab3c22949863ba11fb6",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "(\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]) AND \"multi-label\"[Title/Abstract] AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": null,
+    "errors": null,
+    "record_ids": [
+      "42656157",
+      "42548800"
+    ],
+    "finished_at_utc": "2026-09-16T03:05:41.700748+00:00"
+  },
+  {
+    "database": "pubmed",
+    "query_id": "Q15",
+    "query": "((\"label noise\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"noisy labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])",
+    "started_at_utc": "2026-09-16T03:05:42.103827+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "pubmed_Q15_esearch.json",
+        "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%28%22label+noise%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29+OR+%28%22noisy+labels%22%5Btiab%5D+AND+%28%22conformal+prediction%22%5Btiab%5D+OR+%22conformal+inference%22%5Btiab%5D+OR+%22conformal+risk%22%5Btiab%5D+OR+%22prediction+set%2A%22%5Btiab%5D%29%29%29+AND+%28%221800%2F01%2F01%22%5BDate+-+Publication%5D+%3A+%222026%2F09%2F09%22%5BDate+-+Publication%5D%29&retmode=json&retmax=9999",
+        "retrieved_at_utc": "2026-09-16T03:05:42.709309+00:00",
+        "transport_sha256": "3fef8a55c13fd597d335976760282f942b03c44b91aa20e8d5197f439586dbae",
+        "lf_sha256": "3fef8a55c13fd597d335976760282f942b03c44b91aa20e8d5197f439586dbae",
+        "attempt": 1
+      }
+    ],
+    "query_translation": "((\"label noise\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract])) OR (\"noisy labels\"[Title/Abstract] AND (\"conformal prediction\"[Title/Abstract] OR \"conformal inference\"[Title/Abstract] OR \"conformal risk\"[Title/Abstract] OR \"prediction set*\"[Title/Abstract]))) AND 1800/01/01:2026/09/09[Date - Publication]",
+    "warnings": {
+      "phrasesignored": [],
+      "quotedphrasesnotfound": [],
+      "outputmessages": [
+        "No items found."
+      ]
+    },
+    "errors": null,
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T03:05:42.709881+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q01",
+    "query": "((all:\"partial labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:05:43.114400+00:00",
+    "status": "retrieval_failed",
+    "total_hits": null,
+    "exported_records": null,
+    "attempt_errors": [
+      {
+        "attempt": 1,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partial+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Unknown Error",
+        "at_utc": "2026-09-16T03:05:43.737183+00:00"
+      },
+      {
+        "attempt": 2,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partial+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Too Many Requests",
+        "at_utc": "2026-09-16T03:06:02.700729+00:00"
+      },
+      {
+        "attempt": 3,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partial+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Too Many Requests",
+        "at_utc": "2026-09-16T03:06:39.997822+00:00"
+      }
+    ],
+    "error": "HTTPError: HTTP Error 429: Too Many Requests",
+    "finished_at_utc": "2026-09-16T03:06:39.998516+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q02",
+    "query": "((all:\"partially labeled\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:06:43.101508+00:00",
+    "status": "retrieval_failed",
+    "total_hits": null,
+    "exported_records": null,
+    "attempt_errors": [
+      {
+        "attempt": 1,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partially+labeled%22+AND+all%3A%22conformal+prediction%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Too Many Requests",
+        "at_utc": "2026-09-16T03:06:58.814641+00:00"
+      },
+      {
+        "attempt": 2,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partially+labeled%22+AND+all%3A%22conformal+prediction%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Unknown Error",
+        "at_utc": "2026-09-16T03:07:02.436402+00:00"
+      },
+      {
+        "attempt": 3,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partially+labeled%22+AND+all%3A%22conformal+prediction%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Too Many Requests",
+        "at_utc": "2026-09-16T03:07:39.882732+00:00"
+      }
+    ],
+    "error": "HTTPError: HTTP Error 429: Too Many Requests",
+    "finished_at_utc": "2026-09-16T03:07:39.883306+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q01",
+    "query": "((all:\"partial labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:03.713032+00:00",
+    "status": "retrieval_failed",
+    "total_hits": null,
+    "exported_records": null,
+    "attempt_errors": [
+      {
+        "attempt": 1,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partial+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Unknown Error",
+        "at_utc": "2026-09-16T03:12:19.865669+00:00"
+      }
+    ],
+    "error": "HTTPError: HTTP Error 429: Unknown Error",
+    "finished_at_utc": "2026-09-16T03:12:19.866122+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q02",
+    "query": "((all:\"partially labeled\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.967737+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.967770+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q03",
+    "query": "((all:\"ambiguous ground truth\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.969048+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.969064+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q04",
+    "query": "((all:\"credal\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.972272+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.972291+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q05",
+    "query": "((all:\"hierarchical\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.973332+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.973347+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q06",
+    "query": "((all:\"representation complexity\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.975396+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.975416+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q07",
+    "query": "((all:\"conformal risk control\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.976468+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.976485+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q08",
+    "query": "((all:\"diagnosis\" AND all:\"coding\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.977399+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.977413+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q09",
+    "query": "((all:\"selective prediction\" AND all:\"medical text\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.978510+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.978531+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q10",
+    "query": "((all:\"expert disagreement\" AND all:\"label distribution\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.979519+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.979532+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q11",
+    "query": "((all:\"set-valued target\" AND all:\"conformal\") OR (all:\"set target\" AND all:\"conformal\") OR (all:\"acceptable labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.980434+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.980448+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q12",
+    "query": "((all:\"multiple risks\" AND all:\"conformal\") OR (all:\"multi-risk\" AND all:\"conformal\") OR (all:\"risk controlling prediction sets\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.981419+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.981435+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q13",
+    "query": "((all:\"ICD\" AND all:\"conformal\") OR (all:\"clinical coding\" AND all:\"conformal\") OR (all:\"medical coding\" AND all:\"conformal\") OR (all:\"differential diagnosis\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.982575+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.982593+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q14",
+    "query": "((all:\"conformal\" AND all:\"multi-label\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.983557+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.983575+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q15",
+    "query": "((all:\"label noise\" AND all:\"conformal\") OR (all:\"noisy labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T03:12:22.984584+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T03:12:22.984599+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q01",
+    "query": "((all:\"partial labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:18.504704+00:00",
+    "status": "complete",
+    "total_hits": 3,
+    "exported_records": 3,
+    "responses": [
+      {
+        "file": "arxiv_Q01_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partial+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:19.305916+00:00",
+        "transport_sha256": "b4525700564e0083a023fb044f212aa92098e825a54829eb7be9e1cb050157ae",
+        "lf_sha256": "b4525700564e0083a023fb044f212aa92098e825a54829eb7be9e1cb050157ae",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/1003.5956v2",
+      "http://arxiv.org/abs/2306.01191v1",
+      "http://arxiv.org/abs/2502.07661v2"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:19.306422+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q02",
+    "query": "((all:\"partially labeled\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:22.408228+00:00",
+    "status": "complete",
+    "total_hits": 2,
+    "exported_records": 2,
+    "responses": [
+      {
+        "file": "arxiv_Q02_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22partially+labeled%22+AND+all%3A%22conformal+prediction%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:23.048545+00:00",
+        "transport_sha256": "562d83fdd1ed9c8fa063a50cdf2b3bdcb8b0c764ac72d4986fd1b628726e190d",
+        "lf_sha256": "562d83fdd1ed9c8fa063a50cdf2b3bdcb8b0c764ac72d4986fd1b628726e190d",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2306.01191v1",
+      "http://arxiv.org/abs/2502.07661v2"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:23.049098+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q03",
+    "query": "((all:\"ambiguous ground truth\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:26.151360+00:00",
+    "status": "complete",
+    "total_hits": 3,
+    "exported_records": 3,
+    "responses": [
+      {
+        "file": "arxiv_Q03_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22ambiguous+ground+truth%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:26.781156+00:00",
+        "transport_sha256": "7b01c5fd2a93327d304eec0038cbf901885f5c8c17d06823a8741141a1207937",
+        "lf_sha256": "7b01c5fd2a93327d304eec0038cbf901885f5c8c17d06823a8741141a1207937",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2307.09302v2",
+      "http://arxiv.org/abs/2411.04852v2",
+      "http://arxiv.org/abs/2503.13050v3"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:26.781667+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q04",
+    "query": "((all:\"credal\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:29.883897+00:00",
+    "status": "complete",
+    "total_hits": 8,
+    "exported_records": 8,
+    "responses": [
+      {
+        "file": "arxiv_Q04_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22credal%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:30.471931+00:00",
+        "transport_sha256": "e5d3524067fffa9daed89c380d7021bc490eadf7f7fc3108e2cf98d3b6b1a525",
+        "lf_sha256": "e5d3524067fffa9daed89c380d7021bc490eadf7f7fc3108e2cf98d3b6b1a525",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2205.15239v2",
+      "http://arxiv.org/abs/2402.10723v1",
+      "http://arxiv.org/abs/2411.04852v2",
+      "http://arxiv.org/abs/2501.06066v4",
+      "http://arxiv.org/abs/2502.06331v2",
+      "http://arxiv.org/abs/2505.19033v2",
+      "http://arxiv.org/abs/2602.01667v1",
+      "http://arxiv.org/abs/2603.06826v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:30.472769+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q05",
+    "query": "((all:\"hierarchical\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:33.574701+00:00",
+    "status": "complete",
+    "total_hits": 162,
+    "exported_records": 162,
+    "responses": [
+      {
+        "file": "arxiv_Q05_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22hierarchical%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:34.682654+00:00",
+        "transport_sha256": "8e797936ed6bcf4909fe58451614061763ba36312d1d62a7e3d48b3d49462cec",
+        "lf_sha256": "8e797936ed6bcf4909fe58451614061763ba36312d1d62a7e3d48b3d49462cec",
+        "attempt": 1
+      },
+      {
+        "file": "arxiv_Q05_00100.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22hierarchical%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=100&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:40.602196+00:00",
+        "transport_sha256": "a7c87b000993fed1d8271d19403c501c13d61afc4e126f78e1f19015c101d12c",
+        "lf_sha256": "a7c87b000993fed1d8271d19403c501c13d61afc4e126f78e1f19015c101d12c",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/0806.1355v1",
+      "http://arxiv.org/abs/0910.3880v1",
+      "http://arxiv.org/abs/1003.0205v1",
+      "http://arxiv.org/abs/1106.0599v2",
+      "http://arxiv.org/abs/1301.0974v1",
+      "http://arxiv.org/abs/1304.0524v1",
+      "http://arxiv.org/abs/1305.3640v1",
+      "http://arxiv.org/abs/1306.0112v1",
+      "http://arxiv.org/abs/1309.7694v1",
+      "http://arxiv.org/abs/1401.3851v1",
+      "http://arxiv.org/abs/1603.04838v2",
+      "http://arxiv.org/abs/1612.09067v4",
+      "http://arxiv.org/abs/1612.09508v3",
+      "http://arxiv.org/abs/1704.01889v2",
+      "http://arxiv.org/abs/1704.04681v1",
+      "http://arxiv.org/abs/1708.00946v1",
+      "http://arxiv.org/abs/1708.03845v2",
+      "http://arxiv.org/abs/1804.01188v1",
+      "http://arxiv.org/abs/1804.07790v1",
+      "http://arxiv.org/abs/1805.08868v1",
+      "http://arxiv.org/abs/1805.10397v3",
+      "http://arxiv.org/abs/1809.05897v1",
+      "http://arxiv.org/abs/1809.07441v4",
+      "http://arxiv.org/abs/1812.02833v3",
+      "http://arxiv.org/abs/1812.09521v1",
+      "http://arxiv.org/abs/1906.02012v1",
+      "http://arxiv.org/abs/1906.11081v1",
+      "http://arxiv.org/abs/1910.08105v2",
+      "http://arxiv.org/abs/1911.10540v2",
+      "http://arxiv.org/abs/2001.03322v3",
+      "http://arxiv.org/abs/2002.09818v1",
+      "http://arxiv.org/abs/2005.14064v2",
+      "http://arxiv.org/abs/2007.06252v2",
+      "http://arxiv.org/abs/2008.13600v2",
+      "http://arxiv.org/abs/2009.14094v2",
+      "http://arxiv.org/abs/2012.02371v1",
+      "http://arxiv.org/abs/2012.12854v2",
+      "http://arxiv.org/abs/2104.12492v2",
+      "http://arxiv.org/abs/2106.06137v2",
+      "http://arxiv.org/abs/2109.12879v1",
+      "http://arxiv.org/abs/2110.07361v2",
+      "http://arxiv.org/abs/2202.10418v6",
+      "http://arxiv.org/abs/2203.02536v1",
+      "http://arxiv.org/abs/2204.04254v1",
+      "http://arxiv.org/abs/2204.07391v1",
+      "http://arxiv.org/abs/2209.15171v2",
+      "http://arxiv.org/abs/2301.02750v2",
+      "http://arxiv.org/abs/2302.10915v2",
+      "http://arxiv.org/abs/2303.03293v2",
+      "http://arxiv.org/abs/2303.03995v2",
+      "http://arxiv.org/abs/2303.07828v2",
+      "http://arxiv.org/abs/2304.03650v2",
+      "http://arxiv.org/abs/2305.03883v1",
+      "http://arxiv.org/abs/2306.06342v4",
+      "http://arxiv.org/abs/2306.06792v1",
+      "http://arxiv.org/abs/2306.14608v1",
+      "http://arxiv.org/abs/2306.14852v2",
+      "http://arxiv.org/abs/2309.08208v1",
+      "http://arxiv.org/abs/2309.10092v5",
+      "http://arxiv.org/abs/2309.17366v3",
+      "http://arxiv.org/abs/2310.02508v2",
+      "http://arxiv.org/abs/2310.14313v1",
+      "http://arxiv.org/abs/2310.19251v4",
+      "http://arxiv.org/abs/2311.15112v2",
+      "http://arxiv.org/abs/2311.18803v3",
+      "http://arxiv.org/abs/2312.07917v2",
+      "http://arxiv.org/abs/2312.16160v3",
+      "http://arxiv.org/abs/2403.16336v2",
+      "http://arxiv.org/abs/2403.19036v1",
+      "http://arxiv.org/abs/2404.16911v1",
+      "http://arxiv.org/abs/2404.19472v1",
+      "http://arxiv.org/abs/2405.02371v1",
+      "http://arxiv.org/abs/2405.10348v1",
+      "http://arxiv.org/abs/2405.17802v1",
+      "http://arxiv.org/abs/2406.11021v4",
+      "http://arxiv.org/abs/2407.12870v2",
+      "http://arxiv.org/abs/2409.00481v5",
+      "http://arxiv.org/abs/2409.00742v1",
+      "http://arxiv.org/abs/2409.02772v2",
+      "http://arxiv.org/abs/2409.15741v1",
+      "http://arxiv.org/abs/2410.01767v2",
+      "http://arxiv.org/abs/2410.06296v2",
+      "http://arxiv.org/abs/2410.20255v1",
+      "http://arxiv.org/abs/2411.01139v1",
+      "http://arxiv.org/abs/2411.09820v1",
+      "http://arxiv.org/abs/2411.12193v4",
+      "http://arxiv.org/abs/2411.13479v4",
+      "http://arxiv.org/abs/2501.02514v1",
+      "http://arxiv.org/abs/2501.08120v1",
+      "http://arxiv.org/abs/2501.08618v1",
+      "http://arxiv.org/abs/2501.18152v2",
+      "http://arxiv.org/abs/2501.19038v3",
+      "http://arxiv.org/abs/2502.05565v1",
+      "http://arxiv.org/abs/2502.15855v3",
+      "http://arxiv.org/abs/2503.16848v3",
+      "http://arxiv.org/abs/2504.04654v1",
+      "http://arxiv.org/abs/2504.08859v2",
+      "http://arxiv.org/abs/2505.04394v1",
+      "http://arxiv.org/abs/2505.08795v1",
+      "http://arxiv.org/abs/2505.11958v3",
+      "http://arxiv.org/abs/2506.00714v2",
+      "http://arxiv.org/abs/2506.09063v1",
+      "http://arxiv.org/abs/2506.17844v2",
+      "http://arxiv.org/abs/2508.03065v2",
+      "http://arxiv.org/abs/2508.08244v2",
+      "http://arxiv.org/abs/2508.13288v1",
+      "http://arxiv.org/abs/2509.02642v1",
+      "http://arxiv.org/abs/2509.20542v1",
+      "http://arxiv.org/abs/2510.07337v1",
+      "http://arxiv.org/abs/2510.13093v1",
+      "http://arxiv.org/abs/2510.20818v1",
+      "http://arxiv.org/abs/2511.05510v1",
+      "http://arxiv.org/abs/2511.00379v1",
+      "http://arxiv.org/abs/2511.03585v2",
+      "http://arxiv.org/abs/2511.11758v2",
+      "http://arxiv.org/abs/2511.12489v2",
+      "http://arxiv.org/abs/2511.14049v1",
+      "http://arxiv.org/abs/2511.14559v1",
+      "http://arxiv.org/abs/2511.18682v1",
+      "http://arxiv.org/abs/2511.19952v1",
+      "http://arxiv.org/abs/2511.20142v1",
+      "http://arxiv.org/abs/2511.20779v2",
+      "http://arxiv.org/abs/2512.01046v1",
+      "http://arxiv.org/abs/2601.00551v2",
+      "http://arxiv.org/abs/2601.01223v1",
+      "http://arxiv.org/abs/2601.06425v2",
+      "http://arxiv.org/abs/2601.13422v1",
+      "http://arxiv.org/abs/2601.17910v1",
+      "http://arxiv.org/abs/2601.22765v1",
+      "http://arxiv.org/abs/2602.03043v1",
+      "http://arxiv.org/abs/2602.12825v1",
+      "http://arxiv.org/abs/2602.22694v1",
+      "http://arxiv.org/abs/2602.23720v1",
+      "http://arxiv.org/abs/2603.10093v2",
+      "http://arxiv.org/abs/2603.22342v1",
+      "http://arxiv.org/abs/2604.01275v3",
+      "http://arxiv.org/abs/2604.07667v1",
+      "http://arxiv.org/abs/2604.16911v1",
+      "http://arxiv.org/abs/2605.01245v2",
+      "http://arxiv.org/abs/2605.04524v1",
+      "http://arxiv.org/abs/2605.10429v1",
+      "http://arxiv.org/abs/2605.11602v3",
+      "http://arxiv.org/abs/2605.19902v1",
+      "http://arxiv.org/abs/2605.25376v2",
+      "http://arxiv.org/abs/2605.25577v1",
+      "http://arxiv.org/abs/2606.08341v1",
+      "http://arxiv.org/abs/2606.08679v1",
+      "http://arxiv.org/abs/2606.14217v1",
+      "http://arxiv.org/abs/2606.22200v1",
+      "http://arxiv.org/abs/2606.23830v1",
+      "http://arxiv.org/abs/2606.25600v1",
+      "http://arxiv.org/abs/2606.28625v1",
+      "http://arxiv.org/abs/2607.24562v1",
+      "http://arxiv.org/abs/2607.25020v2",
+      "http://arxiv.org/abs/2608.06676v1",
+      "http://arxiv.org/abs/2608.08078v1",
+      "http://arxiv.org/abs/2608.10289v1",
+      "http://arxiv.org/abs/2608.11489v1",
+      "http://arxiv.org/abs/2608.14321v1",
+      "http://arxiv.org/abs/2608.15500v1",
+      "http://arxiv.org/abs/2608.16473v2",
+      "http://arxiv.org/abs/2608.29545v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:40.606753+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q06",
+    "query": "((all:\"representation complexity\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:43.708732+00:00",
+    "status": "complete",
+    "total_hits": 1,
+    "exported_records": 1,
+    "responses": [
+      {
+        "file": "arxiv_Q06_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22representation+complexity%22+AND+all%3A%22conformal+prediction%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:26:44.291400+00:00",
+        "transport_sha256": "07553ca75df1d49008fdf45767b80be842844a3b94fe9db119f6331ef3fb4f78",
+        "lf_sha256": "07553ca75df1d49008fdf45767b80be842844a3b94fe9db119f6331ef3fb4f78",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2501.19038v3"
+    ],
+    "finished_at_utc": "2026-09-16T12:26:44.292057+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q07",
+    "query": "((all:\"conformal risk control\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:26:47.394391+00:00",
+    "status": "retrieval_failed",
+    "total_hits": null,
+    "exported_records": null,
+    "attempt_errors": [
+      {
+        "attempt": 1,
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22conformal+risk+control%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "error": "HTTP Error 429: Unknown Error",
+        "at_utc": "2026-09-16T12:26:58.115321+00:00"
+      }
+    ],
+    "error": "HTTPError: HTTP Error 429: Unknown Error",
+    "finished_at_utc": "2026-09-16T12:26:58.116001+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q08",
+    "query": "((all:\"diagnosis\" AND all:\"coding\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.218514+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.218552+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q09",
+    "query": "((all:\"selective prediction\" AND all:\"medical text\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.220046+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.220070+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q10",
+    "query": "((all:\"expert disagreement\" AND all:\"label distribution\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.221579+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.221595+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q11",
+    "query": "((all:\"set-valued target\" AND all:\"conformal\") OR (all:\"set target\" AND all:\"conformal\") OR (all:\"acceptable labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.222959+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.222995+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q12",
+    "query": "((all:\"multiple risks\" AND all:\"conformal\") OR (all:\"multi-risk\" AND all:\"conformal\") OR (all:\"risk controlling prediction sets\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.224528+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.224544+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q13",
+    "query": "((all:\"ICD\" AND all:\"conformal\") OR (all:\"clinical coding\" AND all:\"conformal\") OR (all:\"medical coding\" AND all:\"conformal\") OR (all:\"differential diagnosis\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.225786+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.225806+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q14",
+    "query": "((all:\"conformal\" AND all:\"multi-label\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.227324+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.227344+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q15",
+    "query": "((all:\"label noise\" AND all:\"conformal\") OR (all:\"noisy labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:27:01.229037+00:00",
+    "status": "not_run_rate_limit",
+    "total_hits": null,
+    "exported_records": null,
+    "error": "Remaining queries deferred after HTTP 429; retry later without overwriting raw responses",
+    "finished_at_utc": "2026-09-16T12:27:01.229055+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q07",
+    "query": "((all:\"conformal risk control\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:10.993750+00:00",
+    "status": "complete",
+    "total_hits": 85,
+    "exported_records": 85,
+    "responses": [
+      {
+        "file": "arxiv_Q07_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22conformal+risk+control%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:12.184312+00:00",
+        "transport_sha256": "6235540858e9a685b6b9764c66fa1afd3db274027cde157f1a94ce7a75cd8023",
+        "lf_sha256": "6235540858e9a685b6b9764c66fa1afd3db274027cde157f1a94ce7a75cd8023",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2208.02814v4",
+      "http://arxiv.org/abs/2301.02424v2",
+      "http://arxiv.org/abs/2302.03791v3",
+      "http://arxiv.org/abs/2304.06052v2",
+      "http://arxiv.org/abs/2310.01262v2",
+      "http://arxiv.org/abs/2310.10299v1",
+      "http://arxiv.org/abs/2401.11974v2",
+      "http://arxiv.org/abs/2404.17769v3",
+      "http://arxiv.org/abs/2405.00417v1",
+      "http://arxiv.org/abs/2406.00252v6",
+      "http://arxiv.org/abs/2406.06671v2",
+      "http://arxiv.org/abs/2406.17819v4",
+      "http://arxiv.org/abs/2406.18777v2",
+      "http://arxiv.org/abs/2407.02464v1",
+      "http://arxiv.org/abs/2409.07902v3",
+      "http://arxiv.org/abs/2410.23786v3",
+      "http://arxiv.org/abs/2412.20167v2",
+      "http://arxiv.org/abs/2501.08963v1",
+      "http://arxiv.org/abs/2501.11413v1",
+      "http://arxiv.org/abs/2502.20285v1",
+      "http://arxiv.org/abs/2503.00136v1",
+      "http://arxiv.org/abs/2503.13801v5",
+      "http://arxiv.org/abs/2504.01225v2",
+      "http://arxiv.org/abs/2504.02248v1",
+      "http://arxiv.org/abs/2504.04482v2",
+      "http://arxiv.org/abs/2504.07611v1",
+      "http://arxiv.org/abs/2505.01810v1",
+      "http://arxiv.org/abs/2505.19033v2",
+      "http://arxiv.org/abs/2505.24038v2",
+      "http://arxiv.org/abs/2506.00911v1",
+      "http://arxiv.org/abs/2506.11391v1",
+      "http://arxiv.org/abs/2506.16553v2",
+      "http://arxiv.org/abs/2507.16829v1",
+      "http://arxiv.org/abs/2508.15489v1",
+      "http://arxiv.org/abs/2509.01455v4",
+      "http://arxiv.org/abs/2509.23007v1",
+      "http://arxiv.org/abs/2510.07750v3",
+      "http://arxiv.org/abs/2510.08748v1",
+      "http://arxiv.org/abs/2510.10193v3",
+      "http://arxiv.org/abs/2512.05267v2",
+      "http://arxiv.org/abs/2512.12844v2",
+      "http://arxiv.org/abs/2602.03043v1",
+      "http://arxiv.org/abs/2602.03331v2",
+      "http://arxiv.org/abs/2602.04364v1",
+      "http://arxiv.org/abs/2602.20151v1",
+      "http://arxiv.org/abs/2603.10392v1",
+      "http://arxiv.org/abs/2603.22331v1",
+      "http://arxiv.org/abs/2603.24704v1",
+      "http://arxiv.org/abs/2603.28476v1",
+      "http://arxiv.org/abs/2604.01502v2",
+      "http://arxiv.org/abs/2604.09155v1",
+      "http://arxiv.org/abs/2604.14980v2",
+      "http://arxiv.org/abs/2604.18001v1",
+      "http://arxiv.org/abs/2604.23333v2",
+      "http://arxiv.org/abs/2605.00074v2",
+      "http://arxiv.org/abs/2605.03806v1",
+      "http://arxiv.org/abs/2605.12001v1",
+      "http://arxiv.org/abs/2605.14098v1",
+      "http://arxiv.org/abs/2605.19826v1",
+      "http://arxiv.org/abs/2605.24696v3",
+      "http://arxiv.org/abs/2605.28920v1",
+      "http://arxiv.org/abs/2606.02081v1",
+      "http://arxiv.org/abs/2606.04185v1",
+      "http://arxiv.org/abs/2606.08517v1",
+      "http://arxiv.org/abs/2606.08969v1",
+      "http://arxiv.org/abs/2606.15964v1",
+      "http://arxiv.org/abs/2606.18467v1",
+      "http://arxiv.org/abs/2606.20115v3",
+      "http://arxiv.org/abs/2606.29054v2",
+      "http://arxiv.org/abs/2607.14157v1",
+      "http://arxiv.org/abs/2607.19338v2",
+      "http://arxiv.org/abs/2607.24343v2",
+      "http://arxiv.org/abs/2607.24562v1",
+      "http://arxiv.org/abs/2608.03360v1",
+      "http://arxiv.org/abs/2608.05439v1",
+      "http://arxiv.org/abs/2608.09768v1",
+      "http://arxiv.org/abs/2608.12008v1",
+      "http://arxiv.org/abs/2608.12970v1",
+      "http://arxiv.org/abs/2608.14321v1",
+      "http://arxiv.org/abs/2608.18193v1",
+      "http://arxiv.org/abs/2608.19815v1",
+      "http://arxiv.org/abs/2608.26529v1",
+      "http://arxiv.org/abs/2608.27124v1",
+      "http://arxiv.org/abs/2609.01375v1",
+      "http://arxiv.org/abs/2609.03104v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:12.193534+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q08",
+    "query": "((all:\"diagnosis\" AND all:\"coding\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:15.297839+00:00",
+    "status": "complete",
+    "total_hits": 11,
+    "exported_records": 11,
+    "responses": [
+      {
+        "file": "arxiv_Q08_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22diagnosis%22+AND+all%3A%22coding%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:15.942120+00:00",
+        "transport_sha256": "df218e96ae29237fa7f64e577a0c609d8fb7ae9d1ae54d6cbf38015862df2481",
+        "lf_sha256": "df218e96ae29237fa7f64e577a0c609d8fb7ae9d1ae54d6cbf38015862df2481",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2101.07429v1",
+      "http://arxiv.org/abs/2205.12940v3",
+      "http://arxiv.org/abs/2206.03935v3",
+      "http://arxiv.org/abs/2302.00839v3",
+      "http://arxiv.org/abs/2302.02237v2",
+      "http://arxiv.org/abs/2502.00568v4",
+      "http://arxiv.org/abs/2510.25148v1",
+      "http://arxiv.org/abs/2601.00416v1",
+      "http://arxiv.org/abs/2601.19191v1",
+      "http://arxiv.org/abs/2606.20695v1",
+      "http://arxiv.org/abs/2608.28662v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:15.943355+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q09",
+    "query": "((all:\"selective prediction\" AND all:\"medical text\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:19.046143+00:00",
+    "status": "complete",
+    "total_hits": 1,
+    "exported_records": 1,
+    "responses": [
+      {
+        "file": "arxiv_Q09_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22selective+prediction%22+AND+all%3A%22medical+text%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:19.636056+00:00",
+        "transport_sha256": "d5394737c493d9a7d1e75f23b8e034da1f3a06265e9f5ad5b03f5e6bdcf66d09",
+        "lf_sha256": "d5394737c493d9a7d1e75f23b8e034da1f3a06265e9f5ad5b03f5e6bdcf66d09",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2502.18050v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:19.636390+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q10",
+    "query": "((all:\"expert disagreement\" AND all:\"label distribution\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:22.738073+00:00",
+    "status": "complete",
+    "total_hits": 0,
+    "exported_records": 0,
+    "responses": [
+      {
+        "file": "arxiv_Q10_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22expert+disagreement%22+AND+all%3A%22label+distribution%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:23.418909+00:00",
+        "transport_sha256": "e54f3d42a9061fd0832ed44a1abe610e850f4b500630a1c1a8447d27f1173a9a",
+        "lf_sha256": "e54f3d42a9061fd0832ed44a1abe610e850f4b500630a1c1a8447d27f1173a9a",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [],
+    "finished_at_utc": "2026-09-16T12:43:23.419139+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q11",
+    "query": "((all:\"set-valued target\" AND all:\"conformal\") OR (all:\"set target\" AND all:\"conformal\") OR (all:\"acceptable labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:26.521493+00:00",
+    "status": "complete",
+    "total_hits": 1,
+    "exported_records": 1,
+    "responses": [
+      {
+        "file": "arxiv_Q11_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22set-valued+target%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22set+target%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22acceptable+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:27.133067+00:00",
+        "transport_sha256": "80f0459cc18b0e9b774a486096882ef5bf658fea325a3944ea9387077081944c",
+        "lf_sha256": "80f0459cc18b0e9b774a486096882ef5bf658fea325a3944ea9387077081944c",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2605.22079v3"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:27.133384+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q12",
+    "query": "((all:\"multiple risks\" AND all:\"conformal\") OR (all:\"multi-risk\" AND all:\"conformal\") OR (all:\"risk controlling prediction sets\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:30.236016+00:00",
+    "status": "complete",
+    "total_hits": 10,
+    "exported_records": 10,
+    "responses": [
+      {
+        "file": "arxiv_Q12_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22multiple+risks%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22multi-risk%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22risk+controlling+prediction+sets%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:31.068361+00:00",
+        "transport_sha256": "efd100c76f1c5e31772a7313e3aec1207171b3581c7569cc789bd91d11c800ed",
+        "lf_sha256": "efd100c76f1c5e31772a7313e3aec1207171b3581c7569cc789bd91d11c800ed",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2205.09095v7",
+      "http://arxiv.org/abs/2301.02424v2",
+      "http://arxiv.org/abs/2302.03791v3",
+      "http://arxiv.org/abs/2404.17769v3",
+      "http://arxiv.org/abs/2406.01570v1",
+      "http://arxiv.org/abs/2410.08831v2",
+      "http://arxiv.org/abs/2509.04112v3",
+      "http://arxiv.org/abs/2603.23919v1",
+      "http://arxiv.org/abs/2607.14157v1",
+      "http://arxiv.org/abs/2608.18193v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:31.069149+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q13",
+    "query": "((all:\"ICD\" AND all:\"conformal\") OR (all:\"clinical coding\" AND all:\"conformal\") OR (all:\"medical coding\" AND all:\"conformal\") OR (all:\"differential diagnosis\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:34.171341+00:00",
+    "status": "complete",
+    "total_hits": 6,
+    "exported_records": 6,
+    "responses": [
+      {
+        "file": "arxiv_Q13_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22ICD%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22clinical+coding%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22medical+coding%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22differential+diagnosis%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:34.933628+00:00",
+        "transport_sha256": "da032f556fb33a96e340a689c18812a96c6de489659f706ab6e43b89057a7dac",
+        "lf_sha256": "da032f556fb33a96e340a689c18812a96c6de489659f706ab6e43b89057a7dac",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2207.02094v1",
+      "http://arxiv.org/abs/2506.17844v2",
+      "http://arxiv.org/abs/2601.16414v2",
+      "http://arxiv.org/abs/2601.19191v1",
+      "http://arxiv.org/abs/2607.24371v1",
+      "http://arxiv.org/abs/2608.27847v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:34.934271+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q14",
+    "query": "((all:\"conformal\" AND all:\"multi-label\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:38.036620+00:00",
+    "status": "complete",
+    "total_hits": 21,
+    "exported_records": 21,
+    "responses": [
+      {
+        "file": "arxiv_Q14_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22conformal%22+AND+all%3A%22multi-label%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:38.702554+00:00",
+        "transport_sha256": "c3aa8eec51d648ab17d2f2fcc3b1adbe184edd0034a8a54e3d4b6daf1fb49110",
+        "lf_sha256": "c3aa8eec51d648ab17d2f2fcc3b1adbe184edd0034a8a54e3d4b6daf1fb49110",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/1307.1769v1",
+      "http://arxiv.org/abs/2007.08145v1",
+      "http://arxiv.org/abs/2106.11482v1",
+      "http://arxiv.org/abs/2202.07650v1",
+      "http://arxiv.org/abs/2211.16238v1",
+      "http://arxiv.org/abs/2302.00839v3",
+      "http://arxiv.org/abs/2312.05505v2",
+      "http://arxiv.org/abs/2312.09304v1",
+      "http://arxiv.org/abs/2404.19472v1",
+      "http://arxiv.org/abs/2409.07902v3",
+      "http://arxiv.org/abs/2506.17844v2",
+      "http://arxiv.org/abs/2509.10689v1",
+      "http://arxiv.org/abs/2512.13632v1",
+      "http://arxiv.org/abs/2601.19191v1",
+      "http://arxiv.org/abs/2603.25207v2",
+      "http://arxiv.org/abs/2604.08693v1",
+      "http://arxiv.org/abs/2604.14980v2",
+      "http://arxiv.org/abs/2605.12917v1",
+      "http://arxiv.org/abs/2606.11626v1",
+      "http://arxiv.org/abs/2608.10505v1",
+      "http://arxiv.org/abs/2609.07897v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:38.703933+00:00"
+  },
+  {
+    "database": "arxiv",
+    "query_id": "Q15",
+    "query": "((all:\"label noise\" AND all:\"conformal\") OR (all:\"noisy labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]",
+    "started_at_utc": "2026-09-16T12:43:41.806075+00:00",
+    "status": "complete",
+    "total_hits": 20,
+    "exported_records": 20,
+    "responses": [
+      {
+        "file": "arxiv_Q15_00000.xml",
+        "url": "https://export.arxiv.org/api/query?search_query=%28%28all%3A%22label+noise%22+AND+all%3A%22conformal%22%29+OR+%28all%3A%22noisy+labels%22+AND+all%3A%22conformal%22%29%29+AND+%28cat%3Acs.%2A+OR+cat%3Astat.%2A+OR+cat%3Amath.ST%29+AND+submittedDate%3A%5B199101010000+TO+202609092359%5D&start=0&max_results=100&sortBy=submittedDate&sortOrder=ascending",
+        "retrieved_at_utc": "2026-09-16T12:43:42.924996+00:00",
+        "transport_sha256": "a888e6f3c5fef80b7264deb81880c157c0289a1d8ab4f102c0fb5e62af31e23d",
+        "lf_sha256": "a888e6f3c5fef80b7264deb81880c157c0289a1d8ab4f102c0fb5e62af31e23d",
+        "attempt": 1
+      }
+    ],
+    "record_ids": [
+      "http://arxiv.org/abs/2101.04558v1",
+      "http://arxiv.org/abs/2209.14295v3",
+      "http://arxiv.org/abs/2210.05126v1",
+      "http://arxiv.org/abs/2211.10955v3",
+      "http://arxiv.org/abs/2309.05092v2",
+      "http://arxiv.org/abs/2405.02648v2",
+      "http://arxiv.org/abs/2411.02281v2",
+      "http://arxiv.org/abs/2501.12749v2",
+      "http://arxiv.org/abs/2501.18060v2",
+      "http://arxiv.org/abs/2501.18363v3",
+      "http://arxiv.org/abs/2509.15120v2",
+      "http://arxiv.org/abs/2511.08808v1",
+      "http://arxiv.org/abs/2512.18722v1",
+      "http://arxiv.org/abs/2602.20153v1",
+      "http://arxiv.org/abs/2603.15681v1",
+      "http://arxiv.org/abs/2604.06468v2",
+      "http://arxiv.org/abs/2605.19830v1",
+      "http://arxiv.org/abs/2607.22985v1",
+      "http://arxiv.org/abs/2607.24562v1",
+      "http://arxiv.org/abs/2608.12100v1"
+    ],
+    "finished_at_utc": "2026-09-16T12:43:42.926272+00:00"
+  }
+]

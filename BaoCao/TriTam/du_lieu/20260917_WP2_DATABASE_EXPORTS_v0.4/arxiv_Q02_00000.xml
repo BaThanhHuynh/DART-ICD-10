@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Wbq+Ts9GuSodWRgW5Rr7l1VXAUg</id>
+  <title>arXiv Query: search_query=( (all:"partially labeled" AND all:"conformal prediction") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:26:23Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22partially+labeled%22+AND+all:%22conformal+prediction%22)+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2306.01191v1</id>
+    <title>Conformal Prediction with Partially Labeled Data</title>
+    <updated>2023-06-01T23:10:15Z</updated>
+    <link href="https://arxiv.org/abs/2306.01191v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.01191v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While the predictions produced by conformal prediction are set-valued, the data used for training and calibration is supposed to be precise. In the setting of superset learning or learning from partial labels, a variant of weakly supervised learning, it is exactly the other way around: training data is possibly imprecise (set-valued), but the model induced from this data yields precise predictions. In this paper, we combine the two settings by making conformal prediction amenable to set-valued training data. We propose a generalization of the conformal prediction procedure that can be applied to set-valued training and calibration data. We prove the validity of the proposed method and present experimental studies in which it compares favorably to natural baselines.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-01T23:10:15Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Alireza Javanmardi</name>
+    </author>
+    <author>
+      <name>Yusuf Sale</name>
+    </author>
+    <author>
+      <name>Paul Hofman</name>
+    </author>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.07661v2</id>
+    <title>Partial-Label Learning with Conformal Candidate Cleaning</title>
+    <updated>2025-05-23T10:56:49Z</updated>
+    <link href="https://arxiv.org/abs/2502.07661v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.07661v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Real-world data is often ambiguous; for example, human annotation produces instances with multiple conflicting class labels. Partial-label learning (PLL) aims at training a classifier in this challenging setting, where each instance is associated with a set of candidate labels and one correct, but unknown, class label. A multitude of algorithms targeting this setting exists and, to enhance their prediction quality, several extensions that are applicable across a wide range of PLL methods have been introduced. While many of these extensions rely on heuristics, this article proposes a novel enhancing method that incrementally prunes candidate sets using conformal prediction. To work around the missing labeled validation set, which is typically required for conformal prediction, we propose a strategy that alternates between training a PLL classifier to label the validation set, leveraging these predicted class labels for calibration, and pruning candidate labels that are not part of the resulting conformal sets. In this sense, our method alternates between empirical risk minimization and candidate set pruning. We establish that our pruning method preserves the conformal validity with respect to the unknown ground truth. Our extensive experiments on artificial and real-world data show that the proposed approach significantly improves the test set accuracies of several state-of-the-art PLL classifiers.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-11T15:51:23Z</published>
+    <arxiv:comment>Accepted at UAI 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Tobias Fuchs</name>
+    </author>
+    <author>
+      <name>Florian Kalinke</name>
+    </author>
+  </entry>
+</feed>

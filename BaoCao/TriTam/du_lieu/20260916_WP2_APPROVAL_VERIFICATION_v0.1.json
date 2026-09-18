@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "changed_ids": [
+    "WP2-028",
+    "WP2-109",
+    "WP2-114",
+    "WP2-153",
+    "WP2-328",
+    "WP2-518",
+    "WP2-542",
+    "WP2-579"
+  ],
+  "approved": 28,
+  "pending": 602,
+  "source_v04_preserved": true,
+  "sha256_lf": "2be8143d3dd5915a7b0a8f3a3c1c5b312e9a1bbcc1bd746d09455465b319842f"
+}

@@ -1,0 +1,573 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/mGrGFc+Pl6b+uIIqH4HUFLDNCsA</id>
+  <title>arXiv Query: search_query=( (all:"conformal" AND all:"multi-label") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:38Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22conformal%22+AND+all:%22multi-label%22)+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>21</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1307.1769v1</id>
+    <title>Ensemble Methods for Multi-label Classification</title>
+    <updated>2013-07-06T10:17:44Z</updated>
+    <link href="https://arxiv.org/abs/1307.1769v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1307.1769v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensemble methods have been shown to be an effective tool for solving multi-label classification tasks. In the RAndom k-labELsets (RAKEL) algorithm, each member of the ensemble is associated with a small randomly-selected subset of k labels. Then, a single label classifier is trained according to each combination of elements in the subset. In this paper we adopt a similar approach, however, instead of randomly choosing subsets, we select the minimum required subsets of k labels that cover all labels and meet additional constraints such as coverage of inter-label correlations. Construction of the cover is achieved by formulating the subset selection as a minimum set covering problem (SCP) and solving it by using approximation algorithms. Every cover needs only to be prepared once by offline algorithms. Once prepared, a cover may be applied to the classification of any given multi-label dataset whose properties conform with those of the cover. The contribution of this paper is two-fold. First, we introduce SCP as a general framework for constructing label covers while allowing the user to incorporate cover construction constraints. We demonstrate the effectiveness of this framework by proposing two construction constraints whose enforcement produces covers that improve the prediction performance of random selection. Second, we provide theoretical bounds that quantify the probabilities of random selection to produce covers that meet the proposed construction criteria. The experimental results indicate that the proposed methods improve multi-label classification accuracy and stability compared with the RAKEL algorithm and to other state-of-the-art algorithms.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-07-06T10:17:44Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Lior Rokach</name>
+    </author>
+    <author>
+      <name>Alon Schclar</name>
+    </author>
+    <author>
+      <name>Ehud Itach</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.08145v1</id>
+    <title>Conformal Rule-Based Multi-label Classification</title>
+    <updated>2020-07-16T07:08:35Z</updated>
+    <link href="https://arxiv.org/abs/2007.08145v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.08145v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We advocate the use of conformal prediction (CP) to enhance rule-based multi-label classification (MLC). In particular, we highlight the mutual benefit of CP and rule learning: Rules have the ability to provide natural (non-)conformity scores, which are required by CP, while CP suggests a way to calibrate the assessment of candidate rules, thereby supporting better predictions and more elaborate decision making. We illustrate the potential usefulness of calibrated conformity scores in a case study on lazy multi-label rule learning.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-16T07:08:35Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>Draft of a paper presented at KI 2020, 43. German Conference on Artificial Intelligence, Bamberg, Germany</arxiv:journal_ref>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+    <author>
+      <name>Johannes Fürnkranz</name>
+    </author>
+    <author>
+      <name>Eneldo Loza Mencia</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-030-58285-2_25</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-030-58285-2_25" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.11482v1</id>
+    <title>Wallpaper Texture Generation and Style Transfer Based on Multi-label Semantics</title>
+    <updated>2021-06-22T02:09:25Z</updated>
+    <link href="https://arxiv.org/abs/2106.11482v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.11482v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Textures contain a wealth of image information and are widely used in various fields such as computer graphics and computer vision. With the development of machine learning, the texture synthesis and generation have been greatly improved. As a very common element in everyday life, wallpapers contain a wealth of texture information, making it difficult to annotate with a simple single label. Moreover, wallpaper designers spend significant time to create different styles of wallpaper. For this purpose, this paper proposes to describe wallpaper texture images by using multi-label semantics. Based on these labels and generative adversarial networks, we present a framework for perception driven wallpaper texture generation and style transfer. In this framework, a perceptual model is trained to recognize whether the wallpapers produced by the generator network are sufficiently realistic and have the attribute designated by given perceptual description; these multi-label semantic attributes are treated as condition variables to generate wallpaper images. The generated wallpaper images can be converted to those with well-known artist styles using CycleGAN. Finally, using the aesthetic evaluation method, the generated wallpaper images are quantitatively measured. The experimental results demonstrate that the proposed method can generate wallpaper textures conforming to human aesthetics and have artistic characteristics.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-22T02:09:25Z</published>
+    <arxiv:comment>IEEE Transactions on Circuits and Systems for Video Technology</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ying Gao</name>
+    </author>
+    <author>
+      <name>Xiaohan Feng</name>
+    </author>
+    <author>
+      <name>Tiange Zhang</name>
+    </author>
+    <author>
+      <name>Eric Rigall</name>
+    </author>
+    <author>
+      <name>Huiyu Zhou</name>
+    </author>
+    <author>
+      <name>Lin Qi</name>
+    </author>
+    <author>
+      <name>Junyu Dong</name>
+    </author>
+    <arxiv:doi>10.1109/TCSVT.2021.3078560.</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TCSVT.2021.3078560." title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2202.07650v1</id>
+    <title>Conformal Prediction Sets with Limited False Positives</title>
+    <updated>2022-02-15T18:52:33Z</updated>
+    <link href="https://arxiv.org/abs/2202.07650v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2202.07650v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We develop a new approach to multi-label conformal prediction in which we aim to output a precise set of promising prediction candidates with a bounded number of incorrect answers. Standard conformal prediction provides the ability to adapt to model uncertainty by constructing a calibrated candidate set in place of a single prediction, with guarantees that the set contains the correct answer with high probability. In order to obey this coverage property, however, conformal sets can become inundated with noisy candidates -- which can render them unhelpful in practice. This is particularly relevant to practical applications where there is a limited budget, and the cost (monetary or otherwise) associated with false positives is non-negligible. We propose to trade coverage for a notion of precision by enforcing that the presence of incorrect candidates in the predicted conformal sets (i.e., the total number of false positives) is bounded according to a user-specified tolerance. Subject to this constraint, our algorithm then optimizes for a generalized notion of set coverage (i.e., the true positive rate) that allows for any number of true answers for a given query (including zero). We demonstrate the effectiveness of this approach across a number of classification tasks in natural language processing, computer vision, and computational chemistry.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-02-15T18:52:33Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Adam Fisch</name>
+    </author>
+    <author>
+      <name>Tal Schuster</name>
+    </author>
+    <author>
+      <name>Tommi Jaakkola</name>
+    </author>
+    <author>
+      <name>Regina Barzilay</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.16238v1</id>
+    <title>A Cross-Conformal Predictor for Multi-label Classification</title>
+    <updated>2022-11-29T14:21:49Z</updated>
+    <link href="https://arxiv.org/abs/2211.16238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.16238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Unlike the typical classification setting where each instance is associated with a single class, in multi-label learning each instance is associated with multiple classes simultaneously. Therefore the learning task in this setting is to predict the subset of classes to which each instance belongs. This work examines the application of a recently developed framework called Conformal Prediction (CP) to the multi-label learning setting. CP complements the predictions of machine learning algorithms with reliable measures of confidence. As a result the proposed approach instead of just predicting the most likely subset of classes for a new unseen instance, also indicates the likelihood of each predicted subset being correct. This additional information is especially valuable in the multi-label setting where the overall uncertainty is extremely high.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-29T14:21:49Z</published>
+    <arxiv:comment>10 Pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>Proceedings of the 3rd Workshop on Conformal Prediction and its Applications (COPA 2014), IFIP AICT 437, pp. 241-250. Springer, 2014</arxiv:journal_ref>
+    <author>
+      <name>Harris Papadopoulos</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-662-44722-2_26</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-662-44722-2_26" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.00839v3</id>
+    <title>Fast Online Value-Maximizing Prediction Sets with Conformal Cost Control</title>
+    <updated>2023-04-25T17:48:32Z</updated>
+    <link href="https://arxiv.org/abs/2302.00839v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.00839v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many real-world multi-label prediction problems involve set-valued predictions that must satisfy specific requirements dictated by downstream usage. We focus on a typical scenario where such requirements, separately encoding $\textit{value}$ and $\textit{cost}$, compete with each other. For instance, a hospital might expect a smart diagnosis system to capture as many severe, often co-morbid, diseases as possible (the value), while maintaining strict control over incorrect predictions (the cost). We present a general pipeline, dubbed as FavMac, to maximize the value while controlling the cost in such scenarios. FavMac can be combined with almost any multi-label classifier, affording distribution-free theoretical guarantees on cost control. Moreover, unlike prior works, it can handle real-world large-scale applications via a carefully designed online update mechanism, which is of independent interest. Our methodological and theoretical contributions are supported by experiments on several healthcare tasks and synthetic datasets - FavMac furnishes higher value compared with several variants and baselines while maintaining strict cost control. Our code is available at https://github.com/zlin7/FavMac</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-02T02:53:12Z</published>
+    <arxiv:comment>Proceedings of the 40th International Conference on Machine Learning, Honolulu, Hawaii, USA. PMLR 202, 2023. 11 pages (main paper, including references) + 10 pages (supplementary material)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhen Lin</name>
+    </author>
+    <author>
+      <name>Shubhendu Trivedi</name>
+    </author>
+    <author>
+      <name>Cao Xiao</name>
+    </author>
+    <author>
+      <name>Jimeng Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.05505v2</id>
+    <title>Distinct Shortest Walk Enumeration for RPQs</title>
+    <updated>2024-03-07T11:06:46Z</updated>
+    <link href="https://arxiv.org/abs/2312.05505v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.05505v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We consider the Distinct Shortest Walks problem. Given two vertices $s$ and $t$ of a graph database $\mathcal{D}$ and a regular path query, enumerate all walks of minimal length from $s$ to $t$ that carry a label that conforms to the query.
+  Usual theoretical solutions turn out to be inefficient when applied to graph models that are closer to real-life systems, in particular because edges may carry multiple labels. Indeed, known algorithms may repeat the same answer exponentially many times.
+  We propose an efficient algorithm for multi-labelled graph databases. The preprocessing runs in $O{|\mathcal{D}|\times|\mathcal{A}|}$ and the delay between two consecutive outputs is in $O(λ\times|\mathcal{A}|)$, where $\mathcal{A}$ is a nondeterministic automaton representing the query and $λ$ is the minimal length. The algorithm can handle $\varepsilon$-transitions in $\mathcal{A}$ or queries given as regular expressions at no additional cost.</summary>
+    <category term="cs.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.FL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-09T08:37:20Z</published>
+    <arxiv:comment>14 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.DS"/>
+    <author>
+      <name>Claire David</name>
+    </author>
+    <author>
+      <name>Nadime Francis</name>
+    </author>
+    <author>
+      <name>Victor Marsault</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.09304v1</id>
+    <title>Well-calibrated Confidence Measures for Multi-label Text Classification with a Large Number of Labels</title>
+    <updated>2023-12-14T19:17:42Z</updated>
+    <link href="https://arxiv.org/abs/2312.09304v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.09304v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We extend our previous work on Inductive Conformal Prediction (ICP) for multi-label text classification and present a novel approach for addressing the computational inefficiency of the Label Powerset (LP) ICP, arrising when dealing with a high number of unique labels. We present experimental results using the original and the proposed efficient LP-ICP on two English and one Czech language data-sets. Specifically, we apply the LP-ICP on three deep Artificial Neural Network (ANN) classifiers of two types: one based on contextualised (bert) and two on non-contextualised (word2vec) word-embeddings. In the LP-ICP setting we assign nonconformity scores to label-sets from which the corresponding p-values and prediction-sets are determined. Our approach deals with the increased computational burden of LP by eliminating from consideration a significant number of label-sets that will surely have p-values below the specified significance level. This reduces dramatically the computational complexity of the approach while fully respecting the standard CP guarantees. Our experimental results show that the contextualised-based classifier surpasses the non-contextualised-based ones and obtains state-of-the-art performance for all data-sets examined. The good performance of the underlying classifiers is carried on to their ICP counterparts without any significant accuracy loss, but with the added benefits of ICP, i.e. the confidence information encapsulated in the prediction sets. We experimentally demonstrate that the resulting prediction sets can be tight enough to be practically useful even though the set of all possible label-sets contains more than $1e+16$ combinations. Additionally, the empirical error rates of the obtained prediction-sets confirm that our outputs are well-calibrated.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-14T19:17:42Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>Pattern Recognition, Volume 122, February 2022</arxiv:journal_ref>
+    <author>
+      <name>Lysimachos Maltoudoglou</name>
+    </author>
+    <author>
+      <name>Andreas Paisios</name>
+    </author>
+    <author>
+      <name>Ladislav Lenc</name>
+    </author>
+    <author>
+      <name>Jiří Martínek</name>
+    </author>
+    <author>
+      <name>Pavel Král</name>
+    </author>
+    <author>
+      <name>Harris Papadopoulos</name>
+    </author>
+    <arxiv:doi>10.1016/j.patcog.2021.108271</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.patcog.2021.108271" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.19472v1</id>
+    <title>Multi-label Classification under Uncertainty: A Tree-based Conformal Prediction Approach</title>
+    <updated>2024-04-30T11:37:33Z</updated>
+    <link href="https://arxiv.org/abs/2404.19472v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.19472v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-label classification is a common challenge in various machine learning applications, where a single data instance can be associated with multiple classes simultaneously. The current paper proposes a novel tree-based method for multi-label classification using conformal prediction and multiple hypothesis testing. The proposed method employs hierarchical clustering with labelsets to develop a hierarchical tree, which is then formulated as a multiple-testing problem with a hierarchical structure. The split-conformal prediction method is used to obtain marginal conformal $p$-values for each tested hypothesis, and two \textit{hierarchical testing procedures} are developed based on marginal conformal $p$-values, including a hierarchical Bonferroni procedure and its modification for controlling the family-wise error rate. The prediction sets are thus formed based on the testing outcomes of these two procedures. We establish a theoretical guarantee of valid coverage for the prediction sets through proven family-wise error rate control of those two procedures. We demonstrate the effectiveness of our method in a simulation study and two real data analysis compared to other conformal methods for multi-label classification.</summary>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-30T11:37:33Z</published>
+    <arxiv:comment>21 pages, 7 figures; 3 supplementary pages</arxiv:comment>
+    <arxiv:primary_category term="stat.ME"/>
+    <arxiv:journal_ref>In COPA 2023 : 12th Symposium on Conformal and Probabilistic Prediction with Applications</arxiv:journal_ref>
+    <author>
+      <name>Chhavi Tyagi</name>
+    </author>
+    <author>
+      <name>Wenge Guo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.07902v3</id>
+    <title>Conformal Distributed Remote Inference in Sensor Networks Under Reliability and Communication Constraints</title>
+    <updated>2025-02-24T15:23:32Z</updated>
+    <link href="https://arxiv.org/abs/2409.07902v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.07902v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents communication-constrained distributed conformal risk control (CD-CRC) framework, a novel decision-making framework for sensor networks under communication constraints. Targeting multi-label classification problems, such as segmentation, CD-CRC dynamically adjusts local and global thresholds used to identify significant labels with the goal of ensuring a target false negative rate (FNR), while adhering to communication capacity limits. CD-CRC builds on online exponentiated gradient descent to estimate the relative quality of the observations of different sensors, and on online conformal risk control (CRC) as a mechanism to control local and global thresholds. CD-CRC is proved to offer deterministic worst-case performance guarantees in terms of FNR and communication overhead, while the regret performance in terms of false positive rate (FPR) is characterized as a function of the key hyperparameters. Simulation results highlight the effectiveness of CD-CRC, particularly in communication resource-constrained environments, making it a valuable tool for enhancing the performance and reliability of distributed sensor networks.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-12T10:12:43Z</published>
+    <arxiv:comment>15 pages, 24 figures</arxiv:comment>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Meiyi Zhu</name>
+    </author>
+    <author>
+      <name>Matteo Zecchin</name>
+    </author>
+    <author>
+      <name>Sangwoo Park</name>
+    </author>
+    <author>
+      <name>Caili Guo</name>
+    </author>
+    <author>
+      <name>Chunyan Feng</name>
+    </author>
+    <author>
+      <name>Petar Popovski</name>
+    </author>
+    <author>
+      <name>Osvaldo Simeone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.17844v2</id>
+    <title>THCM-CAL: Temporal-Hierarchical Causal Modelling with Conformal Calibration for Clinical Risk Prediction</title>
+    <updated>2025-09-24T23:07:31Z</updated>
+    <link href="https://arxiv.org/abs/2506.17844v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.17844v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated clinical risk prediction from electronic health records (EHRs) demands modeling both structured diagnostic codes and unstructured narrative notes. However, most prior approaches either handle these modalities separately or rely on simplistic fusion strategies that ignore the directional, hierarchical causal interactions by which narrative observations precipitate diagnoses and propagate risk across admissions. In this paper, we propose THCM-CAL, a Temporal-Hierarchical Causal Model with Conformal Calibration. Our framework constructs a multimodal causal graph where nodes represent clinical entities from two modalities: Textual propositions extracted from notes and ICD codes mapped to textual descriptions. Through hierarchical causal discovery, THCM-CAL infers three clinically grounded interactions: intra-slice same-modality sequencing, intra-slice cross-modality triggers, and inter-slice risk propagation. To enhance prediction reliability, we extend conformal prediction to multi-label ICD coding, calibrating per-code confidence intervals under complex co-occurrences. Experimental results on MIMIC-III and MIMIC-IV demonstrate the superiority of THCM-CAL.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-21T22:43:42Z</published>
+    <arxiv:comment>Accepted at EMNLP 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xin Zhang</name>
+    </author>
+    <author>
+      <name>Qiyu Wei</name>
+    </author>
+    <author>
+      <name>Yingjie Zhu</name>
+    </author>
+    <author>
+      <name>Fanyi Wu</name>
+    </author>
+    <author>
+      <name>Sophia Ananiadou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.10689v1</id>
+    <title>Least-Ambiguous Multi-Label Classifier</title>
+    <updated>2025-09-12T20:45:24Z</updated>
+    <link href="https://arxiv.org/abs/2509.10689v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.10689v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-label learning often requires identifying all relevant labels for training instances, but collecting full label annotations is costly and labor-intensive. In many datasets, only a single positive label is annotated per training instance, despite the presence of multiple relevant labels. This setting, known as single-positive multi-label learning (SPMLL), presents a significant challenge due to its extreme form of partial supervision. We propose a model-agnostic approach to SPMLL that draws on conformal prediction to produce calibrated set-valued outputs, enabling reliable multi-label predictions at test time. Our method bridges the supervision gap between single-label training and multi-label evaluation without relying on label distribution assumptions. We evaluate our approach on 12 benchmark datasets, demonstrating consistent improvements over existing baselines and practical applicability.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-12T20:45:24Z</published>
+    <arxiv:comment>Accepted at the 37th IEEE International Conference on Tools with Artificial Intelligence, ICTAI 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Misgina Tsighe Hagos</name>
+    </author>
+    <author>
+      <name>Claes Lundström</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.13632v1</id>
+    <title>StutterFuse: Mitigating Modality Collapse in Stuttering Detection with Jaccard-Weighted Metric Learning and Gated Fusion</title>
+    <updated>2025-12-15T18:28:39Z</updated>
+    <link href="https://arxiv.org/abs/2512.13632v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.13632v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Stuttering detection breaks down when disfluencies overlap. Existing parametric models struggle to distinguish complex, simultaneous disfluencies (e.g., a 'block' with a 'prolongation') due to the scarcity of these specific combinations in training data. While Retrieval-Augmented Generation (RAG) has revolutionized NLP by grounding models in external knowledge, this paradigm remains unexplored in pathological speech processing. To bridge this gap, we introduce StutterFuse, the first Retrieval-Augmented Classifier (RAC) for multi-label stuttering detection. By conditioning a Conformer encoder on a non-parametric memory bank of clinical examples, we allow the model to classify by reference rather than memorization. We further identify and solve "Modality Collapse", an "Echo Chamber" effect where naive retrieval boosts recall but degrades precision. We mitigate this using: (1) SetCon, a Jaccard-Weighted Metric Learning objective that optimizes for multi-label set similarity, and (2) a Gated Mixture-of-Experts fusion strategy that dynamically arbitrates between acoustic evidence and retrieved context. On the SEP-28k dataset, StutterFuse achieves a weighted F1-score of 0.65, outperforming strong baselines and demonstrating remarkable zero-shot cross-lingual generalization.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-15T18:28:39Z</published>
+    <arxiv:comment>13 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Guransh Singh</name>
+    </author>
+    <author>
+      <name>Md Shah Fahad</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.19191v1</id>
+    <title>Transparency-First Medical Language Models: Datasheets, Model Cards, and End-to-End Data Provenance for Clinical NLP</title>
+    <updated>2026-01-27T04:45:37Z</updated>
+    <link href="https://arxiv.org/abs/2601.19191v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.19191v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce TeMLM, a set of transparency-first release artifacts for clinical language models. TeMLM unifies provenance, data transparency, modeling transparency, and governance into a single, machine-checkable release bundle. We define an artifact suite (TeMLM-Card, TeMLM-Datasheet, TeMLM-Provenance) and a lightweight conformance checklist for repeatable auditing. We instantiate the artifacts on Technetium-I, a large-scale synthetic clinical NLP dataset with 498,000 notes, 7.74M PHI entity annotations across 10 types, and ICD-9-CM diagnosis labels, and report reference results for ProtactiniumBERT (about 100 million parameters) on PHI de-identification (token classification) and top-50 ICD-9 code extraction (multi-label classification). We emphasize that synthetic benchmarks are valuable for tooling and process validation, but models should be validated on real clinical data prior to deployment.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-27T04:45:37Z</published>
+    <arxiv:comment>12 pages, 9 figures, 15 tables. Technetium-I case study and ProtactiniumBERT-100M reference benchmarks</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Olaf Yunus Laitinen Imanov</name>
+    </author>
+    <author>
+      <name>Taner Yilmaz</name>
+    </author>
+    <author>
+      <name>Ayse Tuba Tugrul</name>
+    </author>
+    <author>
+      <name>Melike Nesrin Zaman</name>
+    </author>
+    <author>
+      <name>Ozkan Gunalp</name>
+    </author>
+    <author>
+      <name>Duygu Erisken</name>
+    </author>
+    <author>
+      <name>Sila Burde Dulger</name>
+    </author>
+    <author>
+      <name>Rana Irem Turhan</name>
+    </author>
+    <author>
+      <name>Izzet Ozdemir</name>
+    </author>
+    <author>
+      <name>Derya Umut Kulali</name>
+    </author>
+    <author>
+      <name>Ozan Akbulut</name>
+    </author>
+    <author>
+      <name>Harun Demircioglu</name>
+    </author>
+    <author>
+      <name>Hasan Basri Kara</name>
+    </author>
+    <author>
+      <name>Berfin Tavan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.25207v2</id>
+    <title>Semi-Automated Generation and Hemodynamic Assessment of Surgical Baffle Geometry for Biventricular Repair</title>
+    <updated>2026-09-09T04:45:12Z</updated>
+    <link href="https://arxiv.org/abs/2603.25207v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.25207v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Patient-specific computational modeling has emerged as a powerful tool for surgical planning in complex congenital heart disease. One promising application is complex biventricular repair, which often requires construction of a custom intraventricular baffle to establish a physiologic left ventricle-to-aorta outflow pathway. In current practice, baffle geometry is designed and shaped intraoperatively and preoperative planning remains largely manual, limiting the ability to generate anatomically conformal, watertight models suitable for quantitative hemodynamic assessment. In this work, we present a semi-automated computational framework for the design and assessment of patient-specific intraventricular baffles. The method constructs an explicit VSD-to-aorta flow pathway, preserves native right ventricular geometry, and reshapes only the baffle region using section-wise area constraints along a physiologically aligned centerline. The resulting geometry is integrated into a closed, multi-labeled domain for computational fluid dynamics analysis. We retrospectively applied this framework to four patients with double outlet right ventricle (DORV) who previously underwent biventricular repair. For each case, a patient-specific baffle was generated and its hemodynamic performance was evaluated using CFD. Predicted pressure gradients across the reconstructed outflow were within clinically acceptable ranges and comparable to the patients' postoperative echocardiographs. This approach enables quantitative, pre-operative design and evaluation of candidate baffle geometries and provides a reproducible method for generating simulation-ready models. By combining physiologically constrained geometric design with CFD-based assessment, the framework represents a step toward computational, patient-specific decision support for biventricular flow restoration in a complex heterogeneous patient population.</summary>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-26T09:10:03Z</published>
+    <arxiv:primary_category term="cs.CE"/>
+    <author>
+      <name>Elena Sabdy Martinez</name>
+    </author>
+    <author>
+      <name>Alexander D. Kaiser</name>
+    </author>
+    <author>
+      <name>Alexander K. Reed</name>
+    </author>
+    <author>
+      <name>Sascha W. Stocker</name>
+    </author>
+    <author>
+      <name>Amit Sharir</name>
+    </author>
+    <author>
+      <name>Perry S. Choi</name>
+    </author>
+    <author>
+      <name>Shiraz A. Maskatia</name>
+    </author>
+    <author>
+      <name>Michael R. Ma</name>
+    </author>
+    <author>
+      <name>Alison Lesly Marsden</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.08693v1</id>
+    <title>Towards Generalizable Representations of Mathematical Strategies</title>
+    <updated>2026-04-09T18:26:13Z</updated>
+    <link href="https://arxiv.org/abs/2604.08693v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.08693v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Pretrained encoders for mathematical texts have achieved significant improvements on various tasks such as formula classification and information retrieval. Yet they remain limited in representing and capturing student strategies for entire solution pathways. Previously, this has been accomplished either through labor-intensive manual labeling, which does not scale, or by learning representations tied to platform-specific actions, which limits generalizability. In this work, we present a novel approach for learning problem-invariant representations of entire algebraic solution pathways. We first construct transition embeddings by computing vector differences between consecutive algebraic states encoded by high-capacity pretrained models, emphasizing transformations rather than problem-specific features. Sequence-level embeddings are then learned via SimCSE, using contrastive objectives to position semantically similar solution pathways close in embedding space while separating dissimilar strategies. We evaluate these embeddings through multiple tasks, including multi-label action classification, solution efficiency prediction, and sequence reconstruction, and demonstrate their capacity to encode meaningful strategy information. Furthermore, we derive embedding-based measures of strategy uniqueness, diversity, and conformity that correlate with both short-term and distal learning outcomes, providing scalable proxies for mathematical creativity and divergent thinking. This approach facilitates platform-agnostic and cross-problem analyses of student problem-solving behaviors, demonstrating the effectiveness of transition-based sequence embeddings for educational data mining and automated assessment.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-09T18:26:13Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CY"/>
+    <author>
+      <name>Siddhartha Pradhan</name>
+    </author>
+    <author>
+      <name>Ethan Prihar</name>
+    </author>
+    <author>
+      <name>Erin Ottmar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.14980v2</id>
+    <title>Hybrid Decision Making via Conformal VLM-generated Guidance</title>
+    <updated>2026-04-22T10:12:34Z</updated>
+    <link href="https://arxiv.org/abs/2604.14980v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.14980v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Building on recent advances in AI, hybrid decision making (HDM) holds the promise of improving human decision quality and reducing cognitive load. We work in the context of learning to guide (LtG), a recently proposed HDM framework in which the human is always responsible for the final decision: rather than suggesting decisions, in LtG the AI supplies (textual) guidance useful for facilitating decision making. One limiting factor of existing approaches is that their guidance compounds information about all possible outcomes, and as a result it can be difficult to digest. We address this issue by introducing ConfGuide, a novel LtG approach that generates more succinct and targeted guidance. To this end, it employs conformal risk control to select a set of outcomes, ensuring a cap on the false negative rate. We demonstrate our approach on a real-world multi-label medical diagnosis task. Our empirical evaluation highlights the promise of ConfGuide.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-16T13:11:42Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Debodeep Banerjee</name>
+    </author>
+    <author>
+      <name>Burcu Sayin</name>
+    </author>
+    <author>
+      <name>Stefano Teso</name>
+    </author>
+    <author>
+      <name>Andrea Passerini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.12917v1</id>
+    <title>Adaptive Conformal Prediction for Reliable and Explainable Medical Image Classification</title>
+    <updated>2026-05-13T02:45:07Z</updated>
+    <link href="https://arxiv.org/abs/2605.12917v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.12917v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning models for medical imaging often exhibit overconfidence, creating safety risks in ambiguous diagnostic scenarios. While Conformal Prediction (CP) provides distribution-free statistical guarantees, standard methods such as Regularized Adaptive Prediction Sets (RAPS) optimize for average efficiency and can mask severe failures on difficult inputs.
+  We propose an Adaptive Lambda Criterion for RAPS that minimizes the worst-case coverage violation across prediction set size strata. On OrganAMNIST (58,850 abdominal CT images, 11 classes), standard size-optimized RAPS converges to near-deterministic behavior with stratified undercoverage on uncertain samples, while our method achieves 95.72 percent global coverage with average set size 1.09 and at least 90 percent coverage across all strata. Cross-domain validation on PathMNIST (107,180 pathology images, 9 classes) confirms generalizability.
+  Quantitative Grad-CAM analysis (rho = -0.30, p &lt; 1e-22) shows that multi-label predictions correspond to focused attention on anatomically ambiguous regions. These results demonstrate that the proposed method improves reliability while maintaining efficiency, making it suitable for safety-critical medical AI applications.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-13T02:45:07Z</published>
+    <arxiv:comment>To appear in IEA/AIE 2026 (Springer LNAI)</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>One Octadion</name>
+    </author>
+    <author>
+      <name>Novanto Yudistira</name>
+    </author>
+    <author>
+      <name>Lailil Muflikhah</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.11626v1</id>
+    <title>Adapting Vision-Language Models from Iconic to Inclusive for Multi-Label Recognition Without Labels</title>
+    <updated>2026-06-10T03:41:50Z</updated>
+    <link href="https://arxiv.org/abs/2606.11626v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.11626v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Understanding multi-label images remains a challenging task in computer vision. With the rapid progress of vision-language multimodal learning, vision-language models (VLMs) enable zero-shot recognition without labeled data. However, due to their intrinsic design, these models often prioritize the most iconic object and omit other contextual positives. This intrinsic bias conflicts with the nature of multi-label learning, thereby limiting their applicability. In this work, we propose an unsupervised framework that adapts VLMs from iconic recognition toward inclusive understanding, enabling label-free multi-label image recognition. Our approach consists of two key stages, ``cutting'' and ``sewing'': In the cutting stage, we present the multi-sampling response estimator to prevent the model from concentrating only on one single object. In the second sewing stage, the multi-object blend adaptation is introduced to adjust the labels to better conform to the multi-label distribution while preserving the intrinsic characteristics of the original model within only one epoch. Extensive experiments show that our framework significantly outperforms existing unsupervised approaches on four public datasets, even surpassing several representative weakly supervised baselines. These results demonstrate the potential of adapting pre-trained VLMs for more comprehensive visual understanding without manual annotations. Our code is publicly available at https://github.com/iCVTEAM/TailorCLIP.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-10T03:41:50Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Cheng Chen</name>
+    </author>
+    <author>
+      <name>Jingyu Zhou</name>
+    </author>
+    <author>
+      <name>Yifan Zhao</name>
+    </author>
+    <author>
+      <name>Jia Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.10505v1</id>
+    <title>RadFusion: Towards Threshold-Controllable Radiology Report Generation</title>
+    <updated>2026-08-11T05:23:48Z</updated>
+    <link href="https://arxiv.org/abs/2608.10505v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.10505v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated radiology report generation is advancing rapidly in response to the shortage of radiologists, yet unlike a perception model, existing generation models offer no control over the sensitivity-specificity trade-off of their diagnostic content. Such control is essential because clinical scenarios diverge: emergency triage prioritizes sensitivity to reduce missed findings, whereas confirmatory interpretation emphasizes specificity to limit unnecessary interventions. A single fixed report can neither adapt to these scenarios nor support the ROC-based validation widely expected for regulatory clearance. We introduce RadFusion, a framework that equips report generation with threshold controllability. Our method fuses a multi-label classifier, which provides per-disease confidence scores, with a VQA-based report generator, which describes medical findings in detail; an LLM then rewrites the report so that its stated diagnoses follow the classifier's decisions at the selected threshold while staying grounded in the generator's descriptions. On MIMIC-CXR, the performance of RadFusion conforms to the classifier's ROC curve: sweeping the threshold and mapping the reports back to class labels reproduces the classifier's validated ROC performance. This conformance makes generated reports quantitatively evaluable through ROC analysis, strengthening the case for regulatory clearance, and enables operating-point selection that matches report behavior to clinical context. Moreover, combining the two model types improves diagnostic accuracy over uncontrolled generation: sensitivity increases by 6.9% at matched specificity, and specificity by 20.7% at matched sensitivity. These results show that RadFusion makes report generation clinically adaptable, quantitatively verifiable, and diagnostically more reliable.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-11T05:23:48Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Ying Jin</name>
+    </author>
+    <author>
+      <name>Noel C. F. Codella</name>
+    </author>
+    <author>
+      <name>John Corring</name>
+    </author>
+    <author>
+      <name>Mu Wei</name>
+    </author>
+    <author>
+      <name>Dinei Florencio</name>
+    </author>
+    <author>
+      <name>Eric Horvitz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.07897v1</id>
+    <title>The Accuracy Paradox: Empirical Diagnostic of Default Decision Thresholds in Multi-Label Enzyme Commission Prediction [With Code]</title>
+    <updated>2026-09-07T19:00:17Z</updated>
+    <link href="https://arxiv.org/abs/2609.07897v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.07897v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automated prediction of Enzyme Commission (EC) numbers plays a central role in functional annotation and computational drug discovery. However, standard multi-label machine learning pipelines frequently rely on default decision thresholds (t=0.50), assuming balanced prior distributions across target heads. In this study, we present a systematic empirical diagnostic of uncalibrated fixed decision boundaries operating under severe class imbalance across N = 14,096 annotated compounds categorized into six primary EC classes (EC1-EC6). Our results highlight a pronounced Accuracy Paradox: while the multi-label system achieves a deceivingly high mean accuracy of 77.16%, the macro F1-score (0.3976) and macro recall (0.3872) reveal severe predictive breakdown. Majority target classes suffer from hyper-sensitivity and over-prediction, whereas minority classes exhibit sharp recall decay, culminating in a total decision boundary collapse for EC6 (Recall = 0.00%) despite underlying discriminative power (ROC-AUC = 0.5857). Feature correlation analysis further reveals high linear redundancy among topological indices relative to fingerprint density metrics. Ultimately, this diagnostic study demonstrates that standard point predictions mask critical errors in bioinformatics workflows. We establish target-specific threshold optimization and post-hoc conformal calibration as essential, open-source post-processing safeguards for reliable applied machine learning and deep learning architectures.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.QM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-07T19:00:17Z</published>
+    <arxiv:comment>11 pages, 4 figures,Enzyme Commission prediction, multi-label classification, class imbalance, threshold optimization, conformal calibration, accuracy paradox, bio-data, applied machine learning, bioinformatics. imbalanced bio-data, model diagnostic, performance metrics, open-source pipeline</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Bilal Ahmad</name>
+    </author>
+    <author>
+      <name>Rajed Mehmood</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,312 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3qZmSZrWvaLZDsp9KnuGNGBky8E</id>
+  <title>arXiv Query: search_query=( (all:"diagnosis" AND all:"coding" AND all:"conformal") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22diagnosis%22+AND+(all:%22coding%22+AND+all:%22conformal%22))+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>11</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2101.07429v1</id>
+    <title>Learning Efficient, Explainable and Discriminative Representations for Pulmonary Nodules Classification</title>
+    <updated>2021-01-19T02:53:44Z</updated>
+    <link href="https://arxiv.org/abs/2101.07429v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.07429v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Automatic pulmonary nodules classification is significant for early diagnosis of lung cancers. Recently, deep learning techniques have enabled remarkable progress in this field. However, these deep models are typically of high computational complexity and work in a black-box manner. To combat these challenges, in this work, we aim to build an efficient and (partially) explainable classification model. Specially, we use \emph{neural architecture search} (NAS) to automatically search 3D network architectures with excellent accuracy/speed trade-off. Besides, we use the convolutional block attention module (CBAM) in the networks, which helps us understand the reasoning process. During training, we use A-Softmax loss to learn angularly discriminative representations. In the inference stage, we employ an ensemble of diverse neural networks to improve the prediction accuracy and robustness. We conduct extensive experiments on the LIDC-IDRI database. Compared with previous state-of-the-art, our model shows highly comparable performance by using less than 1/40 parameters. Besides, empirical study shows that the reasoning process of learned networks is in conformity with physicians' diagnosis. Related code and results have been released at: https://github.com/fei-hdu/NAS-Lung.</summary>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-19T02:53:44Z</published>
+    <arxiv:primary_category term="eess.IV"/>
+    <arxiv:journal_ref>Pattern Recognition, 2021</arxiv:journal_ref>
+    <author>
+      <name>Hanliang Jiang</name>
+    </author>
+    <author>
+      <name>Fuhao Shen</name>
+    </author>
+    <author>
+      <name>Fei Gao</name>
+    </author>
+    <author>
+      <name>Weidong Han</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2205.12940v3</id>
+    <title>Conformal Prediction Intervals with Temporal Dependence</title>
+    <updated>2022-10-02T20:59:36Z</updated>
+    <link href="https://arxiv.org/abs/2205.12940v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.12940v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cross-sectional prediction is common in many domains such as healthcare, including forecasting tasks using electronic health records, where different patients form a cross-section. We focus on the task of constructing valid prediction intervals (PIs) in time series regression with a cross-section. A prediction interval is considered valid if it covers the true response with (a pre-specified) high probability. We first distinguish between two notions of validity in such a setting: cross-sectional and longitudinal. Cross-sectional validity is concerned with validity across the cross-section of the time series data, while longitudinal validity accounts for the temporal dimension. Coverage guarantees along both these dimensions are ideally desirable; however, we show that distribution-free longitudinal validity is theoretically impossible. Despite this limitation, we propose Conformal Prediction with Temporal Dependence (CPTD), a procedure that is able to maintain strict cross-sectional validity while improving longitudinal coverage. CPTD is post-hoc and light-weight, and can easily be used in conjunction with any prediction model as long as a calibration set is available. We focus on neural networks due to their ability to model complicated data such as diagnosis codes for time series regression, and perform extensive experimental validation to verify the efficacy of our approach. We find that CPTD outperforms baselines on a variety of datasets by improving longitudinal coverage and often providing more efficient (narrower) PIs.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-25T17:45:04Z</published>
+    <arxiv:comment>16 pages (main paper, including references) + 6 pages (supplementary material). Transactions of Machine Learning Research (September 2022). Code is available at https://github.com/zlin7/CPTD</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Zhen Lin</name>
+    </author>
+    <author>
+      <name>Shubhendu Trivedi</name>
+    </author>
+    <author>
+      <name>Jimeng Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.03935v3</id>
+    <title>Dual-Distribution Discrepancy for Anomaly Detection in Chest X-Rays</title>
+    <updated>2022-06-29T08:38:17Z</updated>
+    <link href="https://arxiv.org/abs/2206.03935v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.03935v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Chest X-ray (CXR) is the most typical radiological exam for diagnosis of various diseases. Due to the expensive and time-consuming annotations, detecting anomalies in CXRs in an unsupervised fashion is very promising. However, almost all of the existing methods consider anomaly detection as a one-class classification (OCC) problem. They model the distribution of only known normal images during training and identify the samples not conforming to normal profile as anomalies in the testing phase. A large number of unlabeled images containing anomalies are thus ignored in the training phase, although they are easy to obtain in clinical practice. In this paper, we propose a novel strategy, Dual-distribution Discrepancy for Anomaly Detection (DDAD), utilizing both known normal images and unlabeled images. The proposed method consists of two modules. During training, one module takes both known normal and unlabeled images as inputs, capturing anomalous features from unlabeled images in some way, while the other one models the distribution of only known normal images. Subsequently, inter-discrepancy between the two modules, and intra-discrepancy inside the module that is trained on only normal images are designed as anomaly scores to indicate anomalies. Experiments on three CXR datasets demonstrate that the proposed DDAD achieves consistent, significant gains and outperforms state-of-the-art methods. Code is available at https://github.com/caiyu6666/DDAD.</summary>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-08T14:52:27Z</published>
+    <arxiv:comment>Early Accepted to MICCAI 2022</arxiv:comment>
+    <arxiv:primary_category term="eess.IV"/>
+    <author>
+      <name>Yu Cai</name>
+    </author>
+    <author>
+      <name>Hao Chen</name>
+    </author>
+    <author>
+      <name>Xin Yang</name>
+    </author>
+    <author>
+      <name>Yu Zhou</name>
+    </author>
+    <author>
+      <name>Kwang-Ting Cheng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.00839v3</id>
+    <title>Fast Online Value-Maximizing Prediction Sets with Conformal Cost Control</title>
+    <updated>2023-04-25T17:48:32Z</updated>
+    <link href="https://arxiv.org/abs/2302.00839v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.00839v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many real-world multi-label prediction problems involve set-valued predictions that must satisfy specific requirements dictated by downstream usage. We focus on a typical scenario where such requirements, separately encoding $\textit{value}$ and $\textit{cost}$, compete with each other. For instance, a hospital might expect a smart diagnosis system to capture as many severe, often co-morbid, diseases as possible (the value), while maintaining strict control over incorrect predictions (the cost). We present a general pipeline, dubbed as FavMac, to maximize the value while controlling the cost in such scenarios. FavMac can be combined with almost any multi-label classifier, affording distribution-free theoretical guarantees on cost control. Moreover, unlike prior works, it can handle real-world large-scale applications via a carefully designed online update mechanism, which is of independent interest. Our methodological and theoretical contributions are supported by experiments on several healthcare tasks and synthetic datasets - FavMac furnishes higher value compared with several variants and baselines while maintaining strict cost control. Our code is available at https://github.com/zlin7/FavMac</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-02T02:53:12Z</published>
+    <arxiv:comment>Proceedings of the 40th International Conference on Machine Learning, Honolulu, Hawaii, USA. PMLR 202, 2023. 11 pages (main paper, including references) + 10 pages (supplementary material)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhen Lin</name>
+    </author>
+    <author>
+      <name>Shubhendu Trivedi</name>
+    </author>
+    <author>
+      <name>Cao Xiao</name>
+    </author>
+    <author>
+      <name>Jimeng Sun</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.02237v2</id>
+    <title>Conformalized Semi-supervised Random Forest for Classification and Abnormality Detection</title>
+    <updated>2024-02-29T11:49:45Z</updated>
+    <link href="https://arxiv.org/abs/2302.02237v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.02237v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Random Forests classifier, a widely utilized off-the-shelf classification tool, assumes training and test samples come from the same distribution as other standard classifiers. However, in safety-critical scenarios like medical diagnosis and network attack detection, discrepancies between the training and test sets, including the potential presence of novel outlier samples not appearing during training, can pose significant challenges. To address this problem, we introduce the Conformalized Semi-Supervised Random Forest (CSForest), which couples the conformalization technique Jackknife+aB with semi-supervised tree ensembles to construct a set-valued prediction $C(x)$. Instead of optimizing over the training distribution, CSForest employs unlabeled test samples to enhance accuracy and flag unseen outliers by generating an empty set. Theoretically, we establish CSForest to cover true labels for previously observed inlier classes under arbitrarily label-shift in the test data. We compare CSForest with state-of-the-art methods using synthetic examples and various real-world datasets, under different types of distribution changes in the test domain. Our results highlight CSForest's effective prediction of inliers and its ability to detect outlier samples unique to the test data. In addition, CSForest shows persistently good performance as the sizes of the training and test sets vary. Codes of CSForest are available at https://github.com/yujinhan98/CSForest.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-04T20:53:07Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yujin Han</name>
+    </author>
+    <author>
+      <name>Mingwenchan Xu</name>
+    </author>
+    <author>
+      <name>Leying Guan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.00568v4</id>
+    <title>Generating crossmodal gene expression from cancer histopathology improves multimodal AI predictions</title>
+    <updated>2026-01-13T10:13:57Z</updated>
+    <link href="https://arxiv.org/abs/2502.00568v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.00568v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Emerging research has highlighted that artificial intelligence-based multimodal fusion of digital pathology and transcriptomic features can improve cancer diagnosis (grading/subtyping) and prognosis (survival risk) prediction. However, such direct fusion is impractical in clinical settings, where histopathology remains the gold standard and transcriptomic tests are rarely requested in public healthcare. We experiment on two publicly available multimodal datasets, The Cancer Genomic Atlas and the Clinical Proteomic Tumor Analysis Consortium, spanning four independent cohorts: glioma-glioblastoma, renal, uterine, and breast, and observe significant performance gains in gradation and risk estimation (p-value&lt;0.05) when incorporating synthesized transcriptomic data with WSIs. Also, predictions using synthesized features were statistically close to those obtained with real transcriptomic data (p-value&gt;0.05), consistently across cohorts. Here we show that with our diffusion based crossmodal generative AI model, PathGen, gene expressions synthesized from digital histopathology jointly predict cancer grading and patient survival risk with high accuracy (state-of-the-art performance), certainty (through conformal coverage guarantee) and interpretability (through distributed co-attention maps). PathGen code is available for open use on GitHub at https://github.com/Samiran-Dey/PathGen.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-01T21:28:30Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Samiran Dey</name>
+    </author>
+    <author>
+      <name>Christopher R. S. Banerji</name>
+    </author>
+    <author>
+      <name>Partha Basuchowdhuri</name>
+    </author>
+    <author>
+      <name>Sanjoy K. Saha</name>
+    </author>
+    <author>
+      <name>Deepak Parashar</name>
+    </author>
+    <author>
+      <name>Tapabrata Chakraborti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.25148v1</id>
+    <title>Automated Program Repair Based on REST API Specifications Using Large Language Models</title>
+    <updated>2025-10-29T04:04:40Z</updated>
+    <link href="https://arxiv.org/abs/2510.25148v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.25148v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many cloud services provide REST API accessible to client applications. However, developers often identify specification violations only during testing, as error messages typically lack the detail necessary for effective diagnosis. Consequently, debugging requires trial and error. This study proposes dcFix, a method for detecting and automatically repairing REST API misuses in client programs. In particular, dcFix identifies non-conforming code fragments, integrates them with the relevant API specifications into prompts, and leverages a Large Language Model (LLM) to produce the corrected code. Our evaluation demonstrates that dcFix accurately detects misuse and outperforms the baseline approach, in which prompts to the LLM omit any indication of code fragments non conforming to REST API specifications.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-29T04:04:40Z</published>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Katsuki Yamagishi</name>
+    </author>
+    <author>
+      <name>Norihiro Yoshida</name>
+    </author>
+    <author>
+      <name>Erina Makihara</name>
+    </author>
+    <author>
+      <name>Katsuro Inoue</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.00416v1</id>
+    <title>ABFR-KAN: Kolmogorov-Arnold Networks for Functional Brain Analysis</title>
+    <updated>2026-01-01T18:10:11Z</updated>
+    <link href="https://arxiv.org/abs/2601.00416v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.00416v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Functional connectivity (FC) analysis, a valuable tool for computer-aided brain disorder diagnosis, traditionally relies on atlas-based parcellation. However, issues relating to selection bias and a lack of regard for subject specificity can arise as a result of such parcellations. Addressing this, we propose ABFR-KAN, a transformer-based classification network that incorporates novel advanced brain function representation components with the power of Kolmogorov-Arnold Networks (KANs) to mitigate structural bias, improve anatomical conformity, and enhance the reliability of FC estimation. Extensive experiments on the ABIDE I dataset, including cross-site evaluation and ablation studies across varying model backbones and KAN configurations, demonstrate that ABFR-KAN consistently outperforms state-of-the-art baselines for autism spectrum distorder (ASD) classification. Our code is available at https://github.com/tbwa233/ABFR-KAN.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-01T18:10:11Z</published>
+    <arxiv:comment>21 pages, 10 figures, 8 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Tyler Ward</name>
+    </author>
+    <author>
+      <name>Abdullah Imran</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.19191v1</id>
+    <title>Transparency-First Medical Language Models: Datasheets, Model Cards, and End-to-End Data Provenance for Clinical NLP</title>
+    <updated>2026-01-27T04:45:37Z</updated>
+    <link href="https://arxiv.org/abs/2601.19191v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.19191v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce TeMLM, a set of transparency-first release artifacts for clinical language models. TeMLM unifies provenance, data transparency, modeling transparency, and governance into a single, machine-checkable release bundle. We define an artifact suite (TeMLM-Card, TeMLM-Datasheet, TeMLM-Provenance) and a lightweight conformance checklist for repeatable auditing. We instantiate the artifacts on Technetium-I, a large-scale synthetic clinical NLP dataset with 498,000 notes, 7.74M PHI entity annotations across 10 types, and ICD-9-CM diagnosis labels, and report reference results for ProtactiniumBERT (about 100 million parameters) on PHI de-identification (token classification) and top-50 ICD-9 code extraction (multi-label classification). We emphasize that synthetic benchmarks are valuable for tooling and process validation, but models should be validated on real clinical data prior to deployment.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-27T04:45:37Z</published>
+    <arxiv:comment>12 pages, 9 figures, 15 tables. Technetium-I case study and ProtactiniumBERT-100M reference benchmarks</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Olaf Yunus Laitinen Imanov</name>
+    </author>
+    <author>
+      <name>Taner Yilmaz</name>
+    </author>
+    <author>
+      <name>Ayse Tuba Tugrul</name>
+    </author>
+    <author>
+      <name>Melike Nesrin Zaman</name>
+    </author>
+    <author>
+      <name>Ozkan Gunalp</name>
+    </author>
+    <author>
+      <name>Duygu Erisken</name>
+    </author>
+    <author>
+      <name>Sila Burde Dulger</name>
+    </author>
+    <author>
+      <name>Rana Irem Turhan</name>
+    </author>
+    <author>
+      <name>Izzet Ozdemir</name>
+    </author>
+    <author>
+      <name>Derya Umut Kulali</name>
+    </author>
+    <author>
+      <name>Ozan Akbulut</name>
+    </author>
+    <author>
+      <name>Harun Demircioglu</name>
+    </author>
+    <author>
+      <name>Hasan Basri Kara</name>
+    </author>
+    <author>
+      <name>Berfin Tavan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.20695v1</id>
+    <title>How Much Coordination Gain Is Real? A Paired Noise-Floor Protocol for Multi-Agent LLM Benchmarks</title>
+    <updated>2026-06-15T07:25:11Z</updated>
+    <link href="https://arxiv.org/abs/2606.20695v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.20695v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-agent LLM coordination papers report small benchmark deltas as evidence that one architecture beats another. A prior question: how much paired trial-0 disagreement do two protocols produce on the same model and benchmark when their API inputs are configuration-equivalent (matched by code inspection plus a SHA-256 byte audit), short of full identity-replay? On Claude Haiku 4.5 against tau^2-bench retail, the clean configuration-equivalent contrast (no_coord vs. intercept, both inert at trial 0) gives signed paired gaps of +10pp and 0pp across two n=100 seeds; pooled across both, +5pp with Wilson CI [-2,+12], not significant. The largest single-seed contrast (+18pp pull-vs-intercept, p_corr=0.012) did not reproduce at the second seed (-3pp, p_corr=1.0); no trial-0 contrast is significant after Bonferroni at either seed or pooled. The envelope of observed paired gaps spans [-3,+18]pp across two seeds, with pooled upper Wilson CI ~15pp. Seven of ten recent multi-agent coordination architectures report headline effects below this local floor, and one more sits inside the envelope; whether they survive a same-model paired replication is, by construction, untested in their original settings.
+  We define coordination-active pass^k, pass^k restricted to trials where the coordination mechanism is logically active, as the minimum reporting protocol, with sample-size targets and runtime hooks in the body. Measurements run on ET-MCP, a task-scoped negative-knowledge store conformant with MCP 2026-07-28, used as a substrate to isolate reader-side choices, not as a contribution. On Haiku 4.5 the candidate readers (pull, intercept) do not improve trial-1 recovery; we give a preliminary diagnosis of failure modes with refinements on existing production hook surfaces.</summary>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-15T07:25:11Z</published>
+    <arxiv:comment>11 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.MA"/>
+    <author>
+      <name>Alibek T Kaliyev</name>
+    </author>
+    <author>
+      <name>Artem Maryanskyy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.28662v1</id>
+    <title>FRAC-MAS: A Safe and Explainable Multi-Agent System for Fracture Diagnosis</title>
+    <updated>2026-08-22T10:56:00Z</updated>
+    <link href="https://arxiv.org/abs/2608.28662v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.28662v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fracture detection and its clinical interpretability see notable improvements when deep vision models are integrated with agentic AI architectures. While deep learning models achieve high diagnostic performance, their black-box nature limits clinical adoption. We propose FRAC-MAS, an agentic AI system for automated, explainable, and safe bone fracture detection. The framework combines a stacked ensemble of four vision models with conformal prediction to produce statistically grounded differential diagnoses, while a multi-agent workflow performs independent verification, retrieves clinical guidelines, and generates patient-friendly reports. A pipeline-depth ablation study confirms that our multi-agent critic triages 86.6% of cases into a high-confidence auto-confirmed cohort while escalating uncertain cases, outperforming a single-agent baseline. Patient preference studies against Llama, MedGemma, and Gemini further demonstrate significantly more comprehensible clinical reports. These results suggest that integrating multi-agent critics with conformal guarantees enables safer radiology triage while preserving clinician oversight. More broadly, FRAC-MAS demonstrates how cooperative agentic architectures can serve as auditable, human-in-the-loop decision support systems for safety-critical healthcare. Our code is available at https://github.com/hardik1712/FRAC-MAS, and the website is available at https://frac-mas.vercel.app.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-22T10:56:00Z</published>
+    <arxiv:comment>Medical Image Computing and Computer Assisted Intervention (MICCAI) 2nd Workshop on Agentic AI for Medicine (AgenticMed)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hardik Iyer</name>
+    </author>
+    <author>
+      <name>Tirath Bhathawala</name>
+    </author>
+    <author>
+      <name>Mihir Panchal</name>
+    </author>
+    <author>
+      <name>Ying-Jung Chen</name>
+    </author>
+    <author>
+      <name>Kiran Bhowmick</name>
+    </author>
+    <author>
+      <name>Pankaj Sonawane</name>
+    </author>
+    <author>
+      <name>Meera Narvekar</name>
+    </author>
+  </entry>
+</feed>

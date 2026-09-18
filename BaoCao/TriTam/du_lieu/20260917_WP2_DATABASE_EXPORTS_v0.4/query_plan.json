@@ -1,0 +1,157 @@
+{
+  "created_at_utc": "2026-09-16T03:05:14.897591+00:00",
+  "protocol": "BaoCao\\TriTam\\file_nop\\20260916_WP2_SEARCH_PROTOCOL_v1.1.md",
+  "protocol_sha256_lf": "27dfc369398008d8917f37166c02d0292d11662e5bed03afd7548d0ed633b501",
+  "queries": [
+    {
+      "database": "pubmed",
+      "query_id": "Q01",
+      "query": "((\"partial labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q02",
+      "query": "((\"partially labeled\"[tiab] AND \"conformal prediction\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q03",
+      "query": "((\"ambiguous ground truth\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q04",
+      "query": "((\"credal\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q05",
+      "query": "((\"hierarchical\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q06",
+      "query": "((\"representation complexity\"[tiab] AND \"conformal prediction\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q07",
+      "query": "((\"conformal risk control\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q08",
+      "query": "((\"diagnosis\"[tiab] AND \"coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q09",
+      "query": "((\"selective prediction\"[tiab] AND \"medical text\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q10",
+      "query": "((\"expert disagreement\"[tiab] AND \"label distribution\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q11",
+      "query": "((\"set-valued target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"set target\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"acceptable labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q12",
+      "query": "((\"multiple risks\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"multi-risk\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"risk controlling prediction sets\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q13",
+      "query": "((\"ICD\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"clinical coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"medical coding\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"differential diagnosis\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q14",
+      "query": "(((\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]) AND \"multi-label\"[tiab])) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "pubmed",
+      "query_id": "Q15",
+      "query": "((\"label noise\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab])) OR (\"noisy labels\"[tiab] AND (\"conformal prediction\"[tiab] OR \"conformal inference\"[tiab] OR \"conformal risk\"[tiab] OR \"prediction set*\"[tiab]))) AND (\"1800/01/01\"[Date - Publication] : \"2026/09/09\"[Date - Publication])"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q01",
+      "query": "((all:\"partial labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q02",
+      "query": "((all:\"partially labeled\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q03",
+      "query": "((all:\"ambiguous ground truth\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q04",
+      "query": "((all:\"credal\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q05",
+      "query": "((all:\"hierarchical\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q06",
+      "query": "((all:\"representation complexity\" AND all:\"conformal prediction\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q07",
+      "query": "((all:\"conformal risk control\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q08",
+      "query": "((all:\"diagnosis\" AND all:\"coding\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q09",
+      "query": "((all:\"selective prediction\" AND all:\"medical text\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q10",
+      "query": "((all:\"expert disagreement\" AND all:\"label distribution\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q11",
+      "query": "((all:\"set-valued target\" AND all:\"conformal\") OR (all:\"set target\" AND all:\"conformal\") OR (all:\"acceptable labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q12",
+      "query": "((all:\"multiple risks\" AND all:\"conformal\") OR (all:\"multi-risk\" AND all:\"conformal\") OR (all:\"risk controlling prediction sets\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q13",
+      "query": "((all:\"ICD\" AND all:\"conformal\") OR (all:\"clinical coding\" AND all:\"conformal\") OR (all:\"medical coding\" AND all:\"conformal\") OR (all:\"differential diagnosis\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q14",
+      "query": "((all:\"conformal\" AND all:\"multi-label\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    },
+    {
+      "database": "arxiv",
+      "query_id": "Q15",
+      "query": "((all:\"label noise\" AND all:\"conformal\") OR (all:\"noisy labels\" AND all:\"conformal\")) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:[199101010000 TO 202609092359]"
+    }
+  ]
+}

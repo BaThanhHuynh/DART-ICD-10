@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/wlPCTufJ/DDjXZBvbjlyKgvaLd0</id>
+  <title>arXiv Query: search_query=( (all:"credal" AND all:"conformal") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:26:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(all:%22credal%22+AND+all:%22conformal%22)+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>8</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2205.15239v2</id>
+    <title>Conformal Credal Self-Supervised Learning</title>
+    <updated>2023-06-09T13:30:44Z</updated>
+    <link href="https://arxiv.org/abs/2205.15239v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2205.15239v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In semi-supervised learning, the paradigm of self-training refers to the idea of learning from pseudo-labels suggested by the learner itself. Across various domains, corresponding methods have proven effective and achieve state-of-the-art performance. However, pseudo-labels typically stem from ad-hoc heuristics, relying on the quality of the predictions though without guaranteeing their validity. One such method, so-called credal self-supervised learning, maintains pseudo-supervision in the form of sets of (instead of single) probability distributions over labels, thereby allowing for a flexible yet uncertainty-aware labeling. Again, however, there is no justification beyond empirical effectiveness. To address this deficiency, we make use of conformal prediction, an approach that comes with guarantees on the validity of set-valued predictions. As a result, the construction of credal sets of labels is supported by a rigorous theoretical foundation, leading to better calibrated and less error-prone supervision for unlabeled data. Along with this, we present effective algorithms for learning from credal self-supervision. An empirical study demonstrates excellent calibration properties of the pseudo-supervision, as well as the competitiveness of our method on several benchmark datasets.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-05-30T16:53:16Z</published>
+    <arxiv:comment>26 pages, 5 figures, 10 tables, to be published at the 12th Symposium on Conformal and Probabilistic Prediction with Applications (COPA 2023)</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Julian Lienen</name>
+    </author>
+    <author>
+      <name>Caglar Demir</name>
+    </author>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.10723v1</id>
+    <title>Conformalized Credal Set Predictors</title>
+    <updated>2024-02-16T14:30:12Z</updated>
+    <link href="https://arxiv.org/abs/2402.10723v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.10723v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Credal sets are sets of probability distributions that are considered as candidates for an imprecisely known ground-truth distribution. In machine learning, they have recently attracted attention as an appealing formalism for uncertainty representation, in particular due to their ability to represent both the aleatoric and epistemic uncertainty in a prediction. However, the design of methods for learning credal set predictors remains a challenging problem. In this paper, we make use of conformal prediction for this purpose. More specifically, we propose a method for predicting credal sets in the classification task, given training data labeled by probability distributions. Since our method inherits the coverage guarantees of conformal prediction, our conformal credal sets are guaranteed to be valid with high probability (without any assumptions on model or distribution). We demonstrate the applicability of our method to natural language inference, a highly ambiguous natural language task where it is common to obtain multiple annotations per example.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-16T14:30:12Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Alireza Javanmardi</name>
+    </author>
+    <author>
+      <name>David Stutz</name>
+    </author>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.04852v2</id>
+    <title>Conformalized Credal Regions for Classification with Ambiguous Ground Truth</title>
+    <updated>2025-01-27T21:41:03Z</updated>
+    <link href="https://arxiv.org/abs/2411.04852v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.04852v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An open question in \emph{Imprecise Probabilistic Machine Learning} is how to empirically derive a credal region (i.e., a closed and convex family of probabilities on the output space) from the available data, without any prior knowledge or assumption. In classification problems, credal regions are a tool that is able to provide provable guarantees under realistic assumptions by characterizing the uncertainty about the distribution of the labels. Building on previous work, we show that credal regions can be directly constructed using conformal methods. This allows us to provide a novel extension of classical conformal prediction to problems with ambiguous ground truth, that is, when the exact labels for given inputs are not exactly known. The resulting construction enjoys desirable practical and theoretical properties: (i) conformal coverage guarantees, (ii) smaller prediction sets (compared to classical conformal prediction regions) and (iii) disentanglement of uncertainty sources (epistemic, aleatoric). We empirically verify our findings on both synthetic and real datasets.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-07T16:39:29Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <arxiv:journal_ref>TMLR 2025</arxiv:journal_ref>
+    <author>
+      <name>Michele Caprio</name>
+    </author>
+    <author>
+      <name>David Stutz</name>
+    </author>
+    <author>
+      <name>Shuo Li</name>
+    </author>
+    <author>
+      <name>Arnaud Doucet</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.06066v4</id>
+    <title>Distilling Calibration via Conformalized Credal Inference</title>
+    <updated>2025-10-01T09:57:28Z</updated>
+    <link href="https://arxiv.org/abs/2501.06066v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.06066v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deploying artificial intelligence (AI) models on edge devices involves a delicate balance between meeting stringent complexity constraints, such as limited memory and energy resources, and ensuring reliable performance in sensitive decision-making tasks. One way to enhance reliability is through uncertainty quantification via Bayesian inference. This approach, however, typically necessitates maintaining and running multiple models in an ensemble, which may exceed the computational limits of edge devices. This paper introduces a low-complexity methodology to address this challenge by distilling calibration information from a more complex model. In an offline phase, predictive probabilities generated by a high-complexity cloud-based model are leveraged to determine a threshold based on the typical divergence between the cloud and edge models. At run time, this threshold is used to construct credal sets -- ranges of predictive probabilities that are guaranteed, with a user-selected confidence level, to include the predictions of the cloud model. The credal sets are obtained through thresholding of a divergence measure in the simplex of predictive probabilities. Experiments on visual and language tasks demonstrate that the proposed approach, termed Conformalized Distillation for Credal Inference (CD-CI), significantly improves calibration performance compared to low-complexity Bayesian methods, such as Laplace approximation, making it a practical and efficient solution for edge AI deployments.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-10T15:57:23Z</published>
+    <arxiv:comment>IJCNN 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jiayi Huang</name>
+    </author>
+    <author>
+      <name>Sangwoo Park</name>
+    </author>
+    <author>
+      <name>Nicola Paoletti</name>
+    </author>
+    <author>
+      <name>Osvaldo Simeone</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.06331v2</id>
+    <title>Conformal Prediction Regions are Imprecise Highest Density Regions</title>
+    <updated>2025-04-18T12:46:29Z</updated>
+    <link href="https://arxiv.org/abs/2502.06331v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.06331v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recently, Cella and Martin proved how, under an assumption called consonance, a credal set (i.e. a closed and convex set of probabilities) can be derived from the conformal transducer associated with transductive conformal prediction. We show that the Imprecise Highest Density Region (IHDR) associated with such a credal set corresponds to the classical Conformal Prediction Region. In proving this result, we establish a new relationship between Conformal Prediction and Imprecise Probability (IP) theories, via the IP concept of a cloud. A byproduct of our presentation is the discovery that consonant plausibility functions are monoid homomorphisms, a new algebraic property of an IP tool.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.PR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-10T10:31:13Z</published>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Michele Caprio</name>
+    </author>
+    <author>
+      <name>Yusuf Sale</name>
+    </author>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.19033v2</id>
+    <title>Optimal Conformal Prediction under Epistemic Uncertainty</title>
+    <updated>2026-07-08T13:19:58Z</updated>
+    <link href="https://arxiv.org/abs/2505.19033v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.19033v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction (CP) is a widely used frequentist framework to quantify uncertainty by constructing prediction sets with user-specified marginal coverage guarantees. In practice, CP is typically applied on top of probabilistic classifiers, which are able to express aleatoric but not epistemic uncertainty. In this paper, we consider the question of how to optimally employ CP on top of a more expressive formalism, namely credal sets, which can express both aleatoric and epistemic uncertainty. More specifically, we propose probabilistic Bernoulli prediction sets (BPS) and derive a variant that achieves conditional coverage for valid credal sets while remaining minimal in expected size. We then address the more realistic scenario in which the validity of the credal sets is not guaranteed. Assuming access to calibration data with ground-truth distributions over labels, we apply conformal risk control to BPS and derive a PAC-style guarantee: with high probability over the data, the achieved conditional coverage is at least the desired level. We validate our theoretical findings empirically over various datasets.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-25T08:32:44Z</published>
+    <arxiv:comment>Accepted at UAI 2026</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Alireza Javanmardi</name>
+    </author>
+    <author>
+      <name>Soroush H. Zargarbashi</name>
+    </author>
+    <author>
+      <name>Santo M. A. R. Thies</name>
+    </author>
+    <author>
+      <name>Willem Waegeman</name>
+    </author>
+    <author>
+      <name>Aleksandar Bojchevski</name>
+    </author>
+    <author>
+      <name>Eyke Hüllermeier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.01667v1</id>
+    <title>Quantifying Epistemic Predictive Uncertainty in Conformal Prediction</title>
+    <updated>2026-02-02T05:38:07Z</updated>
+    <link href="https://arxiv.org/abs/2602.01667v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.01667v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study the problem of quantifying epistemic predictive uncertainty (EPU) -- that is, uncertainty faced at prediction time due to the existence of multiple plausible predictive models -- within the framework of conformal prediction (CP). To expose the implicit model multiplicity underlying CP, we build on recent results showing that, under a mild assumption, any full CP procedure induces a set of closed and convex predictive distributions, commonly referred to as a credal set. Importantly, the conformal prediction region (CPR) coincides exactly with the set of labels to which all distributions in the induced credal set assign probability at least $1-α$. As our first contribution, we prove that this characterisation also holds in split CP. Building on this connection, we then propose a computationally efficient and analytically tractable uncertainty measure, based on \emph{Maximum Mean Imprecision}, to quantify the EPU by measuring the degree of conflicting information within the induced credal set. Experiments on active learning and selective classification demonstrate that the quantified EPU provides substantially more informative and fine-grained uncertainty assessments than reliance on CPR size alone. More broadly, this work highlights the potential of CP serving as a principled basis for decision-making under epistemic uncertainty.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-02T05:38:07Z</published>
+    <arxiv:comment>42 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Siu Lun Chau</name>
+    </author>
+    <author>
+      <name>Soroush H. Zargarbashi</name>
+    </author>
+    <author>
+      <name>Yusuf Sale</name>
+    </author>
+    <author>
+      <name>Michele Caprio</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.06826v1</id>
+    <title>CREDO: Epistemic-Aware Conformalized Credal Envelopes for Regression</title>
+    <updated>2026-03-06T19:37:21Z</updated>
+    <link href="https://arxiv.org/abs/2603.06826v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.06826v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conformal prediction delivers prediction intervals with distribution-free coverage, but its intervals can look overconfident in regions where the model is extrapolating, because standard conformal scores do not explicitly represent epistemic uncertainty. Credal methods, by contrast, make epistemic effects visible by working with sets of plausible predictive distributions, but they are typically model-based and lack calibration guarantees. We introduce CREDO, a simple "credal-then-conformalize" recipe that combines both strengths. CREDO first builds an interpretable credal envelope that widens when local evidence is weak, then applies split conformal calibration on top of this envelope to guarantee marginal coverage without further assumptions. This separation of roles yields prediction intervals that are interpretable: their width can be decomposed into aleatoric noise, epistemic inflation, and a distribution-free calibration slack. We provide a fast implementation based on trimming extreme posterior predictive endpoints, prove validity, and show on benchmark regressions that CREDO maintains target coverage while improving sparsity adaptivity at competitive efficiency.</summary>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ME" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-06T19:37:21Z</published>
+    <arxiv:comment>26 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="stat.ML"/>
+    <author>
+      <name>Luben M. C. Cabezas</name>
+    </author>
+    <author>
+      <name>Sabina J. Sloman</name>
+    </author>
+    <author>
+      <name>Bruno M. Resende</name>
+    </author>
+    <author>
+      <name>Fanyi Wu</name>
+    </author>
+    <author>
+      <name>Michele Caprio</name>
+    </author>
+    <author>
+      <name>Rafael Izbicki</name>
+    </author>
+  </entry>
+</feed>

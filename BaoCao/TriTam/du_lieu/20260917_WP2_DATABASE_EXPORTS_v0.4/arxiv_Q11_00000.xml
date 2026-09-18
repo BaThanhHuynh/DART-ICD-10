@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/cBq8InnbV5Yqr5vd1JRFCCbqrCM</id>
+  <title>arXiv Query: search_query=( (all:"set-valued target" AND all:"conformal") OR (all:"set target" AND all:"conformal") OR (all:"acceptable labels" AND all:"conformal") ) AND (cat:cs.* OR cat:stat.* OR cat:math.ST) AND submittedDate:"199101010000 TO 202609092359"&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-09-16T12:43:27Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=((all:%22set-valued+target%22+AND+all:%22conformal%22)+OR+((all:%22set+target%22+AND+all:%22conformal%22)+OR+(all:%22acceptable+labels%22+AND+all:%22conformal%22)))+AND+((cat:cs.*+OR+(cat:stat.*+OR+cat:math.ST))+AND+submittedDate:%22199101010000+TO+202609092359%22)&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2605.22079v3</id>
+    <title>Ishigaki-IDS-Bench: A Benchmark for Generating Information Delivery Specification from BIM Information Requirements</title>
+    <updated>2026-08-25T02:52:08Z</updated>
+    <link href="https://arxiv.org/abs/2605.22079v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.22079v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Building Information Modeling (BIM) projects increasingly use Information Delivery Specification (IDS) to formalize information requirements in a machine-checkable XML format. Because IDS conditions are grounded in the Industry Foundation Classes (IFC) vocabulary, authoring them requires expertise in IFC concepts, validation tools, and property set conventions. Existing benchmarks for structured generation do not adequately capture the additional burden of vocabulary conformance and external-validator agreement that IDS imposes. We present Ishigaki-IDS-Bench, the first publicly released benchmark for IDS generation from BIM information requirements. The benchmark contains 166 examples spanning 83 practical scenarios authored in Japanese and English by six BIM/IDS experts, each paired with a gold IDS file and metadata covering input format, turn setting, target IFC versions, and construction domain. Evaluation proceeds in two stages: (i) formal validity scored by the buildingSMART IDSAuditTool along Processability, Structure, and Content, and (ii) content fidelity scored by facet-level macro-F1 against the gold IDS. Across 10 LLMs in zero-shot, the highest Facet F1 is 65.6%, achieved by GPT-5.5, while the highest Content pass rate is only 33.1%, achieved by Claude Opus 4.5. Ishigaki-IDS-Bench is released on Hugging Face (DOI 10.57967/hf/8873) under CC BY 4.0, and the evaluation code is released on Zenodo (DOI 10.5281/zenodo.20550510) under Apache-2.0.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-21T07:19:55Z</published>
+    <arxiv:comment>5 pages, 2 figures. Accepted at CIKM '26 (35th ACM International Conference on Information and Knowledge Management), Rome, Italy, November 2026; resource track, oral presentation. ACM DOI: 10.1145/3799682.3840206. Benchmark data on Hugging Face and evaluation code on Zenodo</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ryo Kanazawa</name>
+    </author>
+    <author>
+      <name>Koyo Hidaka</name>
+    </author>
+    <author>
+      <name>Teppei Miyamoto</name>
+    </author>
+    <author>
+      <name>Takayuki Kato</name>
+    </author>
+    <author>
+      <name>Tomoki Ando</name>
+    </author>
+    <author>
+      <name>Chenguang Wang</name>
+    </author>
+    <author>
+      <name>Dayuan Jiang</name>
+    </author>
+    <author>
+      <name>Naofumi Fujita</name>
+    </author>
+    <author>
+      <name>Shuhei Saitoh</name>
+    </author>
+    <author>
+      <name>Atomu Kondo</name>
+    </author>
+    <author>
+      <name>Koki Arakawa</name>
+    </author>
+    <author>
+      <name>Daiho Nishioka</name>
+    </author>
+  </entry>
+</feed>

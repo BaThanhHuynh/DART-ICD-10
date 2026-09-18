@@ -1,0 +1,89 @@
+{
+  "ablations": 204,
+  "method_cells": 396,
+  "primary_dual_mass_all": true,
+  "randomized_ID_flags": [
+    {
+      "hierarchy": "unbalanced_30",
+      "scenario": "id_moderate",
+      "method": "aps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_30",
+      "scenario": "id_moderate",
+      "method": "raps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_30",
+      "scenario": "long_tail",
+      "method": "aps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_30",
+      "scenario": "long_tail",
+      "method": "raps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_40",
+      "scenario": "id_moderate",
+      "method": "aps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_40",
+      "scenario": "id_moderate",
+      "method": "raps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_40",
+      "scenario": "long_tail",
+      "method": "aps_rand_dual"
+    },
+    {
+      "hierarchy": "unbalanced_40",
+      "scenario": "long_tail",
+      "method": "raps_rand_dual"
+    }
+  ],
+  "q_mismatch_cp_degenerate": [
+    [
+      "unbalanced_30",
+      "mc_cp_m1",
+      1
+    ],
+    [
+      "unbalanced_30",
+      "mc_cp_m10",
+      190
+    ],
+    [
+      "unbalanced_30",
+      "partial_max_cp",
+      200
+    ],
+    [
+      "unbalanced_30",
+      "set_min_cp",
+      0
+    ],
+    [
+      "unbalanced_40",
+      "mc_cp_m1",
+      3
+    ],
+    [
+      "unbalanced_40",
+      "mc_cp_m10",
+      195
+    ],
+    [
+      "unbalanced_40",
+      "partial_max_cp",
+      200
+    ],
+    [
+      "unbalanced_40",
+      "set_min_cp",
+      0
+    ]
+  ]
+}

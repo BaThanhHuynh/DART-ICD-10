@@ -1,0 +1,109 @@
+{
+  "docx_path": "docs/document/DART_ICD_BaoCao_ChiTiet_KetQua_Va_NoiDung_DaThucHien_31-07-2026.docx",
+  "old_commit": "894ab6c",
+  "save_commit": "0a42c37",
+  "sha256": {
+    "old": "df98d564712432dab1a4d9fbc399e7e2f8ad30df8eae8e71b403bef9dd79f7df",
+    "saved": "74e1e8b0758016cdf1e4e6ee8abc5415284cd52b656eca4bcbc3801d35f9da03",
+    "working": "74e1e8b0758016cdf1e4e6ee8abc5415284cd52b656eca4bcbc3801d35f9da03"
+  },
+  "bytes": {
+    "old": 596398,
+    "saved": 672573
+  },
+  "body_joined_text_equal": true,
+  "header_footer_text_equal": false,
+  "media_exact_equal": true,
+  "changed_zip_parts": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "docProps/core.xml",
+    "docProps/app.xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels",
+    "word/styles.xml",
+    "word/settings.xml",
+    "word/webSettings.xml",
+    "word/fontTable.xml",
+    "word/theme/theme1.xml",
+    "customXml/item1.xml",
+    "customXml/_rels/item1.xml.rels",
+    "customXml/itemProps1.xml",
+    "word/numbering.xml",
+    "word/header1.xml",
+    "word/footer1.xml",
+    "word/footer2.xml",
+    "word/footer3.xml",
+    "word/footer4.xml"
+  ],
+  "added_zip_parts": [
+    "word/endnotes.xml",
+    "word/footnotes.xml"
+  ],
+  "action": "No DOCX write. Text equality is not proof of layout equivalence or accidental intent. Proposal requests isolated restoration to 894ab6c if lead/user confirms save was unintended; exact source blob is available in Git.",
+  "approved_impacts": {
+    "DEV-006": {
+      "id": "DEV-006",
+      "date": "2026-09-05",
+      "work_package": "WP11",
+      "category": "governance",
+      "description": "run_metadata.json records config, seed, repetitions and workers but not the code commit hash or the run timestamp",
+      "reason": "Oversight in experiments/run_v2.py; guidance section 14.3 requires config, seed, code commit and run time on every result",
+      "impact": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md",
+      "approved_by": "Ba Thanh 2026-09-11",
+      "applied_on": "2026-09-10"
+    },
+    "DEV-008": {
+      "id": "DEV-008",
+      "date": "2026-09-10",
+      "work_package": "WP3",
+      "category": "baseline_scope",
+      "description": "Add LAC grid family and opt-in set-min CP; partial-max CP; Monte Carlo CP calibration modes alongside unchanged primary CRC",
+      "reason": "A target-specific published baseline cannot be reproduced solely by renaming a family under dual CRC. Source score is adapted to first-entry grid indices; Monte Carlo retains dependent-sample correction with eta=delta/2 for m>1",
+      "impact": "Primary targets and locked gamma unchanged. New modes are explicitly tagged CP comparators; not dual-risk guarantees. Only separate smoke data produced; supplementary confirmatory protocol review pending. See 20260910_WP3B_BASELINE_SPEC_v0.1.md",
+      "approved_by": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "applied_on": "2026-09-10"
+    }
+  },
+  "current_impacts": {
+    "DEV-006": {
+      "id": "DEV-006",
+      "date": "2026-09-05",
+      "work_package": "WP11",
+      "category": "governance",
+      "description": "run_metadata.json records config, seed, repetitions and workers but not the code commit hash or the run timestamp",
+      "reason": "Oversight in experiments/run_v2.py; guidance section 14.3 requires config, seed, code commit and run time on every result",
+      "impact": "Closed for forward metadata fix 2026-09-12 after all 12 supplementary 200-seed blocks passed metadata checks: commit/dirty state, UTC start/end, elapsed seconds, source/config SHA-256 and config snapshot. Historical metadata unchanged. Reproduction issue DEV-012 remains separate. Evidence: BaoCao/TriTam/du_lieu/20260912_WP3B_VERIFICATION_v1.0.json",
+      "approved_by": "Ba Thanh 2026-09-11",
+      "applied_on": "2026-09-10"
+    },
+    "DEV-008": {
+      "id": "DEV-008",
+      "date": "2026-09-10",
+      "work_package": "WP3",
+      "category": "baseline_scope",
+      "description": "Add LAC grid family and opt-in set-min CP; partial-max CP; Monte Carlo CP calibration modes alongside unchanged primary CRC",
+      "reason": "A target-specific published baseline cannot be reproduced solely by renaming a family under dual CRC. Source score is adapted to first-entry grid indices; Monte Carlo retains dependent-sample correction with eta=delta/2 for m>1",
+      "impact": "Approved conditional supplementary grid completed in results/wp3b_confirmatory_20260911 with seeds 0..199, calibration 150, test 300 and locked gamma. Automatic exploratory status is off. CP report is side-by-side with both risks; CP excluded from G2. Scientific acceptance pending DEV-012 review. See BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md",
+      "approved_by": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "applied_on": "2026-09-10"
+    }
+  },
+  "governance_sha256_before": {
+    "governance\\ARTIFACT_STATUS.csv": "b7e928c73fd6a168d4f9b035a10e8501f90841b55fbc316cb6a4ad4675d8b1fd",
+    "governance\\DEVIATION_LOG.csv": "4a3ebce85f01d4e99621042f5ddc68563c04b2aac4351ffb41de735521bf2dfa",
+    "governance\\MANIFEST.csv": "7147247f3a7a159db36115e9336e1097ba084aba15d141334f4c368a480dfbd5"
+  },
+  "source_sha256_lf": {
+    "dart_icd_v2\\__init__.py": "55dc6b1315a4610a41fdffe61fee1191b862ebf5db97242b78cab0174484dba2",
+    "dart_icd_v2\\analysis.py": "b08f24aebbe4c9d3ae93877f993395e85dd0c1a0c598cc8139d8b996b86086fa",
+    "dart_icd_v2\\baselines.py": "3bbdf62c2b7b3ef0b53fd8a07b1d2f5200ea9c0ff3f0528dc71777bff0c39069",
+    "dart_icd_v2\\core.py": "4ef552c2763d5c49dc8d56efa0fe648cc7e83515841e54f6a8372f5e1bed266b",
+    "dart_icd_v2\\crsvp.py": "1d888c3500dcc8efd96fe805f78cc736b3bbca5db816d7d8a9e770ce6a738d76",
+    "dart_icd_v2\\families.py": "f52d61704d6c49287ce6b8de8470a93175d6b39661e50912c4a6a3d342301582",
+    "dart_icd_v2\\hierarchy.py": "b55d3e6b901621aeb88856f9541293457c02b0beb66c9dde482f4d85db28f9d5",
+    "dart_icd_v2\\simulation.py": "8a2ace4493c9797a1a7bb46d1e2eca310068fe63d0d2ded2af6b4f5217baaf8d",
+    "dart_icd_v2\\target_baselines.py": "307093a4313bab7986652adc0bb35a7a8f10821790b3a96bf75865b30d1b9456",
+    "governance\\LOCKED_PARAMETERS.json": "b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29"
+  }
+}
