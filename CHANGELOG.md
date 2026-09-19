@@ -3,6 +3,72 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-09-19
+
+Locked or approved items are marked as such; everything else is still a draft.
+
+### Protocol and docs
+
+- WP2 (Trí Tâm, commit `649b850`): search protocol **v1.1**, 30/30 PubMed and arXiv
+  queries exported, record registry v0.5 with 668 stable IDs, screening sheets
+  Trí Tâm v0.7 and Bá Thành v0.5, partial PRISMA v0.5, a blind 30-record
+  reading sheet v0.2 and a 48-record exclusion audit v0.3. No decision is blank
+  any more: **191 include / 477 exclude**.
+  **640 of those decisions were made by an AI assistant under delegation, not by a
+  human reader (DEV-017).** Still **3 of 7** databases; Scopus, Web of Science,
+  IEEE and ACM remain null, not zero. No full text of a new record has been read,
+  so the novelty matrix stays at **v0.3** and no novelty claim is permitted.
+- WP3-supplement: baseline report **v1.1**, risk ablation split into an of-record
+  and a supplementary table, and a one-cell randomized-U A/B on 200 paired
+  datasets. Computed from the stored raw grids; nothing was re-run, and neither
+  the of-record results nor the generator changed (DEV-012 stands).
+- WP4 (Văn Hoàng, commit `9fa5089`, uploaded 2026-09-16 22:55):
+  `WP4_CODEBOOK_v1.0.csv` and `.md`, 23 candidate codes with a 15-code shortlist
+  proposal across chapters A, K and N. **The name overstates the state:**
+  `committee_decision` is empty on all 23 rows, the document itself records that
+  an AI assistant drafted it and Văn Hoàng has not reviewed the clinical content,
+  and the filename carries no date prefix as §10 of `AGENTS.md` requires. The
+  codebook is **not** locked.
+
+### Governance
+
+- DEV-017 added and approved: WP2 screening was delegated to an AI assistant on
+  2026-09-18 instead of two independent human readers. Recorded rather than
+  reversed, because Trí Tâm disclosed it in full and the blind reading sheet and
+  the exclusion audit that restore compliance are already prepared.
+- `ARTIFACT_STATUS.csv`: new row for the delegated screening sheet v0.7, whose
+  `must_not_be_used_for` names the independent-reader gap directly.
+- DEV-018 added and approved conditionally: the randomized score families (APS,
+  RAPS) resample U per `dataset_seed` instead of reusing one draw across every
+  repetition. Bounded by option A of DEV-012 — of-record raw is never replaced,
+  re-runs go to a new directory and are labelled supplementary — and no decision
+  cell can flip, because APS and RAPS are already excluded from G2 under DEV-008.
+  Five listed tests must pass before the production patch lands; not applied yet.
+- DEV-019 added and approved: the `impact` field of a deviation row is frozen at
+  approval, later progress belongs in `applied_on`, and a changed decision gets a
+  new row. Applied retroactively to DEV-006 and DEV-008, whose approved `impact`
+  text was overwritten in commit `e16ecaa` by a 2026-09-12 progress update: the
+  approved wording is restored and the newer wording moved to `applied_on`. No
+  column and no second governance file were added.
+- `ARTIFACT_STATUS.csv`: `results/wp3b_confirmatory_20260911` moved from
+  `complete_pending_scientific_review` to `complete_scientifically_accepted`,
+  three days behind the DEV-008 acceptance it should have tracked; new row for the
+  F-01 comparison protocol v1.1, signed 2026-09-19 after Minh Hiền agreed the
+  three-tier rule on 2026-09-15.
+- DEV-020 added and approved: coordination of Trí Tâm's work (WP2, WP3
+  supplement) passes to Minh Hiền from 2026-09-19, with Trí Tâm still doing
+  the work. The independent-review role for WP3B deliberately does not move:
+  Bá Thành keeps it, so DEV-008 is not weakened after the fact and the five
+  tests required by DEV-018 still have an independent verifier. Assignment
+  tables updated in `AGENTS.md` §9.1/§9.3 and
+  `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md` §3.1.
+- Decision record: `BaoCao/BaThanh/file_nop/20260919_BIEN_BAN_QUYET_DINH_v1.2.md`.
+- `MANIFEST.csv` regenerated after drifting to 147 added and 1 changed.
+
+### Tests
+
+- Unchanged at 181 passing. No production code changed in this period.
+
 ## Unreleased — 2026-09-16
 
 Locked or approved items are marked as such; everything else is still a draft.

@@ -145,6 +145,10 @@ và tác hại biến mất.
 
 Bảng này ánh xạ 1-1 với bảng vai trò 14.1 của tài liệu hướng dẫn 31/07.
 
+**Cập nhật 19/09/2026 — đầu mối điều phối.** Minh Hiền là đầu mối cho phần của Trí Tâm (WP2 và WP3-bổ sung). **Trí Tâm vẫn làm phần việc của mình**; Minh Hiền duyệt, đôn đốc và báo lại trưởng nhóm. Bá Thành làm việc trực tiếp với Minh Hiền và Văn Hoàng.
+
+Một ngoại lệ có chủ ý: **vai rà độc lập cho WP3B không chuyển theo — Bá Thành giữ.** Lý do: người chịu trách nhiệm một phần việc không được đồng thời là người rà độc lập của chính phần việc đó. Chi tiết ở `governance/DEVIATION_LOG.csv`, dòng DEV-020.
+
 **Bốn mảng đều nằm trên đường tới hạn.** Không có mảng nào là phần phụ: thiếu ma trận tính
 mới thì không định vị được bài; thiếu sổ mã thì không có pilot; thiếu kế hoạch phân tích
 khoá trước thì dữ liệu pilot mất giá trị chứng minh; thiếu quyết định thì ba mảng kia
