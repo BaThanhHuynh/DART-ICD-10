@@ -1,7 +1,7 @@
 path,version,size_bytes,sha256,owner,description
 .gitattributes,2.1.1,356,c095e2465b9218dc231cbee244a77afb5e4a6bfae01cc2221f2689972bdd6c3f,research lead,Repository-level file
-.gitignore,2.1.1,407,aae3c48ff5f00f21fc34b4d449145443fa6d91f293a4b771ed4c238eef1bd5c8,research lead,Repository-level file
-AGENTS.md,2.1.1,24563,538c998cb9e48dd09b065de1e8e2976fc1aa9ba55c4a9167827e3ff128e8c530,research lead,Repository-level file
+.gitignore,2.1.1,504,00c62000ade0178a3e5836ac61584104995c6ada0f33697d4193724ccee5446c,research lead,Repository-level file
+AGENTS.md,2.1.1,14717,eae5775eaa3337d132a06c32ba149b16f498e54b18be0e1477d7855eae762e9e,research lead,Repository-level file
 AGENTS_example.md,2.1.1,12388,5dacfed8a6e85c2ecf883ad979095ccdfa2261ae5aecb62be76411179009b141,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP1_verification_log_v1.0.txt,2.1.1,360,dd5eba402edd472eb4062475cb7f0be3dc007e02b7b57f45169ba78f2f079f3e,research lead,Repository-level file
@@ -403,6 +403,12 @@ docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx,2.1.1,5
 docs/document/DART_ICD_Simulation_v2.0.zip,2.1.1,4168745,2490b38afb6a91e696015876e4cd132ebe55304dd4528760bf3fbf86dd00eeda,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_All_Summary.csv,2.1.1,54162,c344ebf3780b1bac78be9b43df3e33991e04dbf712dd1d3838eb5873828f433c,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_Key_Comparisons.csv,2.1.1,2615,46bd0ee7552c8430504b2700dc1dee0788d880af3530fd8c6a6f76e016362e63,algorithm team,Technical documentation
+docs/knowledge/chi_muc.md,2.1.1,2160,ee692dcd24fb9ae7552269d927a129939ec7c0393f2d65b519c94ef1de69e627,algorithm team,Technical documentation
+docs/knowledge/luat_pilot.md,2.1.1,952,3ababa06d2689457f0d24e99c98e6ee90c3bfd9a8aa1ef3bb0b74530ccce1a6f,algorithm team,Technical documentation
+docs/knowledge/so_lieu_medicalgraph.md,2.1.1,1654,b9817c18d61d5c0c4e47dfd7d80d2c8b6907bdf3adf81472823baa30ad49b1ba,algorithm team,Technical documentation
+docs/knowledge/tham_so_xac_nhan.md,2.1.1,1146,b59fdcb22bb7505ffdde38d0c3f263a37553c6a67ff50b093987f427b484154d,algorithm team,Technical documentation
+docs/knowledge/trang_thai_wp.md,2.1.1,2556,96422fa0d34d4481b7a1ea688859a541b944d9975eb3179335292a159854e63e,algorithm team,Technical documentation
+docs/knowledge/tri_thuc_bay.md,2.1.1,6192,85a5862c476e87ff8e93be7c238cbd01c18f218fd5c96ff3dfa67d83a3ff6242,algorithm team,Technical documentation
 docs/KNOWN_LIMITATIONS.md,2.1.1,3722,13665fa9bcdba302e6ff6e067e9c2c00d9eb07c3196e3b785accd5afb7b0a60b,algorithm team,Technical documentation
 docs/SIMULATION_PROTOCOL_V2.md,2.1.1,2052,0029bd3858f811cbdcf3373e1034cb4a18ec7cbe097a02d2cacb5842b35ff3c1,algorithm team,Technical documentation
 docs/SIMULATION_V2_README.md,2.1.1,2874,5bbd339d727e15f8d6832aa8e69a3c1cbc9c0a1f4f439dc666a8e3553d3b67e0,algorithm team,Technical documentation
@@ -424,9 +430,12 @@ governance/DEVIATION_LOG.csv,2.1.1,18185,df6b8cbf7d584759efa3aa298435120371fceb5
 governance/generate_manifest.py,2.1.1,6352,18947a5ba37da95e8b6df5476668c12f7e7c148eeaf290a666682161b9893451,research lead,"Version lock, manifest and deviation records"
 governance/LOCKED_PARAMETERS.json,2.1.1,5677,b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29,research lead,"Version lock, manifest and deviation records"
 governance/WP8_THRESHOLDS.json,2.1.1,5096,9e4fcff52fbc5181068de73c2160b2b7b05cadbb9ce7d13cdf11cb6e2f6c7b92,research lead,"Version lock, manifest and deviation records"
+history/2026-09-19.md,2.1.1,8991,fff3c08b260159496894ba0d4c0ba55fce186b8b4c20d1b23723c02705b41eff,research lead,Repository-level file
 history/archive/20260918_SESSION_HISTORY_before_delegated_screening.md,2.1.1,17327,1dc1c39a5dcac9792bf3116b68f854a4222c6737717d18caf9f6d81014cb4549,research lead,Repository-level file
+history/CHI_MUC.md,2.1.1,1447,40bb51a6b4b61dd9acf7cb1015026e0d5d74bbbd6bcac3ffbb7e00f0e397da47,research lead,Repository-level file
 LICENSE,2.1.1,1067,ffa4cfe92869b5671db49c0d6f096a46f8c1c18e6733ecb45279012920617975,research lead,Repository-level file
 MANIFEST_SHA256.txt,2.1.1,17154,97db97619682b642beb85dbae13e917dfe6e49c8be1bb06f266a7e4ff774548f,research lead,Repository-level file
+PHAN_CONG.md,2.1.1,7116,19334d61637fb4014a72bedf0647c4208dc44831456a8678654431c273b94cf4,research lead,Repository-level file
 pyproject.toml,2.1.1,433,c501192d56bf90299d0d38d25bba5906e8788a503720a82205f164439190de6b,research lead,Repository-level file
 README.md,2.1.1,3923,01780f88dea03c67897743a6e805bde28d2c9314ba6601f75776cbb5f424b6e3,research lead,Repository-level file
 requirements.txt,2.1.1,28,7ce1d52cb0e7309fa50fdf82f058db2c2d7bc7537efceb8949b94762411191a4,research lead,Repository-level file
