@@ -38,6 +38,12 @@ def _load(name: str):
 ap = _load("analyze_pilot")
 fake = _load("make_fake_pilot")
 sr = _load("select_retest")
+
+# The locked thresholds, read exactly the way the script reads them (DEV-015).
+# No test carries a threshold of its own: a test with its own copy would pass
+# while the script read something else, which is the failure DEV-015 ends.
+T = ap.load_thresholds()
+MARGIN = T["margin"]
 CONFIG = json.loads((ROOT / "configs" / "pilot_analysis.json").read_text(encoding="utf-8"))
 
 
@@ -98,28 +104,28 @@ class WilsonTests(unittest.TestCase):
 
 class VerdictTests(unittest.TestCase):
     def test_clearly_above_threshold_passes(self):
-        self.assertEqual(ap.verdict(30, 100, 0.20), "dat")
+        self.assertEqual(ap.verdict(30, 100, 0.20, MARGIN), "dat")
 
     def test_clearly_below_threshold_is_a_clear_miss(self):
-        self.assertEqual(ap.verdict(5, 100, 0.20), "khong_dat_ro")
+        self.assertEqual(ap.verdict(5, 100, 0.20, MARGIN), "khong_dat_ro")
 
     def test_sitting_on_the_threshold_is_grey_or_pass_but_never_a_clear_miss(self):
-        self.assertNotEqual(ap.verdict(20, 100, 0.20), "khong_dat_ro")
+        self.assertNotEqual(ap.verdict(20, 100, 0.20, MARGIN), "khong_dat_ro")
 
     def test_empty_denominator_is_not_a_verdict(self):
         """N_bd can legitimately be 0: no case disagreed. That is not 'fail'."""
-        self.assertEqual(ap.verdict(0, 0, 0.50), "khong_xac_dinh")
+        self.assertEqual(ap.verdict(0, 0, 0.50, MARGIN), "khong_xac_dinh")
 
     def test_the_eight_point_margin_binds_at_small_n_but_not_at_n_100(self):
         """Same written rule, opposite behaviour by sample size. Report KQ-7."""
         # n = 100, threshold 0.20: no k satisfies the point estimate but fails
         # the margin, so the margin is inert.
         inert = [k for k in range(100 + 1)
-                 if k / 100 >= 0.20 and ap.wilson(k, 100)[0] < 0.20 - ap.MARGIN]
+                 if k / 100 >= 0.20 and ap.wilson(k, 100)[0] < 0.20 - MARGIN]
         self.assertEqual(inert, [])
         # n = 20, threshold 0.50: it bites, pushing the effective bar to 13/20.
-        self.assertEqual(ap.verdict(10, 20, 0.50), "vung_xam")
-        self.assertEqual(ap.verdict(13, 20, 0.50), "dat")
+        self.assertEqual(ap.verdict(10, 20, 0.50, MARGIN), "vung_xam")
+        self.assertEqual(ap.verdict(13, 20, 0.50, MARGIN), "dat")
 
 
 class JsDivergenceTests(unittest.TestCase):
@@ -236,7 +242,7 @@ class DenominatorTests(unittest.TestCase):
         self.assertEqual(ap.disagreement_cases(annotations), set())
         hits, n = ap.m01_guideline_taxonomy([], set())
         self.assertEqual((hits, n), (0, 0))
-        self.assertEqual(ap.verdict(hits, n, 0.50), "khong_xac_dinh")
+        self.assertEqual(ap.verdict(hits, n, 0.50, MARGIN), "khong_xac_dinh")
 
     def test_retest_rounds_are_not_counted_as_a_second_opinion(self):
         """Round 2 is the same annotator changing their mind, not disagreement."""
@@ -672,9 +678,11 @@ class GoNoGoReportTests(unittest.TestCase):
         self.assertEqual((self.g2["beneficial"], self.g2["cells"]), (2, 12))
         self.assertFalse(self.g2["observation"])
 
-    def test_the_clauses_without_a_locked_ci_rule_are_named(self):
-        point_only = {c["id"] for r in self.rows for c in r["clauses"] if c["rule"] == ap.POINT_ONLY}
-        self.assertEqual(point_only, {"G3b", "G5a", "G5b", "G1c"})
+    def test_the_four_non_proportion_clauses_are_read_by_ci_only(self):
+        """DEV-014: no clause is read on the point estimate any more."""
+        ci_only = {c["id"] for r in self.rows for c in r["clauses"] if c["rule"] == ap.CI_ONLY}
+        self.assertEqual(ci_only, set(ap.CI_ONLY_CLAUSES))
+        self.assertEqual(ci_only, {"G3b", "G5a", "G5b", "G1c"})
 
     def test_the_markdown_skeleton_has_the_six_items_of_section_10_3(self):
         md = ap.report_md(self.res, self.config, self.rows, Path("du_lieu"), {}, self.g2)
@@ -768,6 +776,243 @@ class SelectRetestCommandTests(unittest.TestCase):
             sr.main()
         self.assertEqual(output.read_text(encoding="utf-8"), "{}")
 
+
+_FIXTURE: dict = {}
+
+
+def _fixture():
+    """The fake-data analysis, computed once and shared by the tests below."""
+    if not _FIXTURE:
+        _FIXTURE["res"] = ap.analyse(_fake_tables(), _config())
+        _FIXTURE["g2"] = ap.read_g2()
+    return _FIXTURE["res"], _FIXTURE["g2"]
+
+
+class ThresholdsFileTests(unittest.TestCase):
+    """DEV-015: governance/WP8_THRESHOLDS.json is the only source of a threshold.
+
+    The point of these tests is the stopping, not the reading. A run that quietly
+    falls back to a built-in number is exactly the failure DEV-010 already cost
+    the project once: the G1 line changed in the document and the code went on
+    comparing against the old rule without a word.
+    """
+
+    def _write(self, data) -> Path:
+        path = Path(self.tmp.name) / "WP8_THRESHOLDS.json"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        return path
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.raw = json.loads(ap.THRESHOLDS_FILE.read_text(encoding="utf-8"))
+
+    def test_the_file_the_script_points_at_is_the_governed_one(self):
+        self.assertEqual(ap.THRESHOLDS_FILE, ROOT / "governance" / "WP8_THRESHOLDS.json")
+        self.assertTrue(ap.THRESHOLDS_FILE.exists())
+
+    def test_a_missing_file_stops_the_run(self):
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(Path(self.tmp.name) / "khong_co.json")
+        self.assertIn("DUNG", str(caught.exception))
+
+    def test_a_malformed_file_stops_the_run(self):
+        path = Path(self.tmp.name) / "WP8_THRESHOLDS.json"
+        path.write_text("{ nay khong phai JSON", encoding="utf-8")
+        with self.assertRaises(ap.ThresholdsError):
+            ap.load_thresholds(path)
+
+    def test_a_missing_threshold_stops_the_run_and_is_named(self):
+        raw = json.loads(json.dumps(self.raw))
+        del raw["rows"]["G1"]["clauses"]["G1a"]["value"]
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(self._write(raw))
+        self.assertIn("G1a", str(caught.exception))
+
+    def test_a_threshold_that_is_not_a_number_stops_the_run(self):
+        raw = json.loads(json.dumps(self.raw))
+        raw["rows"]["G3"]["clauses"]["G3b"]["value"] = "0,35"
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(self._write(raw))
+        self.assertIn("khong phai so", str(caught.exception))
+
+    def test_a_changed_reading_order_stops_the_run(self):
+        """The order is part of the rule (go/no-go section 2), not presentation."""
+        raw = json.loads(json.dumps(self.raw))
+        raw["reading_order"] = ["G1", "G2", "G3", "G4", "G5", "G6"]
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(self._write(raw))
+        self.assertIn("reading_order", str(caught.exception))
+
+    def test_putting_the_eight_point_margin_back_on_the_four_clauses_stops_the_run(self):
+        """DEV-014 forbids it; a file that reinstates it is not a file to read."""
+        raw = json.loads(json.dumps(self.raw))
+        raw["reading_rule"]["ci_only_rule"]["grey_margin"] = 0.08
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(self._write(raw))
+        self.assertIn("grey_margin", str(caught.exception))
+
+    def test_the_script_carries_no_threshold_of_its_own(self):
+        source = (ROOT / "experiments" / "analyze_pilot.py").read_text(encoding="utf-8")
+        self.assertNotIn("THRESHOLDS = {", source)
+        self.assertNotIn("MARGIN = 0.08", source)
+
+    def test_the_numbers_actually_come_from_the_file(self):
+        """Doctor one threshold; the reading must follow it, not a hidden copy."""
+        doctored = dict(T, G3_kappa_3char=0.99)
+        res, g2 = _fixture()
+        rows = ap.go_nogo(res, g2, doctored)
+        g3b = [c for r in rows for c in r["clauses"] if c["id"] == "G3b"][0]
+        self.assertIn("0.99", g3b["threshold"])
+        self.assertEqual(g3b["reading"], "khop")  # every plausible kappa CI is below 0.99
+
+    def test_the_tail_cuts_of_m06_and_m11_come_from_the_file(self):
+        doctored = dict(T, G1_js_median=0.0, js_p90_cut=1.0)
+        res = ap.analyse(_fake_tables(), _config(), doctored)
+        n_values = len(res["M06_values"])
+        # cut 0.0: every strictly positive value is in the tail; cut 1.0: none is.
+        self.assertEqual(res["M06_tail_g1"][1], n_values)
+        self.assertEqual(res["M11_tail"], (0, n_values))
+
+
+class CiOnlyReadingTests(unittest.TestCase):
+    """DEV-014 (2026-09-16), go/no-go section 1.1: G3b, G5a, G5b, G1c.
+
+    Match only when the whole 95% interval is on the matching side; clear fail
+    only when it is wholly on the other side; grey in between. Reading these on
+    the point estimate hid the uncertainty, and grey is resolved by section 4 --
+    more cases, or the more conservative call -- never by moving a threshold.
+    """
+
+    def test_below_threshold_reads_match_fail_and_grey(self):
+        self.assertEqual(ap.read_ci_only(0.10, 0.30, "below", 0.35), "khop")
+        self.assertEqual(ap.read_ci_only(0.40, 0.60, "below", 0.35), "khong_khop")
+        self.assertEqual(ap.read_ci_only(0.31, 0.47, "below", 0.35), "vung_xam")
+
+    def test_above_threshold_reads_match_fail_and_grey(self):
+        self.assertEqual(ap.read_ci_only(0.55, 0.80, "above", 0.50), "khop")
+        self.assertEqual(ap.read_ci_only(0.20, 0.50, "above", 0.50), "khong_khop")
+        self.assertEqual(ap.read_ci_only(0.45, 0.70, "above", 0.50), "vung_xam")
+
+    def test_at_most_includes_its_own_boundary(self):
+        self.assertEqual(ap.read_ci_only(0.20, 0.50, "at_most", 0.50), "khop")
+        self.assertEqual(ap.read_ci_only(0.51, 0.70, "at_most", 0.50), "khong_khop")
+        self.assertEqual(ap.read_ci_only(0.40, 0.60, "at_most", 0.50), "vung_xam")
+
+    def test_an_interval_that_straddles_the_threshold_is_always_grey(self):
+        """Whatever the direction, an interval containing the threshold decides nothing."""
+        for op, threshold in (("below", 0.35), ("at_most", 0.50), ("above", 0.50)):
+            with self.subTest(op=op):
+                reading = ap.read_ci_only(threshold - 0.05, threshold + 0.05, op, threshold)
+                self.assertEqual(reading, "vung_xam")
+
+    def test_an_undefined_interval_is_not_a_reading(self):
+        nan = float("nan")
+        self.assertEqual(ap.read_ci_only(nan, nan, "below", 0.35), "khong_xac_dinh")
+
+    def test_the_two_intervals_quoted_in_dev014_are_grey_not_decisions(self):
+        """The intervals of the deviation entry, read the old way and the new way.
+
+        Point estimates: kappa 0.41 would have read 'khong_khop' at G3b, and a
+        Spearman of 0.44 would have fired G5 -- 'ha q_sup' -- on an interval that
+        covers almost the whole range of the coefficient.
+        """
+        self.assertEqual(ap.read_ci_only(0.310, 0.468, "below", 0.35), "vung_xam")
+        self.assertEqual(ap.read_ci_only(0.242, 0.908, "below", 0.50), "vung_xam")
+
+    def test_the_eight_point_margin_is_not_applied_to_these_four(self):
+        """A share of 12/20 at G5a: the margin would pass it, the CI rule does not."""
+        k, n, threshold = 13, 20, 0.50
+        self.assertEqual(ap.verdict(k, n, threshold, MARGIN), "dat")
+        lo, hi = ap.wilson(k, n)
+        self.assertEqual(ap.read_ci_only(lo, hi, "above", threshold), "vung_xam")
+
+    def test_a_grey_clause_leaves_the_row_unread_rather_than_guessing(self):
+        row = {"row": "G5", "combine": "any", "clauses": [
+            {"id": "G5a", "reading": "vung_xam"}, {"id": "G5b", "reading": "khong_khop"}]}
+        self.assertEqual(ap._row_status(row), "chua_xac_dinh")
+
+    def test_the_grey_zone_is_named_in_both_reports(self):
+        res, g2 = _fixture()
+        rows = ap.go_nogo(res, g2, T)
+        grey = [c["id"] for r in rows for c in r["clauses"] if c["reading"] == "vung_xam"]
+        md = ap.report_md(res, _config(), rows, Path("du_lieu"), {}, g2)
+        if grey:
+            self.assertIn("Vùng xám", md)
+            for cid in grey:
+                self.assertIn(cid, md.split("Vùng xám")[1])
+        self.assertIn("chỉ theo CI 95 %", md)
+
+
+class ThresholdsMatchTheLockedDocumentTests(unittest.TestCase):
+    """The JSON is a transcription of WP8_GO_NOGO_RULES_v1.0.md section 2.
+
+    Two files hold the same numbers because one has to be machine-readable; the
+    rule of DEV-015 is that they change in the same commit. This test is what
+    makes that rule enforceable instead of a promise.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        doc = ROOT / "BaoCao" / "BaThanh" / "file_nop" / "WP8_GO_NOGO_RULES_v1.0.md"
+        cls.text = doc.read_text(encoding="utf-8")
+        cls.rows = {}
+        for line in cls.text.splitlines():
+            for name in ("G1", "G2", "G3", "G4", "G5", "G6"):
+                if line.startswith(f"| **{name}** |"):
+                    cls.rows[name] = line
+
+    @staticmethod
+    def _pct(value: float) -> str:
+        return f"{value * 100:g}%"
+
+    @staticmethod
+    def _dec(value: float) -> str:
+        return f"{value:.2f}".replace(".", ",")
+
+    def test_section_two_still_has_all_six_rows(self):
+        self.assertEqual(len(self.rows), 6)
+
+    def test_every_proportion_threshold_appears_in_its_row(self):
+        expected = {
+            "G3": [self._pct(T["G3_guideline_taxonomy"]), self._dec(T["G3_kappa_3char"])],
+            "G6": [self._pct(T["G6_insufficient"]), self._dec(T["G6_insufficient_ci"])],
+            "G4": [self._pct(T["G4_multi_support"]), self._dec(T["G4_multi_support_ci"])],
+            "G5": [self._dec(T["G5_js_median"]), self._dec(T["G5_spearman"])],
+            "G2": [f"{T['G2_min_beneficial']}/{T['G2_cells']}"],
+            "G1": [self._pct(T["G1_substantive_disagreement"]),
+                   self._dec(T["G1_class_label_retest"]), self._dec(T["G1_js_median"])],
+        }
+        for name, tokens in expected.items():
+            for token in tokens:
+                with self.subTest(row=name, token=token):
+                    self.assertIn(token, self.rows[name])
+
+    def test_the_reading_order_of_the_file_is_the_order_of_the_document(self):
+        order = [name for line in self.text.splitlines() for name in ("G1", "G2", "G3", "G4", "G5", "G6")
+                 if line.startswith(f"| **{name}** |")]
+        self.assertEqual(order, list(ap.DECISION_ORDER))
+
+    def test_the_eight_point_margin_of_section_one_is_the_one_in_the_file(self):
+        self.assertIn(f"{T['margin'] * 100:g} điểm phần trăm", self.text)
+
+    def test_section_one_one_names_exactly_the_four_ci_only_clauses(self):
+        section = self.text.split("### 1.1.")[1].split(chr(10) + "## ")[0]
+        for clause in ap.CI_ONLY_CLAUSES:
+            self.assertIn(f"**{clause}**", section)
+        self.assertIn("Không** áp biên", section)
+
+    def test_the_mismatch_group_of_g2_is_the_one_wp3_pre_specified(self):
+        decision = (ROOT / "docs" / "DECISION_WP3.md").read_text(encoding="utf-8")
+        for scenario in T["G2_mismatch_group"]:
+            self.assertIn(scenario, decision)
+
+    def test_the_retest_protocol_numbers_agree_with_the_config(self):
+        config = _config()
+        raw = json.loads(ap.THRESHOLDS_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(raw["protocol"]["retest_min_days"], config["retest_min_days"])
+        self.assertEqual(raw["protocol"]["retest_n"], config["retest_n"])
+        self.assertIn(f"**{raw['protocol']['retest_min_days']} ngày**", self.text)
 
 if __name__ == "__main__":
     unittest.main()

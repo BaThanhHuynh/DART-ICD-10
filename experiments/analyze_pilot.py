@@ -8,8 +8,9 @@ runs end to end on synthetic pilot data produced by experiments/make_fake_pilot.
 Formulas are defined in
 BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md section 5.
 Thresholds belong to BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md and are
-locked; nothing here may change them. They are carried in THRESHOLDS purely so
-the printed report can show the comparison.
+locked; nothing here may change them. They are read at run time from
+governance/WP8_THRESHOLDS.json (DEV-015): this script keeps no copy of its own
+and stops when that file is missing or malformed.
 
 Choices that depend on design questions (Q1-Q5, VH-5) live in
 configs/pilot_analysis.json, not in this file. When a question is answered the
@@ -42,49 +43,149 @@ ROOT = Path(__file__).resolve().parents[1]
 DECISION_TABLE = ROOT / "results" / "confirmatory" / "decision_table.csv"
 
 Z = 1.959963984540054  # two-sided 95%
-MARGIN = 0.08  # go/no-go section 1: lower bound may sit at most 8 pp below
 
-# Locked in WP8_GO_NOGO_RULES_v1.0.md, which is prose, not a machine-readable file.
-# These constants are therefore a SECOND COPY of numbers that live somewhere else,
-# which is the two-sources-of-truth pattern the SAP itself objects to for M08.
-#
-# The risk is concrete: if the team lead revises a threshold through a deviation
-# entry, this dict goes stale and the script keeps printing comparisons against
-# the old value without complaining.
-#
-# Not fixed here on purpose. The fix -- a machine-readable copy of the locked
-# thresholds -- would mean deriving a governed artifact from the team lead's
-# document, which is his call and not the statistician's. Proposed to him in
-# BaoCao/MinhHien/file_nop/20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md section 5.
-# DEV-010 already happened once: G1 lost its p90 clause in the document, and
-# nothing here would have noticed.
-THRESHOLDS = {
-    "G1_substantive_disagreement": 0.20,
-    "G1_class_label_retest": 0.80,
-    "G1_js_median": 0.10,
-    # DEV-010 (2026-09-11): NOT a G1 condition any more. Descriptive only (M11,
-    # option A). The key keeps its old name so existing callers do not break;
-    # the value is the cut used for the descriptive tail share, nothing more.
-    "G1_js_p90": 0.25,
-    "G3_guideline_taxonomy": 0.50,
-    "G3_kappa_3char": 0.35,
-    "G4_multi_support": 0.10,
-    "G4_multi_support_ci": 0.20,
-    "G5_js_median": 0.25,
-    "G5_spearman": 0.50,
-    "G6_insufficient": 0.10,
-    "G6_insufficient_ci": 0.05,
+# Every go/no-go number is read from this file and from nowhere else (DEV-015,
+# 2026-09-16). Keeping a second copy inside the script is what let DEV-010 remove
+# the p90 clause from the G1 line of the document while the code went on printing
+# comparisons against the old rule, and said nothing. A missing or malformed file
+# therefore stops the run: falling back to a built-in default would rebuild the
+# exact failure the file was created to end.
+THRESHOLDS_FILE = ROOT / "governance" / "WP8_THRESHOLDS.json"
+
+# Clause -> the flat name the report uses. The clause ids are the ones of
+# go/no-go section 2, so a renamed or dropped clause in the JSON stops the run
+# instead of silently losing a threshold.
+_CLAUSE_KEYS = {
+    "G3_guideline_taxonomy": ("G3", "G3a"),
+    "G3_kappa_3char": ("G3", "G3b"),
+    "G6_insufficient": ("G6", "G6a"),
+    "G6_insufficient_ci": ("G6", "G6b"),
+    "G4_multi_support": ("G4", "G4a"),
+    "G4_multi_support_ci": ("G4", "G4b"),
+    "G5_js_median": ("G5", "G5a"),
+    "G5_spearman": ("G5", "G5b"),
+    "G1_substantive_disagreement": ("G1", "G1a"),
+    "G1_class_label_retest": ("G1", "G1b"),
+    "G1_js_median": ("G1", "G1c"),
 }
+
+# The four clauses read by the confidence interval alone (DEV-014). They are not
+# proportions on n = 100, so the 8-point margin of go/no-go section 1 does not
+# apply to them; read_ci_only carries that rule.
+CI_ONLY_CLAUSES = ("G3b", "G5a", "G5b", "G1c")
+_CI_OPS = ("below", "at_most", "above")
+
+
+class ThresholdsError(RuntimeError):
+    """governance/WP8_THRESHOLDS.json is absent, unreadable, or does not say what
+    the analysis needs. The run stops; no threshold is ever assumed."""
+
+
+def _clause_node(raw: dict[str, Any], row: str, clause: str, problems: list[str],
+                 needs: str = "value") -> dict[str, Any] | None:
+    """One clause of the locked table, or a recorded problem and None."""
+    node = raw.get("rows", {}).get(row, {}).get("clauses", {}).get(clause)
+    if not isinstance(node, dict) or needs not in node:
+        problems.append(f"thieu rows.{row}.clauses.{clause}.{needs}")
+        return None
+    return node
+
+
+def load_thresholds(path: Path = THRESHOLDS_FILE) -> dict[str, Any]:
+    """Read the locked thresholds (DEV-015). Every problem stops the analysis.
+
+    The check is deliberately wider than 'the keys exist'. The reading order, the
+    G2 count and the G2 mismatch group are part of the decision rule too, and
+    they used to sit in this file as constants; now they are read and any
+    disagreement with what the code expects is an error, not a shrug.
+    """
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ThresholdsError(
+            f"khong doc duoc nguong: {path} khong ton tai.\n"
+            "Day la NGUON DUY NHAT cua moi nguong go/no-go (DEV-015). Phan tich DUNG -"
+            " khong co gia tri mac dinh nao duoc dung thay."
+        ) from None
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ThresholdsError(f"khong doc duoc nguong: {path} hong ({exc}).") from None
+
+    problems: list[str] = []
+    out: dict[str, Any] = {}
+    for name, (row, clause) in _CLAUSE_KEYS.items():
+        node = _clause_node(raw, row, clause, problems)
+        if node is None:
+            continue
+        value = node["value"]
+        if not isinstance(value, (int, float)) or isinstance(value, bool):
+            problems.append(f"rows.{row}.clauses.{clause}.value khong phai so: {value!r}")
+            continue
+        out[name] = float(value)
+
+    rule = raw.get("reading_rule", {})
+    margin = rule.get("proportion_rule", {}).get("grey_margin")
+    if not isinstance(margin, (int, float)) or isinstance(margin, bool):
+        problems.append("thieu reading_rule.proportion_rule.grey_margin (bien 8 diem cua muc 1)")
+    else:
+        out["margin"] = float(margin)
+
+    ci_only = rule.get("ci_only_rule", {})
+    if sorted(ci_only.get("applies_to", [])) != sorted(CI_ONLY_CLAUSES):
+        problems.append(
+            "reading_rule.ci_only_rule.applies_to phai dung bon ve "
+            f"{sorted(CI_ONLY_CLAUSES)} (DEV-014), dang la {ci_only.get('applies_to')!r}"
+        )
+    if ci_only.get("grey_margin") is not None:
+        problems.append("ci_only_rule.grey_margin phai la null - DEV-014 cam ap bien 8 diem")
+    ops: dict[str, str] = {}
+    for clause in CI_ONLY_CLAUSES:
+        row = clause[:2]
+        node = _clause_node(raw, row, clause, problems, needs="op")
+        op = (node or {}).get("op")
+        if op not in _CI_OPS:
+            problems.append(f"rows.{row}.clauses.{clause}.op khong doc duoc theo CI: {op!r}")
+        else:
+            ops[clause] = op
+    out["ci_only_ops"] = ops
+
+    order = raw.get("reading_order")
+    if order != list(DECISION_ORDER):
+        problems.append(
+            f"reading_order trong tep la {order!r}, khac thu tu doc cua script "
+            f"{list(DECISION_ORDER)!r} - thu tu la mot phan cua luat, khong tu sua"
+        )
+
+    g2a = _clause_node(raw, "G2", "G2a", problems) or {}
+    if not isinstance(g2a.get("value"), int) or not isinstance(g2a.get("of_cells"), int):
+        problems.append("thieu rows.G2.clauses.G2a.value / of_cells (dem o co loi)")
+    else:
+        out["G2_min_beneficial"] = g2a["value"]
+        out["G2_cells"] = g2a["of_cells"]
+    g2b = _clause_node(raw, "G2", "G2b", problems, needs="mismatch_group") or {}
+    group = g2b.get("mismatch_group")
+    if not isinstance(group, list) or not group:
+        problems.append("thieu rows.G2.clauses.G2b.mismatch_group (nhom mismatch dinh truoc)")
+    else:
+        out["G2_mismatch_group"] = tuple(group)
+
+    cut = raw.get("descriptive_only", {}).get("js_p90_cut")
+    if not isinstance(cut, (int, float)) or isinstance(cut, bool):
+        problems.append("thieu descriptive_only.js_p90_cut (nguong mo ta cua M11, DEV-010)")
+    else:
+        out["js_p90_cut"] = float(cut)
+
+    if problems:
+        raise ThresholdsError(
+            f"{path} khong dung cau truc, {len(problems)} van de:\n"
+            + "\n".join(f"  - {p}" for p in problems)
+            + "\nPhan tich DUNG - khong doan nguong nao."
+        )
+    return out
+
 
 CLASS_ABSENT = "absent"
 SCHEMA_CLASSES = ("supported", "conditional", "contradicted")
 OOC_DENOMINATORS = ("all_cases", "in_codebook")
-
-# The pre-specified mismatch group of G2 (docs/DECISION_WP3.md line 14). G2 is
-# read from the confirmatory decision table, never recomputed here (SAP 5.8).
-G2_MISMATCH_SCENARIOS = ("q_mismatch",)
-G2_MIN_BENEFICIAL = 2
-
 
 class SchemaError(ValueError):
     """The pilot data breaks the schema. The analysis stops; it never skips rows."""
@@ -111,8 +212,11 @@ def wilson(k: int, n: int, z: float = Z) -> tuple[float, float]:
     return centre - half, centre + half
 
 
-def verdict(k: int, n: int, threshold: float) -> str:
+def verdict(k: int, n: int, threshold: float, margin: float) -> str:
     """M12, the generic reading rule of go/no-go section 1.
+
+    The margin is the grey margin of that section (8 points), passed in from
+    governance/WP8_THRESHOLDS.json; this function holds no number of its own.
 
     An empty denominator is not a verdict of any kind; say so rather than
     returning something a reader could mistake for a measurement.
@@ -120,7 +224,7 @@ def verdict(k: int, n: int, threshold: float) -> str:
     if n <= 0:
         return "khong_xac_dinh"
     lo, hi = wilson(k, n)
-    if k / n >= threshold and lo >= threshold - MARGIN:
+    if k / n >= threshold and lo >= threshold - margin:
         return "dat"
     if hi < threshold:
         return "khong_dat_ro"
@@ -781,28 +885,33 @@ def _pooled_rate(units: Sequence[tuple[int, int]]) -> float:
     return sum(a for a, _ in units) / total if total else float("nan")
 
 
-def read_g2(path: Path = DECISION_TABLE) -> dict[str, Any]:
+def read_g2(path: Path = DECISION_TABLE,
+            thresholds: dict[str, Any] | None = None) -> dict[str, Any]:
     """G2, read -- not recomputed -- from the confirmatory decision table (SAP 5.8).
 
     The per-cell verdict hncs_vs_flat was produced by decision_report._cell_decision
     on 200 paired datasets per cell. G2 is a count over the whole pre-specified
     grid, not a sample proportion, so it has no confidence interval of its own.
+
+    The count 2/12 and the pre-specified mismatch group (docs/DECISION_WP3.md
+    line 14) are thresholds like any other, so they are read from the locked file.
     """
+    t = load_thresholds() if thresholds is None else thresholds
     rows = _read(path)
     helped = [f"{r['hierarchy']}/{r['scenario']}" for r in rows if r["hncs_vs_flat"] == "beneficial"]
-    mismatch_helped = [c for c in helped if c.split("/")[1] in G2_MISMATCH_SCENARIOS]
+    mismatch_helped = [c for c in helped if c.split("/")[1] in t["G2_mismatch_group"]]
     return {
         "path": path,
         "beneficial": len(helped),
         "cells": len(rows),
         "helped": helped,
-        "observation": len(helped) < G2_MIN_BENEFICIAL or not mismatch_helped,
+        "observation": len(helped) < t["G2_min_beneficial"] or not mismatch_helped,
     }
 
 
 # --- reporting ----------------------------------------------------------------
 
-POINT_ONLY = "diem uoc luong - quy tac CI chua khoa"
+CI_ONLY = "CI 95% (DEV-014)"
 DECISION_ORDER = ("G3", "G6", "G4", "G5", "G2", "G1")
 ACTIONS = {
     "G3": "SUA PROTOCOL", "G6": "THEM TANG defer", "G4": "THU HEP",
@@ -834,9 +943,9 @@ def _rate(k: int, n: int) -> tuple[str, str]:
     return f"{k}/{n} = {k / n:.3f}", _ci(*wilson(k, n))
 
 
-def _m12(k: int, n: int, threshold: float) -> str:
+def _m12(k: int, n: int, threshold: float, margin: float) -> str:
     """M12 for an 'at least threshold' observation, in the vocabulary of the tree."""
-    v = verdict(k, n, threshold)
+    v = verdict(k, n, threshold, margin)
     return {"dat": "khop", "khong_dat_ro": "khong_khop"}.get(v, v)
 
 
@@ -846,22 +955,55 @@ def _holds(value: bool | None) -> str:
     return "khop" if value else "khong_khop"
 
 
+def read_ci_only(lo: float, hi: float, op: str, threshold: float) -> str:
+    """The reading rule of go/no-go section 1.1, locked by DEV-014 (2026-09-16).
+
+    The clause matches only when the WHOLE 95% interval lies on the matching
+    side, fails clearly only when the whole interval lies on the other side, and
+    is grey in between -- grey being resolved by section 4 (more cases, or the
+    more conservative call), never by moving the threshold.
+
+    The 8-point margin of section 1 is deliberately not applied: it is calibrated
+    for a proportion read on n = 100, and kappa and Spearman are not proportions
+    while the two JSD clauses are read on N_tr = 20.
+    """
+    if lo != lo or hi != hi:
+        return "khong_xac_dinh"
+    if op == "below":
+        match, clear_fail = hi < threshold, lo >= threshold
+    elif op == "at_most":
+        match, clear_fail = hi <= threshold, lo > threshold
+    elif op == "above":
+        match, clear_fail = lo > threshold, hi <= threshold
+    else:
+        raise ThresholdsError(f"khong doc duoc ve theo CI voi op {op!r}")
+    if match:
+        return "khop"
+    return "khong_khop" if clear_fail else "vung_xam"
+
+
 def _clause(cid: str, label: str, estimate: str, ci: str, method: str,
             threshold: str, reading: str, rule: str) -> dict[str, str]:
     return {"id": cid, "label": label, "estimate": estimate, "ci": ci, "method": method,
             "threshold": threshold, "reading": reading, "rule": rule}
 
 
-def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
+def go_nogo(res: dict[str, Any], g2: dict[str, Any],
+            thresholds: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """The six rows of go/no-go section 2, every clause with its estimate and CI.
 
     A clause is read with the rule the locked documents give it: M12 for an 'at
-    least' rate, the own rules of G4 and G6. Where none is locked -- kappa and
-    Spearman are not rates, and section 1 was written for 'at least' conditions
-    only -- the clause is read on the point estimate, as the row text says, and
-    marked POINT_ONLY so nobody mistakes it for a CI reading.
+    least' rate, the own rules of G4 and G6, and -- for the four clauses of
+    section 1.1 that are not proportions on n = 100 -- the CI-only rule of
+    DEV-014. No clause is read on the point estimate any more.
     """
-    t = THRESHOLDS
+    t = load_thresholds() if thresholds is None else thresholds
+    ops = t["ci_only_ops"]
+    margin = t["margin"]
+    # The two JSD clauses are read as tail shares: 'median > c' is exactly 'more
+    # than half the cases lie above c', so the CI rule is applied to the share
+    # against 0.5. The 0.5 is the identity, not a threshold.
+    half = 0.5
     rows: list[dict[str, Any]] = []
 
     k, n = res["M01"]
@@ -869,10 +1011,12 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
     kap = res["M02_three_char"]
     klo, khi, _ = res["M02_three_char_ci"]
     rows.append({"row": "G3", "combine": "any", "clauses": [
-        _clause("G3a", "loi guideline/taxonomy tren N_bd", est, ci, "Wilson", ">= 0.50",
-                _m12(k, n, t["G3_guideline_taxonomy"]), "M12"),
+        _clause("G3a", "loi guideline/taxonomy tren N_bd", est, ci, "Wilson",
+                f">= {t['G3_guideline_taxonomy']:.2f}",
+                _m12(k, n, t["G3_guideline_taxonomy"], margin), "M12"),
         _clause("G3b", "kappa ma 3 ky tu (Fleiss)", _num(kap), _ci(klo, khi), "bootstrap theo ca",
-                "< 0.35", _holds(None if kap != kap else kap < t["G3_kappa_3char"]), POINT_ONLY),
+                f"< {t['G3_kappa_3char']:.2f}",
+                read_ci_only(klo, khi, ops["G3b"], t["G3_kappa_3char"]), CI_ONLY),
     ]})
 
     k, n = res["M03"]
@@ -881,7 +1025,8 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
                                  and wilson(k, n)[0] > t["G6_insufficient_ci"])
     rows.append({"row": "G6", "combine": "any", "clauses": [
         _clause("G6", "INSUFFICIENT sau phan xu", est, ci, "Wilson",
-                "> 0.10 va can duoi > 0.05", _holds(fired), "rieng G6"),
+                f"> {t['G6_insufficient']:.2f} va can duoi > {t['G6_insufficient_ci']:.2f}",
+                _holds(fired), "rieng G6"),
     ]})
 
     k, n = res["M05"]
@@ -889,7 +1034,8 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
     fired = None if n == 0 else (k / n < t["G4_multi_support"]
                                  and wilson(k, n)[1] < t["G4_multi_support_ci"])
     rows.append({"row": "G4", "combine": "any", "clauses": [
-        _clause("G4", "|A_sup| > 1", est, ci, "Wilson", "< 0.10 va can tren < 0.20",
+        _clause("G4", "|A_sup| > 1", est, ci, "Wilson",
+                f"< {t['G4_multi_support']:.2f} va can tren < {t['G4_multi_support_ci']:.2f}",
                 _holds(fired), "rieng G4"),
     ]})
 
@@ -897,11 +1043,14 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
     est, ci = _rate(k, n)
     sp = res["M07"]
     slo, shi, _ = res["M07_ci"]
+    jlo, jhi = wilson(k, n) if n else (float("nan"), float("nan"))
     rows.append({"row": "G5", "combine": "any", "clauses": [
-        _clause("G5a", "ty le JSD > 0.25 (trung vi > 0.25)", est, ci, "Wilson", "> 0.50",
-                _holds(None if n == 0 else k / n > 0.5), POINT_ONLY),
+        _clause("G5a", f"ty le JSD > {t['G5_js_median']:.2f} (trung vi > {t['G5_js_median']:.2f})",
+                est, ci, "Wilson", "> 0.50 cua ty le",
+                read_ci_only(jlo, jhi, ops["G5a"], half), CI_ONLY),
         _clause("G5b", "Spearman gop q_sup", _num(sp), _ci(slo, shi), "bootstrap theo ca",
-                "< 0.50", _holds(None if sp != sp else sp < t["G5_spearman"]), POINT_ONLY),
+                f"< {t['G5_spearman']:.2f}",
+                read_ci_only(slo, shi, ops["G5b"], t["G5_spearman"]), CI_ONLY),
     ]})
 
     rows.append({"row": "G2", "combine": "any", "clauses": [
@@ -918,16 +1067,21 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any]) -> list[dict[str, Any]]:
     kt, nt = res["M06_tail_g1"]
     estt, cit = _rate(kt, nt)
     k90, n90 = res["M11_tail"]
+    tlo, thi = wilson(kt, nt) if nt else (float("nan"), float("nan"))
     rows.append({"row": "G1", "combine": "all", "clauses": [
-        _clause("G1a", "bat dong thuc chat tren N_ca", est, ci, "Wilson", ">= 0.20",
-                _m12(k, n, t["G1_substantive_disagreement"]), "M12"),
+        _clause("G1a", "bat dong thuc chat tren N_ca", est, ci, "Wilson",
+                f">= {t['G1_substantive_disagreement']:.2f}",
+                _m12(k, n, t["G1_substantive_disagreement"], margin), "M12"),
         _clause("G1b", "agreement nhan lop (hop hai luot)", est10, ci10,
-                f"Wilson; kiem cheo bootstrap theo ca {_ci(blo, bhi)}", ">= 0.80",
-                _m12(k10, n10, t["G1_class_label_retest"]), "M12"),
-        _clause("G1c", "ty le JSD > 0.10 (trung vi <= 0.10)", estt, cit, "Wilson", "<= 0.50",
-                _holds(None if nt == 0 else kt / nt <= 0.5), POINT_ONLY),
+                f"Wilson; kiem cheo bootstrap theo ca {_ci(blo, bhi)}",
+                f">= {t['G1_class_label_retest']:.2f}",
+                _m12(k10, n10, t["G1_class_label_retest"], margin), "M12"),
+        _clause("G1c", f"ty le JSD > {t['G1_js_median']:.2f} (trung vi <= {t['G1_js_median']:.2f})",
+                estt, cit, "Wilson", "<= 0.50 cua ty le",
+                read_ci_only(tlo, thi, ops["G1c"], half), CI_ONLY),
         _clause("G1d", "JSD phan vi 90", _num(res["M11_p90"]), "khong co can tren huu han",
-                f"thong ke thu tu; ty le JSD > 0.25: {_rate(k90, n90)[0]}", "-", "mo_ta",
+                f"thong ke thu tu; ty le JSD > {t['js_p90_cut']:.2f}: {_rate(k90, n90)[0]}",
+                "-", "mo_ta",
                 "mo ta (DEV-010)"),
     ]})
     return rows
@@ -1009,7 +1163,9 @@ def _entropy2(p: dict[str, float]) -> float:
     return 0.0 - sum(v * math.log2(v) for v in p.values() if v > 0)
 
 
-def analyse(tables: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+def analyse(tables: dict[str, Any], config: dict[str, Any],
+            thresholds: dict[str, Any] | None = None) -> dict[str, Any]:
+    t = load_thresholds() if thresholds is None else thresholds
     problems = validate(tables, config)
     if problems:
         raise SchemaError(problems)
@@ -1068,9 +1224,9 @@ def analyse(tables: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
         "M05": m05_multi_support(a_sup),
         "M09": m09_substantive(a_sup, debrief),
         "M06_values": js_values,
-        "M06_tail_g1": m06_m11_tail(js_values, THRESHOLDS["G1_js_median"]),
-        "M06_tail_g5": m06_m11_tail(js_values, THRESHOLDS["G5_js_median"]),
-        "M11_tail": m06_m11_tail(js_values, THRESHOLDS["G1_js_p90"]),
+        "M06_tail_g1": m06_m11_tail(js_values, t["G1_js_median"]),
+        "M06_tail_g5": m06_m11_tail(js_values, t["G5_js_median"]),
+        "M11_tail": m06_m11_tail(js_values, t["js_p90_cut"]),
         "M11_p90": quantile(js_values, 0.9),
         "M07": m07_spearman(plausibility),
         "M07_ci": bootstrap_ci(units_sp, pooled_spearman, resamples, seed),
@@ -1176,9 +1332,10 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     print()
     print(f"  KET QUA DOC TU DONG: {_summary(path)}")
     print("  Quyet dinh cuoi do truong nhom ky (go/no-go muc 4) - script khong ky thay.")
-    point_only = [c["id"] for r in rows for c in r["clauses"] if c["rule"] == POINT_ONLY]
-    if point_only:
-        print(f"  !! Doc theo diem uoc luong vi quy tac CI chua khoa: {', '.join(point_only)}")
+    grey = [c["id"] for r in rows for c in r["clauses"] if c["reading"] == "vung_xam"]
+    if grey:
+        print("  !! Vung xam - xu theo go/no-go muc 4 (thu them ca, hoac quyet theo huong")
+        print(f"     than trong hon; KHONG duoc noi nguong): {', '.join(grey)}")
     print("  !! Canh bao M12 (SAP 5.12): bien 8 pp tro o G1 (n = 100) nhung siet o G3")
     print("     khi N_bd nho; khong nguong nao tu xac nhan duoc chinh no (P(dat) ~ 50%")
     print("     khi gia tri that nam dung tai nguong).")
@@ -1206,7 +1363,7 @@ _LABEL_MD = {
 _READING_MD = {"khop": "khớp", "khong_khop": "không khớp", "vung_xam": "**vùng xám**",
                "khong_xac_dinh": "không xác định (n = 0)", "mo_ta": "mô tả"}
 _RULE_MD = {"M12": "M12 (§1 go/no-go)", "rieng G6": "quy tắc riêng G6",
-            "rieng G4": "quy tắc riêng G4", POINT_ONLY: "⚠️ điểm ước lượng — CI chưa có quy tắc khoá",
+            "rieng G4": "quy tắc riêng G4", CI_ONLY: "chỉ theo CI 95 % (DEV-014, §1.1)",
             "mo phong": "đọc từ simulation", "mo ta (DEV-010)": "chỉ mô tả (DEV-010)"}
 _STATUS_MD = {"khop": "khớp", "khong_khop": "không khớp", "chua_xac_dinh": "**chưa xác định**"}
 _ACTION_MD = {"G3": "SỬA PROTOCOL", "G6": "THÊM TẦNG defer", "G4": "THU HẸP",
@@ -1423,11 +1580,16 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("")
     add(f"**Kết quả đọc tự động:** {_summary_md(path)}")
     add("")
-    point_only = [c["id"] for r in rows for c in r["clauses"] if c["rule"] == POINT_ONLY]
-    if point_only:
-        add(f"⚠️ **Đọc theo điểm ước lượng** vì chưa có quy tắc CI khoá: {', '.join(point_only)}. κ và")
-        add("Spearman không phải tỷ lệ; §1 go/no-go viết cho điều kiện «vượt ngưỡng». Phải chốt trước")
-        add("khi có dữ liệu thật.")
+    ci_only = [c["id"] for r in rows for c in r["clauses"] if c["rule"] == CI_ONLY]
+    if ci_only:
+        add(f"Bốn vế **{', '.join(ci_only)}** đọc **chỉ theo khoảng tin cậy 95 %** (go/no-go §1.1,")
+        add("DEV-014 ngày 16/09): khớp khi **cả** khoảng nằm phía khớp, không khớp rõ ràng khi **cả**")
+        add("khoảng nằm phía kia, còn lại là vùng xám. **Không** áp biên 8 điểm của §1 cho bốn vế này.")
+        add("")
+    grey = [c["id"] for r in rows for c in r["clauses"] if c["reading"] == "vung_xam"]
+    if grey:
+        add(f"⚠️ **Vùng xám:** {', '.join(grey)}. Xử theo go/no-go §4 — thu thêm ca cho tới khi CI đủ")
+        add("hẹp, hoặc quyết theo hướng thận trọng hơn. Không bao giờ bằng cách nới ngưỡng.")
         add("")
     add("⚠️ **Hai cảnh báo M12** (SAP §5.12): biên 8 điểm phần trăm trơ ở G1 (n = 100) nhưng siết mạnh")
     add("ở G3 khi `N_bd` nhỏ; và không ngưỡng nào tự xác nhận được chính nó — khi giá trị thật nằm")
@@ -1461,6 +1623,8 @@ def main() -> None:
                         default=ROOT / "configs" / "pilot_analysis.json")
     parser.add_argument("--decision-table", type=Path, default=DECISION_TABLE,
                         help="Bang quyet dinh xac nhan, nguon doc G2 (SAP 5.8)")
+    parser.add_argument("--thresholds", type=Path, default=THRESHOLDS_FILE,
+                        help="Nguong go/no-go da khoa (DEV-015). Thieu hoac hong la DUNG.")
     parser.add_argument("--report-md", type=Path,
                         help="Ghi khung bao cao pilot (muc 10.3 huong dan 31/07) ra tep nay")
     parser.add_argument("--note", default="",
@@ -1469,12 +1633,16 @@ def main() -> None:
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
     try:
+        thresholds = load_thresholds(args.thresholds)
+    except ThresholdsError as exc:
+        sys.exit(f"DUNG PHAN TICH - khong co nguong da khoa (DEV-015).\n{exc}")
+    try:
         tables = load_pilot(args.data, config.get("adjudication_present", True))
-        res = analyse(tables, config)
+        res = analyse(tables, config, thresholds)
     except SchemaError as exc:
         sys.exit(f"DUNG PHAN TICH - du lieu vi pham schema, khong bo qua dong nao.\n{exc}")
-    g2 = read_g2(args.decision_table)
-    rows = go_nogo(res, g2)
+    g2 = read_g2(args.decision_table, thresholds)
+    rows = go_nogo(res, g2, thresholds)
     report(res, config, rows)
     if args.report_md:
         names = ["annotations.csv", "plausibility.csv", "adjudication.csv", "debrief.csv"]
