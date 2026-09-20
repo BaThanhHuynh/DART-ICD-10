@@ -1,0 +1,225 @@
+WP8 - CO MAU VA DO MANH, BAN v1.0
+Nguong doc tu: governance\WP8_THRESHOLDS.json (DEV-015)
+Quy tac doc nhap tu: experiments/analyze_pilot.py (verdict, read_ci_only)
+Du lieu gia de lay do rong CI thuc te: BaoCao\MinhHien\du_lieu\pilot_gia_v0.2
+N_tr hieu dung tren du lieu gia: 18 (KQ-8)
+
+==============================================================================
+[1] Cac ve TY LE - quy tac muc 1, bien 8 diem (khong doi so voi v0.1)
+==============================================================================
+
+  G1a bat dong thuc chat >= nguong = 0.20
+    p that     n    P(dat)    P(xam)   P(ko dat)
+      0.10   100       0.2      19.6        80.2
+      0.15   100      10.7      64.6        24.7
+      0.20   100      54.0      43.5         2.5
+      0.25   100      90.0       9.9         0.1
+      0.30   100      99.1       0.9         0.0
+
+      0.10    72       0.5      42.8        56.7
+      0.15    72      11.4      75.1        13.6
+      0.20    72      47.6      50.8         1.5
+      0.25    72      82.9      17.0         0.1
+      0.30    72      97.0       3.0         0.0
+
+      0.10    20       1.1      86.7        12.2
+      0.15    20       6.7      89.4         3.9
+      0.20    20      19.6      79.3         1.2
+      0.25    20      38.3      61.4         0.3
+      0.30    20      58.4      41.6         0.1
+
+
+  G1b agreement nhan lop >= nguong = 0.80
+    p that     n    P(dat)    P(xam)   P(ko dat)
+      0.70   100       0.9      28.7        70.4
+      0.75   100      10.0      62.3        27.8
+      0.80   100      46.0      50.6         3.4
+      0.85   100      89.3      10.6         0.1
+      0.90   100      99.8       0.2         0.0
+
+      0.70    72       0.7      48.9        50.3
+      0.75    72       6.3      76.7        17.0
+      0.80    72      29.5      68.3         2.2
+      0.85    72      72.1      27.8         0.1
+      0.90    72      97.5       2.5         0.0
+
+      0.70    20       0.8      76.5        22.8
+      0.75    20       2.4      87.4        10.2
+      0.80    20       6.9      89.9         3.2
+      0.85    20      17.6      81.9         0.6
+      0.90    20      39.2      60.8         0.0
+
+
+  G3a loi guideline/taxonomy >= nguong (mau so N_bd, khong phai 100) = 0.50
+    p that     n    P(dat)    P(xam)   P(ko dat)
+      0.40   100       1.0      44.7        54.3
+      0.45   100       9.6      72.1        18.3
+      0.50   100      38.2      58.9         2.8
+      0.55   100      76.0      23.9         0.2
+      0.60   100      95.8       4.2         0.0
+
+      0.40    72       1.0      60.9        38.0
+      0.45    72       7.5      80.3        12.2
+      0.50    72      27.8      70.0         2.2
+      0.55    72      60.4      39.4         0.2
+      0.60    72      87.1      12.9         0.0
+
+      0.40    20       2.1      85.3        12.6
+      0.45    20       5.8      88.7         5.5
+      0.50    20      13.2      84.8         2.1
+      0.55    20      25.2      74.2         0.6
+      0.60    20      41.6      58.2         0.2
+
+
+==============================================================================
+[2] G1c - JSD trung vi <= nguong, doc CHI THEO CI (DEV-014)
+==============================================================================
+  Ve: ty le ca co JSD > 0.10 phai <= 0.50
+    p that  N_tr   P(khop)    P(xam)  P(ko khop)
+      0.10    18      97.2       2.8         0.0
+      0.20    18      71.6      28.4         0.0
+      0.30    18      33.3      66.7         0.0
+      0.40    18       9.4      90.5         0.1
+      0.50    18       1.5      96.9         1.5
+      0.60    18       0.1      90.5         9.4
+
+      0.10    20      98.9       1.1         0.0
+      0.20    20      80.4      19.6         0.0
+      0.30    20      41.6      58.4         0.0
+      0.40    20      12.6      87.3         0.2
+      0.50    20       2.1      95.9         2.1
+      0.60    20       0.2      87.3        12.6
+
+      0.10    30     100.0       0.0         0.0
+      0.20    30      93.9       6.1         0.0
+      0.30    30      58.9      41.1         0.0
+      0.40    30      17.6      82.3         0.1
+      0.50    30       2.1      95.7         2.1
+      0.60    30       0.1      82.3        17.6
+
+      0.10    50     100.0       0.0         0.0
+      0.20    50      99.7       0.3         0.0
+      0.30    50      85.9      14.1         0.0
+      0.40    50      33.6      66.4         0.1
+      0.50    50       3.2      93.5         3.2
+      0.60    50       0.1      66.4        33.6
+
+      0.10    85     100.0       0.0         0.0
+      0.20    85     100.0       0.0         0.0
+      0.30    85      96.9       3.1         0.0
+      0.40    85      45.9      54.1         0.0
+      0.50    85       2.5      95.0         2.5
+      0.60    85       0.0      54.1        45.9
+
+      0.10   100     100.0       0.0         0.0
+      0.20   100     100.0       0.0         0.0
+      0.30   100      98.8       1.2         0.0
+      0.40   100      54.3      45.7         0.0
+      0.50   100       2.8      94.3         2.8
+      0.60   100       0.0      45.7        54.3
+
+
+==============================================================================
+[3] G5a - JSD trung vi > nguong, doc CHI THEO CI (DEV-014)
+==============================================================================
+  Ve: ty le ca co JSD > 0.25 phai > 0.50
+    p that  N_tr   P(khop)    P(xam)  P(ko khop)
+      0.40    18       0.1      90.5         9.4
+      0.50    18       1.5      96.9         1.5
+      0.60    18       9.4      90.5         0.1
+      0.70    18      33.3      66.7         0.0
+      0.80    18      71.6      28.4         0.0
+      0.90    18      97.2       2.8         0.0
+
+      0.40    20       0.2      87.3        12.6
+      0.50    20       2.1      95.9         2.1
+      0.60    20      12.6      87.3         0.2
+      0.70    20      41.6      58.4         0.0
+      0.80    20      80.4      19.6         0.0
+      0.90    20      98.9       1.1         0.0
+
+      0.40    30       0.1      82.3        17.6
+      0.50    30       2.1      95.7         2.1
+      0.60    30      17.6      82.3         0.1
+      0.70    30      58.9      41.1         0.0
+      0.80    30      93.9       6.1         0.0
+      0.90    30     100.0       0.0         0.0
+
+      0.40    50       0.1      66.4        33.6
+      0.50    50       3.2      93.5         3.2
+      0.60    50      33.6      66.4         0.1
+      0.70    50      85.9      14.1         0.0
+      0.80    50      99.7       0.3         0.0
+      0.90    50     100.0       0.0         0.0
+
+      0.40   100       0.0      45.7        54.3
+      0.50   100       2.8      94.3         2.8
+      0.60   100      54.3      45.7         0.0
+      0.70   100      98.8       1.2         0.0
+      0.80   100     100.0       0.0         0.0
+      0.90   100     100.0       0.0         0.0
+
+
+==============================================================================
+[4] Cua so quyet dinh - so ca duoi duong doc duoc dieu gi
+==============================================================================
+  G1c, N_tr =  18: khop k =       0..4 | xam k =      5..13 | khong khop k =     14..18
+  G1c, N_tr =  20: khop k =       0..5 | xam k =      6..14 | khong khop k =     15..20
+
+  G5a, N_tr =  18: khop k =     14..18 | xam k =      5..13 | khong khop k =       0..4
+  G5a, N_tr =  20: khop k =     15..20 | xam k =      6..14 | khong khop k =       0..5
+
+
+==============================================================================
+[5] Can bao nhieu ca test-retest de doc duoc, theo quy tac moi
+==============================================================================
+  G1c (chieu KHOP, tuc thuan loi)
+    p that = 0.20  ->  N_tr >= 19 cho 80%, >= 24 cho 90%
+    p that = 0.25  ->  N_tr >= 26 cho 80%, >= 36 cho 90%
+    p that = 0.30  ->  N_tr >= 43 cho 80%, >= 62 cho 90%
+    p that = 0.35  ->  N_tr >= 82 cho 80%, >= 111 cho 90%
+
+  G5a (chieu KHOP, tuc kich hoat HA q_sup)
+    p that = 0.80  ->  N_tr >= 19 cho 80%, >= 24 cho 90%
+    p that = 0.75  ->  N_tr >= 26 cho 80%, >= 36 cho 90%
+    p that = 0.70  ->  N_tr >= 43 cho 80%, >= 62 cho 90%
+    p that = 0.65  ->  N_tr >= 82 cho 80%, >= 111 cho 90%
+
+
+==============================================================================
+[6] G3b va G5b - he so, khong phai ty le
+==============================================================================
+
+  G3b kappa 3 ky tu: diem 0.3909, CI [0.310, 0.468] tren du lieu gia
+    SE bootstrap = 0.0403 (n = 100 don vi tai lay mau)
+    De doc duoc (ca CI mot phia), gia tri that phai cach nguong 0.35 it nhat 0.079
+      -> quyet duoc khi gia tri that < 0.271 hoac > 0.429
+      -> nam giua hai moc do la VUNG XAM, du lay dung diem uoc luong nao
+    Cach nguong 0.10 thi can khoang 63 don vi (gia dinh SE ~ 1/can(n))
+    Cach nguong 0.15 thi can khoang 28 don vi (gia dinh SE ~ 1/can(n))
+    Cach nguong 0.20 thi can khoang 16 don vi (gia dinh SE ~ 1/can(n))
+
+  G5b Spearman q_sup: diem 0.6232, CI [0.242, 0.908] tren du lieu gia
+    SE bootstrap = 0.1701 (n = 18 don vi tai lay mau)
+    De doc duoc (ca CI mot phia), gia tri that phai cach nguong 0.50 it nhat 0.333
+      -> quyet duoc khi gia tri that < 0.167 hoac > 0.833
+      -> nam giua hai moc do la VUNG XAM, du lay dung diem uoc luong nao
+    Cach nguong 0.10 thi can khoang 200 don vi (gia dinh SE ~ 1/can(n))
+    Cach nguong 0.15 thi can khoang 89 don vi (gia dinh SE ~ 1/can(n))
+    Cach nguong 0.20 thi can khoang 50 don vi (gia dinh SE ~ 1/can(n))
+
+  Ky vong kappa theo MedicalGraph cung muc ma 3 ky tu: 0.4706.
+    Cach nguong 0.35 la 0.1206 > 0.079 -> G3b DOC DUOC neu kappa that o muc do.
+
+==============================================================================
+[7] Quy tac cu vs quy tac moi tren cung du lieu gia
+==============================================================================
+     Ve      diem              CI 95%   doc theo DIEM   doc theo CI
+    G3b    0.3909      [0.310, 0.468]      khong_khop      vung_xam
+    G5b    0.6232      [0.242, 0.908]      khong_khop      vung_xam
+    G5a      1/18      [0.010, 0.258]      khong_khop    khong_khop
+    G1c      2/18      [0.031, 0.328]            khop          khop
+
+  Doc theo diem tra ve mot ket luan cung o moi truong hop. Doc theo CI tra ve
+  'vung xam' khi du lieu khong du de ket luan - do la thong tin, khong phai loi.
+
