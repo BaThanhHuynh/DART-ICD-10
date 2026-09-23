@@ -94,3 +94,29 @@ nào vẫn làm hash đổi và hai tầng đầu báo khác biệt — đúng l
 thành bất đồng về phương pháp.
 
 ---
+
+### 7.11. `Path.write_text` trên Windows đổi LF thành CRLF, làm hash byte thô đổi cả tệp
+
+**Triệu chứng.** Sửa một dòng trong `configs/pilot_analysis.json` bằng
+`pathlib.Path.write_text(...)`, `git diff` vẫn sạch (đúng 2 dòng), nhưng
+`generate_manifest.py --check` báo tệp `changed` và git cảnh báo «CRLF will be replaced by
+LF the next time Git touches it». Cả tệp đã đổi bytes, không phải một dòng.
+
+**Nguyên nhân.** `write_text` mở tệp ở chế độ văn bản với `newline=None`, nên mọi `\n`
+thành `\r\n` trên Windows. `git diff` không thấy vì `.gitattributes` đặt `* text=auto
+eol=lf` và git chuẩn hoá khi so sánh. `MANIFEST.csv` thì **không** — nó băm bytes thô
+(DEV-007), nên nó thấy.
+
+**Cách sửa.** Ghi bằng bytes: `p.write_bytes(s.encode("utf-8"))`, hoặc
+`p.write_text(s, newline="\n")` (Python ≥ 3.10), hoặc `open(p, "w", newline="")`. Chuẩn hoá
+lại tệp đã hỏng: `p.write_bytes(p.read_bytes().replace(b"\r\n", b"\n"))`.
+
+**Vì sao đúng.** Cùng một lỗi họ với §7.10 và với mục CSV của schema pilot v0.3 §5: repo
+này băm bytes thô ở ba chỗ — `MANIFEST.csv`, `select_retest.py` (`inputs_sha256`), và quy
+tắc so sánh F-01. Một lần đổi xuống dòng không đổi giá trị nào vẫn làm cả ba báo khác biệt.
+
+**Dấu hiệu nhận ra ngay:** `git diff --stat` gọn mà `generate_manifest.py --check` báo
+`changed` cho đúng tệp mình vừa sửa. Kiểm bằng
+`python -c "b=open('<tệp>','rb').read();print(b.count(b'\r\n'))"` — phải là 0.
+
+---

@@ -1,0 +1,135 @@
+{
+  "artifact": "WP5 workbook v1.2 - danh sach gia tri hop le (thay cho dropdown cua Excel)",
+  "ngay": "2026-09-21",
+  "nguon": [
+    "BaoCao/MinhHien/du_lieu/20260911_WP8_PILOT_SCHEMA_v0.3.md muc 2, 3, 4, 5, 6",
+    "huong dan 31/07 muc 7.3 va 9.3",
+    "governance/DEVIATION_LOG.csv DEV-011 (retest 14 ngay), DEV-013 (out-of-codebook)"
+  ],
+  "bang": {
+    "annotations": {
+      "cot": [
+        "case_id",
+        "annotator_id",
+        "round",
+        "annotated_at",
+        "primary_code",
+        "insufficient",
+        "time_spent_sec",
+        "notes"
+      ],
+      "khoa_duy_nhat": [
+        "case_id",
+        "annotator_id",
+        "round"
+      ],
+      "round": [
+        1,
+        2
+      ],
+      "annotator_id": "phai co trong ma_an_danh.csv",
+      "annotated_at": "ngay ISO 8601, vi du 2026-10-01",
+      "insufficient": [
+        "true",
+        "false"
+      ],
+      "primary_code": "de rong khi khong co ma supported nao (xem quy_tac.primary_code)",
+      "time_spent_sec": "so nguyen giay, do tung ca (huong dan 31/07 muc 7.1 / V5)",
+      "cot_tuy_chon": {
+        "out_of_codebook": "bool - CHI co mat khi out_of_codebook_flag = true"
+      }
+    },
+    "plausibility": {
+      "cot": [
+        "case_id",
+        "annotator_id",
+        "round",
+        "code",
+        "class",
+        "points"
+      ],
+      "khoa_duy_nhat": [
+        "case_id",
+        "annotator_id",
+        "round",
+        "code"
+      ],
+      "class": [
+        "supported",
+        "conditional",
+        "contradicted"
+      ],
+      "points": "so nguyen 0..100"
+    },
+    "adjudication": {
+      "cot": [
+        "case_id",
+        "A_sup_final",
+        "A_cond_final",
+        "contradicted_final",
+        "insufficient_final",
+        "adjudicated_at",
+        "adjudicator_id"
+      ],
+      "khoa_duy_nhat": [
+        "case_id"
+      ],
+      "A_sup_final": "danh sach ma, ngan cach bang dau ;",
+      "A_cond_final": "danh sach ma, ngan cach bang dau ;",
+      "insufficient_final": [
+        "true",
+        "false"
+      ],
+      "cot_tuy_chon": {
+        "out_of_codebook_final": "bool - CHI co mat khi out_of_codebook_flag = true"
+      }
+    },
+    "debrief": {
+      "cot": [
+        "case_id",
+        "cause",
+        "cause_secondary",
+        "debriefed_at"
+      ],
+      "khoa_duy_nhat": [
+        "case_id"
+      ],
+      "cause": [
+        "guideline_error",
+        "taxonomy_error",
+        "substantive_clinical_disagreement"
+      ],
+      "cause_secondary": "cung tap gia tri voi cause, chi de mo ta; M01 va M09 KHONG doc cot nay (VH-3)"
+    }
+  },
+  "quy_tac": {
+    "diem_plausibility": "Tong points cua cac ma supported trong MOT phieu = 100. Ma conditional va contradicted co points = 0 (VH-2, huong dan muc 7.3).",
+    "insufficient": "Phieu insufficient = true thi KHONG co ma supported nao.",
+    "primary_code": "Ma chinh phai nam trong tap supported (huong dan muc 9.3). Tap supported rong thi primary_code de RONG - ke ca khi ca do khong phai insufficient. Do la tra loi VH-6, phuong an (a).",
+    "retest": "Vong 2 cach vong 1 it nhat 14 ngay, cung mot bac si, thu tu ca ngau nhien (DEV-011).",
+    "bat_bien": "Nhan goc khong bao gio duoc sua. Moi ban sua tao tep moi (AGENTS.md muc 10).",
+    "csv": "UTF-8, xuong dong LF. Xuat tu Excel xong phai chuan hoa LF truoc khi bam hash (schema v0.3 muc 5)."
+  },
+  "bang_rieng_wp5": {
+    "wp5_ngoai_so_ma": {
+      "cot": [
+        "case_id",
+        "annotator_id",
+        "la_ngoai_so_ma",
+        "mo_ta_chan_doan_kha_di",
+        "ghi_chu"
+      ],
+      "khoa_duy_nhat": [
+        "case_id",
+        "annotator_id"
+      ],
+      "la_ngoai_so_ma": [
+        "true",
+        "false"
+      ],
+      "chi_dung_cho": "buoi thu guideline WP5 tren 20 ca tong hop",
+      "khong_dung_cho": "pilot 100 ca - SAP v1.0 khong doc tep nay, va khong duoc doc",
+      "vi_sao_ton_tai": "VH-5 buoc 2: bat out_of_codebook_flag doi SAP da khoa. Tep nay do TAN SO thuc te cua ca ngoai so ma trong buoi thu, de Ba Thanh quyet dinh co bat co hay khong bang so lieu thay vi bang phong doan. Bat co van la buoc 2 cua DEV-013 va thuoc Ba Thanh."
+    }
+  }
+}

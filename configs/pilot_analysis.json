@@ -46,8 +46,8 @@
   "retest_min_days": 14,
   "_retest_min_days": "Them 2026-09-11 theo DEV-011 (Ba Thanh duyet): gan lai sau it nhat 14 ngay, huong dan 31/07 dong 345. analyze_pilot.py DUNG neu mot cap vong 1 - vong 2 cach nhau it hon.",
 
-  "retest_primary_annotator": null,
-  "_retest_primary_annotator": "CHUA CHOT - ma an danh cua bac si chinh (Q4). Phai dien TRUOC khi vong 1 ket thuc. experiments/select_retest.py tu choi chay khi con null: cho chon bac si tren dong lenh la de ai do thu D01, D02, D03 roi giu danh sach vua y.",
+  "retest_primary_annotator": "D01",
+  "_retest_primary_annotator": "CHOT 2026-09-21 (Van Hoang, cho Ba Thanh dong ky) - ma an danh cua bac si chinh (Q4). D01 la O CUA VAI, khong phai ten mot nguoi: bang ma an danh cua workbook v1.2 dinh nghia D01 = bac si gan nhan chinh TRUOC khi tuyen bac si, nen dien o nay khong phu thuoc vao viec ai duoc tuyen. Nguon: BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv va annotation protocol v1.2 muc 9; quy uoc do Minh Hien de xuat o schema v0.3 muc 6. experiments/select_retest.py tu choi chay khi con null, va KHONG nhan gia tri tu dong lenh: cho chon bac si tren dong lenh la de ai do thu D01, D02, D03 roi giu danh sach vua y.",
 
   "out_of_codebook_flag": false,
   "_out_of_codebook_flag": "VH-5 CHUA CHOT (Van Hoang / Ba Thanh). false = protocol hien hanh, khong co co. true = annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final; ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), va la mot hang muc rieng trong kappa (M02, nhu Q3). Bat len = doi SAP da khoa -> can dong DEVIATION_LOG TRUOC (ban nhap: 20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md muc 4.2, ma DEV-013 - DEV-012 da thuoc Tri Tam tu 12/09).",

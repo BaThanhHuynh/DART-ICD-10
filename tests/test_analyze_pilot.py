@@ -742,8 +742,10 @@ class SelectRetestCommandTests(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_refuses_while_the_primary_annotator_is_not_configured(self):
+        # The null is set explicitly rather than borrowed from the shipped config,
+        # which has held "D01" since 2026-09-21 (Van Hoang, workbook v1.2 role table).
         with self.assertRaises(ValueError):
-            sr.build_record(self.dir, _config())
+            sr.build_record(self.dir, _config(retest_primary_annotator=None))
 
     def test_the_record_holds_the_rule_output_and_its_hashes(self):
         record = sr.build_record(self.dir, self.config)

@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-19T20:57:25. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-23T22:31:51. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**7 mã mục trong 1 tệp.**
+**22 mã mục trong 3 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -15,3 +15,18 @@
 | `19.5` | [`2026-09-19.md`](2026-09-19.md) | 74 | Lỗi tôi gây ra trong phiên: ghi đè cả tệp `ARTIFACT_STATUS.csv` |
 | `19.6` | [`2026-09-19.md`](2026-09-19.md) | 87 | Nhận xét đã soạn cho Minh Hiền và Văn Hoàng |
 | `19.7` | [`2026-09-19.md`](2026-09-19.md) | 95 | Việc còn treo khi kết phiên — đọc mục này trước khi làm tiếp |
+| `21.1` | [`2026-09-21.md`](2026-09-21.md) | 8 | Dựng workbook gán nhãn v1.2 và annotation protocol v1.2 — DEV-016 hết chặn WP5 |
+| `21.2` | [`2026-09-21.md`](2026-09-21.md) | 28 | VH-5 bước 2: trả lời bằng tệp riêng của buổi thử, không bật cờ của pilot |
+| `21.3` | [`2026-09-21.md`](2026-09-21.md) | 40 | VH-6: chọn phương án (a) — mã chính để rỗng, phiếu đó nằm ngoài κ và phải báo cáo |
+| `21.4` | [`2026-09-21.md`](2026-09-21.md) | 52 | Điền `retest_primary_annotator = "D01"`, `select_retest.py` chạy lại đúng hash cũ |
+| `21.5` | [`2026-09-21.md`](2026-09-21.md) | 63 | Phát hiện chuyển Minh Hiền: 74/316 phiếu dữ liệu giả có mã chính ngoài tập supported |
+| `21.6` | [`2026-09-21.md`](2026-09-21.md) | 71 | Vấp `Path.write_text` đổi LF thành CRLF — ghi thành bẫy §7.11 |
+| `21.7` | [`2026-09-21.md`](2026-09-21.md) | 80 | Leo thang phạm vi: sửa một dòng test của Minh Hiền, có báo trước |
+| `21.8` | [`2026-09-21.md`](2026-09-21.md) | 87 | Việc còn treo khi kết phiên — đọc mục này trước khi làm tiếp |
+| `23.1` | [`2026-09-23.md`](2026-09-23.md) | 8 | Điểm xuất phát |
+| `23.2` | [`2026-09-23.md`](2026-09-23.md) | 16 | Tên `WP4_CODEBOOK_v1.0.*` là tên dành riêng, không phải tên sai quy ước |
+| `23.3` | [`2026-09-23.md`](2026-09-23.md) | 45 | Hai cặp tệp trùng byte tuyệt đối — chưa xoá, chờ lệnh |
+| `23.4` | [`2026-09-23.md`](2026-09-23.md) | 66 | Sửa nhận định sai của phiên 21/09: sáu trường lâm sàng KHÔNG thiếu |
+| `23.5` | [`2026-09-23.md`](2026-09-23.md) | 91 | Hợp nhất hai bảng thành sổ mã v0.3 |
+| `23.6` | [`2026-09-23.md`](2026-09-23.md) | 120 | `MANIFEST.csv`: sửa 4 đường dẫn, không dựng lại |
+| `23.7` | [`2026-09-23.md`](2026-09-23.md) | 135 | Việc còn treo khi kết phiên |
