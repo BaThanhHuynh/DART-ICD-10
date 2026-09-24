@@ -1,0 +1,88 @@
+[
+  {
+    "path": "BaoCao/TriTam/du_lieu/20260923_WP2_ACL_RECONCILIATION_v0.1.json",
+    "sha256": "BCCF1D69DD7606665F34716A446633F7BD51FAFFD204077A06527D36E669262E",
+    "bytes": 903
+  },
+  {
+    "path": "outputs/tritam-week02/20260923_WP2_KIEM_TAY_69.xlsx.inspect.ndjson",
+    "sha256": "5646E96DFEC0F87E9D4DDE3A995DD627E620AB6BA14BCD4CBB4FCF388DA53744",
+    "bytes": 440240
+  },
+  {
+    "path": "BaoCao/TriTam/du_lieu/20260918_WP2_DELEGATED_AUTHOR_INPUT_v0.1.json",
+    "sha256": "9EE35B120BCF62043EB9FA8BFF6082AFD4282EAB2135169F65503773D51B9153",
+    "bytes": 2252728,
+    "removed_on": "2026-09-24",
+    "reason": "Rebuildable authoring output or empty directory placeholder"
+  },
+  {
+    "path": "BaoCao/TriTam/du_lieu/20260923_WP2_AUTHOR_INPUT_v0.8.json",
+    "sha256": "2FF5D150EA1E557BD264C4909778F4963369D6FF559BC9D277248E0927D1503B",
+    "bytes": 3214999,
+    "removed_on": "2026-09-24",
+    "reason": "Rebuildable authoring output or empty directory placeholder"
+  },
+  {
+    "path": "BaoCao/TriTam/du_lieu/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0,
+    "removed_on": "2026-09-24",
+    "reason": "Rebuildable authoring output or empty directory placeholder"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/.gitkeep",
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "bytes": 0,
+    "removed_on": "2026-09-24",
+    "reason": "Rebuildable authoring output or empty directory placeholder"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260909_WP2_BAOCAO_TriTam_v0.1.md",
+    "sha256": "C2854249D9752A9ECE795A907CC09AB48A733ED9158FE2E90BB6D951976BCD2F",
+    "bytes": 8538,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260910_WP2_SCREENING_REPORT_TriTam_v0.2.md",
+    "sha256": "2176E00576E4ABA10BF7526511E6392B6F556DFB0DC43BEBB0091F330200D495",
+    "bytes": 3946,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260912_WP2_BAOCAO_TriTam_v0.3.md",
+    "sha256": "27B3CECEEA9864A09EC63F73DCCBF17939492BBE6AFEF0E0BAEE599C0E243D8E",
+    "bytes": 8544,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260919_BAOCAO_TUAN01_TriTam_v1.0.md",
+    "sha256": "B1196419BB232B68ABFBCAE09080F7FDEAC9E021A17A614243E8D5B1AB63CB6F",
+    "bytes": 9415,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260919_BAOCAO_TUAN01_TriTam_v1.1.md",
+    "sha256": "2B164E770E5F2969F95DA93819C55F7DBDF7733F763321C411D1101A7770A327",
+    "bytes": 9514,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  },
+  {
+    "path": "BaoCao/TriTam/file_nop/20260922_WP2_VUONG_MAC_22_MA_v0.1.md",
+    "sha256": "97076AC110FE0D5410F354B22DCBD222BD057BE0F0158731721806693345F3D5",
+    "bytes": 1443,
+    "removed_on": "2026-09-24",
+    "reason": "Superseded summary or resolved request; underlying evidence retained",
+    "manifest_note": "Historical manifest left unchanged; team reconciliation required"
+  }
+]

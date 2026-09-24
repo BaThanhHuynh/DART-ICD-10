@@ -1,0 +1,26 @@
+{
+  "runtime_replay": [
+    {
+      "file": "decision_table.csv",
+      "raw_equal": true,
+      "lf_equal": true,
+      "sha256": "3dd666f4c6c00d81aa60d6e7e3917391da711bd1388074847ca7215df7e46e2e"
+    },
+    {
+      "file": "paired_comparisons.csv",
+      "raw_equal": true,
+      "lf_equal": true,
+      "sha256": "34b9ec85dbe4229d921014d51183939179d6e92d8f2bc1b49cee15647ff404e3"
+    }
+  ],
+  "wp2_validation": "passed",
+  "human_decisions": 6,
+  "ai_delegated_decisions": 640,
+  "audit_unique": 69,
+  "history_impact_events": 8,
+  "history_changed_ids": [
+    "DEV-006",
+    "DEV-008"
+  ],
+  "history_edges": 11
+}

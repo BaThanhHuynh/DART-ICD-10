@@ -1,0 +1,315 @@
+test_quantile_interpolates_between_order_statistics (test_analyze_pilot.BootstrapTests.test_quantile_interpolates_between_order_statistics) ... ok
+test_the_interval_brackets_the_estimate (test_analyze_pilot.BootstrapTests.test_the_interval_brackets_the_estimate) ... ok
+test_the_interval_is_reproducible_from_the_seed (test_analyze_pilot.BootstrapTests.test_the_interval_is_reproducible_from_the_seed) ... ok
+test_undefined_resamples_are_counted_not_hidden (test_analyze_pilot.BootstrapTests.test_undefined_resamples_are_counted_not_hidden)
+Two cases, one category each: some resamples hold one category only. ... ok
+test_a_grey_clause_leaves_the_row_unread_rather_than_guessing (test_analyze_pilot.CiOnlyReadingTests.test_a_grey_clause_leaves_the_row_unread_rather_than_guessing) ... ok
+test_above_threshold_reads_match_fail_and_grey (test_analyze_pilot.CiOnlyReadingTests.test_above_threshold_reads_match_fail_and_grey) ... ok
+test_an_interval_that_straddles_the_threshold_is_always_grey (test_analyze_pilot.CiOnlyReadingTests.test_an_interval_that_straddles_the_threshold_is_always_grey)
+Whatever the direction, an interval containing the threshold decides nothing. ... ok
+test_an_undefined_interval_is_not_a_reading (test_analyze_pilot.CiOnlyReadingTests.test_an_undefined_interval_is_not_a_reading) ... ok
+test_at_most_includes_its_own_boundary (test_analyze_pilot.CiOnlyReadingTests.test_at_most_includes_its_own_boundary) ... ok
+test_below_threshold_reads_match_fail_and_grey (test_analyze_pilot.CiOnlyReadingTests.test_below_threshold_reads_match_fail_and_grey) ... ok
+test_the_eight_point_margin_is_not_applied_to_these_four (test_analyze_pilot.CiOnlyReadingTests.test_the_eight_point_margin_is_not_applied_to_these_four)
+A share of 12/20 at G5a: the margin would pass it, the CI rule does not. ... ok
+test_the_grey_zone_is_named_in_both_reports (test_analyze_pilot.CiOnlyReadingTests.test_the_grey_zone_is_named_in_both_reports) ... ERROR
+test_the_two_intervals_quoted_in_dev014_are_grey_not_decisions (test_analyze_pilot.CiOnlyReadingTests.test_the_two_intervals_quoted_in_dev014_are_grey_not_decisions)
+The intervals of the deviation entry, read the old way and the new way. ... ok
+test_a_grey_row_stops_the_automatic_reading (test_analyze_pilot.DecisionPathTests.test_a_grey_row_stops_the_automatic_reading) ... ok
+test_g1_needs_every_clause_and_ignores_the_descriptive_one (test_analyze_pilot.DecisionPathTests.test_g1_needs_every_clause_and_ignores_the_descriptive_one) ... ok
+test_g2_applies_only_to_data_that_pass_g1 (test_analyze_pilot.DecisionPathTests.test_g2_applies_only_to_data_that_pass_g1) ... ok
+test_g6_is_recorded_and_does_not_block_g1 (test_analyze_pilot.DecisionPathTests.test_g6_is_recorded_and_does_not_block_g1) ... ok
+test_no_matching_row_is_said_out_loud (test_analyze_pilot.DecisionPathTests.test_no_matching_row_is_said_out_loud) ... ok
+test_the_first_matching_row_decides_and_later_rows_are_still_read (test_analyze_pilot.DecisionPathTests.test_the_first_matching_row_decides_and_later_rows_are_still_read) ... ok
+test_m09_divides_by_all_cases_while_m01_divides_by_disagreements (test_analyze_pilot.DenominatorTests.test_m09_divides_by_all_cases_while_m01_divides_by_disagreements) ... ok
+test_no_disagreement_gives_an_empty_denominator_not_a_zero_rate (test_analyze_pilot.DenominatorTests.test_no_disagreement_gives_an_empty_denominator_not_a_zero_rate) ... ok
+test_retest_rounds_are_not_counted_as_a_second_opinion (test_analyze_pilot.DenominatorTests.test_retest_rounds_are_not_counted_as_a_second_opinion)
+Round 2 is the same annotator changing their mind, not disagreement. ... ok
+test_the_union_branch_keeps_cases_without_a_supported_code (test_analyze_pilot.FinalSetsTests.test_the_union_branch_keeps_cases_without_a_supported_code)
+Found 2026-09-11: v1.0 built A_sup from supported rows only, so in the ... ok
+setUpClass (test_analyze_pilot.GoNoGoReportTests) ... ERROR
+test_every_analysed_number_is_identical_under_any_hash_seed (test_analyze_pilot.HashSeedInvarianceTests.test_every_analysed_number_is_identical_under_any_hash_seed) ... ok
+test_disjoint_support_gives_the_maximum_of_one (test_analyze_pilot.JsDivergenceTests.test_disjoint_support_gives_the_maximum_of_one)
+log base 2 is what puts the maximum at 1.0 and on the locked scale. ... ok
+test_empty_support_is_not_a_number (test_analyze_pilot.JsDivergenceTests.test_empty_support_is_not_a_number) ... ok
+test_identical_rounds_give_exactly_zero_not_nan (test_analyze_pilot.JsDivergenceTests.test_identical_rounds_give_exactly_zero_not_nan) ... ok
+test_never_returns_a_small_negative_from_rounding (test_analyze_pilot.JsDivergenceTests.test_never_returns_a_small_negative_from_rounding) ... ok
+test_the_scale_is_log2_not_natural_log (test_analyze_pilot.JsDivergenceTests.test_the_scale_is_log2_not_natural_log)
+With ln the maximum would be ln 2 = 0.693 and every locked threshold ... ok
+test_a_single_annotator_yields_no_agreement_information (test_analyze_pilot.KappaTests.test_a_single_annotator_yields_no_agreement_information) ... ok
+test_empty_input_is_undefined (test_analyze_pilot.KappaTests.test_empty_input_is_undefined) ... ok
+test_krippendorff_agrees_with_fleiss_on_perfect_agreement (test_analyze_pilot.KappaTests.test_krippendorff_agrees_with_fleiss_on_perfect_agreement) ... ok
+test_krippendorff_handles_unequal_rater_counts (test_analyze_pilot.KappaTests.test_krippendorff_handles_unequal_rater_counts)
+This is the whole reason it is the branch for a rotating panel. ... ok
+test_perfect_agreement_across_two_categories_is_one (test_analyze_pilot.KappaTests.test_perfect_agreement_across_two_categories_is_one) ... ok
+test_systematic_disagreement_is_negative (test_analyze_pilot.KappaTests.test_systematic_disagreement_is_negative) ... ok
+test_unanimity_on_a_single_category_is_undefined_not_one (test_analyze_pilot.KappaTests.test_unanimity_on_a_single_category_is_undefined_not_one)
+Everyone said 'A' for every case. There is no chance-agreement ... ok
+test_falls_back_to_a_majority_when_there_is_no_adjudication_step (test_analyze_pilot.M03Tests.test_falls_back_to_a_majority_when_there_is_no_adjudication_step) ... ok
+test_prefers_the_adjudicated_status (test_analyze_pilot.M03Tests.test_prefers_the_adjudicated_status) ... ok
+test_a_code_present_in_only_one_round_counts_as_a_mismatch (test_analyze_pilot.M10UnitTests.test_a_code_present_in_only_one_round_counts_as_a_mismatch)
+Dropping it would hide exactly the instability G1 is looking for. ... ok
+test_completely_changed_mind_scores_zero_not_a_pass (test_analyze_pilot.M10UnitTests.test_completely_changed_mind_scores_zero_not_a_pass) ... ok
+test_identical_rounds_score_perfectly (test_analyze_pilot.M10UnitTests.test_identical_rounds_score_perfectly) ... ok
+test_no_retest_rounds_gives_an_empty_denominator (test_analyze_pilot.M10UnitTests.test_no_retest_rounds_gives_an_empty_denominator) ... ok
+test_the_whole_codebook_unit_would_have_passed_the_same_case (test_analyze_pilot.M10UnitTests.test_the_whole_codebook_unit_would_have_passed_the_same_case)
+Documents the trap rather than implementing it. ... ok
+test_a_vote_with_no_primary_code_is_counted_not_hidden (test_analyze_pilot.NoPrimaryCodeTests.test_a_vote_with_no_primary_code_is_counted_not_hidden)
+Such a vote cannot enter kappa. Legal or not is VH-6; until then the ... ok
+test_a_column_present_while_the_flag_is_off_is_refused (test_analyze_pilot.OutOfCodebookTests.test_a_column_present_while_the_flag_is_off_is_refused) ... ok
+test_an_out_of_codebook_case_never_counts_as_insufficient (test_analyze_pilot.OutOfCodebookTests.test_an_out_of_codebook_case_never_counts_as_insufficient) ... ok
+test_flag_off_keeps_the_rule_of_sap_v1 (test_analyze_pilot.OutOfCodebookTests.test_flag_off_keeps_the_rule_of_sap_v1) ... ok
+test_in_codebook_moves_every_n_ca_denominator_together (test_analyze_pilot.OutOfCodebookTests.test_in_codebook_moves_every_n_ca_denominator_together)
+M03, M05 and M09 must describe the same population. ... ok
+test_kappa_treats_an_out_of_codebook_vote_as_its_own_category (test_analyze_pilot.OutOfCodebookTests.test_kappa_treats_an_out_of_codebook_vote_as_its_own_category) ... ok
+test_the_flag_without_a_decided_denominator_is_refused (test_analyze_pilot.OutOfCodebookTests.test_the_flag_without_a_decided_denominator_is_refused)
+It moves G6, G4 and G1, so it must be a decision, not a default. ... ok
+test_the_in_codebook_denominator_drops_those_cases (test_analyze_pilot.OutOfCodebookTests.test_the_in_codebook_denominator_drops_those_cases) ... ok
+test_the_majority_branch_reads_the_annotators_flags (test_analyze_pilot.OutOfCodebookTests.test_the_majority_branch_reads_the_annotators_flags) ... ok
+test_an_insufficient_case_contributes_nothing_to_the_js_sample (test_analyze_pilot.RetestSampleTests.test_an_insufficient_case_contributes_nothing_to_the_js_sample)
+Found on the synthetic data: N_tr falls below 20 by exactly the number ... ok
+test_the_quantile_criteria_reduce_to_a_proportion (test_analyze_pilot.RetestSampleTests.test_the_quantile_criteria_reduce_to_a_proportion) ... ok
+test_a_different_seed_gives_a_different_list (test_analyze_pilot.RetestSelectionTests.test_a_different_seed_gives_a_different_list)
+Otherwise 'chosen by seed' would be decoration, not a commitment. ... ok
+test_is_reproducible_from_the_seed (test_analyze_pilot.RetestSelectionTests.test_is_reproducible_from_the_seed) ... ok
+test_never_picks_an_unusable_case (test_analyze_pilot.RetestSelectionTests.test_never_picks_an_unusable_case)
+These are exactly the cases that contribute nothing to the JS sample. ... ok
+test_returns_exactly_n_cases (test_analyze_pilot.RetestSelectionTests.test_returns_exactly_n_cases) ... ok
+test_returns_what_it_can_when_too_few_are_usable (test_analyze_pilot.RetestSelectionTests.test_returns_what_it_can_when_too_few_are_usable)
+Fewer than n usable cases is a finding to report, not a crash. ... ok
+test_a_case_with_only_conditional_codes_is_legal (test_analyze_pilot.SchemaValidationTests.test_a_case_with_only_conditional_codes_is_legal)
+A_sup can be empty without the case being INSUFFICIENT (WP4 assumption 1). ... ok
+test_a_conditional_code_carrying_points_is_rejected (test_analyze_pilot.SchemaValidationTests.test_a_conditional_code_carrying_points_is_rejected) ... ok
+test_a_config_without_the_retest_interval_is_refused (test_analyze_pilot.SchemaValidationTests.test_a_config_without_the_retest_interval_is_refused) ... ok
+test_a_contradicted_code_carrying_points_is_rejected (test_analyze_pilot.SchemaValidationTests.test_a_contradicted_code_carrying_points_is_rejected) ... ok
+test_a_date_that_is_not_iso_is_rejected (test_analyze_pilot.SchemaValidationTests.test_a_date_that_is_not_iso_is_rejected) ... ok
+test_a_missing_adjudication_file_stops_the_load (test_analyze_pilot.SchemaValidationTests.test_a_missing_adjudication_file_stops_the_load)
+Schema v0.2 section 4: mandatory. v1.0 fell back to the majority rule. ... ok
+test_a_mistyped_class_or_fractional_points_are_rejected (test_analyze_pilot.SchemaValidationTests.test_a_mistyped_class_or_fractional_points_are_rejected)
+'Supported' with a capital S would otherwise drop out of A_sup silently. ... ok
+test_a_retest_at_exactly_14_days_is_accepted (test_analyze_pilot.SchemaValidationTests.test_a_retest_at_exactly_14_days_is_accepted)
+'at least two weeks' -- the boundary is inclusive. ... ok
+test_a_retest_sooner_than_14_days_is_rejected (test_analyze_pilot.SchemaValidationTests.test_a_retest_sooner_than_14_days_is_rejected) ... ok
+test_a_retest_without_a_first_round_is_rejected (test_analyze_pilot.SchemaValidationTests.test_a_retest_without_a_first_round_is_rejected) ... ok
+test_an_insufficient_annotation_with_a_supported_code_is_rejected (test_analyze_pilot.SchemaValidationTests.test_an_insufficient_annotation_with_a_supported_code_is_rejected) ... ok
+test_analyse_stops_instead_of_skipping (test_analyze_pilot.SchemaValidationTests.test_analyse_stops_instead_of_skipping) ... ok
+test_duplicate_keys_are_rejected_in_both_tables (test_analyze_pilot.SchemaValidationTests.test_duplicate_keys_are_rejected_in_both_tables) ... ok
+test_every_violation_is_listed_not_only_the_first (test_analyze_pilot.SchemaValidationTests.test_every_violation_is_listed_not_only_the_first) ... ok
+test_p90_cannot_be_switched_back_into_g1 (test_analyze_pilot.SchemaValidationTests.test_p90_cannot_be_switched_back_into_g1)
+DEV-010 removed it from G1; the config may no longer say otherwise. ... ok
+test_supported_points_that_do_not_sum_to_100_are_rejected (test_analyze_pilot.SchemaValidationTests.test_supported_points_that_do_not_sum_to_100_are_rejected) ... ok
+test_the_fake_generator_output_passes (test_analyze_pilot.SchemaValidationTests.test_the_fake_generator_output_passes)
+The synthetic data must obey the schema it exists to exercise. ... ok
+test_the_interval_comes_from_the_config_not_the_code (test_analyze_pilot.SchemaValidationTests.test_the_interval_comes_from_the_config_not_the_code) ... ok
+test_the_minimal_valid_fixture_passes (test_analyze_pilot.SchemaValidationTests.test_the_minimal_valid_fixture_passes) ... ok
+test_an_existing_list_is_never_overwritten (test_analyze_pilot.SelectRetestCommandTests.test_an_existing_list_is_never_overwritten) ... ok
+test_invalid_round_one_data_stops_the_selection (test_analyze_pilot.SelectRetestCommandTests.test_invalid_round_one_data_stops_the_selection) ... ok
+test_refuses_while_the_primary_annotator_is_not_configured (test_analyze_pilot.SelectRetestCommandTests.test_refuses_while_the_primary_annotator_is_not_configured) ... ok
+test_the_record_holds_the_rule_output_and_its_hashes (test_analyze_pilot.SelectRetestCommandTests.test_the_record_holds_the_rule_output_and_its_hashes) ... ok
+test_the_same_round_one_files_give_the_same_list (test_analyze_pilot.SelectRetestCommandTests.test_the_same_round_one_files_give_the_same_list) ... ok
+test_a_constant_variable_is_undefined_not_zero (test_analyze_pilot.SpearmanTests.test_a_constant_variable_is_undefined_not_zero)
+Reading q_sup over a mostly-zero codebook hits this constantly. ... ok
+test_fewer_than_three_pairs_is_undefined (test_analyze_pilot.SpearmanTests.test_fewer_than_three_pairs_is_undefined)
+The single-code case: a union vector of length 1 or 2. ... ok
+test_perfectly_monotone_is_one (test_analyze_pilot.SpearmanTests.test_perfectly_monotone_is_one) ... ok
+test_ties_use_average_ranks (test_analyze_pilot.SpearmanTests.test_ties_use_average_ranks) ... ok
+test_a_changed_reading_order_stops_the_run (test_analyze_pilot.ThresholdsFileTests.test_a_changed_reading_order_stops_the_run)
+The order is part of the rule (go/no-go section 2), not presentation. ... ok
+test_a_malformed_file_stops_the_run (test_analyze_pilot.ThresholdsFileTests.test_a_malformed_file_stops_the_run) ... ok
+test_a_missing_file_stops_the_run (test_analyze_pilot.ThresholdsFileTests.test_a_missing_file_stops_the_run) ... ok
+test_a_missing_threshold_stops_the_run_and_is_named (test_analyze_pilot.ThresholdsFileTests.test_a_missing_threshold_stops_the_run_and_is_named) ... ok
+test_a_threshold_that_is_not_a_number_stops_the_run (test_analyze_pilot.ThresholdsFileTests.test_a_threshold_that_is_not_a_number_stops_the_run) ... ok
+test_putting_the_eight_point_margin_back_on_the_four_clauses_stops_the_run (test_analyze_pilot.ThresholdsFileTests.test_putting_the_eight_point_margin_back_on_the_four_clauses_stops_the_run)
+DEV-014 forbids it; a file that reinstates it is not a file to read. ... ok
+test_the_file_the_script_points_at_is_the_governed_one (test_analyze_pilot.ThresholdsFileTests.test_the_file_the_script_points_at_is_the_governed_one) ... ok
+test_the_numbers_actually_come_from_the_file (test_analyze_pilot.ThresholdsFileTests.test_the_numbers_actually_come_from_the_file)
+Doctor one threshold; the reading must follow it, not a hidden copy. ... ERROR
+test_the_script_carries_no_threshold_of_its_own (test_analyze_pilot.ThresholdsFileTests.test_the_script_carries_no_threshold_of_its_own) ... ok
+test_the_tail_cuts_of_m06_and_m11_come_from_the_file (test_analyze_pilot.ThresholdsFileTests.test_the_tail_cuts_of_m06_and_m11_come_from_the_file) ... ok
+setUpClass (test_analyze_pilot.ThresholdsMatchTheLockedDocumentTests) ... ERROR
+test_clearly_above_threshold_passes (test_analyze_pilot.VerdictTests.test_clearly_above_threshold_passes) ... ok
+test_clearly_below_threshold_is_a_clear_miss (test_analyze_pilot.VerdictTests.test_clearly_below_threshold_is_a_clear_miss) ... ok
+test_empty_denominator_is_not_a_verdict (test_analyze_pilot.VerdictTests.test_empty_denominator_is_not_a_verdict)
+N_bd can legitimately be 0: no case disagreed. That is not 'fail'. ... ok
+test_sitting_on_the_threshold_is_grey_or_pass_but_never_a_clear_miss (test_analyze_pilot.VerdictTests.test_sitting_on_the_threshold_is_grey_or_pass_but_never_a_clear_miss) ... ok
+test_the_eight_point_margin_binds_at_small_n_but_not_at_n_100 (test_analyze_pilot.VerdictTests.test_the_eight_point_margin_binds_at_small_n_but_not_at_n_100)
+Same written rule, opposite behaviour by sample size. Report KQ-7. ... ok
+test_empty_denominator_is_not_a_number (test_analyze_pilot.WilsonTests.test_empty_denominator_is_not_a_number) ... ok
+test_matches_the_half_width_quoted_in_the_go_no_go_rules (test_analyze_pilot.WilsonTests.test_matches_the_half_width_quoted_in_the_go_no_go_rules)
+Section 1 claims ~8 pp half-width at p = 0.20, n = 100. ... ok
+test_zero_successes_gives_a_lower_bound_of_zero (test_analyze_pilot.WilsonTests.test_zero_successes_gives_a_lower_bound_of_zero) ... ok
+test_cp_comparators_are_kept_but_do_not_get_dual_verdicts (test_baseline_comparison.BaselineComparisonTests.test_cp_comparators_are_kept_but_do_not_get_dual_verdicts) ... ok
+test_incomplete_pairing_fails_instead_of_using_seed_intersection (test_baseline_comparison.BaselineComparisonTests.test_incomplete_pairing_fails_instead_of_using_seed_intersection) ... ok
+test_dp_matches_bruteforce (test_core_regression.CoreRegressionTests.test_dp_matches_bruteforce) ... ok
+test_sequences_and_dual_calibration (test_core_regression.CoreRegressionTests.test_sequences_and_dual_calibration) ... ok
+test_split_conformal_reaches_nominal_coverage (test_crsvp.CrsvpConformalValidityTests.test_split_conformal_reaches_nominal_coverage) ... ok
+test_complexity_one_walks_from_mode_to_root (test_crsvp.CrsvpNestedSequenceTests.test_complexity_one_walks_from_mode_to_root) ... ok
+test_each_step_contains_the_next_ranked_label (test_crsvp.CrsvpNestedSequenceTests.test_each_step_contains_the_next_ranked_label)
+Eq. 8 constrains A_r(S_k) to contain the top-k labels. ... ok
+test_representation_complexity_respects_the_bound (test_crsvp.CrsvpNestedSequenceTests.test_representation_complexity_respects_the_bound) ... ok
+test_sequence_is_nested (test_crsvp.CrsvpNestedSequenceTests.test_sequence_is_nested) ... ok
+test_sequence_spans_the_standard_index_space (test_crsvp.CrsvpNestedSequenceTests.test_sequence_spans_the_standard_index_space) ... ok
+test_complexity_one_returns_lowest_containing_node (test_crsvp.LowestCommonAncestorTests.test_complexity_one_returns_lowest_containing_node) ... ok
+test_dp_attains_bruteforce_optimum_across_all_required_sets (test_crsvp.LowestCommonAncestorTests.test_dp_attains_bruteforce_optimum_across_all_required_sets) ... ok
+test_dp_attains_optimum_on_a_deeper_tree (test_crsvp.LowestCommonAncestorTests.test_dp_attains_optimum_on_a_deeper_tree) ... ok
+test_raising_complexity_never_enlarges_the_set (test_crsvp.LowestCommonAncestorTests.test_raising_complexity_never_enlarges_the_set) ... ok
+test_rejects_non_positive_complexity (test_crsvp.LowestCommonAncestorTests.test_rejects_non_positive_complexity) ... ok
+test_all_runs_is_rejected_before_parsing (test_decision_input.DecisionInputTests.test_all_runs_is_rejected_before_parsing) ... ok
+test_changed_gamma_across_seeds_is_rejected (test_decision_input.DecisionInputTests.test_changed_gamma_across_seeds_is_rejected) ... ok
+test_complete_paired_cell (test_decision_input.DecisionInputTests.test_complete_paired_cell) ... ok
+test_duplicates_cannot_silently_overwrite (test_decision_input.DecisionInputTests.test_duplicates_cannot_silently_overwrite) ... ok
+test_missing_method_seed_is_rejected (test_decision_input.DecisionInputTests.test_missing_method_seed_is_rejected) ... ok
+test_mixed_risk_or_sample_size_is_rejected (test_decision_input.DecisionInputTests.test_mixed_risk_or_sample_size_is_rejected) ... ok
+test_no_hncs_cannot_be_reported_as_neutral (test_decision_input.DecisionInputTests.test_no_hncs_cannot_be_reported_as_neutral) ... ok
+test_nonfinite_metric_is_rejected (test_decision_input.DecisionInputTests.test_nonfinite_metric_is_rejected) ... ok
+test_ten_seed_file_does_not_pass_confirmatory_default (test_decision_input.DecisionInputTests.test_ten_seed_file_does_not_pass_confirmatory_default) ... ok
+test_two_methods_mapping_to_one_role_are_rejected (test_decision_input.DecisionInputTests.test_two_methods_mapping_to_one_role_are_rejected) ... ok
+test_a_precision_regression_also_denies_the_win (test_decision_logic.BeatsBaselineTests.test_a_precision_regression_also_denies_the_win)
+Precision must count: tree complexity alone must not carry a claim. ... ok
+test_better_somewhere_and_worse_nowhere_is_a_win (test_decision_logic.BeatsBaselineTests.test_better_somewhere_and_worse_nowhere_is_a_win) ... ok
+test_no_resolvable_difference_is_not_a_win (test_decision_logic.BeatsBaselineTests.test_no_resolvable_difference_is_not_a_win) ... ok
+test_one_regression_denies_the_win (test_decision_logic.BeatsBaselineTests.test_one_regression_denies_the_win) ... ok
+test_verdict_order_does_not_change_the_answer (test_decision_logic.BeatsBaselineTests.test_verdict_order_does_not_change_the_answer) ... ok
+test_complexity_gain_paid_for_by_bigger_sets_is_not_beneficial (test_decision_logic.CellDecisionTests.test_complexity_gain_paid_for_by_bigger_sets_is_not_beneficial)
+The high_ambiguity pattern the report insists must not be hidden. ... ok
+test_multi_objective_gain_is_beneficial (test_decision_logic.CellDecisionTests.test_multi_objective_gain_is_beneficial) ... ok
+test_no_resolvable_difference_is_neutral (test_decision_logic.CellDecisionTests.test_no_resolvable_difference_is_neutral) ... ok
+test_pure_regression_is_harmful (test_decision_logic.CellDecisionTests.test_pure_regression_is_harmful) ... ok
+test_smaller_sets_do_not_excuse_a_precision_collapse (test_decision_logic.CellDecisionTests.test_smaller_sets_do_not_excuse_a_precision_collapse) ... ok
+test_ablation_modes_are_excluded_from_pairings (test_decision_logic.MethodRoleTests.test_ablation_modes_are_excluded_from_pairings) ... ok
+test_crsvp_role_carries_its_complexity_bound (test_decision_logic.MethodRoleTests.test_crsvp_role_carries_its_complexity_bound) ... ok
+test_randomized_and_plain_score_families_are_distinct_roles (test_decision_logic.MethodRoleTests.test_randomized_and_plain_score_families_are_distinct_roles) ... ok
+test_beneficial_everywhere_keeps_hncs_primary (test_decision_logic.OverallVerdictTests.test_beneficial_everywhere_keeps_hncs_primary) ... ok
+test_beneficial_somewhere_and_harmful_nowhere_is_conditional (test_decision_logic.OverallVerdictTests.test_beneficial_somewhere_and_harmful_nowhere_is_conditional)
+Regression: this fell through to 'no resolvable difference'. ... ok
+test_harm_outweighing_benefit_demotes_hncs (test_decision_logic.OverallVerdictTests.test_harm_outweighing_benefit_demotes_hncs) ... ok
+test_harm_without_benefit_demotes_hncs (test_decision_logic.OverallVerdictTests.test_harm_without_benefit_demotes_hncs) ... ok
+test_mixed_benefit_and_harm_is_conditional (test_decision_logic.OverallVerdictTests.test_mixed_benefit_and_harm_is_conditional) ... ok
+test_nothing_resolvable_prefers_the_simpler_method (test_decision_logic.OverallVerdictTests.test_nothing_resolvable_prefers_the_simpler_method) ... ok
+test_no_shared_seeds_reports_nothing (test_decision_logic.PairedDifferenceTests.test_no_shared_seeds_reports_nothing) ... ok
+test_pairing_is_not_a_difference_of_means (test_decision_logic.PairedDifferenceTests.test_pairing_is_not_a_difference_of_means)
+Same marginal means, but the pairing is perfectly anti-correlated. ... ok
+test_uses_only_shared_seeds (test_decision_logic.PairedDifferenceTests.test_uses_only_shared_seeds) ... ok
+test_clear_reduction_is_better_when_lower_is_better (test_decision_logic.VerdictTests.test_clear_reduction_is_better_when_lower_is_better) ... ok
+test_clear_reduction_is_worse_when_higher_is_better (test_decision_logic.VerdictTests.test_clear_reduction_is_worse_when_higher_is_better) ... ok
+test_exactly_zero_difference_is_never_a_regression (test_decision_logic.VerdictTests.test_exactly_zero_difference_is_never_a_regression)
+Regression: an identical-on-every-seed metric was reported worse. ... ok
+test_small_relative_to_noise_is_indistinguishable (test_decision_logic.VerdictTests.test_small_relative_to_noise_is_indistinguishable) ... ok
+test_statistically_clear_but_tiny_is_negligible (test_decision_logic.VerdictTests.test_statistically_clear_but_tiny_is_negligible) ... ok
+test_unanimous_nonzero_difference_from_a_zero_baseline_still_counts (test_decision_logic.VerdictTests.test_unanimous_nonzero_difference_from_a_zero_baseline_still_counts)
+A metric that goes from never happening to sometimes happening. ... ok
+test_zero_difference_against_a_nonzero_baseline_is_not_a_regression (test_decision_logic.VerdictTests.test_zero_difference_against_a_nonzero_baseline_is_not_a_regression) ... ok
+test_build_family_sequence_supports_crsvp (test_families_extended.CrsvpFamilyWiringTests.test_build_family_sequence_supports_crsvp) ... ok
+test_max_complexity_is_passed_through (test_families_extended.CrsvpFamilyWiringTests.test_max_complexity_is_passed_through) ... ok
+test_unknown_family_still_rejected (test_families_extended.CrsvpFamilyWiringTests.test_unknown_family_still_rejected) ... ok
+test_both_variants_remain_conformally_valid (test_families_extended.RandomizedScoreFamilyTests.test_both_variants_remain_conformally_valid)
+Split conformal on APS: both variants must hold nominal coverage. ... ok
+test_randomization_changes_the_sequence (test_families_extended.RandomizedScoreFamilyTests.test_randomization_changes_the_sequence) ... ok
+test_randomization_is_deterministic_given_u (test_families_extended.RandomizedScoreFamilyTests.test_randomization_is_deterministic_given_u) ... ok
+test_randomized_sequence_stays_nested (test_families_extended.RandomizedScoreFamilyTests.test_randomized_sequence_stays_nested) ... ok
+test_u_outside_unit_interval_rejected (test_families_extended.RandomizedScoreFamilyTests.test_u_outside_unit_interval_rejected) ... ok
+test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) ... ok
+test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) ... ok
+test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) ... ok
+test_4_adding_or_reordering_methods_keeps_dataset (test_randomized_u.RandomizedUTests.test_4_adding_or_reordering_methods_keeps_dataset) ... ok
+test_5_deterministic_families_and_metrics_are_bit_identical (test_randomized_u.RandomizedUTests.test_5_deterministic_families_and_metrics_are_bit_identical) ... ok
+test_clean_checkout (test_run_provenance.ProvenanceTests.test_clean_checkout) ... ok
+test_commit_and_dirty_state_are_independent (test_run_provenance.ProvenanceTests.test_commit_and_dirty_state_are_independent) ... ok
+test_git_timeout_is_explicit (test_run_provenance.ProvenanceTests.test_git_timeout_is_explicit) ... ok
+test_missing_git_is_explicit_not_a_fake_commit (test_run_provenance.ProvenanceTests.test_missing_git_is_explicit_not_a_fake_commit) ... ok
+test_real_runner_records_effective_overrides_and_timing (test_run_provenance.ProvenanceTests.test_real_runner_records_effective_overrides_and_timing) ... ok
+test_crsvp_methods_run_through_the_runner (test_runner_integration.RunnerIntegrationTests.test_crsvp_methods_run_through_the_runner) ... ok
+test_crsvp_runs_on_the_forty_label_unbalanced_tree (test_runner_integration.RunnerIntegrationTests.test_crsvp_runs_on_the_forty_label_unbalanced_tree) ... ok
+test_randomized_run_is_reproducible_from_its_seed (test_runner_integration.RunnerIntegrationTests.test_randomized_run_is_reproducible_from_its_seed) ... ok
+test_randomized_variants_run_and_differ_from_plain (test_runner_integration.RunnerIntegrationTests.test_randomized_variants_run_and_differ_from_plain) ... ok
+test_risk_ablations_select_their_own_thresholds (test_runner_integration.RunnerIntegrationTests.test_risk_ablations_select_their_own_thresholds) ... ok
+test_target_methods_share_data_and_are_order_independent (test_runner_integration.RunnerIntegrationTests.test_target_methods_share_data_and_are_order_independent) ... ok
+test_test_targets_never_influence_calibration_or_set_size (test_runner_integration.RunnerIntegrationTests.test_test_targets_never_influence_calibration_or_set_size) ... ok
+test_all_families_run (test_simulation_v2.GeneratorV2Tests.test_all_families_run) ... ok
+test_ood_mode_changes_rank_behavior (test_simulation_v2.GeneratorV2Tests.test_ood_mode_changes_rank_behavior) ... ok
+test_support_sizes_include_three (test_simulation_v2.GeneratorV2Tests.test_support_sizes_include_three) ... ok
+test_probability_family_nested (test_simulation_v2.HierarchyV2Tests.test_probability_family_nested) ... ok
+test_requested_hierarchy_sizes (test_simulation_v2.HierarchyV2Tests.test_requested_hierarchy_sizes) ... ok
+test_different_cases_share_absolute_thresholds (test_target_baselines.LacFamilyTests.test_different_cases_share_absolute_thresholds) ... ok
+test_exhaustive_probability_simplex_and_thresholds (test_target_baselines.LacFamilyTests.test_exhaustive_probability_simplex_and_thresholds) ... ok
+test_exhaustive_scores_against_dependent_pvalue_formula (test_target_baselines.MonteCarloQuantileTests.test_exhaustive_scores_against_dependent_pvalue_formula) ... ok
+test_n_times_m_iid_correction_would_fail (test_target_baselines.MonteCarloQuantileTests.test_n_times_m_iid_correction_would_fail) ... ok
+test_all_nonempty_targets_against_direct_loss_enumeration (test_target_baselines.TargetCalibrationTests.test_all_nonempty_targets_against_direct_loss_enumeration) ... ok
+test_bad_targets_and_sequences_fail (test_target_baselines.TargetCalibrationTests.test_bad_targets_and_sequences_fail) ... ok
+test_mc_onehot_labels_reduce_to_single_label_cp_for_m1 (test_target_baselines.TargetCalibrationTests.test_mc_onehot_labels_reduce_to_single_label_cp_for_m1) ... ok
+test_mc_sample_rng_does_not_change_global_data_rng (test_target_baselines.TargetCalibrationTests.test_mc_sample_rng_does_not_change_global_data_rng) ... ok
+test_set_min_matches_binary_crc_when_feasible (test_target_baselines.TargetCalibrationTests.test_set_min_matches_binary_crc_when_feasible) ... ok
+test_small_n_falls_back_to_full_space (test_target_baselines.TargetCalibrationTests.test_small_n_falls_back_to_full_space) ... ok
+
+======================================================================
+ERROR: test_the_grey_zone_is_named_in_both_reports (test_analyze_pilot.CiOnlyReadingTests.test_the_grey_zone_is_named_in_both_reports)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 936, in test_the_grey_zone_is_named_in_both_reports
+    res, g2 = _fixture()
+              ~~~~~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 787, in _fixture
+    _FIXTURE["g2"] = ap.read_g2()
+                     ~~~~~~~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\experiments\analyze_pilot.py", line 900, in read_g2
+    rows = _read(path)
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\experiments\analyze_pilot.py", line 414, in _read
+    with path.open("r", encoding="utf-8") as handle:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python 3.13\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Dart-ICD\\DART-ICD-10\\results\\scratch\\dev018_review_candidate_20260922\\results\\confirmatory\\decision_table.csv'
+
+======================================================================
+ERROR: setUpClass (test_analyze_pilot.GoNoGoReportTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 658, in setUpClass
+    cls.g2 = ap.read_g2()
+             ~~~~~~~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\experiments\analyze_pilot.py", line 900, in read_g2
+    rows = _read(path)
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\experiments\analyze_pilot.py", line 414, in _read
+    with path.open("r", encoding="utf-8") as handle:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python 3.13\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Dart-ICD\\DART-ICD-10\\results\\scratch\\dev018_review_candidate_20260922\\results\\confirmatory\\decision_table.csv'
+
+======================================================================
+ERROR: test_the_numbers_actually_come_from_the_file (test_analyze_pilot.ThresholdsFileTests.test_the_numbers_actually_come_from_the_file)
+Doctor one threshold; the reading must follow it, not a hidden copy.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 863, in test_the_numbers_actually_come_from_the_file
+    res, g2 = _fixture()
+              ~~~~~~~~^^
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 788, in _fixture
+    return _FIXTURE["res"], _FIXTURE["g2"]
+                            ~~~~~~~~^^^^^^
+KeyError: 'g2'
+
+======================================================================
+ERROR: setUpClass (test_analyze_pilot.ThresholdsMatchTheLockedDocumentTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\results\scratch\dev018_review_candidate_20260922\tests\test_analyze_pilot.py", line 958, in setUpClass
+    cls.text = doc.read_text(encoding="utf-8")
+               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "D:\Python 3.13\Lib\pathlib\_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python 3.13\Lib\pathlib\_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python 3.13\Lib\pathlib\_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Dart-ICD\\DART-ICD-10\\results\\scratch\\dev018_review_candidate_20260922\\BaoCao\\BaThanh\\file_nop\\WP8_GO_NOGO_RULES_v1.0.md'
+
+----------------------------------------------------------------------
+Ran 199 tests in 17.959s
+
+FAILED (errors=4)

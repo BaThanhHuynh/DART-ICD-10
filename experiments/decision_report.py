@@ -18,6 +18,8 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import platform
+import numpy as np
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Sequence
@@ -271,6 +273,7 @@ def main() -> None:
                         help="Expected complete seed count in every method/cell (locked WP3: 200).")
     parser.add_argument("--seed-offset", type=int, default=0)
     args = parser.parse_args()
+    print(f"Runtime: Python {platform.python_version()}; NumPy {np.__version__}")
 
     rows = load_runs(args.runs)
     validate_runs(rows, args.expected_repetitions, args.seed_offset)

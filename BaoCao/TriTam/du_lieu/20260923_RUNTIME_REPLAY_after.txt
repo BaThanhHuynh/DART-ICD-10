@@ -1,0 +1,25 @@
+Runtime: Python 3.13.0; NumPy 2.5.3
+Wrote D:\Dart-ICD\DART-ICD-10\results\scratch\week02_runtime_replay_20260923\after\paired_comparisons.csv (336 rows)
+Wrote D:\Dart-ICD\DART-ICD-10\results\scratch\week02_runtime_replay_20260923\after\decision_table.csv (12 rows)
+
+HNCS vs flat dual-risk, per cell:
+     unbalanced_30 / high_ambiguity       neutral          (vs CRSVP-3: no)
+     unbalanced_30 / id_moderate          neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_30 / long_tail            neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_30 / ood_cross_chapter    neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_30 / overconfident_shift  neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_30 / q_mismatch           beneficial       (vs CRSVP-3: yes)
+     unbalanced_40 / high_ambiguity       neutral          (vs CRSVP-3: no)
+     unbalanced_40 / id_moderate          neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_40 / long_tail            neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_40 / ood_cross_chapter    neutral          (vs CRSVP-3: indistinguishable)
+     unbalanced_40 / overconfident_shift  neutral          (vs CRSVP-3: yes)
+     unbalanced_40 / q_mismatch           beneficial       (vs CRSVP-3: yes)
+
+  beneficial 2/12, harmful-or-complexity-only 0/12
+
+Table 10 reading:
+  HNCS is conditionally beneficial. Keep it as a variant or a
+  conditional policy, scoped to the cells where it helps, and
+  report every cell including the unfavourable ones.
+  Scenarios where HNCS helps: q_mismatch

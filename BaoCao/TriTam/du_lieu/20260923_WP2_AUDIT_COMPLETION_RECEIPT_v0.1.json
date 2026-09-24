@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "audit_rows": 69,
+  "random": 48,
+  "targeted_only": 21,
+  "pass_count": 69,
+  "reinstate_count": 0,
+  "canonical_human_decisions": 75,
+  "source_fields_preserved": true
+}

@@ -1,0 +1,52 @@
+--- a/dart_icd_v2/simulation.py
++++ b/dart_icd_v2/simulation.py
+@@ -306,15 +306,17 @@
+     cases: Sequence[SyntheticCase],
+     method: MethodSpec,
+     split: str,
++    dataset_seed: int = 0,
+ ) -> list[tuple[frozenset[str], ...]]:
+     """Build one nested family per case, drawing randomization terms if asked.
+ 
+     Calibration and test draw from separate streams derived from the method
+-    seed, so a run is reproducible and the two splits never share draws.
++    and dataset seeds, so dataset repetitions resample U while APS/RAPS
++    with the same method seed retain common draws within each split.
+     """
+     if method.randomize:
+         stream = _SPLIT_STREAM[split]
+-        rng = np.random.default_rng([method.seed, stream])
++        rng = np.random.default_rng([method.seed, dataset_seed, stream])
+         us = rng.uniform(size=len(cases))
+     else:
+         us = np.zeros(len(cases))
+@@ -339,13 +341,13 @@
+     dataset_seed: int = 0,
+ ) -> dict[str, float | str]:
+     calibration_sequences = build_case_sequences(
+-        spec, calibration_cases, method, "calibration"
++        spec, calibration_cases, method, "calibration", dataset_seed=dataset_seed
+     )
+     index, calibration_details = calibrate_case_sequences(
+         spec, calibration_sequences, calibration_cases, method, alpha, delta,
+         dataset_seed=dataset_seed,
+     )
+-    test_sequences = build_case_sequences(spec, test_cases, method, "test")
++    test_sequences = build_case_sequences(spec, test_cases, method, "test", dataset_seed=dataset_seed)
+     predictions = [frozenset(sequence[index]) for sequence in test_sequences]
+     metrics = evaluate_predictions(
+         predictions,
+--- a/experiments/run_v2.py
++++ b/experiments/run_v2.py
+@@ -111,9 +111,9 @@
+         )
+         if key not in cache:
+             cal_sequences = build_case_sequences(
+-                spec, calibration_cases, method, "calibration"
++                spec, calibration_cases, method, "calibration", dataset_seed=task["seed"]
+             )
+-            test_sequences = build_case_sequences(spec, test_cases, method, "test")
++            test_sequences = build_case_sequences(spec, test_cases, method, "test", dataset_seed=task["seed"])
+             cache[key] = (cal_sequences, test_sequences, None)
+         cal_sequences, test_sequences, _ = cache[key]
+         if method.calibration_mode not in TARGET_MODES and key not in dual_cache:
