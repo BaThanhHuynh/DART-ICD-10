@@ -1,0 +1,246 @@
+test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) ... 
+  test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=False, family='aps') ... FAIL
+  test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=False, family='raps') ... FAIL
+  test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=True, family='aps') ... FAIL
+  test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=True, family='raps') ... FAIL
+test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) ... 
+  test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) (grid=False) ... FAIL
+  test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) (grid=True) ... FAIL
+test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) ... 
+  test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) (grid=False) ... FAIL
+  test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) (grid=True) ... FAIL
+test_4_adding_or_reordering_methods_keeps_dataset (test_randomized_u.RandomizedUTests.test_4_adding_or_reordering_methods_keeps_dataset) ... ok
+test_5_deterministic_families_and_metrics_are_bit_identical (test_randomized_u.RandomizedUTests.test_5_deterministic_families_and_metrics_are_bit_identical) ... ok
+
+======================================================================
+FAIL: test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=False, family='aps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 80, in test_1_repeat_and_common_u_follow_approved_seed
+    np.testing.assert_array_equal(first, expected)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 60 / 60 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 136.35823426
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+======================================================================
+FAIL: test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=False, family='raps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 80, in test_1_repeat_and_common_u_follow_approved_seed
+    np.testing.assert_array_equal(first, expected)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 60 / 60 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 136.35823426
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+======================================================================
+FAIL: test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=True, family='aps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 80, in test_1_repeat_and_common_u_follow_approved_seed
+    np.testing.assert_array_equal(first, expected)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 60 / 60 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 136.35823426
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+======================================================================
+FAIL: test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) (grid=True, family='raps')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 80, in test_1_repeat_and_common_u_follow_approved_seed
+    np.testing.assert_array_equal(first, expected)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 60 / 60 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 136.35823426
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+======================================================================
+FAIL: test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) (grid=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 86, in test_2_changing_dataset_changes_u_in_both_runners
+    self.assertFalse(np.array_equal(observed_u(m, 11, grid), observed_u(m, 12, grid)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) (grid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 86, in test_2_changing_dataset_changes_u_in_both_runners
+    self.assertFalse(np.array_equal(observed_u(m, 11, grid), observed_u(m, 12, grid)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) (grid=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 95, in test_3_calibration_and_test_use_approved_distinct_streams
+    np.testing.assert_array_equal(actual, np.random.default_rng([7, 11, stream]).uniform(size=30))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 30 / 30 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 57.48122422
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+======================================================================
+FAIL: test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) (grid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\Dart-ICD\DART-ICD-10\tests\test_randomized_u.py", line 95, in test_3_calibration_and_test_use_approved_distinct_streams
+    np.testing.assert_array_equal(actual, np.random.default_rng([7, 11, stream]).uniform(size=30))
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 1128, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "D:\Dart-ICD\DART-ICD-10\.venv\Lib\site-packages\numpy\testing\_private\utils.py", line 988, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 30 / 30 (100%)
+First 5 mismatches are at indices:
+ [0]: 0.7701409510034741 (ACTUAL), 0.6856528294400445 (DESIRED)
+ [1]: 0.1119272443176843 (ACTUAL), 0.47739961162888545 (DESIRED)
+ [2]: 0.18909773329712753 (ACTUAL), 0.094665585701867 (DESIRED)
+ [3]: 0.15995526155905015 (ACTUAL), 0.05735952615151163 (DESIRED)
+ [4]: 0.43196882203614395 (ACTUAL), 0.7334673241511134 (DESIRED)
+Max absolute difference among violations: 0.88710787
+Max relative difference among violations: 57.48122422
+ ACTUAL: array([0.770141, 0.111927, 0.189098, 0.159955, 0.431969, 0.501728,
+       0.992827, 0.306381, 0.325854, 0.524594, 0.246915, 0.035573,
+       0.782295, 0.907027, 0.845864, 0.342386, 0.362717, 0.521384,...
+ DESIRED: array([0.685653, 0.4774  , 0.094666, 0.05736 , 0.733467, 0.468666,
+       0.893445, 0.184081, 0.241064, 0.995678, 0.432331, 0.922681,
+       0.291788, 0.346329, 0.014464, 0.545454, 0.806129, 0.539932,...
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.070s
+
+FAILED (failures=8)

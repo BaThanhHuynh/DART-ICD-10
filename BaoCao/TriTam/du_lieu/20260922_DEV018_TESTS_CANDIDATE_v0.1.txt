@@ -1,0 +1,10 @@
+test_1_repeat_and_common_u_follow_approved_seed (test_randomized_u.RandomizedUTests.test_1_repeat_and_common_u_follow_approved_seed) ... ok
+test_2_changing_dataset_changes_u_in_both_runners (test_randomized_u.RandomizedUTests.test_2_changing_dataset_changes_u_in_both_runners) ... ok
+test_3_calibration_and_test_use_approved_distinct_streams (test_randomized_u.RandomizedUTests.test_3_calibration_and_test_use_approved_distinct_streams) ... ok
+test_4_adding_or_reordering_methods_keeps_dataset (test_randomized_u.RandomizedUTests.test_4_adding_or_reordering_methods_keeps_dataset) ... ok
+test_5_deterministic_families_and_metrics_are_bit_identical (test_randomized_u.RandomizedUTests.test_5_deterministic_families_and_metrics_are_bit_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.911s
+
+OK

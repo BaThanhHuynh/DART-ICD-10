@@ -26,7 +26,7 @@ old=js('20260911_WP2_RECORD_REGISTRY_v0.3.json')
 new=js('20260917_WP2_RECORD_REGISTRY_v0.4.json')
 assert len(old)==606 and len(new)==630
 assert [r['record_id'] for r in new]==[f'WP2-{i:03}' for i in range(1,631)]
-checkpoint=js('20260916_WP2_PARTIAL_CHECKPOINT/20260917_WP2_RECORD_REGISTRY_v0.4.json')
+checkpoint=js('20260916_WP2_EXPORT_SNAPSHOT/20260917_WP2_RECORD_REGISTRY_v0.4.json')
 assert all(a['title']==b['title'] and a['record_id']==b['record_id'] for a,b in zip(checkpoint,new))
 assert all(a['title']==b['title'] and a['record_id']==b['record_id'] for a,b in zip(old,new))
 tri=rows('20260919_WP2_SCREENING_TriTam_v0.4.csv')

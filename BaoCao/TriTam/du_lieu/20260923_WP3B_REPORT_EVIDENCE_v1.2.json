@@ -1,0 +1,120 @@
+{
+  "metadata": [
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__high_ambiguity/run_metadata.json",
+      "commit": "1bd202606ff4aa16e7fdc2d5a7fb5bace25c51e7",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T05:39:23.209660+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__id_moderate/run_metadata.json",
+      "commit": "1bd202606ff4aa16e7fdc2d5a7fb5bace25c51e7",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T05:44:46.384844+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__long_tail/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T05:50:10.462330+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__ood_cross_chapter/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T05:56:24.807897+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__overconfident_shift/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:02:10.098903+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_30__q_mismatch/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:08:31.209543+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__high_ambiguity/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:14:25.528673+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__id_moderate/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:24:06.633162+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__long_tail/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:33:40.057074+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__ood_cross_chapter/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-11T06:42:02.649527+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__overconfident_shift/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-12T10:41:46.050706+00:00"
+    },
+    {
+      "path": "results/wp3b_confirmatory_20260911/unbalanced_40__q_mismatch/run_metadata.json",
+      "commit": "d22201304e61e55ad0663cb1248b048b0ca586e1",
+      "dirty": true,
+      "hashseed": null,
+      "started": "2026-09-12T10:46:00.705587+00:00"
+    }
+  ],
+  "risk_counts": [
+    {
+      "grid": "of_record",
+      "distribution": "ID",
+      "method_cells": 112,
+      "flagged_cells": 8,
+      "unassessable_cells": 0
+    },
+    {
+      "grid": "of_record",
+      "distribution": "OOD",
+      "method_cells": 56,
+      "flagged_cells": 36,
+      "unassessable_cells": 0
+    },
+    {
+      "grid": "supplementary",
+      "distribution": "ID",
+      "method_cells": 152,
+      "flagged_cells": 8,
+      "unassessable_cells": 6
+    },
+    {
+      "grid": "supplementary",
+      "distribution": "OOD",
+      "method_cells": 76,
+      "flagged_cells": 46,
+      "unassessable_cells": 4
+    }
+  ],
+  "source_analysis": "20260918_WP3B_ANALYSIS_v1.1.json",
+  "raw_hashes_verified": 24
+}

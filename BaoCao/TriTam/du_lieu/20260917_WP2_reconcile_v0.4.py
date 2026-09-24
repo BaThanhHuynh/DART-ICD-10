@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3];D=ROOT/'BaoCao/TriTam/du_lieu';F=ROOT/'BaoCao/TriTam/file_nop'
 OUT=D/'20260917_WP2_DATABASE_EXPORTS_v0.4'
 OLD=D/'20260911_WP2_RECORD_REGISTRY_v0.3.json'
-CHECKPOINT=D/'20260916_WP2_PARTIAL_CHECKPOINT/20260917_WP2_RECORD_REGISTRY_v0.4.json'
+CHECKPOINT=D/'20260916_WP2_EXPORT_SNAPSHOT/20260917_WP2_RECORD_REGISTRY_v0.4.json'
 CP=r'\bconformal[\s-]+(?:prediction|inference|risk|classification|regression)\b|\b(?:prediction|predictive)[\s-]+sets?\b|\brisk[\s-]+controlling[\s-]+prediction\b'
 PRIORITY={'WP2-'+s for s in ['114','542','109','518','153','579','028','328']}
 SUGGESTIONS={

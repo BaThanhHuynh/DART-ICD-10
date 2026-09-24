@@ -1,0 +1,42 @@
+{
+  "matches": [
+    {
+      "anthology_id": "2025.findings-emnlp.48",
+      "record_id": "WP2-542",
+      "new": false,
+      "queries": [
+        "Q05",
+        "Q13",
+        "Q14"
+      ]
+    },
+    {
+      "anthology_id": "2025.findings-acl.638",
+      "record_id": "WP2-031",
+      "new": false,
+      "queries": [
+        "Q07"
+      ]
+    },
+    {
+      "anthology_id": "2023.ranlp-1.59",
+      "record_id": "WP2-669",
+      "new": true,
+      "queries": [
+        "Q14"
+      ]
+    },
+    {
+      "anthology_id": "2026.bionlp-1.16",
+      "record_id": "WP2-670",
+      "new": true,
+      "queries": [
+        "Q14"
+      ]
+    }
+  ],
+  "registry_total": 670,
+  "matching": "normalized title OR exact ACL ID/DOI, conflicts rejected",
+  "query_occurrences": 6,
+  "unique": 4
+}

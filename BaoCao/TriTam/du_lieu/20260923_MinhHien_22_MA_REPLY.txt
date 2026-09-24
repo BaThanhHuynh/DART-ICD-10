@@ -1,0 +1,33 @@
+Trả lời Tâm — danh sách 22 mã bị cờ (WP2, việc 2.6 phiếu bổ sung)
+
+1. WP2_EXCLUSION_AUDIT_v0.4.csv không phải tệp nguồn. Đó là tệp em tạo ra ở việc này. Nguồn gồm hai tệp đã có trong BaoCao/TriTam/du_lieu/:
+
+48 mã mẫu: 20260918_WP2_EXCLUSION_AUDIT_v0.3.csv, cột record_id.
+22 mã bị cờ: lấy từ 20260919_WP2_SCREENING_TriTam_v0.7.csv theo quy tắc sau.
+
+2. Quy tắc chọn 22 mã (em tự chạy lại được, kết quả phải ra đúng 22):
+
+ai_evidence_basis = title_only, và
+abstract có chữ "conformal", và
+abstract có ít nhất một trong các chữ: uncertaint, coverage, calibrat, quantile, predict (không phân biệt hoa thường).
+
+Cả 22 mã hiện đều là decision = exclude, screening_actor = AI.
+
+3. Danh sách 22 mã:
+WP2-094, 112, 125, 127, 142, 144, 149, 213, 238, 256, 290, 319, 334, 336, 351, 411, 430, 454, 503, 514, 551, 552.
+
+4. Đính chính: bộ kiểm tay có 69 mã, không phải 71. Phiếu ghi "71/71 dòng" vì cộng thẳng 48 + 22 + 1. Đối chiếu lại thì có hai chỗ trùng:
+
+WP2-334 đã nằm trong 22 mã bị cờ.
+WP2-127 nằm trong cả 22 mã bị cờ lẫn mẫu 48.
+
+Vậy tập hợp là 48 + 22 − 1 = 69 mã duy nhất, và điều kiện đạt đổi thành "69/69 dòng có quyết định của em". Ngưỡng 5% tính trên 69 mã: có từ 4 mã loại sai trở lên thì báo Minh Hiền để mở rộng mẫu.
+
+5. Hai cách tính tỷ lệ loại sai cho đúng:
+
+Tỷ lệ chính tính riêng trên mẫu 48 mã, vì đó là mẫu ngẫu nhiên (seed 20260919). Chỉ tỷ lệ này mới suy rộng được cho cả 475 mã AI đã loại.
+21 mã còn lại được chọn có chủ đích (mã nghi loại sai) nên ghi thành một dòng riêng, không gộp vào tỷ lệ chính. Gộp vào sẽ làm tỷ lệ loại sai bị thổi phồng.
+
+Nên thêm một cột nguon_chon với giá trị mau_48, co_22 hoặc ca_hai (dùng cho WP2-127) để tách được hai nhóm.
+
+6. Giữ nguyên cách em đang làm: không tự chọn 22 bài khác thay thế, và để trống các cột human_* cho tới khi chính em đọc. Đúng như vậy.

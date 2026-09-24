@@ -1,0 +1,79 @@
+{
+  "scope": "all locally available refs, every commit-parent edge changing DEVIATION_LOG; not unavailable remote history",
+  "edges_checked": 11,
+  "impact_changes": [
+    {
+      "id": "DEV-006",
+      "commit": "ba952f95947eb044bd5d6c0dbfcb6705fdf81a9b",
+      "parent": "649b85029322fd0dd477d8dbeddf55708cddc21f",
+      "prior_approval": "Ba Thanh 2026-09-11",
+      "new_approval": "Ba Thanh 2026-09-11",
+      "before": "Closed for forward metadata fix 2026-09-12 after all 12 supplementary 200-seed blocks passed metadata checks: commit/dirty state, UTC start/end, elapsed seconds, source/config SHA-256 and config snapshot. Historical metadata unchanged. Reproduction issue DEV-012 remains separate. Evidence: BaoCao/TriTam/du_lieu/20260912_WP3B_VERIFICATION_v1.0.json",
+      "after": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md"
+    },
+    {
+      "id": "DEV-008",
+      "commit": "ba952f95947eb044bd5d6c0dbfcb6705fdf81a9b",
+      "parent": "649b85029322fd0dd477d8dbeddf55708cddc21f",
+      "prior_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "new_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "before": "Approved conditional supplementary grid completed in results/wp3b_confirmatory_20260911 with seeds 0..199, calibration 150, test 300 and locked gamma. Automatic exploratory status is off. CP report is side-by-side with both risks; CP excluded from G2. Scientifically accepted on 2026-09-16 by Ba Thanh, on the strength of the independent H4 re-check (checklist F4 10/10, paired-MCSE ratio 0.016, 12/12 blocks byte-identical source): BaoCao/MinhHien/file_nop/20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md. See BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md",
+      "after": "Primary targets and locked gamma unchanged. New modes are explicitly tagged CP comparators; not dual-risk guarantees. Only separate smoke data produced; supplementary confirmatory protocol review pending. See 20260910_WP3B_BASELINE_SPEC_v0.1.md"
+    },
+    {
+      "id": "DEV-008",
+      "commit": "e30a231c44a4cab662b40f0438f906823ee79559",
+      "parent": "9fa5089a747e1839b5f358d8f8e391d03ac90cc7",
+      "prior_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "new_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "before": "Approved conditional supplementary grid completed in results/wp3b_confirmatory_20260911 with seeds 0..199, calibration 150, test 300 and locked gamma. Automatic exploratory status is off. CP report is side-by-side with both risks; CP excluded from G2. Scientific acceptance pending DEV-012 review. See BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md",
+      "after": "Approved conditional supplementary grid completed in results/wp3b_confirmatory_20260911 with seeds 0..199, calibration 150, test 300 and locked gamma. Automatic exploratory status is off. CP report is side-by-side with both risks; CP excluded from G2. Scientifically accepted on 2026-09-16 by Ba Thanh, on the strength of the independent H4 re-check (checklist F4 10/10, paired-MCSE ratio 0.016, 12/12 blocks byte-identical source): BaoCao/MinhHien/file_nop/20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md. See BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md"
+    },
+    {
+      "id": "DEV-006",
+      "commit": "e16ecaa4cce7b753a82de4f334a2e1786d2a33e9",
+      "parent": "5f647fd582a3285596ff71a583e3e6d8695f798d",
+      "prior_approval": "Ba Thanh 2026-09-11",
+      "new_approval": "Ba Thanh 2026-09-11",
+      "before": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md",
+      "after": "Closed for forward metadata fix 2026-09-12 after all 12 supplementary 200-seed blocks passed metadata checks: commit/dirty state, UTC start/end, elapsed seconds, source/config SHA-256 and config snapshot. Historical metadata unchanged. Reproduction issue DEV-012 remains separate. Evidence: BaoCao/TriTam/du_lieu/20260912_WP3B_VERIFICATION_v1.0.json"
+    },
+    {
+      "id": "DEV-008",
+      "commit": "e16ecaa4cce7b753a82de4f334a2e1786d2a33e9",
+      "parent": "5f647fd582a3285596ff71a583e3e6d8695f798d",
+      "prior_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "new_approval": "Ba Thanh 2026-09-11, conditional: CP comparators are read per section 4.3 of BaoCao/MinhHien/file_nop/20260911_WP8_H4_WP3B_REVIEW_v0.1.md and never enter G2",
+      "before": "Primary targets and locked gamma unchanged. New modes are explicitly tagged CP comparators; not dual-risk guarantees. Only separate smoke data produced; supplementary confirmatory protocol review pending. See 20260910_WP3B_BASELINE_SPEC_v0.1.md",
+      "after": "Approved conditional supplementary grid completed in results/wp3b_confirmatory_20260911 with seeds 0..199, calibration 150, test 300 and locked gamma. Automatic exploratory status is off. CP report is side-by-side with both risks; CP excluded from G2. Scientific acceptance pending DEV-012 review. See BaoCao/TriTam/file_nop/20260912_WP3B_BASELINE_REPORT_v1.0.md"
+    },
+    {
+      "id": "DEV-006",
+      "commit": "b54b046b026ddd96181fc3c8093ae56a4ae541f0",
+      "parent": "52a478ce64da59f2abafb15d5baaee2d6ecc690f",
+      "prior_approval": "pending",
+      "new_approval": "pending",
+      "before": "Traceability for WP11 table 2 currently reconstructs the commit with `git log -- results/confirmatory`, which is only sound while a result directory is committed exactly once. Assigned to WP3-supplementary (Tri Tam) together with the new baselines; existing results are not invalidated",
+      "after": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md"
+    },
+    {
+      "id": "DEV-006",
+      "commit": "bf3fd5d78d346c2faed5134ff037c79d4a2cdb35",
+      "parent": "29b48f8018e2482931377f633185983e1c6c185c",
+      "prior_approval": "pending",
+      "new_approval": "pending",
+      "before": "Traceability for WP11 table 2 currently reconstructs the commit with `git log -- results/confirmatory`, which is only sound while a result directory is committed exactly once. Assigned to WP3-supplementary (Tri Tam) together with the new baselines; existing results are not invalidated",
+      "after": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md"
+    },
+    {
+      "id": "DEV-006",
+      "commit": "6427a63fb853d5cd610ab4f86cc8828a946fc0d9",
+      "parent": "68593688e88bc62eec2cd00fc8c136a25fecd4a6",
+      "prior_approval": "pending",
+      "new_approval": "pending",
+      "before": "Traceability for WP11 table 2 currently reconstructs the commit with `git log -- results/confirmatory`, which is only sound while a result directory is committed exactly once. Assigned to WP3-supplementary (Tri Tam) together with the new baselines; existing results are not invalidated",
+      "after": "Implemented forward fix 2026-09-10: HEAD and dirty state; UTC start/end; elapsed seconds; source/config hashes and config snapshot. Verified in tests and 12 smoke blocks. Historical metadata unchanged; closure review pending. Evidence: BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_REPORT_v0.1.md"
+    }
+  ],
+  "head": "29cfb280098acf647efc7ff4f3b922e71dc5295a"
+}
