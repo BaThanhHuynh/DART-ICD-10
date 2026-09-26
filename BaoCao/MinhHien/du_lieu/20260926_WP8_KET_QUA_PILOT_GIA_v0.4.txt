@@ -1,0 +1,104 @@
+==============================================================================
+WP8 PILOT ANALYSIS
+==============================================================================
+  SAP 1.0 | kappa=fleiss | insufficient=own_category | js_unit=case
+  VH-5 co OUT_OF_CODEBOOK: tat (chua chot)
+  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao
+  !! Danh sach test-retest M13: CHUA DOI CHIEU - chay kem --retest-list <tep json>
+
+------------------------------------------------------------------------------
+KHOI 1 - AGREEMENT
+------------------------------------------------------------------------------
+  M02 kappa chapter                 0.3989     (mo ta)
+  M02 kappa three_char              0.4561  CI95 [0.367, 0.542] bootstrap  <- G3
+  M02 kappa full                    0.4630     (mo ta)
+  M02 three_char, ban nhay cam      0.4490     (mo ta, INSUFFICIENT excluded)
+  raw agreement, chapter            0.6970     (mo ta, SAP 7 - P_o cua kappa)
+  raw agreement, three_char         0.5253     (mo ta, SAP 7 - P_o cua kappa)
+  raw agreement, full               0.4983     (mo ta, SAP 7 - P_o cua kappa)
+  phieu vong 1 khong co ma chinh    3     (hop le theo VH-6 a: tap supported rong, nam ngoai kappa)
+
+------------------------------------------------------------------------------
+KHOI 2 - AMBIGUITY
+------------------------------------------------------------------------------
+  M05 ty le |A_sup| > 1             54/100 = 0.540  CI95 [0.443, 0.634]   <- G4
+  phan bo |A_sup|                   0:1  1:45  2:40  3:14
+
+------------------------------------------------------------------------------
+KHOI 3 - STABILITY
+------------------------------------------------------------------------------
+  M06 JSD trung vi (uoc luong diem) 0.0477   tren 18 quan sat
+  M06 JSD trung binh (Q5)           0.1072     (mo ta)
+  M06 duoi > 0.10 (G1)              4/18 = 0.222  CI95 [0.090, 0.452]
+  M06 duoi > 0.25 (G5)              1/18 = 0.056  CI95 [0.010, 0.258]
+  M11 phan vi 90 cua JSD            0.1877     (mo ta)
+  M11 duoi > 0.25                   1/18 = 0.056  CI95 [0.010, 0.258]     (mo ta)
+       DEV-010 (2026-09-11): phan vi 90 la CHI SO MO TA PHU, KHONG con la
+       dieu kien G1. O N_tr = 20 CI 95% khong co can tren huu han (KQ-1).
+  M07 Spearman gop                  0.3958  CI95 [0.052, 0.727] bootstrap  <- G5
+  M10 agreement nhan lop            51/55 = 0.927  CI95 [0.827, 0.971]   <- G1
+  M10 kiem cheo bootstrap theo ca   CI95 [0.786, 1.000]  (SAP 5.10: Wilson hep hon thuc te)
+  test-retest ma chinh, chapter     18/19 = 0.947  CI95 [0.754, 0.991]   (mo ta, SAP 7)
+  test-retest ma chinh, three_char  18/19 = 0.947  CI95 [0.754, 0.991]   (mo ta, SAP 7)
+  test-retest ma chinh, full        18/19 = 0.947  CI95 [0.754, 0.991]   (mo ta, SAP 7)
+  Jaccard A_sup hai luot, TB        0.9444   tren 18 cap, 1 cap khong xac dinh (ca hai luot rong)   (mo ta, SAP 7)
+
+------------------------------------------------------------------------------
+KHOI 4 - LABEL QUALITY
+------------------------------------------------------------------------------
+  M03 ty le INSUFFICIENT            1/100 = 0.010  CI95 [0.002, 0.054]   <- G6
+    vong 1, D01                     1/100 = 0.010  CI95 [0.002, 0.054]     (mo ta, SAP 5.4)
+    vong 1, D02                     1/100 = 0.010  CI95 [0.002, 0.054]     (mo ta, SAP 5.4)
+    vong 1, D03                     1/100 = 0.010  CI95 [0.002, 0.054]     (mo ta, SAP 5.4)
+
+------------------------------------------------------------------------------
+DOI CHIEU SAU DONG G1-G6 (doc theo thu tu go/no-go)
+------------------------------------------------------------------------------
+  N_bd (mau so cua G3) = 62
+
+  G3  -> khop  | QUYET DINH: SUA PROTOCOL
+    G3a loi guideline/taxonomy tren N_bd    41/62 = 0.661
+        CI95 [0.537, 0.767] (Wilson) | nguong >= 0.50 | doc: khop [M12]
+    G3b kappa ma 3 ky tu (Fleiss)           0.4561
+        CI95 [0.367, 0.542] (bootstrap theo ca) | nguong < 0.35 | doc: khong_khop [CI 95% (DEV-014)]
+
+  G6  -> khong_khop  | da doc, khong dan toi quyet dinh vi dong G3 khop truoc
+    G6  INSUFFICIENT sau phan xu            1/100 = 0.010
+        CI95 [0.002, 0.054] (Wilson) | nguong > 0.10 va can duoi > 0.05 | doc: khong_khop [rieng G6]
+
+  G4  -> khong_khop  | da doc, khong dan toi quyet dinh vi dong G3 khop truoc
+    G4  |A_sup| > 1                         54/100 = 0.540
+        CI95 [0.443, 0.634] (Wilson) | nguong < 0.10 va can tren < 0.20 | doc: khong_khop [rieng G4]
+
+  G5  -> chua_xac_dinh  | da doc, khong dan toi quyet dinh vi dong G3 khop truoc
+    G5a ty le JSD > 0.25 (trung vi > 0.25)  1/18 = 0.056
+        CI95 [0.010, 0.258] (Wilson) | nguong > 0.50 cua ty le | doc: khong_khop [CI 95% (DEV-014)]
+    G5b Spearman gop q_sup                  0.3958
+        CI95 [0.052, 0.727] (bootstrap theo ca) | nguong < 0.50 | doc: vung_xam [CI 95% (DEV-014)]
+
+  G2  -> khong_khop  | da doc, khong dan toi quyet dinh vi dong G3 khop truoc
+    G2  o HNCS co loi / tong o              2/12
+        CI95 khong ap dung (dem tren ca luoi da dinh truoc, moi o da co MCSE) | nguong < 2/12 hoac 0 o mismatch | doc: khong_khop [mo phong]
+
+  G1  -> chua_xac_dinh  | da doc, khong dan toi quyet dinh vi dong G3 khop truoc
+    G1a bat dong thuc chat tren N_ca        13/100 = 0.130
+        CI95 [0.078, 0.210] (Wilson) | nguong >= 0.20 | doc: vung_xam [M12]
+    G1b agreement nhan lop (hop hai luot)   51/55 = 0.927
+        CI95 [0.827, 0.971] (Wilson; kiem cheo bootstrap theo ca [0.786, 1.000]) | nguong >= 0.80 | doc: khop [M12]
+    G1c ty le JSD > 0.10 (trung vi <= 0.10) 4/18 = 0.222
+        CI95 [0.090, 0.452] (Wilson) | nguong <= 0.50 cua ty le | doc: khop [CI 95% (DEV-014)]
+    G1d JSD phan vi 90                      0.1877
+        CI95 khong co can tren huu han (thong ke thu tu; ty le JSD > 0.25: 1/18 = 0.056) | nguong - | doc: mo_ta [mo ta (DEV-010)]
+
+  KET QUA DOC TU DONG: SUA PROTOCOL (dong G3)
+  Quyet dinh cuoi do truong nhom ky (go/no-go muc 4) - script khong ky thay.
+  !! Vung xam - xu theo go/no-go muc 4 (thu them ca, hoac quyet theo huong
+     than trong hon; KHONG duoc noi nguong): G5b, G1a
+  !! Canh bao M12 (SAP 5.12): bien 8 pp tro o G1 (n = 100) nhung siet o G3
+     khi N_bd nho; khong nguong nao tu xac nhan duoc chinh no (P(dat) ~ 50%
+     khi gia tri that nam dung tai nguong).
+
+  Moi dong deu duoc in ra ke ca dong khong dan toi quyet dinh -
+  nguyen tac 5 cam chon loc chi bao cao ket qua thuan loi.
+
+Da ghi khung bao cao pilot: BaoCao\MinhHien\du_lieu\20260926_WP8_KHUNG_BAO_CAO_PILOT_DEMO_v0.3.md

@@ -8,7 +8,10 @@
     "2026-09-11: THEM 4 khoa, KHONG doi gia tri khoa cu nao - retest_min_days (DEV-011),",
     "retest_primary_annotator (chua chot), out_of_codebook_flag / _denominator (VH-5, tat).",
     "2026-09-16: CHOT out_of_codebook_denominator = in_codebook (DEV-013). Khong doi khoa",
-    "nao khac. Con cho Van Hoang: retest_primary_annotator va out_of_codebook_flag."
+    "nao khac.",
+    "2026-09-21: Van Hoang dien retest_primary_annotator = D01 (o cua vai, workbook v1.2),",
+    "cho Ba Thanh dong ky. Con mo: out_of_codebook_flag (Van Hoang de xuat giu false cho pilot),",
+    "codebook_size (committee_decision cua so ma v0.3 con trong)."
   ],
 
   "_status": "OFFICIAL",

@@ -61,9 +61,12 @@ def _plaus(case, annotator, rnd, pairs, klass="supported"):
 
 
 def _ann(case, annotator, rnd, day, insufficient=False, **extra):
+    # Primary code empty by default: under VH-6 (a) that is legal on any ballot,
+    # so these fixtures test the rule they name and nothing else. Tests of the
+    # primary-code rule itself pass primary_code explicitly.
     return dict({"case_id": case, "annotator_id": annotator, "round": str(rnd),
                  "annotated_at": (date(2026, 10, 1) + timedelta(days=day)).isoformat(),
-                 "primary_code": "" if insufficient else "YY1.1",
+                 "primary_code": "",
                  "insufficient": str(insufficient).lower()}, **extra)
 
 
@@ -257,7 +260,7 @@ class DenominatorTests(unittest.TestCase):
     def test_m09_divides_by_all_cases_while_m01_divides_by_disagreements(self):
         a_sup = {"C1": {"J10", "J11"}, "C2": {"J10"}, "C3": {"K20", "K21"}}
         debrief = [
-            {"case_id": "C1", "cause": "genuine_clinical"},
+            {"case_id": "C1", "cause": "substantive_clinical_disagreement"},
             {"case_id": "C3", "cause": "guideline_error"},
         ]
         self.assertEqual(ap.m09_substantive(a_sup, debrief), (1, 3))
@@ -431,7 +434,8 @@ class SchemaValidationTests(unittest.TestCase):
                       ap.validate(_tables(annotations, plausibility), _config())[0])
 
     def test_a_case_with_only_conditional_codes_is_legal(self):
-        """A_sup can be empty without the case being INSUFFICIENT (WP4 assumption 1)."""
+        """A_sup can be empty without the case being INSUFFICIENT (WP4 assumption 1);
+        the primary code is then left empty (VH-6 a)."""
         plausibility = _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
         self.assertEqual(ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config()), [])
 
@@ -558,14 +562,17 @@ class OutOfCodebookTests(unittest.TestCase):
 
 class NoPrimaryCodeTests(unittest.TestCase):
     def test_a_vote_with_no_primary_code_is_counted_not_hidden(self):
-        """Such a vote cannot enter kappa. Legal or not is VH-6; until then the
-        report says how many there were instead of dropping them in silence."""
+        """Such a vote cannot enter kappa. VH-6 (a) makes it legal; the report still
+        says how many there were, because kappa then rests on a narrower sample.
+        The fake data carries three: case C005 has no supported code (edge
+        'no_supported'), so each of its three ballots leaves the primary empty."""
         tables = _fake_tables()
+        base = ap.analyse(_fake_tables(), _config())["N_no_primary"]
+        self.assertEqual(base, 3)
         row = next(r for r in tables["annotations"]
-                   if r["round"] == "1" and r["insufficient"] == "false")
+                   if r["round"] == "1" and r["insufficient"] == "false" and r["primary_code"])
         row["primary_code"] = ""
-        self.assertEqual(ap.analyse(_fake_tables(), _config())["N_no_primary"], 0)
-        self.assertEqual(ap.analyse(tables, _config())["N_no_primary"], 1)
+        self.assertEqual(ap.analyse(tables, _config())["N_no_primary"], base + 1)
 
 
 class FinalSetsTests(unittest.TestCase):
@@ -1015,6 +1022,230 @@ class ThresholdsMatchTheLockedDocumentTests(unittest.TestCase):
         self.assertEqual(raw["protocol"]["retest_min_days"], config["retest_min_days"])
         self.assertEqual(raw["protocol"]["retest_n"], config["retest_n"])
         self.assertIn(f"**{raw['protocol']['retest_min_days']} ngày**", self.text)
+
+class DescriptiveSap7Tests(unittest.TestCase):
+    """SAP section 7 metrics that the script listed as 'not installed' until 26/09.
+
+    Descriptive only: none of them is read against a threshold. The tests pin the
+    cases where a descriptive number is easiest to get quietly wrong -- a flag
+    that must count as a label, a pair with nothing to compare, and the one
+    identity that ties raw agreement to kappa.
+    """
+
+    def _row(self, case, ann, rnd, code, insufficient="false"):
+        return {"case_id": case, "annotator_id": ann, "round": str(rnd),
+                "primary_code": code, "insufficient": insufficient}
+
+    def test_raw_agreement_on_the_three_textbook_units(self):
+        self.assertEqual(ap.raw_agreement([["A", "A", "A"]]), 1.0)
+        self.assertEqual(ap.raw_agreement([["A", "B", "C"]]), 0.0)
+        self.assertAlmostEqual(ap.raw_agreement([["A", "A", "B"]]), 1 / 3)
+
+    def test_raw_agreement_is_the_observed_agreement_inside_kappa(self):
+        units = [["A", "A", "B"], ["A", "A", "A"], ["B", "C", "B"], ["C", "C", "C"]]
+        p_o = ap.raw_agreement(units)
+        ratings = [c for u in units for c in u]
+        p_e = sum((ratings.count(c) / len(ratings)) ** 2 for c in set(ratings))
+        self.assertAlmostEqual(ap.fleiss_kappa(units), (p_o - p_e) / (1 - p_e))
+
+    def test_raw_agreement_skips_single_votes_and_is_nan_when_empty(self):
+        self.assertEqual(ap.raw_agreement([["A"], ["A", "A"]]), 1.0)
+        self.assertTrue(math.isnan(ap.raw_agreement([["A"]])))
+
+    def test_retest_primary_code_depends_on_the_level(self):
+        rows = [self._row("C1", "D01", 1, "YY1.1"), self._row("C1", "D01", 2, "YY1.2")]
+        config = _config()
+        self.assertEqual(ap.retest_primary_code(rows, "three_char", config), (1, 1))
+        self.assertEqual(ap.retest_primary_code(rows, "full", config), (0, 1))
+
+    def test_insufficient_is_a_label_in_the_retest_of_the_primary_code(self):
+        config = _config()
+        both = [self._row("C1", "D01", 1, "", "true"), self._row("C1", "D01", 2, "", "true")]
+        one = [self._row("C1", "D01", 1, "YY1.1"), self._row("C1", "D01", 2, "", "true")]
+        self.assertEqual(ap.retest_primary_code(both, "full", config), (1, 1))
+        self.assertEqual(ap.retest_primary_code(one, "full", config), (0, 1))
+
+    def test_a_round_without_its_partner_is_not_a_pair(self):
+        rows = [self._row("C1", "D01", 1, "YY1.1"), self._row("C2", "D01", 2, "YY1.1")]
+        self.assertEqual(ap.retest_primary_code(rows, "full", _config()), (0, 0))
+
+    def _plaus(self, case, rnd, supported):
+        return [{"case_id": case, "annotator_id": "D01", "round": str(rnd), "code": c,
+                 "class": "supported", "points": "50"} for c in supported]
+
+    def test_jaccard_identical_disjoint_and_partial(self):
+        same = self._plaus("C1", 1, ["A", "B"]) + self._plaus("C1", 2, ["A", "B"])
+        apart = self._plaus("C1", 1, ["A"]) + self._plaus("C1", 2, ["B"])
+        half = self._plaus("C1", 1, ["A", "B"]) + self._plaus("C1", 2, ["A", "C"])
+        self.assertEqual(ap.retest_jaccard(same), (1.0, 1, 0))
+        self.assertEqual(ap.retest_jaccard(apart), (0.0, 1, 0))
+        self.assertEqual(ap.retest_jaccard(half), (1 / 3, 1, 0))
+
+    def test_jaccard_of_two_empty_rounds_is_undefined_not_zero_or_one(self):
+        rows = [{"case_id": "C1", "annotator_id": "D01", "round": str(r), "code": "A",
+                 "class": "conditional", "points": "0"} for r in (1, 2)]
+        mean, used, undefined = ap.retest_jaccard(rows)
+        self.assertTrue(math.isnan(mean))
+        self.assertEqual((used, undefined), (0, 1))
+
+    def test_the_fake_pilot_prints_every_sap7_metric_and_nothing_is_left_pending(self):
+        res, g2 = _fixture()
+        for level in ("chapter", "three_char", "full"):
+            self.assertTrue(0.0 <= res["raw_agreement"][level] <= 1.0)
+            k, n = res["retest_primary"][level]
+            self.assertTrue(0 < n and 0 <= k <= n)
+        # coarser level can only agree more often
+        ra = res["raw_agreement"]
+        self.assertGreaterEqual(ra["chapter"], ra["three_char"])
+        self.assertGreaterEqual(ra["three_char"], ra["full"])
+        md = ap.report_md(res, _config(), ap.go_nogo(res, g2, T), Path("du_lieu"), {}, g2)
+        self.assertIn("Raw agreement mã chính", md)
+        self.assertIn("Jaccard tập mã supported", md)
+        self.assertNotIn("Chưa cài (SAP §7", md)
+
+class RetestListCrossCheckTests(unittest.TestCase):
+    """M13, closing step (26/09): round 2 must hold exactly the generated list.
+
+    Possible only since the primary annotator was fixed to D01 (Van Hoang,
+    2026-09-21). The list protects nothing unless someone checks afterwards that
+    the cases re-annotated are the cases the rule chose.
+    """
+
+    def setUp(self):
+        self.tables = _fake_tables()
+        self.config = _config(retest_primary_annotator="D01")
+        done = sorted({r["case_id"] for r in self.tables["annotations"]
+                       if r["round"] == "2" and r["annotator_id"] == "D01"})
+        self.record = self._record(done)
+
+    @staticmethod
+    def _record(cases, primary="D01"):
+        return {"cases": list(cases), "primary_annotator": primary,
+                "cases_sha256": hashlib.sha256("\n".join(cases).encode("utf-8")).hexdigest()}
+
+    def test_a_list_that_matches_round_two_passes_and_is_reported(self):
+        self.assertEqual(ap.check_retest_list(self.tables["annotations"], self.record, self.config), [])
+        tables = dict(self.tables, retest_list=self.record)
+        res = ap.analyse(tables, self.config)
+        self.assertEqual(res["retest_list_sha256"], self.record["cases_sha256"])
+        md = ap.report_md(res, self.config, ap.go_nogo(res, ap.read_g2(thresholds=T), T),
+                          Path("du_lieu"), {}, ap.read_g2(thresholds=T))
+        self.assertIn("đã đối chiếu với vòng 2, khớp", md)
+
+    def test_extra_and_missing_cases_are_both_named(self):
+        cases = self.record["cases"][1:] + ["C999"]
+        problems = ap.check_retest_list(self.tables["annotations"], self._record(cases), self.config)
+        text = " ".join(problems)
+        self.assertIn("NGOAI danh sach", text)
+        self.assertIn(self.record["cases"][0], text)
+        self.assertIn("CHUA gan lai: C999", text)
+
+    def test_a_list_edited_after_it_was_written_is_caught_by_its_own_hash(self):
+        record = dict(self.record, cases=list(reversed(self.record["cases"])))
+        problems = ap.check_retest_list(self.tables["annotations"], record, self.config)
+        self.assertTrue(any("cases_sha256" in p for p in problems))
+
+    def test_a_list_for_another_annotator_is_refused(self):
+        record = self._record(self.record["cases"], primary="D02")
+        problems = ap.check_retest_list(self.tables["annotations"], record, self.config)
+        self.assertTrue(any("'D02'" in p for p in problems))
+
+    def test_round_two_by_someone_other_than_the_primary_is_refused(self):
+        annotations = [dict(r) for r in self.tables["annotations"]]
+        for row in annotations:
+            if row["round"] == "2":
+                row["annotator_id"] = "D02"
+                break
+        problems = ap.check_retest_list(annotations, self.record, self.config)
+        self.assertTrue(any("khong phai bac si chinh: D02" in p for p in problems))
+
+    def test_a_mismatch_stops_the_analysis(self):
+        tables = dict(self.tables, retest_list=self._record(["C999"]))
+        with self.assertRaises(ap.SchemaError):
+            ap.analyse(tables, self.config)
+
+    def test_without_a_list_the_report_says_it_was_not_checked(self):
+        res, g2 = _fixture()
+        self.assertIsNone(res["retest_list_sha256"])
+        md = ap.report_md(res, _config(), ap.go_nogo(res, g2, T), Path("du_lieu"), {}, g2)
+        self.assertIn("chưa đối chiếu", md)
+
+    def test_the_fake_generator_does_not_follow_m13_by_design(self):
+        """make_fake_pilot retests the first 20 cases so the edge cases (an
+        INSUFFICIENT case, a case with no supported code) land in round 2 and
+        exercise KQ-8. The rule would never pick them. The cross-check must say so."""
+        demo = json.loads((ROOT / "BaoCao" / "MinhHien" / "du_lieu" / "pilot_gia_v0.2"
+                           / "danh_sach_retest_demo.json").read_text(encoding="utf-8"))
+        problems = ap.check_retest_list(self.tables["annotations"], demo, self.config)
+        self.assertEqual(len(problems), 2)
+
+class PrimaryCodeAndDebriefSchemaTests(unittest.TestCase):
+    """26/09: two rules the workbook v1.2 enforces at data entry and the analysis
+    did not -- VH-6 (a) on the primary code, and the debrief cause vocabulary.
+
+    The cause one mattered: the workbook writes 'substantive_clinical_disagreement'
+    where M09 counted 'genuine_clinical', and nothing checked the column. Real
+    data would have produced M09 = 0 -- the input of G1a -- without a word.
+    """
+
+    def test_a_primary_code_outside_its_own_ballot_is_rejected(self):
+        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100)])
+        ok = [_ann("C1", "D01", 1, 0, primary_code="YY1.1")]
+        bad = [_ann("C1", "D01", 1, 0, primary_code="YY2.1")]
+        self.assertEqual(ap.validate(_tables(ok, plausibility), _config()), [])
+        problems = ap.validate(_tables(bad, plausibility), _config())
+        self.assertEqual(len(problems), 1)
+        self.assertIn("VH-6", problems[0])
+
+    def test_the_ballot_is_the_annotators_own_not_the_cases(self):
+        """D02 supporting YY2.1 does not license D01 to name it."""
+        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
+                        + _plaus("C1", "D02", 1, [("YY2.1", 100)]))
+        annotations = [_ann("C1", "D01", 1, 0, primary_code="YY2.1")]
+        self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 1)
+
+    def test_a_primary_code_on_a_conditional_only_ballot_is_rejected(self):
+        plausibility = _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
+        annotations = [_ann("C1", "D01", 1, 0, primary_code="ZZ1.1")]
+        self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 1)
+
+    def _debrief(self, *rows):
+        tables = _tables([], [])
+        tables["debrief"] = [dict({"case_id": c, "cause": cause}, **extra) for c, cause, extra in rows]
+        return tables
+
+    def test_the_old_schema_label_is_now_a_violation_not_a_silent_zero(self):
+        problems = ap.validate(self._debrief(("C1", "genuine_clinical", {})), _config())
+        self.assertEqual(len(problems), 1)
+        self.assertIn("genuine_clinical", problems[0])
+
+    def test_every_workbook_cause_is_accepted(self):
+        rows = [(f"C{i}", cause, {}) for i, cause in enumerate(ap.DEBRIEF_CAUSES)]
+        self.assertEqual(ap.validate(self._debrief(*rows), _config()), [])
+
+    def test_a_second_debrief_row_for_one_case_is_rejected(self):
+        problems = ap.validate(self._debrief(("C1", "guideline_error", {}),
+                                             ("C1", "taxonomy_error", {})), _config())
+        self.assertEqual(len(problems), 1)
+
+    def test_cause_secondary_may_be_empty_but_not_foreign(self):
+        ok = self._debrief(("C1", "guideline_error", {"cause_secondary": ""}))
+        bad = self._debrief(("C1", "guideline_error", {"cause_secondary": "khac"}))
+        self.assertEqual(ap.validate(ok, _config()), [])
+        self.assertEqual(len(ap.validate(bad, _config())), 1)
+
+    def test_m09_reads_the_workbook_label(self):
+        a_sup = {"C1": {"A", "B"}}
+        debrief = [{"case_id": "C1", "cause": "substantive_clinical_disagreement"}]
+        self.assertEqual(ap.m09_substantive(a_sup, debrief), (1, 1))
+
+    def test_the_generator_speaks_the_workbook_vocabulary(self):
+        self.assertEqual(tuple(fake.CAUSES), ap.DEBRIEF_CAUSES)
+
+    def test_the_fake_pilot_has_substantive_disagreement_to_count(self):
+        """Guard against the silent zero coming back through a relabel."""
+        res, _ = _fixture()
+        self.assertGreater(res["M09"][0], 0)
 
 if __name__ == "__main__":
     unittest.main()
