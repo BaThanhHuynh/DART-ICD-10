@@ -3,6 +3,47 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-09-26
+
+### Protocol and docs
+
+- WP5 (Văn Hoàng, 2026-09-21): annotation workbook **v1.2**
+  (`BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/`) and annotation protocol
+  **v1.2**, rebuilt because v1.1 never existed (DEV-016). VH-5 step 2 answered in a
+  file of the guideline trial without turning on the pilot flag; VH-6 answered with
+  option (a); `retest_primary_annotator = "D01"` filled in `configs/pilot_analysis.json`.
+- WP4 (Văn Hoàng, 2026-09-23): the 15-code shortlist files renamed to
+  `20260916_WP4_SO_MA_UNG_VIEN_v0.1/v0.2`; the name `WP4_CODEBOOK_v1.0.*` is reserved
+  for the locked codebook, which does not exist yet. Merged candidate table
+  `20260923_WP4_SO_MA_UNG_VIEN_v0.3.csv` carries all ten required fields for 23 codes.
+  **Still not locked:** `committee_decision` is empty on all 23 rows and no clinician
+  has reviewed the clinical content.
+- Governance (Bá Thành, 2026-09-23, minutes v1.3): `D01` co-signed; VH-6 recorded as
+  **DEV-021**; the byte-identical duplicate `20260911_WP6_HO_SO_DU_LIEU_DAO_DUC_v0_1.md`
+  removed.
+- WP2 and WP3-supplement (Trí Tâm, commit `2b14e23`, merged 2026-09-24): search
+  protocol **v1.2**; the 69-record exclusion audit confirmed by the human reader with no
+  reinstatement; blind 30-record reading resolved as 17 include / 10 exclude / 3
+  pre-viewed, the last three pending Minh Hiền. Still **3 of 7** databases and the
+  novelty matrix of-record stays **v0.3**. WP3B baseline report **v1.2** and the
+  DEV-018 review package with a candidate patch.
+- Governance (Bá Thành, 2026-09-26, minutes v1.4): DEV-018 candidate signed off, **not
+  yet applied to production**; the 20 synthetic WP5 training cases confirmed outside the
+  WP6 ethics gate, for the guideline trial only; `history/` stays tracked.
+- WP4 (2026-09-26): `20260926_WP4_SO_MA_UNG_VIEN_v0.4.csv` adds seven clinical-review
+  columns drafted by an **AI assistant acting as a clinician — not a clinician review**. The
+  22 columns of v0.3 are unchanged except `review_status`. It proposes 17 codes (the 15 of
+  v0.3 plus N83 and O00), above the 15-code ceiling, so the committee has to cut.
+  `committee_decision` is still empty on all 23 rows.
+
+### Code and tests
+
+- `tests/test_randomized_u.py` and `tests/fixtures/dev018_deterministic_baseline.json`
+  (commit `2b14e23`): the five DEV-018 acceptance tests. Until the patch lands, tests
+  1–3 fail by design; test 5 needs `PYTHONHASHSEED=0`.
+- `experiments/decision_report.py` (commit `2b14e23`): records runtime only; the
+  replayed decision tables are byte-identical.
+
 ## Unreleased — 2026-09-19
 
 Locked or approved items are marked as such; everything else is still a draft.

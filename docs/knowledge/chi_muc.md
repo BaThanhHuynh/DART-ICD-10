@@ -1,10 +1,10 @@
 # CHỈ MỤC `knowledge/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc knowledge` lúc 2026-09-21T20:34:48. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc knowledge` lúc 2026-09-26T21:34:56. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**14 mã mục trong 5 tệp.**
+**15 mã mục trong 5 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -22,3 +22,4 @@
 | `7.9` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 71 | Bẫy Windows/PowerShell |
 | `7.10` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 76 | Ghi đè cả tệp CSV governance làm hỏng diff và mọi phép so bytes |
 | `7.11` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 98 | `Path.write_text` trên Windows đổi LF thành CRLF, làm hash byte thô đổi cả tệp |
+| `7.12` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 132 | Bộ test báo 9 lỗi, một lỗi không phải lỗi mã: thiếu `PYTHONHASHSEED=0` |

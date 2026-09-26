@@ -119,4 +119,36 @@ tắc so sánh F-01. Một lần đổi xuống dòng không đổi giá trị n
 `changed` cho đúng tệp mình vừa sửa. Kiểm bằng
 `python -c "b=open('<tệp>','rb').read();print(b.count(b'\r\n'))"` — phải là 0.
 
+**Tái phát 23/09:** dòng DEV-021 thêm vào `governance/DEVIATION_LOG.csv` mang CRLF — một
+dòng CRLF trong tệp LF. Phát hiện và chuẩn hoá 26/09. Thêm dòng vào CSV governance xong thì
+chạy ngay lệnh kiểm ở trên.
+
+**Tái phát 26/09 (lần 2):** công cụ ngoài repo cũng dính. `python ~/.claude/harness/harness.py
+chi-muc history history/CHI_MUC.md --ghi-de` ghi `history/CHI_MUC.md` toàn dòng CRLF (45/45).
+Dấu hiệu: `git diff` cảnh báo «CRLF will be replaced by LF» ngay sau khi dựng chỉ mục. Dựng
+xong hai chỉ mục thì chuẩn hoá bằng lệnh ở «Cách sửa» rồi đếm lại. Không sửa `harness.py`
+trong repo này — nó thuộc harness chung.
+
+### 7.12. Bộ test báo 9 lỗi, một lỗi không phải lỗi mã: thiếu `PYTHONHASHSEED=0`
+
+**Triệu chứng.** Từ commit `2b14e23` (24/09, thêm `tests/test_randomized_u.py`), lệnh test
+chuẩn báo 212 test, 9 lỗi. Tám lỗi là test 1–3 (subtest aps/raps × grid) — cố ý đỏ trên mã
+U cũ, chờ áp bản vá DEV-018. Lỗi thứ chín là `test_5_deterministic_families_and_metrics_are_bit_identical`,
+hai dict lệch nhau ở một số thực dạng hex (`0x1.1d71…` với `0x1.205c…`).
+
+**Nguyên nhân.** `test_5` so với mốc đóng băng `tests/fixtures/dev018_deterministic_baseline.json`,
+sinh dưới `PYTHONHASHSEED=0`. Ảnh chụp của họ tất định (flat/HNCS/CRSVP) đổi theo hash seed
+của Python. Tính chất này có sẵn trong mã, không do DEV-018 gây ra; chưa khoanh được dòng nào
+gây ra. DEV-012 phương án A đã buộc mọi lượt chạy lại ghi `PYTHONHASHSEED`.
+
+**Cách sửa.** Chạy với `PYTHONHASHSEED=0` — lệnh ở `AGENTS.md` §3 đã sửa 26/09. PowerShell:
+`$env:PYTHONHASHSEED="0"` trước lệnh. Biến phải đặt trước khi trình thông dịch khởi động;
+đặt trong mã test là quá muộn.
+
+**Vì sao đúng.** Đo 26/09: mã hiện tại + `PYTHONHASHSEED=0` → 8 lỗi, `test_5` xanh; bản vá
+DEV-018 áp ở bản sao riêng + `PYTHONHASHSEED=0` → 212 test OK.
+
+**Dấu hiệu nhận ra ngay:** chỉ `test_5` đỏ, thông báo là hai chuỗi hex float khác nhau. Sau
+khi DEV-018 vào production, test 1–3 phải xanh; còn đỏ là lỗi thật.
+
 ---

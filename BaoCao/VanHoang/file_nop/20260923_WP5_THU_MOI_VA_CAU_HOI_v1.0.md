@@ -102,8 +102,16 @@ Bảng mã ứng viên đã hợp nhất xong và đang chờ đúng một quy�
 15 mã đề xuất kèm lý do từng mã trong cột `selection_rationale`. Xin hội đồng cho biết:
 đồng ý với 15 mã này, hay thay mã nào bằng mã nào. Quyết định xin ghi trực tiếp vào hai
 cột `committee_decision` và `committee_notes` của tệp
-`BaoCao/VanHoang/du_lieu/20260923_WP4_SO_MA_UNG_VIEN_v0.3.csv` — hai cột đó hiện trống cả
+`BaoCao/VanHoang/du_lieu/20260926_WP4_SO_MA_UNG_VIEN_v0.4.csv` — hai cột đó hiện trống cả
 23 dòng và để sẵn cho hội đồng điền.
+
+**Bản v0.4 (26/09) có thêm một lượt rà lâm sàng do trợ lý AI soạn** — bảy cột mới, từ
+`clinician_review_proposal` tới `name_check`. Đây **chưa phải** ý kiến của bác sĩ thật; cột
+`review_status` ghi rõ điều đó. Lượt rà này đề xuất 17 mã (cột `proposed_shortlist`): giữ 15
+mã cũ, nâng N83 (xoắn/vỡ nang buồng trứng) và thêm O00 (chửa ngoài tử cung), vì đó là chẩn
+đoán phân biệt nguy hiểm của đau hố chậu ở nữ. 17 mã vượt trần 15. Kể cả chọn phương án B cho
+O00 — không đưa vào sổ, thay bằng cờ bắt buộc «cần loại trừ chửa ngoài tử cung» — vẫn còn 16.
+Vì vậy hội đồng cần bỏ thêm ít nhất một mã, hoặc ghi sai lệch nếu muốn nới trần.
 
 **Bảng này có gì để quyết được.** Mỗi mã có đủ 10 trường mà thiết kế nghiên cứu yêu cầu:
 phạm vi lâm sàng, tiêu chí nhận vào, ghi chú cho trường hợp có điều kiện, ghi chú cho

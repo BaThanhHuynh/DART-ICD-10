@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-23T22:31:51. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-26T21:33:37. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**22 mã mục trong 3 tệp.**
+**35 mã mục trong 4 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -30,3 +30,16 @@
 | `23.5` | [`2026-09-23.md`](2026-09-23.md) | 91 | Hợp nhất hai bảng thành sổ mã v0.3 |
 | `23.6` | [`2026-09-23.md`](2026-09-23.md) | 120 | `MANIFEST.csv`: sửa 4 đường dẫn, không dựng lại |
 | `23.7` | [`2026-09-23.md`](2026-09-23.md) | 135 | Việc còn treo khi kết phiên |
+| `23.8` | [`2026-09-23.md`](2026-09-23.md) | 166 | Ba quyết định của Bá Thành cho việc còn treo ở 23.7 |
+| `23.9` | [`2026-09-23.md`](2026-09-23.md) | 197 | Việc còn treo khi kết phiên (cập nhật) |
+| `26.1` | [`2026-09-26.md`](2026-09-26.md) | 8 | Tiến độ lúc vào phiên |
+| `26.2` | [`2026-09-26.md`](2026-09-26.md) | 15 | Bộ test đỏ 9/212 — tám lỗi đúng thiết kế, một lỗi do thiếu `PYTHONHASHSEED` |
+| `26.3` | [`2026-09-26.md`](2026-09-26.md) | 22 | Rà kỹ thuật DEV-018 → Bá Thành ký |
+| `26.4` | [`2026-09-26.md`](2026-09-26.md) | 29 | Cổng WP6 cho 20 ca đào tạo → Bá Thành xác nhận |
+| `26.5` | [`2026-09-26.md`](2026-09-26.md) | 35 | `history/` giữ trên git |
+| `26.6` | [`2026-09-26.md`](2026-09-26.md) | 39 | Phần Văn Hoàng: trong repo không còn việc tự làm được |
+| `26.7` | [`2026-09-26.md`](2026-09-26.md) | 46 | Việc còn treo khi kết phiên |
+| `26.8` | [`2026-09-26.md`](2026-09-26.md) | 65 | Nhận sổ mã v0.4 — lượt rà lâm sàng do AI, chưa phải bác sĩ |
+| `26.9` | [`2026-09-26.md`](2026-09-26.md) | 75 | Việc còn treo khi kết phiên (cập nhật) |
+| `26.10` | [`2026-09-26.md`](2026-09-26.md) | 86 | Đối soát `MANIFEST.csv`: 141 dòng lệch đều truy được nguồn — «`analyze_pilot.py` không ai sửa» là sai |
+| `26.11` | [`2026-09-26.md`](2026-09-26.md) | 101 | Việc còn treo khi kết phiên (cập nhật lần 2) |
