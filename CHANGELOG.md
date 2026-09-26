@@ -43,6 +43,12 @@ are listed separately so a result change is never mistaken for a code change.
   1–3 fail by design; test 5 needs `PYTHONHASHSEED=0`.
 - `experiments/decision_report.py` (commit `2b14e23`): records runtime only; the
   replayed decision tables are byte-identical.
+- `governance/generate_manifest.py` (Bá Thành, 2026-09-26): files git ignores are no
+  longer hashed (`git check-ignore`). They exist on one machine only, so every other
+  clone reported them as removed. The next rebuild drops `AGENTS.md`, `PHAN_CONG.md`
+  and five `*.egg-info` files. New `tests/test_generate_manifest.py` (2 tests).
+  `MANIFEST.csv` itself is **not** rebuilt yet — see
+  `BaoCao/BaThanh/du_lieu/20260926_TONGHOP_DOI_SOAT_MANIFEST_v0.1.md` §4.
 
 ## Unreleased — 2026-09-19
 

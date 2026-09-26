@@ -78,7 +78,25 @@ def _git_commit() -> str:
         return "unknown"
 
 
+def _git_ignored(root: Path, relatives: list[str]) -> set[str]:
+    """Return the subset of `relatives` (POSIX, relative to `root`) git ignores.
+
+    Ignored files are not delivered: they exist on one machine only, so hashing
+    them makes every other clone report them as removed (AGENTS.md,
+    PHAN_CONG.md, *.egg-info). Fails loudly rather than silently hashing them.
+    """
+    result = subprocess.run(
+        ["git", "check-ignore", "--stdin", "-z"], cwd=root,
+        input="\0".join(relatives).encode("utf-8"), capture_output=True,
+    )
+    # check-ignore exits 1 when no path is ignored; only 128 is an error.
+    if result.returncode not in (0, 1):
+        raise RuntimeError(result.stderr.decode("utf-8", "replace"))
+    return {item for item in result.stdout.decode("utf-8").split("\0") if item}
+
+
 def _iter_files():
+    candidates = []
     for path in sorted(ROOT.rglob("*")):
         if not path.is_file():
             continue
@@ -92,7 +110,11 @@ def _iter_files():
             # is written after the rows are built, so hashing it here would
             # make --check report a stale manifest on every clean run.
             continue
-        yield path
+        candidates.append(path)
+    ignored = _git_ignored(ROOT, [p.relative_to(ROOT).as_posix() for p in candidates])
+    for path in candidates:
+        if path.relative_to(ROOT).as_posix() not in ignored:
+            yield path
 
 
 def _build_rows(version: str) -> list[dict[str, str]]:

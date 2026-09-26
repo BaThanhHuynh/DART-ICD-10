@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-26T21:33:37. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-26T21:52:07. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**35 mã mục trong 4 tệp.**
+**37 mã mục trong 4 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -43,3 +43,5 @@
 | `26.9` | [`2026-09-26.md`](2026-09-26.md) | 75 | Việc còn treo khi kết phiên (cập nhật) |
 | `26.10` | [`2026-09-26.md`](2026-09-26.md) | 86 | Đối soát `MANIFEST.csv`: 141 dòng lệch đều truy được nguồn — «`analyze_pilot.py` không ai sửa» là sai |
 | `26.11` | [`2026-09-26.md`](2026-09-26.md) | 101 | Việc còn treo khi kết phiên (cập nhật lần 2) |
+| `26.12` | [`2026-09-26.md`](2026-09-26.md) | 112 | Commit phần 23–26/09 (`b355866`); `generate_manifest.py` thôi băm tệp bị `.gitignore` |
+| `26.13` | [`2026-09-26.md`](2026-09-26.md) | 125 | Việc còn treo khi kết phiên (cập nhật lần 3) |
