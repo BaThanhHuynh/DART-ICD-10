@@ -37,7 +37,9 @@ FAKE_CODES = [
     for group in (1, 2, 3, 4)
     for leaf in (1, 2)
 ]
-CAUSES = ("guideline_error", "taxonomy_error", "genuine_clinical")
+# Workbook v1.2 vocabulary (gia_tri_hop_le.json), not the "genuine_clinical" of
+# schema v0.1 -- the old label is what hid the M09 mismatch until 2026-09-26.
+CAUSES = ("guideline_error", "taxonomy_error", "substantive_clinical_disagreement")
 START = date(2026, 10, 1)
 # DEV-011: the retest comes at least 14 days after round 1. Exactly 14 here, so
 # the fake data sits on the boundary and exercises the inclusive side of the check.
@@ -90,12 +92,19 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
 
         for annotator in annotators:
             # Annotators mostly agree with the case's supported set, sometimes not.
-            if insufficient:
+            # VH-6 (a), history 21.5: the primary code sits inside the supported set
+            # of the annotator's OWN ballot. An annotator who reaches for another
+            # code therefore also supports it; an empty supported set leaves the
+            # primary code empty. Until 2026-09-26 the primary was drawn from the
+            # whole list, and 74/316 fake ballots broke the rule (Van Hoang).
+            if insufficient or not supported:
                 primary = ""
-            elif supported and rng.random() < 0.75:
+            elif edge in ("identical_rounds", "single_code") or rng.random() < 0.75:
+                # the two edge cases need a one-code ballot to stay what they test
                 primary = rng.choice(supported)
             else:
-                primary = rng.choice(FAKE_CODES)
+                primary = rng.choice([c for c in FAKE_CODES if c not in conditional])
+            ballot = list(supported) + ([primary] if primary and primary not in supported else [])
 
             rounds = [1] + ([2] if case in retest_cases and annotator == annotators[0] else [])
             for rnd in rounds:
@@ -117,12 +126,12 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                     # Exclude the conditional code too: drawing it here once made one
                     # code both supported and conditional in the same annotation -- a
                     # duplicate key that validate() caught on its first run.
-                    taken = set(supported) | set(conditional)
-                    codes = rng.sample([c for c in FAKE_CODES if c not in taken], max(1, n_sup))
-                elif rnd == 2 and edge == "identical_rounds":
-                    codes = list(supported)
+                    taken = set(ballot) | set(conditional)
+                    codes = rng.sample([c for c in FAKE_CODES if c not in taken], max(1, len(ballot)))
+                    # The round-2 primary must sit in the round-2 ballot (VH-6 a).
+                    annotations[-1]["primary_code"] = codes[0]
                 else:
-                    codes = list(supported)
+                    codes = list(ballot)
 
                 if codes:
                     # A crude 100-point split, integer, summing to exactly 100.

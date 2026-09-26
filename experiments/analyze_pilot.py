@@ -185,6 +185,13 @@ def load_thresholds(path: Path = THRESHOLDS_FILE) -> dict[str, Any]:
 
 CLASS_ABSENT = "absent"
 SCHEMA_CLASSES = ("supported", "conditional", "contradicted")
+# The debrief vocabulary of workbook v1.2 (BaoCao/VanHoang/du_lieu/
+# 20260921_WP5_WORKBOOK_v1.2/gia_tri_hop_le.json). Pilot schema v0.1 had called
+# the third label "genuine_clinical"; the workbook wins where the two differ (SAP
+# v1.0 section 8 row 4). Until 2026-09-26 M09 counted the old label and nothing
+# checked the column, so real data would have given M09 = 0 without a word.
+DEBRIEF_CAUSES = ("guideline_error", "taxonomy_error", "substantive_clinical_disagreement")
+SUBSTANTIVE_CAUSE = "substantive_clinical_disagreement"
 OOC_DENOMINATORS = ("all_cases", "in_codebook")
 
 class SchemaError(ValueError):
@@ -439,6 +446,38 @@ def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, A
     return tables
 
 
+def check_retest_list(annotations: Sequence[dict[str, str]], record: dict[str, Any],
+                      config: dict[str, Any]) -> list[str]:
+    """M13, closing step: round 2 holds exactly the list the rule generated.
+
+    select_retest.py writes the list once, after round 1, from a rule locked
+    before it. That only protects anything if someone checks afterwards that
+    the cases actually re-annotated are those cases -- by that annotator, no
+    more, no fewer. Every mismatch is reported; none is fixed up.
+    """
+    problems: list[str] = []
+    cases = [str(c) for c in record.get("cases", [])]
+    digest = hashlib.sha256("\n".join(cases).encode("utf-8")).hexdigest()
+    if digest != record.get("cases_sha256"):
+        problems.append("danh sach test-retest: cases_sha256 khong khop voi chinh danh sach "
+                        "(tep da bi sua sau khi sinh)")
+    primary = config.get("retest_primary_annotator")
+    if record.get("primary_annotator") != primary:
+        problems.append(f"danh sach sinh cho bac si {record.get('primary_annotator')!r}, "
+                        f"cau hinh ghi {primary!r}")
+    second = [r for r in annotations if int(r["round"]) == 2]
+    others = sorted({r["annotator_id"] for r in second} - {primary})
+    if others:
+        problems.append(f"vong 2 co phieu cua bac si khong phai bac si chinh: {', '.join(others)}")
+    done = {r["case_id"] for r in second if r["annotator_id"] == primary}
+    extra, missing = sorted(done - set(cases)), sorted(set(cases) - done)
+    if extra:
+        problems.append(f"{len(extra)} ca gan lai NGOAI danh sach M13: {', '.join(extra)}")
+    if missing:
+        problems.append(f"{len(missing)} ca trong danh sach M13 CHUA gan lai: {', '.join(missing)}")
+    return problems
+
+
 def _parse_date(text: Any) -> date | None:
     try:
         return date.fromisoformat(str(text).strip()[:10])
@@ -460,10 +499,14 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
                     [BT] the supported points of one annotation sum to 100
                     an INSUFFICIENT annotation carries no supported code (guidance 9.3)
       VH-5          the out_of_codebook columns exist exactly when the flag is on
+      VH-6 (a)      a primary code lies inside the supported set of its own
+                    ballot, or is empty (Van Hoang, 2026-09-21; guidance 9.3). An
+                    empty primary code on a ballot that is not INSUFFICIENT is
+                    legal: it is counted and printed, outside kappa
+      debrief       one row per case · cause (and cause_secondary when filled)
+                    in the workbook v1.2 vocabulary
 
-    Deliberately NOT checked: codes belong to the WP4 codebook (not locked yet),
-    and the primary_code rules, where schema v0.1 and guidance 9.3 disagree for a
-    case whose codes are all conditional -- raised with the data owner, not guessed.
+    Deliberately NOT checked: codes belong to the WP4 codebook (not locked yet).
     """
     problems: list[str] = []
     try:
@@ -521,6 +564,7 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
 
     pseen: set[tuple[str, str, int, str]] = set()
     supported: dict[tuple[str, str, int], int] = defaultdict(int)
+    supported_codes: dict[tuple[str, str, int], set[str]] = defaultdict(set)
     for i, row in enumerate(tables["plausibility"], start=1):
         where = f"plausibility.csv ban ghi {i}"
         rnd = str(row.get("round", "")).strip()
@@ -547,12 +591,36 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
             problems.append(f"{where}: ma {klass} co {points} diem, phai la 0 (huong dan 31/07 dong 293)")
         if klass == "supported":
             supported[key] += points
+            supported_codes[key].add(row["code"])
 
     for key, total in sorted(supported.items()):
         if key in insufficient:
             problems.append(f"plausibility.csv: {key} la INSUFFICIENT nhung co ma supported (huong dan 9.3)")
         elif total != 100:
             problems.append(f"plausibility.csv: {key} tong diem supported = {total}, phai la 100")
+
+    for i, row in enumerate(tables["annotations"], start=1):
+        rnd = str(row.get("round", "")).strip()
+        primary = (row.get("primary_code") or "").strip()
+        if rnd not in ("1", "2") or not primary:
+            continue
+        key = (row["case_id"], row["annotator_id"], int(rnd))
+        if primary not in supported_codes.get(key, set()):
+            problems.append(f"annotations.csv ban ghi {i}: primary_code = {primary!r} khong nam trong "
+                            f"tap supported cua chinh phieu {key} (huong dan 9.3, VH-6 phuong an a)")
+
+    dseen: set[str] = set()
+    for i, row in enumerate(tables.get("debrief") or [], start=1):
+        where = f"debrief.csv ban ghi {i}"
+        if row["case_id"] in dseen:
+            problems.append(f"{where}: trung case_id {row['case_id']!r} - moi ca mot dong (VH-3)")
+        dseen.add(row["case_id"])
+        if row.get("cause") not in DEBRIEF_CAUSES:
+            problems.append(f"{where}: cause = {row.get('cause')!r}, phai thuoc {DEBRIEF_CAUSES} "
+                            "(workbook v1.2)")
+        secondary = (row.get("cause_secondary") or "").strip()
+        if secondary and secondary not in DEBRIEF_CAUSES:
+            problems.append(f"{where}: cause_secondary = {secondary!r}, phai rong hoac thuoc {DEBRIEF_CAUSES}")
     return problems
 
 
@@ -602,24 +670,26 @@ def kappa_units(
     own, exactly like INSUFFICIENT under Q3, and it wins if both flags are set --
     the flag exists precisely so that such a case is not read as INSUFFICIENT.
     """
-    ooc_on = bool(config.get("out_of_codebook_flag"))
     per_case: dict[str, list[str]] = defaultdict(list)
     for row in annotations:
         if int(row["round"]) != 1:
             continue
-        flagged = None
-        if ooc_on and _as_bool(row["out_of_codebook"]):
-            flagged = "OUT_OF_CODEBOOK"
-        elif _as_bool(row["insufficient"]):
-            flagged = "INSUFFICIENT_INFORMATION"
-        if flagged:
-            if config.get("insufficient_in_kappa") != "excluded":
-                per_case[row["case_id"]].append(flagged)
+        label, flagged = _vote(row, level, config)
+        if flagged and config.get("insufficient_in_kappa") == "excluded":
             continue
-        code = _truncate(row["primary_code"] or None, level)
-        if code:
-            per_case[row["case_id"]].append(code)
+        if label:
+            per_case[row["case_id"]].append(label)
     return list(per_case.values())
+
+
+def _vote(row: dict[str, str], level: str, config: dict[str, Any]) -> tuple[str | None, bool]:
+    """(label, flagged) of one annotation row: the primary code cut to `level`, or
+    the flag that replaces it. OUT_OF_CODEBOOK wins over INSUFFICIENT (VH-5)."""
+    if config.get("out_of_codebook_flag") and _as_bool(row["out_of_codebook"]):
+        return "OUT_OF_CODEBOOK", True
+    if _as_bool(row["insufficient"]):
+        return "INSUFFICIENT_INFORMATION", True
+    return _truncate(row["primary_code"] or None, level), False
 
 
 def kappa_of(units: Sequence[Sequence[str]], config: dict[str, Any]) -> float:
@@ -731,7 +801,7 @@ def m09_substantive(
     a_sup: dict[str, set[str]], debrief: Sequence[dict[str, str]]
 ) -> tuple[int, int]:
     """M09. Dual condition, and the denominator is N_ca -- not N_bd like M01."""
-    genuine = {r["case_id"] for r in debrief if r["cause"] == "genuine_clinical"}
+    genuine = {r["case_id"] for r in debrief if r["cause"] == SUBSTANTIVE_CAUSE}
     hits = sum(
         1 for case, codes in a_sup.items() if len(codes) > 1 and case in genuine
     )
@@ -878,6 +948,84 @@ def m10_class_label_retest(plausibility: Sequence[dict[str, str]]) -> tuple[int,
     """
     units = m10_units(plausibility)
     return sum(a for a, _ in units), sum(t for _, t in units)
+
+
+# --- descriptive only (SAP section 7) -----------------------------------------
+# None of these is read against a threshold. They are here because SAP 7 lists
+# them: a plan that names a number the script never prints is a plan nobody keeps.
+
+
+def raw_agreement(units: Sequence[Sequence[str]]) -> float:
+    """Raw agreement on the primary code (SAP 7): the observed agreement P_o.
+
+    Mean over cases of the share of annotator pairs that agree, on exactly the
+    units of M02 -- so it is the P_o inside Fleiss' kappa at the same level, and
+    kappa = (P_o - P_e) / (1 - P_e) can be checked by hand from the two numbers.
+    Cases with fewer than two votes carry no pair and are left out, as in M02.
+    """
+    terms = []
+    for unit in units:
+        m = len(unit)
+        if m < 2:
+            continue
+        per: dict[str, int] = defaultdict(int)
+        for c in unit:
+            per[c] += 1
+        terms.append((sum(v * v for v in per.values()) - m) / (m * (m - 1)))
+    return sum(terms) / len(terms) if terms else float("nan")
+
+
+def retest_primary_code(
+    annotations: Sequence[dict[str, str]], level: str, config: dict[str, Any]
+) -> tuple[int, int]:
+    """Test-retest on the primary code (SAP 7): same annotator, round 1 vs round 2.
+
+    A flag is a label like any other, so INSUFFICIENT in both rounds agrees and
+    INSUFFICIENT in one round only does not. A pair counts only when both rounds
+    exist; a vote with neither a code nor a flag (VH-6) is left out.
+    """
+    votes: dict[tuple[str, str, int], str | None] = {}
+    for row in annotations:
+        votes[(row["case_id"], row["annotator_id"], int(row["round"]))] = _vote(row, level, config)[0]
+    agree = total = 0
+    for (case, ann, rnd), second in sorted(votes.items()):
+        if rnd != 2:
+            continue
+        first = votes.get((case, ann, 1))
+        if first is None or second is None:
+            continue
+        total += 1
+        agree += first == second
+    return agree, total
+
+
+def retest_jaccard(plausibility: Sequence[dict[str, str]]) -> tuple[float, int, int]:
+    """Mean Jaccard |A1 & A2| / |A1 | A2| of the supported set between rounds (SAP 7).
+
+    A_t is the set of codes the annotator marked supported in round t. A pair with
+    no supported code in either round has no Jaccard at all; it is counted apart
+    rather than scored 0 or 1. Returns (mean, pairs used, pairs undefined).
+    """
+    sets: dict[tuple[str, str, int], set[str]] = defaultdict(set)
+    rounds: set[tuple[str, str, int]] = set()
+    for row in plausibility:
+        key = (row["case_id"], row["annotator_id"], int(row["round"]))
+        rounds.add(key)
+        if row["class"] == "supported":
+            sets[key].add(row["code"])
+    values: list[float] = []
+    undefined = 0
+    for case, ann, rnd in sorted(rounds):
+        if rnd != 2 or (case, ann, 1) not in rounds:
+            continue
+        first, second = sets[(case, ann, 1)], sets[(case, ann, 2)]
+        union = first | second
+        if not union:
+            undefined += 1
+            continue
+        values.append(len(first & second) / len(union))
+    mean = sum(values) / len(values) if values else float("nan")
+    return mean, len(values), undefined
 
 
 def _pooled_rate(units: Sequence[tuple[int, int]]) -> float:
@@ -1167,6 +1315,9 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
             thresholds: dict[str, Any] | None = None) -> dict[str, Any]:
     t = load_thresholds() if thresholds is None else thresholds
     problems = validate(tables, config)
+    record = tables.get("retest_list")
+    if record is not None:
+        problems += check_retest_list(tables["annotations"], record, config)
     if problems:
         raise SchemaError(problems)
 
@@ -1212,6 +1363,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         "N_bd": len(disagreed),
         "N_debriefed": sum(1 for r in debrief if r["case_id"] in disagreed),
         "N_retest_rows": sum(1 for r in annotations if int(r["round"]) == 2),
+        "retest_list_sha256": record.get("cases_sha256") if record is not None else None,
         "N_no_primary": no_primary,
         "annotators": sorted(by_annotator),
         "M01": m01_guideline_taxonomy(debrief, disagreed),
@@ -1220,6 +1372,11 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         "M02_three_char_ci": bootstrap_ci(units_k3, lambda u: kappa_of(u, config), resamples, seed),
         "M02_full": m02_kappa(annotations, "full", config),
         "M02_three_char_sensitivity": m02_kappa(annotations, "three_char", sensitivity),
+        "raw_agreement": {level: raw_agreement(kappa_units(annotations, level, config))
+                          for level in ("chapter", "three_char", "full")},
+        "retest_primary": {level: retest_primary_code(annotations, level, config)
+                           for level in ("chapter", "three_char", "full")},
+        "retest_jaccard": retest_jaccard(plausibility),
         "M03": m03_insufficient(adjudication, annotations, config),
         "M05": m05_multi_support(a_sup),
         "M09": m09_substantive(a_sup, debrief),
@@ -1271,6 +1428,10 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     print("  VH-5 co OUT_OF_CODEBOOK: " + ("tat (chua chot)" if denominator is None else
           f"BAT, mau so = {denominator}, {res['N_ooc']} ca ngoai so ma"))
     print("  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao")
+    if res["retest_list_sha256"]:
+        print(f"  Danh sach test-retest M13: khop vong 2 (cases_sha256 {res['retest_list_sha256'][:16]}...)")
+    elif res["N_retest_rows"]:
+        print("  !! Danh sach test-retest M13: CHUA DOI CHIEU - chay kem --retest-list <tep json>")
     if config.get("_status", "").startswith("DRAFT"):
         print("  !! CAU HINH DANG O TRANG THAI DRAFT - khong dung cho du lieu that.")
 
@@ -1283,7 +1444,9 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
          f"     (mo ta, INSUFFICIENT {config.get('kappa_sensitivity_variant')})")
     if kbad:
         print(f"       {kbad} resample khong xac dinh da bi loai khoi bootstrap")
-    line("phieu vong 1 khong co ma chinh", f"{res['N_no_primary']}     (khong INSUFFICIENT, nam ngoai kappa - VH-6)")
+    for level, value in res["raw_agreement"].items():
+        line(f"raw agreement, {level}", f"{_num(value)}     (mo ta, SAP 7 - P_o cua kappa)")
+    line("phieu vong 1 khong co ma chinh", f"{res['N_no_primary']}     (hop le theo VH-6 a: tap supported rong, nam ngoai kappa)")
 
     block("KHOI 2 - AMBIGUITY")
     line("M05 ty le |A_sup| > 1", _fmt_rate(*res["M05"]) + "   <- G4")
@@ -1312,6 +1475,11 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     line("M10 kiem cheo bootstrap theo ca", f"CI95 {_ci(blo, bhi)}  (SAP 5.10: Wilson hep hon thuc te)")
     if sbad:
         print(f"       {sbad} resample Spearman khong xac dinh da bi loai")
+    for level, (k, n) in res["retest_primary"].items():
+        line(f"test-retest ma chinh, {level}", _fmt_rate(k, n) + "   (mo ta, SAP 7)")
+    jac, jn, jbad = res["retest_jaccard"]
+    line("Jaccard A_sup hai luot, TB", f"{_num(jac)}   tren {jn} cap"
+         + (f", {jbad} cap khong xac dinh (ca hai luot rong)" if jbad else "") + "   (mo ta, SAP 7)")
 
     block("KHOI 4 - LABEL QUALITY")
     line("M03 ty le INSUFFICIENT", _fmt_rate(*res["M03"]) + "   <- G6")
@@ -1464,6 +1632,11 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add(f"| Số ca `N_ca` | {res['N_ca']} |")
     add(f"| Bác sĩ ở vòng 1 | {', '.join(res['annotators'])} |")
     add(f"| Bác sĩ chính (test–retest) | {primary} |")
+    if res["retest_list_sha256"]:
+        add(f"| Danh sách test–retest (M13) | đã đối chiếu với vòng 2, khớp — `cases_sha256` "
+            f"`{res['retest_list_sha256']}` |")
+    elif res["N_retest_rows"]:
+        add("| Danh sách test–retest (M13) | ⚠️ **chưa đối chiếu** — chạy lại với `--retest-list` |")
     add(f"| Bước phân xử | {'có' if config.get('adjudication_present') else 'không'} |")
     add(f"| Cỡ sổ mã trong cấu hình | {config.get('codebook_size')} (A7 — chờ sổ mã WP4 v1.0) |")
     add("| Cờ `OUT_OF_CODEBOOK` (VH-5) | " + ("tắt — chưa chốt" if denominator is None else
@@ -1509,10 +1682,23 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add(f"| Spearman gộp `q_sup` | {_num(res['M07'])} | {_ci(slo, shi)} bootstrap | **G5** |")
     add("")
     add(f"Phiếu vòng 1 **không có mã chính** mà không `INSUFFICIENT`: {res['N_no_primary']} — nằm ngoài κ.")
-    add("Phiếu loại này hợp lệ hay không đang chờ VH-6 (schema v0.3 §4).")
+    add("Hợp lệ theo VH-6 phương án (a) (Văn Hoàng, 21/09): tập supported của phiếu rỗng thì mã chính")
+    add("để rỗng. Con số này phải báo cáo, vì κ tính trên mẫu hẹp hơn đúng bằng chừng ấy phiếu.")
     add("")
-    add("⏳ Chưa cài (SAP §7, chỉ số mô tả): raw agreement mã chính ở ba mức · test–retest mã chính ·")
-    add("Jaccard `A_sup` giữa hai lượt.")
+    add("**Chỉ số mô tả SAP §7** — không đọc với ngưỡng nào:")
+    add("")
+    add("| Chỉ số | Chương | Mã 3 ký tự | Mã đầy đủ |")
+    add("|---|---|---|---|")
+    ra = res["raw_agreement"]
+    add(f"| Raw agreement mã chính (P_o của κ, vòng 1) | {_num(ra['chapter'])} | {_num(ra['three_char'])} "
+        f"| {_num(ra['full'])} |")
+    rp = res["retest_primary"]
+    add("| Test–retest mã chính | " + " | ".join(_rate(*rp[lv])[0] for lv in ("chapter", "three_char", "full"))
+        + " |")
+    add("")
+    jac, jn, jbad = res["retest_jaccard"]
+    add(f"Jaccard tập mã supported giữa hai lượt, trung bình trên {jn} cặp: **{_num(jac)}**"
+        + (f" ({jbad} cặp không xác định vì cả hai lượt đều không có mã supported)." if jbad else "."))
     add("")
 
     add("## 4. Phân bố `A_sup`, `A_cond`, `q_sup` và insufficient")
@@ -1623,6 +1809,9 @@ def main() -> None:
                         default=ROOT / "configs" / "pilot_analysis.json")
     parser.add_argument("--decision-table", type=Path, default=DECISION_TABLE,
                         help="Bang quyet dinh xac nhan, nguon doc G2 (SAP 5.8)")
+    parser.add_argument("--retest-list", type=Path,
+                        help="Danh sach test-retest do select_retest.py sinh (M13). Co thi vong 2 "
+                             "phai khop dung danh sach, lech la DUNG")
     parser.add_argument("--thresholds", type=Path, default=THRESHOLDS_FILE,
                         help="Nguong go/no-go da khoa (DEV-015). Thieu hoac hong la DUNG.")
     parser.add_argument("--report-md", type=Path,
@@ -1638,6 +1827,8 @@ def main() -> None:
         sys.exit(f"DUNG PHAN TICH - khong co nguong da khoa (DEV-015).\n{exc}")
     try:
         tables = load_pilot(args.data, config.get("adjudication_present", True))
+        if args.retest_list:
+            tables["retest_list"] = json.loads(args.retest_list.read_text(encoding="utf-8"))
         res = analyse(tables, config, thresholds)
     except SchemaError as exc:
         sys.exit(f"DUNG PHAN TICH - du lieu vi pham schema, khong bo qua dong nao.\n{exc}")

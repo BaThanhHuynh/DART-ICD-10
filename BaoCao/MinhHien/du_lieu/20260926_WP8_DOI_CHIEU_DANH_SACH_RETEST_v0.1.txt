@@ -1,0 +1,6 @@
+# Lenh: analyze_pilot.py --data BaoCao/MinhHien/du_lieu/pilot_gia_v0.3 --retest-list BaoCao/MinhHien/du_lieu/pilot_gia_v0.3/danh_sach_retest_demo.json
+# Ma thoat: 1 (DUNG - dung nhu thiet ke; xem BAOCAO_MinhHien_2026-09-26.md muc 5)
+DUNG PHAN TICH - du lieu vi pham schema, khong bo qua dong nao.
+2 vi pham schema:
+  - 18 ca gan lai NGOAI danh sach M13: C001, C002, C003, C004, C005, C006, C007, C008, C009, C011, C012, C014, C015, C016, C017, C018, C019, C020
+  - 18 ca trong danh sach M13 CHUA gan lai: C025, C027, C034, C042, C043, C044, C052, C055, C060, C067, C068, C069, C072, C077, C081, C084, C088, C096
