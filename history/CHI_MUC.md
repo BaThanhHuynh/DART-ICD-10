@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-29T10:54:49. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-29T11:16:24. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**48 mã mục trong 6 tệp.**
+**50 mã mục trong 6 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -56,3 +56,5 @@
 | `29.3` | [`2026-09-29.md`](2026-09-29.md) | 34 | Việc còn treo (thay 27.6) |
 | `29.4` | [`2026-09-29.md`](2026-09-29.md) | 61 | Làm tiếp phần Bá Thành và Văn Hoàng, soạn doc gửi Minh Hiền |
 | `29.5` | [`2026-09-29.md`](2026-09-29.md) | 76 | Việc còn treo (thay 29.3) |
+| `29.6` | [`2026-09-29.md`](2026-09-29.md) | 101 | Hai tệp Word gửi Minh Hiền và Văn Hoàng |
+| `29.7` | [`2026-09-29.md`](2026-09-29.md) | 112 | Làm việc 1–7 của Bá Thành theo ủy quyền |

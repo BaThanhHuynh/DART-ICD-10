@@ -5,7 +5,8 @@
 - **Nối tiếp:** `20260926_BIEN_BAN_QUYET_DINH_v1.4.md`
 - **Phạm vi:** bốn việc đang chặn Trí Tâm (phiếu góp ý tuần 03, việc 3.1 và 3.3) và Minh Hiền
   (QĐ1–4); bốn câu Minh Hiền hỏi trong báo cáo 26/09 §6 (QĐ5–8); các ô còn trống trong thư
-  của Văn Hoàng (QĐ9); tệp docx 31/07 của Trí Tâm (QĐ10).
+  của Văn Hoàng (QĐ9); tệp docx 31/07 của Trí Tâm (QĐ10); ba câu của Văn Hoàng và thông tin
+  hồ sơ WP6 (QĐ11–14).
 - **Căn cứ:**
   - `20260926_BIEN_BAN_QUYET_DINH_v1.4.md` QĐ1, hai ghi chú
   - Phiếu góp ý tuần 03 Minh Hiền gửi Trí Tâm (25/09), việc 3.1 và 3.3 — tệp ngoài repo
@@ -16,7 +17,8 @@
   - `BaoCao/MinhHien/file_nop/20260920_WP8_POWER_v1.0.md` §7 — hai đường cho KQ-11
   - `BaoCao/VanHoang/file_nop/20260923_WP5_THU_MOI_VA_CAU_HOI_v1.0.md` — hai thư
 - **Cách làm:** trợ lý AI kiểm các dữ kiện trong phiên 29/09 và đề xuất phương án. Bá Thành
-  chọn phương án cho từng việc.
+  chọn phương án cho QĐ1–10. QĐ11–14 do trợ lý AI quyết theo ủy quyền của Bá Thành trong
+  phiên 29/09 («tự quyết định theo tiến độ dự án hiện tại»); lý do ghi ở từng mục.
 
 > 🔴 **Vẫn chưa có một ca pilot nào.** Không quyết định nào dưới đây đụng tới α, δ, lưới γ,
 > γ đã khoá, ngưỡng go/no-go hay kết quả of-record.
@@ -181,19 +183,82 @@ xoá ở `2b14e23`) về đúng vị trí cũ, trong cùng PR khôi phục năm 
 
 ---
 
+## Quyết định 11 — Sổ mã gửi bác sĩ cho buổi thử
+
+**Chốt:** gửi `BaoCao/VanHoang/du_lieu/20260929_WP5_SO_MA_CHO_BAC_SI_v1.0.csv` — 23 mã, 9 cột định
+nghĩa lấy nguyên từ v0.3: `current_code`, `current_name_vi`, `chapter_block`, `clinical_scope`,
+`inclusion_notes`, `conditional_notes`, `contradiction_notes`, `confusable_codes`, `taxonomy_mapping`.
+Protocol v1.2 mục 1 đã trỏ sang tệp này.
+
+**Lý do.**
+
+- v0.2 (protocol ghi lúc 21/09) chỉ có tên mã, không có phạm vi, tiêu chí nhận, ghi chú loại trừ.
+  Thiếu những thứ đó thì bất đồng đo được là do thiếu định nghĩa, không phải do bác sĩ.
+- Không gửi v0.4 hay đủ cột v0.3: cột đề xuất shortlist, số liệu bất đồng và 7 cột rà do AI dễ
+  dẫn dắt bác sĩ, trong khi buổi thử cần ba người gán độc lập.
+
+**Lưu ý:** phần định nghĩa vẫn là bản nháp do trợ lý AI soạn, chưa bác sĩ duyệt. Bất đồng do định
+nghĩa sai ghi `taxonomy_error` ở buổi trao đổi sau vòng 1 — đó chính là việc buổi thử cần tìm ra.
+
+---
+
+## Quyết định 12 — Người giữ bảng ghép mã ẩn danh với tên thật
+
+**Chốt: Bá Thành giữ (đọc và ghi), Văn Hoàng chỉ đọc.** Theo hồ sơ WP6 mục 3 (dòng «Bảng ánh xạ
+ID bác sĩ ↔ danh tính») và mục 5 (trưởng nhóm xoá bảng khi hết nghĩa vụ liên hệ). Bảng nằm ngoài
+repo. Đã sửa protocol v1.2 mục 9 (trước ghi Văn Hoàng giữ) và thư mời (trước ghi «chủ nhiệm
+nghiên cứu») cho khớp.
+
+---
+
+## Quyết định 13 — Người phân xử `ADJ01`
+
+**Chốt:** `ADJ01` là một bác sĩ độc lập thứ tư — không thuộc D01–D03, không thuộc nhóm nghiên
+cứu — phải có trước pilot 100 ca. Bá Thành mời, có thể nhờ hội đồng giới thiệu.
+
+**Buổi thử 20 ca không phải chờ `ADJ01`:** buổi trao đổi sau vòng 1 chỉ phân loại nguyên nhân bất
+đồng, không tạo nhãn cuối; `adjudication.csv` để trống.
+
+**Lý do.** Phân xử nhãn lâm sàng cần chuyên môn lâm sàng; người trong nhóm không phân xử nhãn
+của bác sĩ. Hồ sơ WP6 cho người phân xử quyền ghi riêng bảng phân xử.
+
+---
+
+## Quyết định 14 — Thông tin hồ sơ WP6 và tài khoản `hateyou2k7-cell`
+
+**Danh sách người truy cập** (hồ sơ WP6 mục 3), theo vai đã có trong bảng phân quyền:
+
+| Người | Vai trong bảng phân quyền | Cấp quyền | Thu hồi |
+|---|---|---|---|
+| Bá Thành | Trưởng nhóm | Ngày cổng WP6 mở | Khi nộp bài (WP11) hoặc khi rời nhóm |
+| Văn Hoàng | Data + QC | Ngày cổng WP6 mở | Như trên |
+| Minh Hiền | Statistics | Ngày cổng WP6 mở | Như trên |
+| Trí Tâm | Algorithm — chỉ nhận `pilot_v1.0` sau khi khoá | Ngày khoá `pilot_v1.0` | Như trên |
+| D01–D03, `ADJ01` | Bác sĩ, người phân xử | Ngày ký cam kết mục 4 | Khi xong vòng của mình |
+
+**Người phân xử:** `ADJ01` theo QĐ13.
+
+**Còn phải lấy từ đơn vị, trợ lý không điền thay:** tên đơn vị chủ trì, tên hội đồng đạo đức,
+số năm lưu trữ sau công bố, nơi lưu trữ có kiểm soát truy cập. Số văn bản cổng WP6 chỉ có sau khi
+hội đồng đạo đức xác nhận bằng văn bản.
+
+**Tài khoản `hateyou2k7-cell`** (commit `3708990`, 19/09, «Add files via upload») là tài khoản
+GitHub của Văn Hoàng — Bá Thành xác nhận 29/09. Trả lời mục 3.5 của
+`BaoCao/BaThanh/du_lieu/20260926_TONGHOP_DOI_SOAT_MANIFEST_v0.1.md`.
+
+---
+
 ## Còn chưa quyết
 
-- Hồ sơ WP6 v0.2: tên đơn vị chủ trì, tên hội đồng đạo đức, số văn bản cổng WP6, người phân
-  xử, danh sách người truy cập, số năm lưu trữ, kho lưu trữ có kiểm soát. Cần thông tin thật
-  của Bá Thành; trợ lý không điền thay.
-- Tài khoản `hateyou2k7-cell` (commit `3708990`, 19/09) là của ai.
+- Bốn thông tin của đơn vị cho hồ sơ WP6 (QĐ14).
+- Bác sĩ nào làm `ADJ01` (QĐ13).
 
 ## Việc tiếp theo
 
-- **Bá Thành:** gửi biên bản này cho Minh Hiền và Trí Tâm; gửi hai thư sau khi thêm liên hệ;
-  dựng môi trường chuẩn (QĐ2) và chạy lại bộ test; commit.
+- **Bá Thành:** gửi hai thư sau khi thêm liên hệ; gửi tệp hướng dẫn cho Minh Hiền và Văn Hoàng,
+  biên bản này cho Trí Tâm; lấy bốn thông tin của đơn vị; mời `ADJ01`.
 - **Minh Hiền:** sửa việc 3.3 của phiếu cho khớp QĐ1; cài QĐ4 và QĐ8; ghi cách xử G5b của QĐ5
   vào khung báo cáo pilot.
 - **Trí Tâm:** PR áp DEV-018 theo QĐ1, kiểm trên môi trường QĐ2; PR khôi phục theo QĐ10.
-- **Văn Hoàng:** khi bác sĩ nhận lời, cấp mã D01–D03 (cột `trang_thai`, `ngay_cap` của
-  `ma_an_danh.csv`) và điều phối buổi thử 06/10–17/10.
+- **Văn Hoàng:** khi bác sĩ nhận lời, cấp mã D01–D03 và gửi bộ tài liệu, trong đó sổ mã theo
+  QĐ11; điều phối buổi thử 06/10–17/10; điền hồ sơ WP6 v0.3 theo QĐ14.

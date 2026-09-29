@@ -75,7 +75,7 @@ dễ lẫn của từng nhóm; và bảng để điền.
 1. Ba bác sĩ gán **độc lập**, không trao đổi về ca trong lúc gán. Mọi thảo luận để dành
    cho buổi trao đổi sau đó.
 2. Danh tính của anh/chị **không xuất hiện ở bất cứ tệp nào**. Mỗi người mang một mã ẩn
-   danh; chỉ chủ nhiệm nghiên cứu giữ bảng đối chiếu, và bảng đó không nằm trong repo.
+   danh; chỉ trưởng nhóm nghiên cứu giữ bảng đối chiếu, và bảng đó không nằm trong repo.
 3. 20 ca này là **ca tự dựng cho mục đích thử hướng dẫn**, không phải hồ sơ bệnh án thật.
 
 **Về thời lượng.** Chúng tôi chưa đưa ra con số phút cho mỗi ca, vì đo thời lượng chính

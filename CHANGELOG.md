@@ -41,7 +41,11 @@ are listed separately so a result change is never mistaken for a code change.
   cases (option b); the debrief label change recorded as **DEV-022**; Q1 stands, the
   extended panel is not part of M02; `q_vote` approved. Two stale «not done» notes in
   `governance/WP8_THRESHOLDS.json` and go/no-go §1.1 corrected, no threshold changed. The
-  physician invitation and committee letter filled in, not yet sent.
+  physician invitation and committee letter filled in, not yet sent. Decisions 11–14: the
+  physicians get `20260929_WP5_SO_MA_CHO_BAC_SI_v1.0.csv` (23 codes, the nine definition columns
+  of v0.3), protocol v1.2 section 1 points to it; the ID-to-name table is held by the team lead
+  (protocol section 9 and the letter corrected); `ADJ01` is an independent fourth clinician;
+  WP6 access list set. `.gitignore` now ignores every `.venv*/`.
 
 ### Code and tests
 

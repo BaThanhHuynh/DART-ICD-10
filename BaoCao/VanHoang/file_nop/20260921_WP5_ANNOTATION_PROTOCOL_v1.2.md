@@ -20,7 +20,7 @@ cổng đó, vì nó không chạm dữ liệu người thật.
 | Nhận | Không nhận |
 |---|---|
 | 20 lời kể bệnh, bản mù (`20260910_WP5_TRAINING_CASES_BLIND_v0.1.csv`) | Nhãn thiết kế của từng ca |
-| Sổ mã ứng viên đang xét (23 mã, `20260916_WP4_SO_MA_UNG_VIEN_v0.2.csv`) | Nhãn của hai bác sĩ còn lại |
+| Sổ mã ứng viên đang xét (23 mã, `20260929_WP5_SO_MA_CHO_BAC_SI_v1.0.csv` — cột định nghĩa của v0.3, đổi 29/09 theo biên bản v1.5 QĐ11) | Nhãn của hai bác sĩ còn lại |
 | Tài liệu này | Kết quả gán của chính mình ở vòng trước, khi làm vòng 2 |
 
 Ba bác sĩ gán **độc lập**. Không trao đổi về ca trong lúc gán. Mọi thảo luận để dành cho buổi
@@ -116,7 +116,8 @@ lại 5–10 ca khó để xác nhận lỗi đã giảm.
 ## 9. Mã ẩn danh
 
 Bác sĩ được cấp mã `D01`…`D07`; người phân xử là `ADJ01`. Tên thật **không bao giờ** vào
-repo — bảng ghép mã ↔ tên do Văn Hoàng giữ ngoài repo, theo mục 3 và 4 hồ sơ WP6.
+repo — bảng ghép mã ↔ tên do Bá Thành (trưởng nhóm) giữ ngoài repo, Văn Hoàng chỉ đọc, theo
+mục 3 và 5 hồ sơ WP6 (biên bản v1.5 QĐ12).
 
 Theo quy ước: **`D01` luôn là ô của bác sĩ gán nhãn chính** (`retest_primary_annotator` trong
 `configs/pilot_analysis.json`). Vai được định nghĩa trước khi có người, để việc chọn danh
