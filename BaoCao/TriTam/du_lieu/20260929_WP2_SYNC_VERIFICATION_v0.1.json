@@ -1,0 +1,21 @@
+{
+  "date": "2026-09-29",
+  "status": "passed",
+  "rows": 670,
+  "audit_rows_transcribed_verbatim": 69,
+  "non_audit_rows_unchanged": 601,
+  "decision_counts": {
+    "blank": 583,
+    "include": 10,
+    "exclude": 77
+  },
+  "prior_records_recoverable": true,
+  "no_new_AI_decisions": true,
+  "source_hashes": {
+    "20260929_WP2_SCREENING_TriTam_v0.12.csv": "040c06e831a6a7eb9416fadeebfcb0155a7b403b06f05fe88ae77488478b42c8",
+    "20260929_WP2_SCREENING_TriTam_v0.13.csv": "3cdb84697152fe29572b99c7479816cce9f724b8b8fe41190cabd009e0d7744a",
+    "20260929_WP2_EXCLUSION_AUDIT_v0.7.csv": "d3af2ef069cd111909f8c7994763a4a4184e4214e816dbc47ec053a9d1361127",
+    "20260929_WP2_INCLUDE_TIERS_v0.2.csv": "e421c494e0b83b2c50c502ea76e78a2843016bc87c643acd90e3d941e0031158",
+    "20260929_WP2_PRISMA_PARTIAL_v0.11.json": "5c8a56a0136127f37a58329ed21fcd8e909e9b41ac7597a25a1c3a5907619c9e"
+  }
+}

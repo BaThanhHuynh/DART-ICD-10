@@ -1,0 +1,60 @@
+{
+  "updated_on": "2026-09-29",
+  "status": "partial_not_final",
+  "screening_source": "20260929_WP2_SCREENING_TriTam_v0.13.csv",
+  "registry_total": 670,
+  "decision_column_counts": {
+    "blank": 583,
+    "include": 10,
+    "exclude": 77
+  },
+  "counts_interpretation": "Current column contents after verbatim raw-response and audit import. Not final inclusion or independent-reader consensus counts.",
+  "blind_raw_response_counts": {
+    "previously_seen": 3,
+    "chưa chắc": 11,
+    "loại": 12,
+    "giữ": 4
+  },
+  "independent_reader_agreement": null,
+  "kappa": null,
+  "final_included_studies": null,
+  "export_source": "20260923_WP2_PRISMA_PARTIAL_v0.9.json",
+  "query_completion": {
+    "PubMed": 15,
+    "arXiv": 15,
+    "ACL": 15
+  },
+  "complete_public_queries": 45,
+  "scopus_total": null,
+  "wos_total": null,
+  "ieee_total": null,
+  "acm_total": null,
+  "institution_access": "UTH access not confirmed; absence of subscription not established",
+  "scope_note": "375 query occurrences apply to PubMed/arXiv batch only. ACL contributes 6 query occurrences and 4 unique ACL works; do not sum database unique counts as cross-source deduplicated studies.",
+  "audit_source": "20260929_WP2_EXCLUSION_AUDIT_v0.7.csv",
+  "audit_result_counts": {
+    "pass": 66,
+    "reinstate": 1,
+    "uncertain": 2
+  },
+  "reinstated_pending_screening": [
+    "WP2-334"
+  ],
+  "audit_uncertain": [
+    "WP2-290",
+    "WP2-552"
+  ],
+  "audit_random_sample": {
+    "n": 48,
+    "reinstate": 0,
+    "uncertain": 0,
+    "exact_upper_95_two_sided": 0.07397278534728025
+  },
+  "audit_targeted": {
+    "n": 21,
+    "pass": 18,
+    "reinstate": 1,
+    "uncertain": 2
+  },
+  "tier_source": "20260929_WP2_INCLUDE_TIERS_v0.2.csv"
+}
