@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "matrix_rows": 24,
+  "prior_rows_preserved": 18,
+  "new_AI_extractions": 6,
+  "new_human_verifications": 0,
+  "source_pdf_hashes_verified": 6,
+  "restored_blobs_rechecked": 7,
+  "of_record_changed": false,
+  "screening_changed": false,
+  "hashes": {
+    "20260929_WP2_FULLTEXT_EXTRACTION_v0.1.json": "a07d811309603cb56ceb81be1dcaa1a7f0bade7aa78f63eac012cd9ce981a543",
+    "20260929_WP2_NOVELTY_MATRIX_DRAFT_v0.5.csv": "1e15630b3fbb1a9cafc7abd6b86368db6e9c7ca4551239dc249bf3f859b168d9"
+  }
+}
