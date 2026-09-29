@@ -256,8 +256,9 @@ GitHub của Văn Hoàng — Bá Thành xác nhận 29/09. Trả lời mục 3.5
 ## Việc tiếp theo
 
 - **Bá Thành:** gửi hai thư sau khi thêm liên hệ; gửi tệp hướng dẫn cho Minh Hiền và Văn Hoàng,
-  biên bản này cho Trí Tâm; lấy bốn thông tin của đơn vị; mời `ADJ01`.
-- **Minh Hiền:** sửa việc 3.3 của phiếu cho khớp QĐ1; cài QĐ4 và QĐ8; ghi cách xử G5b của QĐ5
+  còn Trí Tâm nhận biên bản này qua Minh Hiền (DEV-020); lấy bốn thông tin của đơn vị; mời `ADJ01`.
+- **Minh Hiền:** cập nhật phiếu tuần 03 của Trí Tâm theo QĐ1 và các ý bổ trợ ở mục 4 tệp
+  `20260929_GUI_MINH_HIEN_v1.0.docx`, chuyển biên bản này cho Trí Tâm; cài QĐ4 và QĐ8; ghi cách xử G5b của QĐ5
   vào khung báo cáo pilot.
 - **Trí Tâm:** PR áp DEV-018 theo QĐ1, kiểm trên môi trường QĐ2; PR khôi phục theo QĐ10.
 - **Văn Hoàng:** khi bác sĩ nhận lời, cấp mã D01–D03 và gửi bộ tài liệu, trong đó sổ mã theo
