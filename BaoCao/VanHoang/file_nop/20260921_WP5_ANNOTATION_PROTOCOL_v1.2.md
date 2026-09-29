@@ -128,7 +128,7 @@ sách gán lại không phụ thuộc vào việc ai được tuyển.
 |---|---|
 | Sổ mã khoá (`committee_decision` của 23 dòng hiện đang trống) | Hội đồng + rà soát lâm sàng |
 | Bật `out_of_codebook_flag` cho pilot | Bá Thành, sau khi có số liệu buổi thử |
-| Panel mở rộng có vào `M02` hay không | Bá Thành (Q1) |
+| ~~Panel mở rộng có vào `M02` hay không~~ | Đã chốt: **không**. Q1 chốt 10/09, xác nhận 29/09 (biên bản v1.5) |
 | 3 bác sĩ cho buổi thử | Điều phối nhóm |
 
 Bốn dòng này **không** chặn buổi thử WP5. Buổi thử chạy được với sổ mã ứng viên hiện tại —

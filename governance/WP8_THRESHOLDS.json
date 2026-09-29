@@ -7,8 +7,9 @@
     "LUAT SUA: doi mot nguong o day thi phai doi ca WP8_GO_NOGO_RULES_v1.0.md va ghi",
     "governance/DEVIATION_LOG.csv trong CUNG MOT commit. Lech nhau la loi.",
     "Tep nay khoa NGUONG va HE QUA QUYET DINH. Cong thuc tung chi so do WP8 SAP dinh nghia.",
-    "CHUA XONG (viec cua Minh Hien): analyze_pilot.py van dung hang THRESHOLDS dong 61,",
-    "chua doc tep nay; va chua co test kiem tep nay khop bang 2 cua tai lieu go/no-go."
+    "DA XONG 2026-09-20 (commit 28a583a, Minh Hien): analyze_pilot.py doc tep nay qua",
+    "load_thresholds(); tests/test_analyze_pilot.py kiem tep nay khop bang 2 cua tai lieu",
+    "go/no-go. Cau nay sua 2026-09-29 theo bien ban v1.5; khong doi nguong nao."
   ],
 
   "_status": "OFFICIAL",

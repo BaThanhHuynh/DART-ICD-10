@@ -5,7 +5,8 @@
 - **Mục đích:** ba việc còn lại của V3–V6 đều nằm ở phía người khác. Ba tin nhắn dưới đây
   là ba lần hỏi, mỗi lần gộp đủ mục để không phải hỏi lại vòng hai.
 
-> **Đây là bản nháp, chưa gửi.** Chỗ trong ngoặc vuông `[…]` phải điền trước khi gửi.
+> **Chưa gửi.** Các ô `[…]` đã điền ngày 29/09 theo biên bản v1.5 QĐ9. Chỉ còn ô liên hệ
+> của người gửi: điền lúc gửi, không lưu vào repo.
 > Không điền tên thật của bác sĩ vào bất cứ tệp nào trong repo — chỉ dùng mã ẩn danh
 > `D01`–`D07`, `ADJ01` theo bảng `20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv`.
 
@@ -79,19 +80,19 @@ dễ lẫn của từng nhóm; và bảng để điền.
 
 **Về thời lượng.** Chúng tôi chưa đưa ra con số phút cho mỗi ca, vì đo thời lượng chính
 là một trong những mục tiêu của buổi thử. Vì vậy xin đề nghị một cam kết theo trần:
-[số] giờ cho vòng 1 và [số] giờ cho vòng 2. Nếu thực tế vượt trần, chúng tôi dừng và điều
+3 giờ cho vòng 1 và 2 giờ cho vòng 2. Nếu thực tế vượt trần, chúng tôi dừng và điều
 chỉnh hướng dẫn chứ không đề nghị anh/chị làm thêm.
 
-Anh/chị nhận lời thì cho chúng tôi biết khoảng thời gian thuận tiện trong [khoảng ngày].
+Anh/chị nhận lời thì cho chúng tôi biết khoảng thời gian thuận tiện trong khoảng 06/10 – 17/10/2026.
 
 Trân trọng,
-[Tên người gửi · vai trong nhóm · liên hệ]
+Bá Thành · trưởng nhóm nghiên cứu DART-ICD-10 · [số điện thoại, email: điền lúc gửi]
 
 ---
 
 ## 3. Gửi hội đồng — xin quyết định chọn 12–15 mã
 
-**Tiêu đề đề xuất:** WP4 — xin hội đồng quyết 15 nhóm mã đề xuất, hạn [ngày]
+**Tiêu đề đề xuất:** WP4 — xin hội đồng quyết 15 nhóm mã đề xuất, hạn 10/10/2026
 
 Kính gửi hội đồng,
 
@@ -127,8 +128,8 @@ liệu về độ phủ dữ liệu, số ca và mức bất đồng giữa các
    quyết song song với việc chỉ định một bác sĩ rà nội dung lâm sàng; sổ mã chỉ được khoá
    khi cả hai việc xong.
 
-Xin hội đồng cho ý kiến trước **[ngày]** để buổi thử hướng dẫn và giai đoạn chính không
+Xin hội đồng cho ý kiến trước **10/10/2026** để buổi thử hướng dẫn và giai đoạn chính không
 phải lùi lịch.
 
 Trân trọng,
-[Tên người gửi · vai trong nhóm]
+Bá Thành · trưởng nhóm nghiên cứu DART-ICD-10

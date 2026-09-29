@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-26T21:52:07. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-09-29T10:54:49. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**37 mã mục trong 4 tệp.**
+**48 mã mục trong 6 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -45,3 +45,14 @@
 | `26.11` | [`2026-09-26.md`](2026-09-26.md) | 101 | Việc còn treo khi kết phiên (cập nhật lần 2) |
 | `26.12` | [`2026-09-26.md`](2026-09-26.md) | 112 | Commit phần 23–26/09 (`b355866`); `generate_manifest.py` thôi băm tệp bị `.gitignore` |
 | `26.13` | [`2026-09-26.md`](2026-09-26.md) | 125 | Việc còn treo khi kết phiên (cập nhật lần 3) |
+| `27.1` | [`2026-09-27.md`](2026-09-27.md) | 8 | Phiên 26/09: đã làm, đã chốt |
+| `27.2` | [`2026-09-27.md`](2026-09-27.md) | 24 | Trạng thái repo lúc bàn giao (đo 27/09) |
+| `27.3` | [`2026-09-27.md`](2026-09-27.md) | 34 | Việc còn treo (danh sách đầy đủ, thay 26.13) |
+| `27.4` | [`2026-09-27.md`](2026-09-27.md) | 74 | Làm việc 1–2 của 27.3 |
+| `27.5` | [`2026-09-27.md`](2026-09-27.md) | 84 | Đối chiếu phiếu góp ý tuần 03 của Trí Tâm với repo |
+| `27.6` | [`2026-09-27.md`](2026-09-27.md) | 115 | Việc còn treo (thay 27.3) |
+| `29.1` | [`2026-09-29.md`](2026-09-29.md) | 8 | Trạng thái lúc vào phiên |
+| `29.2` | [`2026-09-29.md`](2026-09-29.md) | 16 | Bốn quyết định của Bá Thành → biên bản v1.5 |
+| `29.3` | [`2026-09-29.md`](2026-09-29.md) | 34 | Việc còn treo (thay 27.6) |
+| `29.4` | [`2026-09-29.md`](2026-09-29.md) | 61 | Làm tiếp phần Bá Thành và Văn Hoàng, soạn doc gửi Minh Hiền |
+| `29.5` | [`2026-09-29.md`](2026-09-29.md) | 76 | Việc còn treo (thay 29.3) |

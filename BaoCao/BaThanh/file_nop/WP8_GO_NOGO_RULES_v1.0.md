@@ -66,9 +66,9 @@ của chính mình. Đọc theo điểm ở đó là ra kết luận cứng trê
 tin. Hệ quả chấp nhận được: nhiều vế sẽ rơi vào vùng xám hơn, và vùng xám xử bằng cách thu
 thêm ca hoặc quyết theo hướng thận trọng hơn — **không bao giờ** bằng cách nới ngưỡng.
 
-🔴 **Chưa xong:** `experiments/analyze_pilot.py` hiện vẫn đọc bốn vế này theo điểm ước
-lượng và gắn nhãn ⚠️. Việc sửa mã thuộc Minh Hiền, chưa làm. Tới khi sửa xong, tài liệu này
-và mã **lệch nhau ở đúng bốn vế đó**.
+✅ **Đã xong 20/09** (commit `28a583a`, Minh Hiền): `experiments/analyze_pilot.py` đọc bốn
+vế này theo khoảng tin cậy (`CI_ONLY_CLAUSES`), không còn đọc theo điểm ước lượng. Tài liệu
+này và mã đã khớp. *(Câu trạng thái sửa 29/09 theo biên bản v1.5; không đổi quy tắc nào.)*
 
 **Định nghĩa dùng chung**
 
@@ -137,7 +137,7 @@ Khi một dòng rơi vào vùng xám theo quy tắc CI ở §1:
 
 | Vai trò | Người | Ngày | Ghi chú |
 |---|---|---|---|
-| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot. **2026-09-11:** sửa G1 và định nghĩa test–retest qua DEV-010, DEV-011 — xử lý việc Minh Hiền nêu ở dòng dưới. **2026-09-16:** thêm §1.1 (quy tắc đọc CI cho bốn vế không phải tỷ lệ) qua DEV-014, và chuyển mọi ngưỡng sang `governance/WP8_THRESHOLDS.json` qua DEV-015 — xử lý việc 3 và việc 4 Minh Hiền nêu trong `20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md`. Vẫn chưa có dữ liệu pilot nào |
+| Trưởng nhóm | Bá Thành | 2026-09-05 | Khoá bản v1.0 khi chưa có dữ liệu pilot. **2026-09-11:** sửa G1 và định nghĩa test–retest qua DEV-010, DEV-011 — xử lý việc Minh Hiền nêu ở dòng dưới. **2026-09-16:** thêm §1.1 (quy tắc đọc CI cho bốn vế không phải tỷ lệ) qua DEV-014, và chuyển mọi ngưỡng sang `governance/WP8_THRESHOLDS.json` qua DEV-015 — xử lý việc 3 và việc 4 Minh Hiền nêu trong `20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md`. **2026-09-29:** sửa câu trạng thái cuối §1.1 thành «đã xong» — mã đọc theo CI từ `28a583a`; không đổi quy tắc nên không cần dòng sai lệch (biên bản v1.5 QĐ3). Vẫn chưa có dữ liệu pilot nào |
 | Statistics | Minh Hiền | **2026-09-10** | Ký sau khi `M11` được chốt theo **Phương án A** (hạ phân vị 90 của JSD xuống chỉ số mô tả) và Q1–Q5 có trả lời. Căn cứ: `BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` · `20260909_WP8_POWER_v0.1.md`. 🔴 **Còn một việc chưa xong, không thuộc phần tôi:** dòng **G1** ở §2 vẫn còn câu «phân vị 90 ≤ 0,25» như một vế của điều kiện GO. Cần cập nhật câu chữ **và** ghi `governance/DEVIATION_LOG.csv` theo luật sửa đổi ở đầu tài liệu. Tới lúc đó, SAP v1.0 và tài liệu này **lệch nhau ở đúng vế đó**. **2026-09-11 — xác nhận lại:** DEV-010 và DEV-011 đã xử lý việc trên. Tôi đã đọc lại dòng G1 và định nghĩa test–retest: SAP v1.0 và tài liệu này **đã khớp** ở cả hai chỗ. |
 | Data + Annotation QC | Văn Hoàng | *(chờ)* | Xác nhận mọi chỉ số đều đo được từ workbook |
 

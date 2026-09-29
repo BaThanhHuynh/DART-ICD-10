@@ -3,7 +3,7 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
-## Unreleased — 2026-09-26
+## Unreleased — 2026-09-29
 
 ### Protocol and docs
 
@@ -35,6 +35,13 @@ are listed separately so a result change is never mistaken for a code change.
   22 columns of v0.3 are unchanged except `review_status`. It proposes 17 codes (the 15 of
   v0.3 plus N83 and O00), above the 15-code ceiling, so the committee has to cut.
   `committee_decision` is still empty on all 23 rows.
+- Governance (Bá Thành, 2026-09-29, minutes v1.5): the DEV-018 patch must drop the
+  `dataset_seed = 0` default; bit-identical checks run on Python 3.13 + numpy 2.5.3
+  (`uv.lock`); `--retest-list` becomes mandatory on real data; KQ-11 keeps 20 test–retest
+  cases (option b); the debrief label change recorded as **DEV-022**; Q1 stands, the
+  extended panel is not part of M02; `q_vote` approved. Two stale «not done» notes in
+  `governance/WP8_THRESHOLDS.json` and go/no-go §1.1 corrected, no threshold changed. The
+  physician invitation and committee letter filled in, not yet sent.
 
 ### Code and tests
 

@@ -125,9 +125,9 @@ chạy ngay lệnh kiểm ở trên.
 
 **Tái phát 26/09 (lần 2):** công cụ ngoài repo cũng dính. `python ~/.claude/harness/harness.py
 chi-muc history history/CHI_MUC.md --ghi-de` ghi `history/CHI_MUC.md` toàn dòng CRLF (45/45).
-Dấu hiệu: `git diff` cảnh báo «CRLF will be replaced by LF» ngay sau khi dựng chỉ mục. Dựng
-xong hai chỉ mục thì chuẩn hoá bằng lệnh ở «Cách sửa» rồi đếm lại. Không sửa `harness.py`
-trong repo này — nó thuộc harness chung.
+Dấu hiệu: `git diff` cảnh báo «CRLF will be replaced by LF» ngay sau khi dựng chỉ mục.
+**Đã vá 27/09** ở harness chung: `chi_muc()` trong `harness.py` ghi với `newline="\n"`.
+Chỉ mục dựng ra nay là LF; vẫn đếm CR một lần sau khi dựng.
 
 ### 7.12. Bộ test báo 9 lỗi, một lỗi không phải lỗi mã: thiếu `PYTHONHASHSEED=0`
 
@@ -143,12 +143,36 @@ gây ra. DEV-012 phương án A đã buộc mọi lượt chạy lại ghi `PYTH
 
 **Cách sửa.** Chạy với `PYTHONHASHSEED=0` — lệnh ở `AGENTS.md` §3 đã sửa 26/09. PowerShell:
 `$env:PYTHONHASHSEED="0"` trước lệnh. Biến phải đặt trước khi trình thông dịch khởi động;
-đặt trong mã test là quá muộn.
+đặt trong mã test là quá muộn. Môi trường chuẩn cho kiểm 5 là Python 3.13 + numpy 2.5.3
+theo `uv.lock`, đúng môi trường sinh mốc (biên bản v1.5 QĐ2). `.venv` 3.14.7 / 2.5.2 không
+khớp tệp khoá: xanh ở đó không thay được lượt kiểm trên môi trường chuẩn.
 
 **Vì sao đúng.** Đo 26/09: mã hiện tại + `PYTHONHASHSEED=0` → 8 lỗi, `test_5` xanh; bản vá
 DEV-018 áp ở bản sao riêng + `PYTHONHASHSEED=0` → 212 test OK.
 
 **Dấu hiệu nhận ra ngay:** chỉ `test_5` đỏ, thông báo là hai chuỗi hex float khác nhau. Sau
 khi DEV-018 vào production, test 1–3 phải xanh; còn đỏ là lỗi thật.
+
+---
+
+### 7.13. Dựng `MANIFEST.csv` khi cây còn thay đổi chưa commit: mã băm không kiểm lại được từ git
+
+**Triệu chứng.** Đối soát 26/09 (`history/2026-09-26.md` mục 26.10): năm tệp (`.gitignore`, ba
+tệp `docs/knowledge/`, `history/CHI_MUC.md`) có mã băm trong manifest không khớp bản nào trong
+lịch sử git. Không còn cách nào biết manifest đã băm nội dung gì.
+
+**Nguyên nhân.** `governance/generate_manifest.py` băm tệp trên đĩa, không băm blob trong git.
+Lượt dựng 19/09 chạy lúc các tệp đó đang sửa dở. Nội dung được băm chỉ tồn tại trên đĩa lúc
+ấy, rồi bị sửa tiếp trước khi commit.
+
+**Cách sửa.** Chỉ dựng manifest khi `git status --short` rỗng. Dựng xong chạy
+`governance/generate_manifest.py --check` phải khớp, rồi commit `MANIFEST.csv` và
+`MANIFEST_PROVENANCE.json` thành một commit riêng, không gộp thay đổi khác.
+
+**Vì sao đúng.** Cây sạch thì mỗi tệp trên đĩa trùng đúng một blob ở HEAD, nên ai cũng băm lại
+được bằng `git show HEAD:<tệp>`.
+
+**Dấu hiệu nhận ra ngay:** `--check` báo «đổi» ở một tệp mà `git log -- <tệp>` không có commit
+nào sau commit chứa lượt dựng manifest.
 
 ---
