@@ -1,0 +1,22 @@
+Running shard 1/1: 200 of 200 paired datasets, 2 methods each, workers=4
+Completed 10/200 datasets
+Completed 20/200 datasets
+Completed 30/200 datasets
+Completed 40/200 datasets
+Completed 50/200 datasets
+Completed 60/200 datasets
+Completed 70/200 datasets
+Completed 80/200 datasets
+Completed 90/200 datasets
+Completed 100/200 datasets
+Completed 110/200 datasets
+Completed 120/200 datasets
+Completed 130/200 datasets
+Completed 140/200 datasets
+Completed 150/200 datasets
+Completed 160/200 datasets
+Completed 170/200 datasets
+Completed 180/200 datasets
+Completed 190/200 datasets
+Completed 200/200 datasets
+Wrote results to results\wp3b_dev018_supplementary_20260929\unbalanced_40__ood_cross_chapter

@@ -1,0 +1,468 @@
+{
+  "classification": "supplementary",
+  "of_record": false,
+  "source_commit": "e08bdbe06c5ed491e66f5a14e2f8cc615412444b",
+  "cells": 12,
+  "rows": 4800,
+  "runtime": "Python3.13.0/NumPy2.5.3/PYTHONHASHSEED=0",
+  "exploratory_small_sample": false,
+  "interpretation": "Descriptive results only; no OOD guarantee; no cross-runtime comparison to historical data.",
+  "summary": [
+    {
+      "cell": "unbalanced_30__high_ambiguity",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9673666666666667,
+          "mcse": 0.000821469995591546
+        },
+        "missed_expert_mass": {
+          "mean": 0.19022204675622428,
+          "mcse": 0.0018292777278084756
+        },
+        "average_set_size": {
+          "mean": 3.927783333333333,
+          "mcse": 0.03014164659695379
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__high_ambiguity",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.96805,
+          "mcse": 0.000834848705939612
+        },
+        "missed_expert_mass": {
+          "mean": 0.18949638834707436,
+          "mcse": 0.0018322516974566708
+        },
+        "average_set_size": {
+          "mean": 3.8735,
+          "mcse": 0.028577631884210353
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__id_moderate",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9121666666666667,
+          "mcse": 0.0018560342682486914
+        },
+        "missed_expert_mass": {
+          "mean": 0.1818461271911308,
+          "mcse": 0.002529967788011165
+        },
+        "average_set_size": {
+          "mean": 2.3559666666666668,
+          "mcse": 0.02609588673142329
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__id_moderate",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9133833333333333,
+          "mcse": 0.001814926248207392
+        },
+        "missed_expert_mass": {
+          "mean": 0.18023033414928522,
+          "mcse": 0.002486469255459518
+        },
+        "average_set_size": {
+          "mean": 2.3417,
+          "mcse": 0.024203030920754057
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__long_tail",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9154333333333333,
+          "mcse": 0.0015881523244623426
+        },
+        "missed_expert_mass": {
+          "mean": 0.18728709014362244,
+          "mcse": 0.0023228779279021957
+        },
+        "average_set_size": {
+          "mean": 2.3707166666666666,
+          "mcse": 0.022080279362799098
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__long_tail",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.91725,
+          "mcse": 0.0015434227627837257
+        },
+        "missed_expert_mass": {
+          "mean": 0.18551884632638482,
+          "mcse": 0.0022387814552235377
+        },
+        "average_set_size": {
+          "mean": 2.3465666666666665,
+          "mcse": 0.019978043643102173
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__ood_cross_chapter",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.1501,
+          "mcse": 0.002103798643537838
+        },
+        "missed_expert_mass": {
+          "mean": 0.9039554114354278,
+          "mcse": 0.001404171329927274
+        },
+        "average_set_size": {
+          "mean": 1.1658333333333333,
+          "mcse": 0.009045784344398232
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__ood_cross_chapter",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.15298333333333333,
+          "mcse": 0.002197963310332508
+        },
+        "missed_expert_mass": {
+          "mean": 0.9020585561820816,
+          "mcse": 0.0014746976540950015
+        },
+        "average_set_size": {
+          "mean": 1.17745,
+          "mcse": 0.009224901891503925
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__overconfident_shift",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.57515,
+          "mcse": 0.0031017364690435504
+        },
+        "missed_expert_mass": {
+          "mean": 0.5653003497440038,
+          "mcse": 0.002475746559245606
+        },
+        "average_set_size": {
+          "mean": 0.7926166666666666,
+          "mcse": 0.004800827998332169
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__overconfident_shift",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.5797,
+          "mcse": 0.0031125536059237184
+        },
+        "missed_expert_mass": {
+          "mean": 0.5615313508924282,
+          "mcse": 0.0024947141149482327
+        },
+        "average_set_size": {
+          "mean": 0.8006833333333333,
+          "mcse": 0.004925140187106004
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__q_mismatch",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9884,
+          "mcse": 0.0005382935172045389
+        },
+        "missed_expert_mass": {
+          "mean": 0.1881318347101396,
+          "mcse": 0.0020448606120681023
+        },
+        "average_set_size": {
+          "mean": 7.17625,
+          "mcse": 0.08987116822119744
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_30__q_mismatch",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9918666666666667,
+          "mcse": 0.0004628221635886486
+        },
+        "missed_expert_mass": {
+          "mean": 0.18690804096620772,
+          "mcse": 0.0020206380915667446
+        },
+        "average_set_size": {
+          "mean": 6.241816666666667,
+          "mcse": 0.06931175897062818
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__high_ambiguity",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9695166666666667,
+          "mcse": 0.0008527544296296155
+        },
+        "missed_expert_mass": {
+          "mean": 0.18889578703479873,
+          "mcse": 0.001957671873408966
+        },
+        "average_set_size": {
+          "mean": 4.717766666666667,
+          "mcse": 0.041425109584356384
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__high_ambiguity",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.97055,
+          "mcse": 0.0008198328532782457
+        },
+        "missed_expert_mass": {
+          "mean": 0.18806573817015834,
+          "mcse": 0.0019156807985456332
+        },
+        "average_set_size": {
+          "mean": 4.6085,
+          "mcse": 0.03743552618679466
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__id_moderate",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9131833333333333,
+          "mcse": 0.0018071910301124274
+        },
+        "missed_expert_mass": {
+          "mean": 0.18015032349440704,
+          "mcse": 0.002443318675183667
+        },
+        "average_set_size": {
+          "mean": 2.669583333333333,
+          "mcse": 0.026387133489471304
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__id_moderate",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9153333333333333,
+          "mcse": 0.0018316956291158043
+        },
+        "missed_expert_mass": {
+          "mean": 0.17800416721780887,
+          "mcse": 0.002466751151044221
+        },
+        "average_set_size": {
+          "mean": 2.6372,
+          "mcse": 0.024548979516669987
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__long_tail",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9116666666666666,
+          "mcse": 0.0016050590037005284
+        },
+        "missed_expert_mass": {
+          "mean": 0.1891052854007747,
+          "mcse": 0.002286467264720649
+        },
+        "average_set_size": {
+          "mean": 2.64195,
+          "mcse": 0.025190688475581875
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__long_tail",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9144666666666666,
+          "mcse": 0.001594315698368316
+        },
+        "missed_expert_mass": {
+          "mean": 0.18619890057209615,
+          "mcse": 0.0022737316295328223
+        },
+        "average_set_size": {
+          "mean": 2.6011,
+          "mcse": 0.023055029815132775
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__ood_cross_chapter",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.16221666666666668,
+          "mcse": 0.0020966695427302364
+        },
+        "missed_expert_mass": {
+          "mean": 0.8948771069346866,
+          "mcse": 0.0014514570958523785
+        },
+        "average_set_size": {
+          "mean": 1.2761333333333333,
+          "mcse": 0.010549329498858614
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__ood_cross_chapter",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.16821666666666668,
+          "mcse": 0.0022492479666347117
+        },
+        "missed_expert_mass": {
+          "mean": 0.891127556177348,
+          "mcse": 0.0015596553937148282
+        },
+        "average_set_size": {
+          "mean": 1.3003,
+          "mcse": 0.01127091863707242
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__overconfident_shift",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.5369833333333334,
+          "mcse": 0.002883616043304621
+        },
+        "missed_expert_mass": {
+          "mean": 0.5945206796836842,
+          "mcse": 0.0023786915472118124
+        },
+        "average_set_size": {
+          "mean": 0.7832166666666667,
+          "mcse": 0.00470078325440702
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__overconfident_shift",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.546,
+          "mcse": 0.003054045106595703
+        },
+        "missed_expert_mass": {
+          "mean": 0.5874243256565462,
+          "mcse": 0.002528787479275952
+        },
+        "average_set_size": {
+          "mean": 0.7987666666666666,
+          "mcse": 0.0050936133251112585
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__q_mismatch",
+      "method": "aps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9877333333333334,
+          "mcse": 0.0005535328896881368
+        },
+        "missed_expert_mass": {
+          "mean": 0.1956991655486447,
+          "mcse": 0.0022592013716921855
+        },
+        "average_set_size": {
+          "mean": 8.41745,
+          "mcse": 0.12050819011461952
+        }
+      }
+    },
+    {
+      "cell": "unbalanced_40__q_mismatch",
+      "method": "raps_rand_dual",
+      "seeds": 200,
+      "metrics": {
+        "intersection_coverage": {
+          "mean": 0.9921166666666666,
+          "mcse": 0.00045829868911247324
+        },
+        "missed_expert_mass": {
+          "mean": 0.19465730341159931,
+          "mcse": 0.002210092039808267
+        },
+        "average_set_size": {
+          "mean": 7.06715,
+          "mcse": 0.08147639406810166
+        }
+      }
+    }
+  ]
+}

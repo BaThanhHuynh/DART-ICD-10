@@ -1,0 +1,119 @@
+{
+  "metadata_schema_version": 2,
+  "git_commit": "e08bdbe06c5ed491e66f5a14e2f8cc615412444b",
+  "git_dirty": true,
+  "git_error": null,
+  "started_at_utc": "2026-09-29T05:15:08.689248+00:00",
+  "finished_at_utc": "2026-09-29T05:16:12.235205+00:00",
+  "elapsed_seconds": 63.554594499990344,
+  "timing_scope": "config loading through simulation, CSV summaries and plots; excludes metadata write",
+  "source_sha256": {
+    "dart_icd_v2/__init__.py": "55dc6b1315a4610a41fdffe61fee1191b862ebf5db97242b78cab0174484dba2",
+    "dart_icd_v2/analysis.py": "b08f24aebbe4c9d3ae93877f993395e85dd0c1a0c598cc8139d8b996b86086fa",
+    "dart_icd_v2/baselines.py": "3bbdf62c2b7b3ef0b53fd8a07b1d2f5200ea9c0ff3f0528dc71777bff0c39069",
+    "dart_icd_v2/core.py": "4ef552c2763d5c49dc8d56efa0fe648cc7e83515841e54f6a8372f5e1bed266b",
+    "dart_icd_v2/crsvp.py": "1d888c3500dcc8efd96fe805f78cc736b3bbca5db816d7d8a9e770ce6a738d76",
+    "dart_icd_v2/families.py": "f52d61704d6c49287ce6b8de8470a93175d6b39661e50912c4a6a3d342301582",
+    "dart_icd_v2/hierarchy.py": "b55d3e6b901621aeb88856f9541293457c02b0beb66c9dde482f4d85db28f9d5",
+    "dart_icd_v2/simulation.py": "d220777fdfcbc09db51f22abd948f194e267b447050413a1956a1a1e416d6f1a",
+    "dart_icd_v2/target_baselines.py": "307093a4313bab7986652adc0bb35a7a8f10821790b3a96bf75865b30d1b9456",
+    "experiments/run_v2.py": "91a55e7604d87a64f8ac1f83c2ecd4f9abea826c5a2589a8ebdc22c40b4466ec",
+    "configs/scenarios.json": "dd9eddeb6c168935d23cd05a1339bd0466e350c3e9a7518760bf057a787301bb"
+  },
+  "config_sha256": "b3362703ea6b346b492a59b09cfb538b727041430fb951e729133513e05f1615",
+  "config_snapshot": {
+    "_comment": "Confirmatory cell unbalanced_30|high_ambiguity. Gamma 0.75 was locked on the validation seed stream (offset 900000) before this run existed. Do not edit gamma here.",
+    "_locked_gamma_source": "governance/LOCKED_PARAMETERS.json",
+    "hierarchies": [
+      {
+        "n_labels": 30,
+        "shape": "unbalanced"
+      }
+    ],
+    "scenarios": [
+      "high_ambiguity"
+    ],
+    "methods": [
+      {
+        "name": "aps_rand_dual",
+        "family": "aps",
+        "calibration_mode": "dual",
+        "grid_size": 101,
+        "randomize": true,
+        "seed": 20260901
+      },
+      {
+        "name": "raps_rand_dual",
+        "family": "raps",
+        "calibration_mode": "dual",
+        "grid_size": 101,
+        "raps_lambda": 0.02,
+        "k_reg": 5,
+        "randomize": true,
+        "seed": 20260901
+      }
+    ],
+    "repetitions": 200,
+    "seed_offset": 0,
+    "n_calibration": 150,
+    "n_test": 300,
+    "alpha_values": [
+      0.1
+    ],
+    "delta_values": [
+      0.2
+    ],
+    "workers": 4,
+    "_wp3b_status": "supplementary_DEV018_signed_20260926",
+    "_wp3b_spec": "BaoCao/TriTam/file_nop/20260910_WP3B_BASELINE_SPEC_v0.1.md",
+    "_source_config": "configs/wp3b/unbalanced_30__high_ambiguity.json",
+    "_source_config_sha256": "d651535813af90d1d8ba60ec5121e8b197dd895eeeb01dc8a00ea4f799058bd5",
+    "_locked_parameters_sha256": "b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29"
+  },
+  "method_specs": [
+    {
+      "name": "aps_rand_dual",
+      "family": "aps",
+      "calibration_mode": "dual",
+      "gamma": 0.0,
+      "grid_size": 101,
+      "raps_lambda": 0.02,
+      "k_reg": 5,
+      "max_complexity": 1,
+      "randomize": true,
+      "seed": 20260901,
+      "mc_samples": 1
+    },
+    {
+      "name": "raps_rand_dual",
+      "family": "raps",
+      "calibration_mode": "dual",
+      "gamma": 0.0,
+      "grid_size": 101,
+      "raps_lambda": 0.02,
+      "k_reg": 5,
+      "max_complexity": 1,
+      "randomize": true,
+      "seed": 20260901,
+      "mc_samples": 1
+    }
+  ],
+  "python_version": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "PYTHONHASHSEED": "0",
+  "u_scheme": "method_dataset_split_v1",
+  "numpy_version": "2.5.3",
+  "config": "results\\wp3b_dev018_supplementary_20260929\\configs\\unbalanced_30__high_ambiguity.json",
+  "paired_datasets": 200,
+  "methods": 2,
+  "total_rows": 400,
+  "repetitions": 200,
+  "seed_offset": 0,
+  "workers": 4,
+  "n_test": 300,
+  "n_calibration_values": [
+    150
+  ],
+  "shard_index": 0,
+  "n_shards": 1,
+  "total_paired_datasets_before_sharding": 200
+}
