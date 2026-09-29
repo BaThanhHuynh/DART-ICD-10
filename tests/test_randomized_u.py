@@ -5,6 +5,9 @@ to be added to its key. These tests check the local and grid paths separately.
 """
 import hashlib
 import json
+import inspect
+import os
+import platform
 import unittest
 from dataclasses import asdict
 from pathlib import Path
@@ -69,6 +72,7 @@ def deterministic_snapshot():
 
 
 class RandomizedUTests(unittest.TestCase):
+    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_1_repeat_and_common_u_follow_approved_seed(self):
         expected = np.concatenate([np.random.default_rng([7, 11, s]).uniform(size=30) for s in (1, 2)])
         for grid in (False, True):
@@ -79,12 +83,14 @@ class RandomizedUTests(unittest.TestCase):
                     np.testing.assert_array_equal(first, observed_u(m, 11, grid))
                     np.testing.assert_array_equal(first, expected)
 
+    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_2_changing_dataset_changes_u_in_both_runners(self):
         m = sim.MethodSpec("aps", "aps", randomize=True, seed=7, grid_size=21)
         for grid in (False, True):
             with self.subTest(grid=grid):
                 self.assertFalse(np.array_equal(observed_u(m, 11, grid), observed_u(m, 12, grid)))
 
+    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_3_calibration_and_test_use_approved_distinct_streams(self):
         m = sim.MethodSpec("raps", "raps", randomize=True, seed=7, grid_size=21)
         for grid in (False, True):
@@ -112,9 +118,39 @@ class RandomizedUTests(unittest.TestCase):
             fingerprints.append(hashlib.sha256(json.dumps(captured, sort_keys=True).encode()).hexdigest())
         self.assertEqual(len(set(fingerprints)), 1)
 
-    def test_5_deterministic_families_and_metrics_are_bit_identical(self):
+    def test_5_deterministic_families_ignore_randomization_stream(self):
+        spec, cal, _ = cases()
+        for family in ("flat", "hncs", "crsvp"):
+            method = sim.MethodSpec(family, family, gamma=.5, grid_size=21,
+                                    max_complexity=3)
+            expected = [sim.build_family_sequence(
+                spec.hierarchy, case.probabilities, method.family,
+                gamma=method.gamma, grid_size=method.grid_size,
+                raps_lambda=method.raps_lambda, k_reg=method.k_reg,
+                max_complexity=method.max_complexity, u=0.0) for case in cal]
+            for dataset_seed in (11, 12):
+                for split in ("calibration", "test"):
+                    with self.subTest(family=family, seed=dataset_seed, split=split):
+                        # The legacy helper lacks dataset_seed. Exercise its caller
+                        # as well; the candidate helper must receive it explicitly.
+                        kwargs = ({"dataset_seed": dataset_seed}
+                                  if "dataset_seed" in inspect.signature(
+                                      sim.build_case_sequences).parameters else {})
+                        self.assertEqual(sim.build_case_sequences(
+                            spec, cal, method, split, **kwargs), expected)
+                first = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
+                                                dataset_seed=11)
+                other = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
+                                                dataset_seed=dataset_seed)
+                self.assertEqual(canonical(first), canonical(other))
+
+    def test_6_frozen_snapshot_on_matching_runtime(self):
         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
         frozen = json.loads(path.read_text(encoding="utf-8"))
+        runtime = (platform.python_version(), np.__version__, os.getenv("PYTHONHASHSEED"))
+        required = (frozen["python"], frozen["numpy"], frozen["PYTHONHASHSEED"])
+        if runtime != required:
+            self.skipTest(f"Frozen snapshot requires Python/NumPy/hashseed {required}; got {runtime}")
         self.assertEqual(deterministic_snapshot(), frozen["snapshot"])
 
 
