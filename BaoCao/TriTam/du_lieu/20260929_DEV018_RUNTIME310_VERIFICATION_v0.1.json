@@ -1,0 +1,15 @@
+{
+  "date": "2026-09-29",
+  "python": "3.10.6",
+  "numpy": "2.2.6",
+  "PYTHONHASHSEED": "0",
+  "export_method": "git archive of committed revision, initialized isolated Git to avoid parent ignore rules",
+  "tests_revision": "e870a5eec6b6cddf7ab09b2c2012e1eebde37c3c",
+  "fix_revision": "748ad23a5820e611d4e09992520ef0ce3845b871",
+  "tests_result": "242 tests OK, 3 expected failures, 1 runtime-specific fixture skip",
+  "fix_result": "243 tests OK, 1 runtime-specific fixture skip, no expected failures",
+  "logs": {
+    "20260929_DEV018_RUNTIME310_SUITE_v0.1.txt": "d181b218bc51ba3c3ced90b5ccad3ed76c522133facce704a82de7a33ff5944d",
+    "20260929_DEV018_TESTS_RUNTIME310_SUITE_v0.1.txt": "d8a71d1be9765d10d559390c247e153a7288a005995772e21d48d7aa58488aab"
+  }
+}
