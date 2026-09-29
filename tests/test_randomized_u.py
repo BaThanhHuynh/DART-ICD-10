@@ -5,7 +5,6 @@ to be added to its key. These tests check the local and grid paths separately.
 """
 import hashlib
 import json
-import inspect
 import os
 import platform
 import unittest
@@ -65,14 +64,13 @@ def deterministic_snapshot():
                sim.MethodSpec("crsvp", "crsvp", max_complexity=3, grid_size=21)]
     spec, cal, test = cases()
     family = {m.name: canonical([
-        sim.build_case_sequences(spec, cal, m, "calibration"),
-        sim.build_case_sequences(spec, test, m, "test")]) for m in methods}
+        sim.build_case_sequences(spec, cal, m, "calibration", dataset_seed=11),
+        sim.build_case_sequences(spec, test, m, "test", dataset_seed=11)]) for m in methods}
     local = [sim.run_method_on_cases(spec, cal, test, m, .1, .2, dataset_seed=11) for m in methods]
     return canonical(dict(families=family, local=local, grid=run_v2._task_worker(task(methods))))
 
 
 class RandomizedUTests(unittest.TestCase):
-    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_1_repeat_and_common_u_follow_approved_seed(self):
         expected = np.concatenate([np.random.default_rng([7, 11, s]).uniform(size=30) for s in (1, 2)])
         for grid in (False, True):
@@ -83,14 +81,12 @@ class RandomizedUTests(unittest.TestCase):
                     np.testing.assert_array_equal(first, observed_u(m, 11, grid))
                     np.testing.assert_array_equal(first, expected)
 
-    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_2_changing_dataset_changes_u_in_both_runners(self):
         m = sim.MethodSpec("aps", "aps", randomize=True, seed=7, grid_size=21)
         for grid in (False, True):
             with self.subTest(grid=grid):
                 self.assertFalse(np.array_equal(observed_u(m, 11, grid), observed_u(m, 12, grid)))
 
-    @unittest.expectedFailure  # Pending DEV-018; remove with the approved production patch.
     def test_3_calibration_and_test_use_approved_distinct_streams(self):
         m = sim.MethodSpec("raps", "raps", randomize=True, seed=7, grid_size=21)
         for grid in (False, True):
@@ -131,18 +127,19 @@ class RandomizedUTests(unittest.TestCase):
             for dataset_seed in (11, 12):
                 for split in ("calibration", "test"):
                     with self.subTest(family=family, seed=dataset_seed, split=split):
-                        # The legacy helper lacks dataset_seed. Exercise its caller
-                        # as well; the candidate helper must receive it explicitly.
-                        kwargs = ({"dataset_seed": dataset_seed}
-                                  if "dataset_seed" in inspect.signature(
-                                      sim.build_case_sequences).parameters else {})
                         self.assertEqual(sim.build_case_sequences(
-                            spec, cal, method, split, **kwargs), expected)
+                            spec, cal, method, split, dataset_seed=dataset_seed), expected)
                 first = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
                                                 dataset_seed=11)
                 other = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
                                                 dataset_seed=dataset_seed)
                 self.assertEqual(canonical(first), canonical(other))
+
+    def test_dataset_seed_is_required(self):
+        spec, cal, _ = cases()
+        method = sim.MethodSpec("aps", "aps", randomize=True)
+        with self.assertRaises(TypeError):
+            sim.build_case_sequences(spec, cal, method, "calibration")
 
     def test_6_frozen_snapshot_on_matching_runtime(self):
         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
