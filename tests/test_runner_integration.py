@@ -30,7 +30,7 @@ class RunnerIntegrationTests(unittest.TestCase):
             method = MethodSpec(
                 f"crsvp_r{max_complexity}_dual", "crsvp", max_complexity=max_complexity
             )
-            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
+            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
             self.assertGreaterEqual(result["intersection_coverage"], 0.0)
             self.assertLessEqual(result["intersection_coverage"], 1.0)
             self.assertGreaterEqual(result["average_set_size"], 1.0)
@@ -40,12 +40,12 @@ class RunnerIntegrationTests(unittest.TestCase):
         spec, cal, test = self._cases()
         plain = run_method_on_cases(
             spec, cal, test, MethodSpec("aps_dual", "aps", grid_size=51),
-            alpha=0.1, delta=0.2,
+            alpha=0.1, delta=0.2, dataset_seed=0,
         )
         randomized = run_method_on_cases(
             spec, cal, test,
             MethodSpec("aps_rand_dual", "aps", grid_size=51, randomize=True, seed=3),
-            alpha=0.1, delta=0.2,
+            alpha=0.1, delta=0.2, dataset_seed=0,
         )
         self.assertGreaterEqual(randomized["intersection_coverage"], 0.0)
         self.assertLessEqual(randomized["intersection_coverage"], 1.0)
@@ -56,8 +56,8 @@ class RunnerIntegrationTests(unittest.TestCase):
     def test_randomized_run_is_reproducible_from_its_seed(self):
         spec, cal, test = self._cases()
         method = MethodSpec("aps_rand", "aps", grid_size=51, randomize=True, seed=7)
-        first = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
-        second = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
+        first = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
+        second = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
         self.assertEqual(first["average_set_size"], second["average_set_size"])
         self.assertEqual(
             first["intersection_coverage"], second["intersection_coverage"]
@@ -66,7 +66,7 @@ class RunnerIntegrationTests(unittest.TestCase):
     def test_crsvp_runs_on_the_forty_label_unbalanced_tree(self):
         spec, cal, test = self._cases(n_labels=40, shape="unbalanced")
         method = MethodSpec("crsvp_r3_dual", "crsvp", max_complexity=3)
-        result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
+        result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
         self.assertGreaterEqual(result["average_set_size"], 1.0)
 
     def test_target_methods_share_data_and_are_order_independent(self):
@@ -102,15 +102,15 @@ class RunnerIntegrationTests(unittest.TestCase):
                                    plausibility={case.primary: 1.0}) for case in test]
         for mode in ("set_min_cp", "partial_max_cp", "mc_cp"):
             method = MethodSpec(mode, "lac", mode, mc_samples=10)
-            before = run_method_on_cases(spec, cal, test, method, .1, .2)
-            after = run_method_on_cases(spec, cal, changed_targets, method, .1, .2)
+            before = run_method_on_cases(spec, cal, test, method, .1, .2, dataset_seed=0)
+            after = run_method_on_cases(spec, cal, changed_targets, method, .1, .2, dataset_seed=0)
             self.assertEqual(before["calibrated_index"], after["calibrated_index"])
             self.assertEqual(before["average_set_size"], after["average_set_size"])
 
     def test_risk_ablations_select_their_own_thresholds(self):
         spec, cal, test = self._cases()
         results = {mode: run_method_on_cases(spec, cal, test, MethodSpec(mode, "flat", mode),
-                                           alpha=.3, delta=.1)
+                                           alpha=.3, delta=.1, dataset_seed=0)
                    for mode in ("dual", "intersection", "mass")}
         self.assertNotEqual(results["intersection"]["calibrated_index"],
                             results["mass"]["calibrated_index"])

@@ -141,6 +141,14 @@ class RandomizedUTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             sim.build_case_sequences(spec, cal, method, "calibration")
 
+    def test_upper_layers_require_dataset_seed(self):
+        spec, cal, _ = cases()
+        method = sim.MethodSpec("flat", "flat")
+        with self.assertRaises(TypeError):
+            sim.run_method_on_cases(spec, cal, cal, method, .1, .2)
+        with self.assertRaises(TypeError):
+            sim.calibrate_case_sequences(spec, [], cal, method, .1, .2)
+
     def test_6_frozen_snapshot_on_matching_runtime(self):
         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
         frozen = json.loads(path.read_text(encoding="utf-8"))

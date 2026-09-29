@@ -339,7 +339,7 @@ def run_method_on_cases(
     method: MethodSpec,
     alpha: float,
     delta: float,
-    dataset_seed: int = 0,
+    dataset_seed: int,
 ) -> dict[str, float | str]:
     calibration_sequences = build_case_sequences(
         spec, calibration_cases, method, "calibration", dataset_seed=dataset_seed
@@ -369,7 +369,7 @@ def run_method_on_cases(
 
 
 def calibrate_case_sequences(
-    spec, sequences, cases, method, alpha, delta, dataset_seed=0, dual_calibration=None,
+    spec, sequences, cases, method, alpha, delta, dataset_seed, dual_calibration=None,
 ):
     """One dispatch shared by the local and multiprocessing runners.
 
