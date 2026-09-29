@@ -1,0 +1,71 @@
+{
+  "date": "2026-09-29",
+  "authorization": "week03 task 3.8 and BaThanh decision v1.5 QD10",
+  "clarification": "894ab6c is a commit; DOCX was present at HEAD and restored from its original blob, not recovered from absence. Historical reports remain historical, not current results.",
+  "files": [
+    {
+      "path": "BaoCao/TriTam/file_nop/20260909_WP2_BAOCAO_TriTam_v0.1.md",
+      "source_commit": "649b850",
+      "source_blob": "3c337e768f45d42fa78549b4575c4d89e29f1246",
+      "bytes": 8538,
+      "sha256": "c2854249d9752a9ece795a907cc09ab48a733ed9158fe2e90bb6d951976bcd2f",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "BaoCao/TriTam/file_nop/20260910_WP2_SCREENING_REPORT_TriTam_v0.2.md",
+      "source_commit": "649b850",
+      "source_blob": "66f153d5488a1be84e5471c7d414f30c2186896e",
+      "bytes": 3946,
+      "sha256": "2176e00576e4aba10bf7526511e6392b6f556dfb0dc43bebb0091f330200d495",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "BaoCao/TriTam/file_nop/20260912_WP2_BAOCAO_TriTam_v0.3.md",
+      "source_commit": "649b850",
+      "source_blob": "9ef37aced806b0a4c81fa8c707b3a9f9221558e5",
+      "bytes": 8544,
+      "sha256": "27b3ceceea9864a09ec63f73dccbf17939492bbe6afef0e0baee599c0e243d8e",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "BaoCao/TriTam/file_nop/20260919_BAOCAO_TUAN01_TriTam_v1.0.md",
+      "source_commit": "649b850",
+      "source_blob": "f06add14d73d86bf48106124758b19541794cbd1",
+      "bytes": 9418,
+      "sha256": "290d4ef2d3642cd4c31fe668e321045a883a9d13024a07a2f01b01cb18952593",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "BaoCao/TriTam/file_nop/20260919_BAOCAO_TUAN01_TriTam_v1.1.md",
+      "source_commit": "649b850",
+      "source_blob": "7957b44b5cdf978e752e38ac828e2670c1765d57",
+      "bytes": 9514,
+      "sha256": "2b164e770e5f2969f95da93819c55f7dbdf7733f763321c411d1101a7770a327",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "BaoCao/TriTam/du_lieu/20260918_WP2_DELEGATED_AUTHOR_INPUT_v0.1.json",
+      "source_commit": "649b850",
+      "source_blob": "959c351bdddb68b50bf0e8d5abcd86728e1de34b",
+      "bytes": 2252728,
+      "sha256": "9ee35b120bcf62043eb9fa8bff6082afd4282eab2135169f65503773d51b9153",
+      "prior_sha256": null,
+      "byte_equal": true
+    },
+    {
+      "path": "docs/document/DART_ICD_BaoCao_ChiTiet_KetQua_Va_NoiDung_DaThucHien_31-07-2026.docx",
+      "source_commit": "894ab6c",
+      "source_blob": "15d5ea99c64628df68165522d8e4bd0974281433",
+      "bytes": 596398,
+      "sha256": "df98d564712432dab1a4d9fbc399e7e2f8ad30df8eae8e71b403bef9dd79f7df",
+      "prior_sha256": "74e1e8b0758016cdf1e4e6ee8abc5415284cd52b656eca4bcbc3801d35f9da03",
+      "byte_equal": true
+    }
+  ],
+  "status": "PASS: 7/7 exact Git blob matches"
+}
