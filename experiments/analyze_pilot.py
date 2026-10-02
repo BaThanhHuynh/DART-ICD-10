@@ -22,7 +22,12 @@ decision is read from.
 
 Usage:
     python experiments/analyze_pilot.py --data <dir> [--config configs/pilot_analysis.json]
-                                        [--report-md <file>]
+                                        [--retest-list <file>] [--report-md <file>]
+
+--retest-list is mandatory on real data that holds round-2 annotations (QD4,
+decision minutes v1.5, 2026-09-29; DEV-023): without it the run stops. A folder
+counts as synthetic only when it carries DU_LIEU_GIA.txt, the marker that
+experiments/make_fake_pilot.py writes; every other folder is real.
 """
 
 from __future__ import annotations
@@ -430,6 +435,13 @@ def _codes(text: str) -> list[str]:
     return [c for c in str(text).split(";") if c]
 
 
+# QD4 (decision minutes v1.5), DEV-023: the marker make_fake_pilot.py writes into
+# every folder it generates. Its presence is the only thing that makes a folder
+# synthetic. A real workbook export never carries it, so a folder without it is
+# read as real, and a round 2 without the M13 list then stops the run.
+FAKE_MARKER = "DU_LIEU_GIA.txt"
+
+
 def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, Any]:
     tables = {
         "annotations": _read(data_dir / "annotations.csv"),
@@ -443,6 +455,7 @@ def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, A
         # anyone having decided it.
         raise SchemaError([f"thieu {path.name} trong khi adjudication_present = true (schema v0.2 muc 4)"])
     tables["adjudication"] = _read(path) if adjudication_present else []
+    tables["du_lieu_gia"] = (data_dir / FAKE_MARKER).exists()
     return tables
 
 
@@ -1358,6 +1371,15 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
     record = tables.get("retest_list")
     if record is not None:
         problems += check_retest_list(tables["annotations"], record, config)
+    elif tables.get("du_lieu_gia") is not True and any(
+            str(r.get("round", "")).strip() == "2" for r in tables["annotations"]):
+        # QD4 (decision minutes v1.5, 2026-09-29), DEV-023. The M13 list stops a
+        # hand-picked retest only if nobody can skip checking round 2 against it,
+        # so on real data the check is no longer optional. It sits here, not in
+        # main(), so that no caller gets round it. Round 1 alone needs no list: the
+        # list is generated after round 1. Only an explicit True counts as fake.
+        problems.append("du lieu that co vong 2 nhung thieu danh sach test-retest M13 (--retest-list)"
+                        " - bat buoc tu 2026-09-29 (QD4, DEV-023)")
     if problems:
         raise SchemaError(problems)
 
@@ -1405,6 +1427,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         "N_debriefed": sum(1 for r in debrief if r["case_id"] in disagreed),
         "N_retest_rows": sum(1 for r in annotations if int(r["round"]) == 2),
         "retest_list_sha256": record.get("cases_sha256") if record is not None else None,
+        "du_lieu_gia": tables.get("du_lieu_gia") is True,
         "N_no_primary": no_primary,
         "annotators": sorted(by_annotator),
         "M01": m01_guideline_taxonomy(debrief, disagreed),
@@ -1471,6 +1494,8 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     print("  VH-5 co OUT_OF_CODEBOOK: " + ("tat (chua chot)" if denominator is None else
           f"BAT, mau so = {denominator}, {res['N_ooc']} ca ngoai so ma"))
     print("  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao")
+    if res["du_lieu_gia"]:
+        print(f"  Du lieu GIA (thu muc co tep {FAKE_MARKER}): danh sach M13 khong bat buoc (QD4)")
     if res["retest_list_sha256"]:
         print(f"  Danh sach test-retest M13: khop vong 2 (cases_sha256 {res['retest_list_sha256'][:16]}...)")
     elif res["N_retest_rows"]:
@@ -1670,6 +1695,7 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("| Nguồn | Giá trị |")
     add("|---|---|")
     add(f"| Thư mục dữ liệu | `{_rel(data_dir)}` |")
+    add("| Loại dữ liệu | " + (f"giả (có tệp `{FAKE_MARKER}`)" if res["du_lieu_gia"] else "thật") + " |")
     for name, digest in input_hashes.items():
         add(f"| SHA-256 `{name}` | `{digest}` |")
     add(f"| Cấu hình | SAP {config.get('sap_version')} · `_status` = {config.get('_status')} |")
@@ -1873,8 +1899,10 @@ def main() -> None:
     parser.add_argument("--decision-table", type=Path, default=DECISION_TABLE,
                         help="Bang quyet dinh xac nhan, nguon doc G2 (SAP 5.8)")
     parser.add_argument("--retest-list", type=Path,
-                        help="Danh sach test-retest do select_retest.py sinh (M13). Co thi vong 2 "
-                             "phai khop dung danh sach, lech la DUNG")
+                        help="Danh sach test-retest do select_retest.py sinh (M13). Vong 2 phai "
+                             "khop dung danh sach, lech la DUNG. BAT BUOC tren du lieu that co "
+                             f"vong 2 (QD4, DEV-023); chi thu muc co tep {FAKE_MARKER} (du lieu "
+                             "gia) duoc chay thieu")
     parser.add_argument("--thresholds", type=Path, default=THRESHOLDS_FILE,
                         help="Nguong go/no-go da khoa (DEV-015). Thieu hoac hong la DUNG.")
     parser.add_argument("--report-md", type=Path,

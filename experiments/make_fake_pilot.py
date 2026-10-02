@@ -12,6 +12,10 @@ Schema: BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md, with the
 changes of v0.2 and v0.3 (same folder). The output passes analyze_pilot.validate;
 a test holds it to that.
 
+Every output folder also gets DU_LIEU_GIA.txt, the marker analyze_pilot.py reads
+to treat the folder as synthetic (QD4, DEV-023). Without it the folder counts as
+real, and its round 2 without an M13 test-retest list stops the analysis.
+
 Usage:
     python experiments/make_fake_pilot.py --output <dir> [--seed 20260909]
 """
@@ -44,6 +48,20 @@ START = date(2026, 10, 1)
 # DEV-011: the retest comes at least 14 days after round 1. Exactly 14 here, so
 # the fake data sits on the boundary and exercises the inclusive side of the check.
 RETEST_GAP_DAYS = 14
+# QD4 (decision minutes v1.5), DEV-023: analyze_pilot.py treats a folder as
+# synthetic only when it holds this file, and only then lets a round 2 run without
+# the M13 list. The text is the disclaimer printed at the end, so the file says
+# what it is to anyone who opens the folder.
+MARKER = "DU_LIEU_GIA.txt"
+DISCLAIMER = (
+    "DU LIEU GIA - khong mang bat ky y nghia thuc nghiem nao.\n"
+    "Muc dich duy nhat: cho analyze_pilot.py chay het moi nhanh truoc khi\n"
+    "co du lieu that.\n"
+)
+MARKER_TEXT = DISCLAIMER + (
+    "Tep nay la dau hieu analyze_pilot.py doc de coi thu muc la du lieu gia (QD4, DEV-023);"
+    " KHONG BAO GIO chep tep nay vao thu muc du lieu that.\n"
+)
 
 
 def _write(path: Path, rows: Sequence[dict[str, Any]], columns: Sequence[str]) -> None:
@@ -54,6 +72,15 @@ def _write(path: Path, rows: Sequence[dict[str, Any]], columns: Sequence[str]) -
         writer.writeheader()
         writer.writerows(rows)
     print(f"Wrote {path} ({len(rows)} rows)")
+
+
+def write_marker(folder: Path) -> Path:
+    """The synthetic-data marker (QD4), UTF-8 with LF like every other output."""
+    path = folder / MARKER
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(MARKER_TEXT)
+    print(f"Wrote {path}")
+    return path
 
 
 def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str, list[dict[str, Any]]]:
@@ -204,10 +231,9 @@ def main() -> None:
             "insufficient_final", "adjudicated_at", "adjudicator_id"])
     _write(args.output / "debrief.csv", tables["debrief"],
            ["case_id", "cause", "cause_secondary", "debriefed_at"])
+    write_marker(args.output)
 
-    print("\nDU LIEU GIA - khong mang bat ky y nghia thuc nghiem nao.")
-    print("Muc dich duy nhat: cho analyze_pilot.py chay het moi nhanh truoc khi")
-    print("co du lieu that.")
+    print("\n" + DISCLAIMER, end="")
 
 
 if __name__ == "__main__":
