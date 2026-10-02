@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import importlib.util
+import io
 import json
 import math
 import os
@@ -78,8 +79,12 @@ def _tables(annotations, plausibility, adjudication=()):
 def _fake_tables(seed=20260909):
     """make_fake_pilot output as it reads back from CSV: every value a string."""
     built = fake.build(100, 3, 20, seed)
-    return {name: [{k: str(v) for k, v in row.items()} for row in rows]
-            for name, rows in built.items()}
+    tables = {name: [{k: str(v) for k, v in row.items()} for row in rows]
+              for name, rows in built.items()}
+    # Generated data, marked as such: the flag load_pilot sets from the marker file
+    # (QD4, DEV-023). Unmarked, its round 2 without an M13 list stops analyse().
+    tables["du_lieu_gia"] = True
+    return tables
 
 
 def _write_csv(path, rows):
@@ -461,8 +466,11 @@ class SchemaValidationTests(unittest.TestCase):
 
     def test_analyse_stops_instead_of_skipping(self):
         annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 3)]
+        # A synthetic fixture, marked as one (QD4): the single problem under test
+        # is the 3-day retest, not the missing M13 list.
+        tables = dict(_tables(annotations, []), du_lieu_gia=True)
         with self.assertRaises(ap.SchemaError) as caught:
-            ap.analyse(_tables(annotations, []), _config())
+            ap.analyse(tables, _config())
         self.assertEqual(len(caught.exception.problems), 1)
 
     def test_a_missing_adjudication_file_stops_the_load(self):
@@ -706,6 +714,7 @@ sys.path.insert(0, sys.argv[1])
 from experiments import analyze_pilot as ap, make_fake_pilot as fk
 built = fk.build(100, 3, 20, 20260909)
 tables = {n: [{k: str(v) for k, v in r.items()} for r in rows] for n, rows in built.items()}
+tables["du_lieu_gia"] = True
 config = json.load(open(sys.argv[2], encoding="utf-8"))
 config["bootstrap_resamples"] = 50
 res = ap.analyse(tables, config)
@@ -1246,6 +1255,199 @@ class PrimaryCodeAndDebriefSchemaTests(unittest.TestCase):
         """Guard against the silent zero coming back through a relabel."""
         res, _ = _fixture()
         self.assertGreater(res["M09"][0], 0)
+
+
+class QVoteTests(unittest.TestCase):
+    """QD8 (decision minutes v1.5, 2026-09-29): q_vote and its entropy, descriptive
+    only under SAP section 7.
+
+    The tests pin what the definition settles in words and code could quietly
+    get wrong: a flag is a label, an empty primary code is not a ballot, a case
+    with no ballot is not a zero, and a retest is not a fourth vote.
+    """
+
+    def _row(self, case, ann, rnd, code, insufficient="false", **extra):
+        return dict({"case_id": case, "annotator_id": ann, "round": str(rnd),
+                     "primary_code": code, "insufficient": insufficient}, **extra)
+
+    def _case(self, *codes, case="C1"):
+        """One round-1 ballot per code; 'INSUFF' stands for the flag, '' for VH-6."""
+        return [self._row(case, f"D0{i}", 1, "" if c == "INSUFF" else c,
+                          "true" if c == "INSUFF" else "false")
+                for i, c in enumerate(codes, start=1)]
+
+    @staticmethod
+    def _h(*shares):
+        return -sum(p * math.log2(p) for p in shares)
+
+    def test_three_identical_votes_have_zero_entropy(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1")
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_three_codes_differing_only_at_full_level_give_log2_of_3(self):
+        """Same three characters, so a three_char reading would say 0."""
+        ent, no_ballot = ap.q_vote_entropy(self._case("YY1.1", "YY1.2", "YY1.3"), _config())
+        self.assertEqual((len(ent), no_ballot), (1, 0))
+        self.assertAlmostEqual(ent[0], math.log2(3))
+
+    def test_two_against_one(self):
+        ent, _ = ap.q_vote_entropy(self._case("YY1.1", "YY1.1", "YY2.1"), _config())
+        self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3))
+
+    def test_insufficient_is_a_label_whatever_the_kappa_variant(self):
+        rows = self._case("INSUFF", "INSUFF", "YY1.1")
+        for variant in ("own_category", "excluded"):
+            ent, _ = ap.q_vote_entropy(rows, _config(insufficient_in_kappa=variant))
+            self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3), msg=variant)
+
+    def test_out_of_codebook_is_a_label_only_while_the_flag_is_on(self):
+        rows = [self._row("C1", "D01", 1, "", out_of_codebook="true"),
+                self._row("C1", "D02", 1, "", out_of_codebook="true"),
+                self._row("C1", "D03", 1, "YY1.1", out_of_codebook="false")]
+        ent, _ = ap.q_vote_entropy(rows, _config(out_of_codebook_flag=True))
+        self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3))
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_a_ballot_without_a_primary_code_leaves_r_i(self):
+        self.assertEqual(ap.q_vote_entropy(self._case("YY1.1", "YY1.1", ""), _config()), ([0.0], 0))
+        # R_i = 2, so (1/2, 1/2) -> exactly 1 bit; R_i = 3 would give (1/3, 1/3)
+        self.assertEqual(ap.q_vote_entropy(self._case("YY1.1", "YY2.1", ""), _config()), ([1.0], 0))
+
+    def test_a_case_with_no_labelled_ballot_is_counted_apart_not_scored_zero(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1") + self._case("", "", "", case="C2")
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 1))
+
+    def test_round_two_is_not_a_vote(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1") + [self._row("C1", "D01", 2, "YY2.1")]
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_the_fake_pilot_accounts_for_every_case_and_reports_the_entropy(self):
+        res, g2 = _fixture()
+        ent, no_ballot = res["q_vote_entropy"], res["q_vote_no_ballot"]
+        self.assertEqual(len(ent) + no_ballot, res["N_ca"])
+        for value in ent:
+            self.assertTrue(0.0 <= value <= math.log2(3) + 1e-12, value)
+        md = ap.report_md(res, _config(), ap.go_nogo(res, g2, T), Path("du_lieu"), {}, g2)
+        self.assertNotIn("Entropy `q_vote` chưa cài", md)
+        self.assertIn("Entropy (log₂) của `q_vote`", md)
+
+
+class RetestListMandatoryTests(unittest.TestCase):
+    """QD4 (decision minutes v1.5, 2026-09-29), DEV-023: on real data with a round 2
+    the M13 cross-check can no longer be skipped.
+
+    A folder is synthetic only when it carries the marker make_fake_pilot.py
+    writes, so the stop is the default: a forgotten marker costs a stop on fake
+    data, never a skipped check on real data.
+    """
+
+    def setUp(self):
+        self.real = {k: v for k, v in _fake_tables().items() if k != "du_lieu_gia"}
+        self.config = _config(retest_primary_annotator="D01")
+        done = sorted({r["case_id"] for r in self.real["annotations"]
+                       if r["round"] == "2" and r["annotator_id"] == "D01"})
+        self.record = {"cases": done, "primary_annotator": "D01",
+                       "cases_sha256": hashlib.sha256("\n".join(done).encode("utf-8")).hexdigest()}
+
+    def test_real_data_with_a_round_two_and_no_list_stops(self):
+        for tables in (self.real, dict(self.real, du_lieu_gia=False)):
+            with self.assertRaises(ap.SchemaError) as caught:
+                ap.analyse(tables, self.config)
+            self.assertEqual(len(caught.exception.problems), 1)
+            self.assertIn("QD4", caught.exception.problems[0])
+            self.assertIn("--retest-list", caught.exception.problems[0])
+
+    def test_real_data_with_the_matching_list_runs_and_is_reported_as_real(self):
+        res = ap.analyse(dict(self.real, retest_list=self.record), self.config)
+        self.assertEqual(res["retest_list_sha256"], self.record["cases_sha256"])
+        self.assertIs(res["du_lieu_gia"], False)
+        g2 = ap.read_g2(thresholds=T)
+        md = ap.report_md(res, self.config, ap.go_nogo(res, g2, T), Path("du_lieu"), {}, g2)
+        self.assertIn("| Loại dữ liệu | thật |", md)
+
+    def test_real_data_with_round_one_only_needs_no_list(self):
+        """The list is generated after round 1, so it cannot be asked for before."""
+        tables = dict(self.real,
+                      annotations=[r for r in self.real["annotations"] if r["round"] == "1"],
+                      plausibility=[r for r in self.real["plausibility"] if r["round"] == "1"])
+        self.assertEqual(ap.analyse(tables, self.config)["N_retest_rows"], 0)
+
+    def test_fake_data_without_a_list_runs_and_both_reports_say_so(self):
+        res, g2 = _fixture()
+        self.assertIs(res["du_lieu_gia"], True)
+        self.assertIsNone(res["retest_list_sha256"])
+        rows = ap.go_nogo(res, g2, T)
+        md = ap.report_md(res, _config(), rows, Path("du_lieu"), {}, g2)
+        self.assertIn("| Loại dữ liệu | giả (có tệp `DU_LIEU_GIA.txt`) |", md)
+        self.assertIn("chưa đối chiếu", md)
+        with mock.patch("sys.stdout", new_callable=io.StringIO) as out:
+            ap.report(res, _config(), rows)
+        self.assertIn("Du lieu GIA (thu muc co tep DU_LIEU_GIA.txt)", out.getvalue())
+        self.assertIn("CHUA DOI CHIEU", out.getvalue())
+
+    def test_load_pilot_reads_the_marker_and_a_folder_without_it_is_real(self):
+        tables = _fake_tables()
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for name in ("annotations", "plausibility", "adjudication", "debrief"):
+                _write_csv(folder / f"{name}.csv", tables[name])
+            loaded = ap.load_pilot(folder)
+            self.assertIs(loaded["du_lieu_gia"], False)
+            with self.assertRaises(ap.SchemaError):
+                ap.analyse(loaded, self.config)
+            (folder / ap.FAKE_MARKER).write_bytes(fake.MARKER_TEXT.encode("utf-8"))
+            loaded = ap.load_pilot(folder)
+            self.assertIs(loaded["du_lieu_gia"], True)
+            self.assertIs(ap.analyse(loaded, self.config)["du_lieu_gia"], True)
+
+    def test_the_generator_writes_the_marker_and_the_analysis_reads_it_as_fake(self):
+        self.assertEqual(fake.MARKER, ap.FAKE_MARKER)
+        with tempfile.TemporaryDirectory() as tmp:
+            run = subprocess.run([sys.executable, str(ROOT / "experiments" / "make_fake_pilot.py"),
+                                  "--output", tmp], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn(fake.DISCLAIMER, run.stdout)
+            self.assertEqual((Path(tmp) / ap.FAKE_MARKER).read_bytes(),
+                             fake.MARKER_TEXT.encode("utf-8"))
+            tables = ap.load_pilot(Path(tmp))
+            self.assertIs(tables["du_lieu_gia"], True)
+            self.assertIs(ap.analyse(tables, _config())["du_lieu_gia"], True)
+
+    def test_pilot_gia_v03_carries_the_generators_marker(self):
+        folder = ROOT / "BaoCao" / "MinhHien" / "du_lieu" / "pilot_gia_v0.3"
+        self.assertEqual((folder / ap.FAKE_MARKER).read_bytes(), fake.MARKER_TEXT.encode("utf-8"))
+        self.assertIs(ap.load_pilot(folder)["du_lieu_gia"], True)
+
+
+class GreyG5bPreAgreedHandlingTests(unittest.TestCase):
+    """QD5 of the decision minutes v1.5 (2026-09-29), KQ-11 path (b): G5b is accepted
+    in advance to fall grey on N_tr = 20, and the handling -- q_sup stays a
+    secondary analysis -- is fixed before any data. The skeleton must carry that
+    handling, so nobody chooses it after seeing the Spearman."""
+
+    def _md(self, g5b_reading):
+        res, g2 = _fixture()
+        rows = ap.go_nogo(res, g2, T)
+        for r in rows:
+            for c in r["clauses"]:
+                if c["id"] == "G5b":
+                    c["reading"] = g5b_reading
+        return ap.report_md(res, _config(), rows, Path("du_lieu"), {}, g2)
+
+    def test_the_pre_agreed_handling_is_always_in_the_skeleton(self):
+        for reading in ("vung_xam", "khong_khop", "khop"):
+            with self.subTest(reading=reading):
+                md = self._md(reading)
+                self.assertIn("biên bản v1.5 QĐ5", md)
+                self.assertIn("phân tích phụ", md)
+
+    def test_a_grey_g5b_says_the_handling_applies_to_this_run(self):
+        self.assertIn("Lượt này G5b ở vùng xám", self._md("vung_xam"))
+        self.assertNotIn("Lượt này G5b ở vùng xám", self._md("khong_khop"))
+
+    def test_the_handling_comes_before_the_team_leads_signature_block(self):
+        md = self._md("vung_xam")
+        self.assertLess(md.index("biên bản v1.5 QĐ5"), md.index("Quyết định của trưởng nhóm"))
 
 if __name__ == "__main__":
     unittest.main()

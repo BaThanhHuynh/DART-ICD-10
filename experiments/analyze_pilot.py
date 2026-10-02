@@ -22,7 +22,12 @@ decision is read from.
 
 Usage:
     python experiments/analyze_pilot.py --data <dir> [--config configs/pilot_analysis.json]
-                                        [--report-md <file>]
+                                        [--retest-list <file>] [--report-md <file>]
+
+--retest-list is mandatory on real data that holds round-2 annotations (QD4,
+decision minutes v1.5, 2026-09-29; DEV-023): without it the run stops. A folder
+counts as synthetic only when it carries DU_LIEU_GIA.txt, the marker that
+experiments/make_fake_pilot.py writes; every other folder is real.
 """
 
 from __future__ import annotations
@@ -430,6 +435,13 @@ def _codes(text: str) -> list[str]:
     return [c for c in str(text).split(";") if c]
 
 
+# QD4 (decision minutes v1.5), DEV-023: the marker make_fake_pilot.py writes into
+# every folder it generates. Its presence is the only thing that makes a folder
+# synthetic. A real workbook export never carries it, so a folder without it is
+# read as real, and a round 2 without the M13 list then stops the run.
+FAKE_MARKER = "DU_LIEU_GIA.txt"
+
+
 def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, Any]:
     tables = {
         "annotations": _read(data_dir / "annotations.csv"),
@@ -443,6 +455,7 @@ def load_pilot(data_dir: Path, adjudication_present: bool = True) -> dict[str, A
         # anyone having decided it.
         raise SchemaError([f"thieu {path.name} trong khi adjudication_present = true (schema v0.2 muc 4)"])
     tables["adjudication"] = _read(path) if adjudication_present else []
+    tables["du_lieu_gia"] = (data_dir / FAKE_MARKER).exists()
     return tables
 
 
@@ -1028,6 +1041,46 @@ def retest_jaccard(plausibility: Sequence[dict[str, str]]) -> tuple[float, int, 
     return mean, len(values), undefined
 
 
+def q_vote_entropy(
+    annotations: Sequence[dict[str, str]], config: dict[str, Any]
+) -> tuple[list[float], int]:
+    """Entropy (log2) of q_vote per case, round 1 (SAP 7). Definition approved in
+    the decision minutes v1.5, QD8 (2026-09-29).
+
+    q_vote(i)(c) = |{r : y(i,r) = c}| / R_i over the round-1 ballots of case i,
+    y(i,r) being the primary code at full code level. A flag is a label of its
+    own -- INSUFFICIENT, and OUT_OF_CODEBOOK while that flag is on -- whatever
+    insufficient_in_kappa says: that key picks a kappa variant (Q3), it does not
+    decide what a vote is, which is why kappa_units is not reused here. A ballot
+    with no primary code (VH-6) is not counted, so R_i is the number of labelled
+    round-1 ballots of case i. A case with none has no q_vote at all; it is
+    counted apart rather than scored 0, which would read as full agreement.
+
+    Cases are taken in case_id order and each distribution in code order, so no
+    float sum depends on PYTHONHASHSEED (DEV-012). Returns (entropies, cases with
+    no labelled round-1 ballot).
+    """
+    cases: set[str] = set()
+    labels: dict[str, list[str]] = defaultdict(list)
+    for row in annotations:
+        if int(row["round"]) != 1:
+            continue
+        cases.add(row["case_id"])
+        label, _flagged = _vote(row, "full", config)
+        if label:
+            labels[row["case_id"]].append(label)
+    entropies: list[float] = []
+    no_ballot = 0
+    for case in sorted(cases):
+        votes = labels.get(case)
+        if not votes:
+            no_ballot += 1
+            continue
+        counts = _count(votes)
+        entropies.append(_entropy2({c: counts[c] / len(votes) for c in sorted(counts)}))
+    return entropies, no_ballot
+
+
 def _pooled_rate(units: Sequence[tuple[int, int]]) -> float:
     total = sum(t for _, t in units)
     return sum(a for a, _ in units) / total if total else float("nan")
@@ -1318,6 +1371,15 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
     record = tables.get("retest_list")
     if record is not None:
         problems += check_retest_list(tables["annotations"], record, config)
+    elif tables.get("du_lieu_gia") is not True and any(
+            str(r.get("round", "")).strip() == "2" for r in tables["annotations"]):
+        # QD4 (decision minutes v1.5, 2026-09-29), DEV-023. The M13 list stops a
+        # hand-picked retest only if nobody can skip checking round 2 against it,
+        # so on real data the check is no longer optional. It sits here, not in
+        # main(), so that no caller gets round it. Round 1 alone needs no list: the
+        # list is generated after round 1. Only an explicit True counts as fake.
+        problems.append("du lieu that co vong 2 nhung thieu danh sach test-retest M13 (--retest-list)"
+                        " - bat buoc tu 2026-09-29 (QD4, DEV-023)")
     if problems:
         raise SchemaError(problems)
 
@@ -1356,6 +1418,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         if int(r["round"]) == 1 and not r["primary_code"] and not _as_bool(r["insufficient"])
         and not (ooc_on and _as_bool(r["out_of_codebook"]))
     )
+    q_vote, q_vote_no_ballot = q_vote_entropy(annotations, config)
 
     out: dict[str, Any] = {
         "N_ca": len(status),
@@ -1364,6 +1427,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         "N_debriefed": sum(1 for r in debrief if r["case_id"] in disagreed),
         "N_retest_rows": sum(1 for r in annotations if int(r["round"]) == 2),
         "retest_list_sha256": record.get("cases_sha256") if record is not None else None,
+        "du_lieu_gia": tables.get("du_lieu_gia") is True,
         "N_no_primary": no_primary,
         "annotators": sorted(by_annotator),
         "M01": m01_guideline_taxonomy(debrief, disagreed),
@@ -1396,6 +1460,8 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
                                if adjudication else None),
         "insufficient_by_annotator": {a: (sum(f), len(f)) for a, f in sorted(by_annotator.items())},
         "q_sup_entropy": [_entropy2(p) for (c, a, r), p in sorted(q.items()) if r == 1 and p],
+        "q_vote_entropy": q_vote,
+        "q_vote_no_ballot": q_vote_no_ballot,
         "debrief_causes": dict(sorted(_count(r["cause"] for r in debrief if r["case_id"] in disagreed).items())),
     }
     return out
@@ -1428,6 +1494,8 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     print("  VH-5 co OUT_OF_CODEBOOK: " + ("tat (chua chot)" if denominator is None else
           f"BAT, mau so = {denominator}, {res['N_ooc']} ca ngoai so ma"))
     print("  Schema: hop le - da kiem truoc khi tinh, khong bo qua dong nao")
+    if res["du_lieu_gia"]:
+        print(f"  Du lieu GIA (thu muc co tep {FAKE_MARKER}): danh sach M13 khong bat buoc (QD4)")
     if res["retest_list_sha256"]:
         print(f"  Danh sach test-retest M13: khop vong 2 (cases_sha256 {res['retest_list_sha256'][:16]}...)")
     elif res["N_retest_rows"]:
@@ -1451,6 +1519,14 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     block("KHOI 2 - AMBIGUITY")
     line("M05 ty le |A_sup| > 1", _fmt_rate(*res["M05"]) + "   <- G4")
     line("phan bo |A_sup|", "  ".join(f"{k}:{v}" for k, v in res["A_sup_sizes"].items()))
+    qv = sorted(res["q_vote_entropy"])
+    line("entropy q_vote, vong 1, full",
+         (f"{len(qv)} ca: min {qv[0]:.3f}  trung vi {quantile(qv, 0.5):.3f}  TB {sum(qv) / len(qv):.3f}"
+          f"  max {qv[-1]:.3f}" if qv else "n/a (khong ca nao co phieu co nhan)")
+         + "   (mo ta, SAP 7, QD8)")
+    if res["q_vote_no_ballot"]:
+        print(f"       {res['q_vote_no_ballot']} ca khong co phieu vong 1 nao co nhan (VH-6):"
+              " khong co q_vote, dem rieng, khong tinh 0")
 
     block("KHOI 3 - STABILITY")
     vals = res["M06_values"]
@@ -1504,6 +1580,9 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     if grey:
         print("  !! Vung xam - xu theo go/no-go muc 4 (thu them ca, hoac quyet theo huong")
         print(f"     than trong hon; KHONG duoc noi nguong): {', '.join(grey)}")
+    if "G5b" in grey:
+        print("  !! G5b xam: da chot TRUOC (bien ban v1.5 QD5, KQ-11 duong b) - giu q_sup lam")
+        print("     phan tich phu cho toi khi co bang chung on dinh; khong them ca test-retest.")
     print("  !! Canh bao M12 (SAP 5.12): bien 8 pp tro o G1 (n = 100) nhung siet o G3")
     print("     khi N_bd nho; khong nguong nao tu xac nhan duoc chinh no (P(dat) ~ 50%")
     print("     khi gia tri that nam dung tai nguong).")
@@ -1619,6 +1698,7 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("| Nguồn | Giá trị |")
     add("|---|---|")
     add(f"| Thư mục dữ liệu | `{_rel(data_dir)}` |")
+    add("| Loại dữ liệu | " + (f"giả (có tệp `{FAKE_MARKER}`)" if res["du_lieu_gia"] else "thật") + " |")
     for name, digest in input_hashes.items():
         add(f"| SHA-256 `{name}` | `{digest}` |")
     add(f"| Cấu hình | SAP {config.get('sap_version')} · `_status` = {config.get('_status')} |")
@@ -1727,7 +1807,19 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
         est, ci = _rate(k, n)
         add(f"| {annotator} | {est} | {ci} |")
     add("")
-    add("⏳ Entropy `q_vote` chưa cài — SAP v1.0 chưa định nghĩa `q_vote` bằng công thức.")
+    qv = sorted(res["q_vote_entropy"])
+    if qv:
+        add(f"Entropy (log₂) của `q_vote`, vòng 1, mã chính mức đầy đủ, {len(qv)} ca: nhỏ nhất "
+            f"{qv[0]:.3f} · trung vị {quantile(qv, 0.5):.3f} · trung bình {sum(qv) / len(qv):.3f} "
+            f"· lớn nhất {qv[-1]:.3f}.")
+    else:
+        add("Entropy (log₂) của `q_vote`: không ca nào có phiếu vòng 1 có nhãn.")
+    add("`q_vote(i)(c) = |{r : y(i,r) = c}| / R_i` trên phiếu vòng 1, định nghĩa duyệt ở biên bản v1.5")
+    add("QĐ8: `INSUFFICIENT` (và `OUT_OF_CODEBOOK` khi cờ VH-5 bật) là một nhãn; phiếu không có mã chính")
+    add("(VH-6) không tính vào `R_i`. Chỉ số mô tả (SAP §7), không đọc với ngưỡng nào.")
+    if res["q_vote_no_ballot"]:
+        add(f"{res['q_vote_no_ballot']} ca không có phiếu vòng 1 nào có nhãn — không có `q_vote`, "
+            "đếm riêng, không tính là 0.")
     add("")
 
     add("## 5. Phân tích các ca bất đồng điển hình")
@@ -1781,6 +1873,17 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("ở G3 khi `N_bd` nhỏ; và không ngưỡng nào tự xác nhận được chính nó — khi giá trị thật nằm")
     add("đúng tại ngưỡng, P(đạt) ≈ 50 %.")
     add("")
+    add("**Cách xử G5b đã chốt trước khi có dữ liệu** (biên bản v1.5 QĐ5, KQ-11 đường b): giữ 20 ca")
+    add("test–retest, và G5b (Spearman `q_sup` trên `N_tr` = 20) được chấp nhận trước là sẽ rơi vùng")
+    add("xám. Khi đó quyết theo hướng thận trọng hơn: giữ `q_sup` làm **phân tích phụ** cho tới khi có")
+    add("bằng chứng ổn định; không thu thêm ca test–retest. Lý do: power v1.0 KQ-11 — ở `N_tr` = 20,")
+    add("G5b chỉ quyết được khi ρ thật dưới khoảng 0,17 hoặc trên khoảng 0,83.")
+    g5b = next((c for r in rows for c in r["clauses"] if c["id"] == "G5b"), None)
+    if g5b is not None and g5b["reading"] == "vung_xam":
+        add("")
+        add(f"→ **Lượt này G5b ở vùng xám** ({_vi(g5b['estimate'])}, CI 95 % {_vi(g5b['ci'])}): áp đúng")
+        add("cách xử trên. Đây là quyết định đã khoá, không phải lựa chọn sau khi xem số.")
+    add("")
     add("**Quyết định của trưởng nhóm** (go/no-go §4 — script không ký thay):")
     add("")
     add("- Quyết định: […]")
@@ -1810,8 +1913,10 @@ def main() -> None:
     parser.add_argument("--decision-table", type=Path, default=DECISION_TABLE,
                         help="Bang quyet dinh xac nhan, nguon doc G2 (SAP 5.8)")
     parser.add_argument("--retest-list", type=Path,
-                        help="Danh sach test-retest do select_retest.py sinh (M13). Co thi vong 2 "
-                             "phai khop dung danh sach, lech la DUNG")
+                        help="Danh sach test-retest do select_retest.py sinh (M13). Vong 2 phai "
+                             "khop dung danh sach, lech la DUNG. BAT BUOC tren du lieu that co "
+                             f"vong 2 (QD4, DEV-023); chi thu muc co tep {FAKE_MARKER} (du lieu "
+                             "gia) duoc chay thieu")
     parser.add_argument("--thresholds", type=Path, default=THRESHOLDS_FILE,
                         help="Nguong go/no-go da khoa (DEV-015). Thieu hoac hong la DUNG.")
     parser.add_argument("--report-md", type=Path,
