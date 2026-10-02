@@ -1247,5 +1247,81 @@ class PrimaryCodeAndDebriefSchemaTests(unittest.TestCase):
         res, _ = _fixture()
         self.assertGreater(res["M09"][0], 0)
 
+
+class QVoteTests(unittest.TestCase):
+    """QD8 (decision minutes v1.5, 2026-09-29): q_vote and its entropy, descriptive
+    only under SAP section 7.
+
+    The tests pin what the definition settles in words and code could quietly
+    get wrong: a flag is a label, an empty primary code is not a ballot, a case
+    with no ballot is not a zero, and a retest is not a fourth vote.
+    """
+
+    def _row(self, case, ann, rnd, code, insufficient="false", **extra):
+        return dict({"case_id": case, "annotator_id": ann, "round": str(rnd),
+                     "primary_code": code, "insufficient": insufficient}, **extra)
+
+    def _case(self, *codes, case="C1"):
+        """One round-1 ballot per code; 'INSUFF' stands for the flag, '' for VH-6."""
+        return [self._row(case, f"D0{i}", 1, "" if c == "INSUFF" else c,
+                          "true" if c == "INSUFF" else "false")
+                for i, c in enumerate(codes, start=1)]
+
+    @staticmethod
+    def _h(*shares):
+        return -sum(p * math.log2(p) for p in shares)
+
+    def test_three_identical_votes_have_zero_entropy(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1")
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_three_codes_differing_only_at_full_level_give_log2_of_3(self):
+        """Same three characters, so a three_char reading would say 0."""
+        ent, no_ballot = ap.q_vote_entropy(self._case("YY1.1", "YY1.2", "YY1.3"), _config())
+        self.assertEqual((len(ent), no_ballot), (1, 0))
+        self.assertAlmostEqual(ent[0], math.log2(3))
+
+    def test_two_against_one(self):
+        ent, _ = ap.q_vote_entropy(self._case("YY1.1", "YY1.1", "YY2.1"), _config())
+        self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3))
+
+    def test_insufficient_is_a_label_whatever_the_kappa_variant(self):
+        rows = self._case("INSUFF", "INSUFF", "YY1.1")
+        for variant in ("own_category", "excluded"):
+            ent, _ = ap.q_vote_entropy(rows, _config(insufficient_in_kappa=variant))
+            self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3), msg=variant)
+
+    def test_out_of_codebook_is_a_label_only_while_the_flag_is_on(self):
+        rows = [self._row("C1", "D01", 1, "", out_of_codebook="true"),
+                self._row("C1", "D02", 1, "", out_of_codebook="true"),
+                self._row("C1", "D03", 1, "YY1.1", out_of_codebook="false")]
+        ent, _ = ap.q_vote_entropy(rows, _config(out_of_codebook_flag=True))
+        self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3))
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_a_ballot_without_a_primary_code_leaves_r_i(self):
+        self.assertEqual(ap.q_vote_entropy(self._case("YY1.1", "YY1.1", ""), _config()), ([0.0], 0))
+        # R_i = 2, so (1/2, 1/2) -> exactly 1 bit; R_i = 3 would give (1/3, 1/3)
+        self.assertEqual(ap.q_vote_entropy(self._case("YY1.1", "YY2.1", ""), _config()), ([1.0], 0))
+
+    def test_a_case_with_no_labelled_ballot_is_counted_apart_not_scored_zero(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1") + self._case("", "", "", case="C2")
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 1))
+
+    def test_round_two_is_not_a_vote(self):
+        rows = self._case("YY1.1", "YY1.1", "YY1.1") + [self._row("C1", "D01", 2, "YY2.1")]
+        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+
+    def test_the_fake_pilot_accounts_for_every_case_and_reports_the_entropy(self):
+        res, g2 = _fixture()
+        ent, no_ballot = res["q_vote_entropy"], res["q_vote_no_ballot"]
+        self.assertEqual(len(ent) + no_ballot, res["N_ca"])
+        for value in ent:
+            self.assertTrue(0.0 <= value <= math.log2(3) + 1e-12, value)
+        md = ap.report_md(res, _config(), ap.go_nogo(res, g2, T), Path("du_lieu"), {}, g2)
+        self.assertNotIn("Entropy `q_vote` chưa cài", md)
+        self.assertIn("Entropy (log₂) của `q_vote`", md)
+
+
 if __name__ == "__main__":
     unittest.main()

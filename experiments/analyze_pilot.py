@@ -1028,6 +1028,46 @@ def retest_jaccard(plausibility: Sequence[dict[str, str]]) -> tuple[float, int, 
     return mean, len(values), undefined
 
 
+def q_vote_entropy(
+    annotations: Sequence[dict[str, str]], config: dict[str, Any]
+) -> tuple[list[float], int]:
+    """Entropy (log2) of q_vote per case, round 1 (SAP 7). Definition approved in
+    the decision minutes v1.5, QD8 (2026-09-29).
+
+    q_vote(i)(c) = |{r : y(i,r) = c}| / R_i over the round-1 ballots of case i,
+    y(i,r) being the primary code at full code level. A flag is a label of its
+    own -- INSUFFICIENT, and OUT_OF_CODEBOOK while that flag is on -- whatever
+    insufficient_in_kappa says: that key picks a kappa variant (Q3), it does not
+    decide what a vote is, which is why kappa_units is not reused here. A ballot
+    with no primary code (VH-6) is not counted, so R_i is the number of labelled
+    round-1 ballots of case i. A case with none has no q_vote at all; it is
+    counted apart rather than scored 0, which would read as full agreement.
+
+    Cases are taken in case_id order and each distribution in code order, so no
+    float sum depends on PYTHONHASHSEED (DEV-012). Returns (entropies, cases with
+    no labelled round-1 ballot).
+    """
+    cases: set[str] = set()
+    labels: dict[str, list[str]] = defaultdict(list)
+    for row in annotations:
+        if int(row["round"]) != 1:
+            continue
+        cases.add(row["case_id"])
+        label, _flagged = _vote(row, "full", config)
+        if label:
+            labels[row["case_id"]].append(label)
+    entropies: list[float] = []
+    no_ballot = 0
+    for case in sorted(cases):
+        votes = labels.get(case)
+        if not votes:
+            no_ballot += 1
+            continue
+        counts = _count(votes)
+        entropies.append(_entropy2({c: counts[c] / len(votes) for c in sorted(counts)}))
+    return entropies, no_ballot
+
+
 def _pooled_rate(units: Sequence[tuple[int, int]]) -> float:
     total = sum(t for _, t in units)
     return sum(a for a, _ in units) / total if total else float("nan")
@@ -1356,6 +1396,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         if int(r["round"]) == 1 and not r["primary_code"] and not _as_bool(r["insufficient"])
         and not (ooc_on and _as_bool(r["out_of_codebook"]))
     )
+    q_vote, q_vote_no_ballot = q_vote_entropy(annotations, config)
 
     out: dict[str, Any] = {
         "N_ca": len(status),
@@ -1396,6 +1437,8 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
                                if adjudication else None),
         "insufficient_by_annotator": {a: (sum(f), len(f)) for a, f in sorted(by_annotator.items())},
         "q_sup_entropy": [_entropy2(p) for (c, a, r), p in sorted(q.items()) if r == 1 and p],
+        "q_vote_entropy": q_vote,
+        "q_vote_no_ballot": q_vote_no_ballot,
         "debrief_causes": dict(sorted(_count(r["cause"] for r in debrief if r["case_id"] in disagreed).items())),
     }
     return out
@@ -1451,6 +1494,14 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     block("KHOI 2 - AMBIGUITY")
     line("M05 ty le |A_sup| > 1", _fmt_rate(*res["M05"]) + "   <- G4")
     line("phan bo |A_sup|", "  ".join(f"{k}:{v}" for k, v in res["A_sup_sizes"].items()))
+    qv = sorted(res["q_vote_entropy"])
+    line("entropy q_vote, vong 1, full",
+         (f"{len(qv)} ca: min {qv[0]:.3f}  trung vi {quantile(qv, 0.5):.3f}  TB {sum(qv) / len(qv):.3f}"
+          f"  max {qv[-1]:.3f}" if qv else "n/a (khong ca nao co phieu co nhan)")
+         + "   (mo ta, SAP 7, QD8)")
+    if res["q_vote_no_ballot"]:
+        print(f"       {res['q_vote_no_ballot']} ca khong co phieu vong 1 nao co nhan (VH-6):"
+              " khong co q_vote, dem rieng, khong tinh 0")
 
     block("KHOI 3 - STABILITY")
     vals = res["M06_values"]
@@ -1727,7 +1778,19 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
         est, ci = _rate(k, n)
         add(f"| {annotator} | {est} | {ci} |")
     add("")
-    add("⏳ Entropy `q_vote` chưa cài — SAP v1.0 chưa định nghĩa `q_vote` bằng công thức.")
+    qv = sorted(res["q_vote_entropy"])
+    if qv:
+        add(f"Entropy (log₂) của `q_vote`, vòng 1, mã chính mức đầy đủ, {len(qv)} ca: nhỏ nhất "
+            f"{qv[0]:.3f} · trung vị {quantile(qv, 0.5):.3f} · trung bình {sum(qv) / len(qv):.3f} "
+            f"· lớn nhất {qv[-1]:.3f}.")
+    else:
+        add("Entropy (log₂) của `q_vote`: không ca nào có phiếu vòng 1 có nhãn.")
+    add("`q_vote(i)(c) = |{r : y(i,r) = c}| / R_i` trên phiếu vòng 1, định nghĩa duyệt ở biên bản v1.5")
+    add("QĐ8: `INSUFFICIENT` (và `OUT_OF_CODEBOOK` khi cờ VH-5 bật) là một nhãn; phiếu không có mã chính")
+    add("(VH-6) không tính vào `R_i`. Chỉ số mô tả (SAP §7), không đọc với ngưỡng nào.")
+    if res["q_vote_no_ballot"]:
+        add(f"{res['q_vote_no_ballot']} ca không có phiếu vòng 1 nào có nhãn — không có `q_vote`, "
+            "đếm riêng, không tính là 0.")
     add("")
 
     add("## 5. Phân tích các ca bất đồng điển hình")
