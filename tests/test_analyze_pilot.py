@@ -1419,5 +1419,35 @@ class RetestListMandatoryTests(unittest.TestCase):
         self.assertIs(ap.load_pilot(folder)["du_lieu_gia"], True)
 
 
+class GreyG5bPreAgreedHandlingTests(unittest.TestCase):
+    """QD5 of the decision minutes v1.5 (2026-09-29), KQ-11 path (b): G5b is accepted
+    in advance to fall grey on N_tr = 20, and the handling -- q_sup stays a
+    secondary analysis -- is fixed before any data. The skeleton must carry that
+    handling, so nobody chooses it after seeing the Spearman."""
+
+    def _md(self, g5b_reading):
+        res, g2 = _fixture()
+        rows = ap.go_nogo(res, g2, T)
+        for r in rows:
+            for c in r["clauses"]:
+                if c["id"] == "G5b":
+                    c["reading"] = g5b_reading
+        return ap.report_md(res, _config(), rows, Path("du_lieu"), {}, g2)
+
+    def test_the_pre_agreed_handling_is_always_in_the_skeleton(self):
+        for reading in ("vung_xam", "khong_khop", "khop"):
+            with self.subTest(reading=reading):
+                md = self._md(reading)
+                self.assertIn("biên bản v1.5 QĐ5", md)
+                self.assertIn("phân tích phụ", md)
+
+    def test_a_grey_g5b_says_the_handling_applies_to_this_run(self):
+        self.assertIn("Lượt này G5b ở vùng xám", self._md("vung_xam"))
+        self.assertNotIn("Lượt này G5b ở vùng xám", self._md("khong_khop"))
+
+    def test_the_handling_comes_before_the_team_leads_signature_block(self):
+        md = self._md("vung_xam")
+        self.assertLess(md.index("biên bản v1.5 QĐ5"), md.index("Quyết định của trưởng nhóm"))
+
 if __name__ == "__main__":
     unittest.main()

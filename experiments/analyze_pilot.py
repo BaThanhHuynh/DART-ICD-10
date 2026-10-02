@@ -1580,6 +1580,9 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     if grey:
         print("  !! Vung xam - xu theo go/no-go muc 4 (thu them ca, hoac quyet theo huong")
         print(f"     than trong hon; KHONG duoc noi nguong): {', '.join(grey)}")
+    if "G5b" in grey:
+        print("  !! G5b xam: da chot TRUOC (bien ban v1.5 QD5, KQ-11 duong b) - giu q_sup lam")
+        print("     phan tich phu cho toi khi co bang chung on dinh; khong them ca test-retest.")
     print("  !! Canh bao M12 (SAP 5.12): bien 8 pp tro o G1 (n = 100) nhung siet o G3")
     print("     khi N_bd nho; khong nguong nao tu xac nhan duoc chinh no (P(dat) ~ 50%")
     print("     khi gia tri that nam dung tai nguong).")
@@ -1869,6 +1872,17 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("⚠️ **Hai cảnh báo M12** (SAP §5.12): biên 8 điểm phần trăm trơ ở G1 (n = 100) nhưng siết mạnh")
     add("ở G3 khi `N_bd` nhỏ; và không ngưỡng nào tự xác nhận được chính nó — khi giá trị thật nằm")
     add("đúng tại ngưỡng, P(đạt) ≈ 50 %.")
+    add("")
+    add("**Cách xử G5b đã chốt trước khi có dữ liệu** (biên bản v1.5 QĐ5, KQ-11 đường b): giữ 20 ca")
+    add("test–retest, và G5b (Spearman `q_sup` trên `N_tr` = 20) được chấp nhận trước là sẽ rơi vùng")
+    add("xám. Khi đó quyết theo hướng thận trọng hơn: giữ `q_sup` làm **phân tích phụ** cho tới khi có")
+    add("bằng chứng ổn định; không thu thêm ca test–retest. Lý do: power v1.0 KQ-11 — ở `N_tr` = 20,")
+    add("G5b chỉ quyết được khi ρ thật dưới khoảng 0,17 hoặc trên khoảng 0,83.")
+    g5b = next((c for r in rows for c in r["clauses"] if c["id"] == "G5b"), None)
+    if g5b is not None and g5b["reading"] == "vung_xam":
+        add("")
+        add(f"→ **Lượt này G5b ở vùng xám** ({_vi(g5b['estimate'])}, CI 95 % {_vi(g5b['ci'])}): áp đúng")
+        add("cách xử trên. Đây là quyết định đã khoá, không phải lựa chọn sau khi xem số.")
     add("")
     add("**Quyết định của trưởng nhóm** (go/no-go §4 — script không ký thay):")
     add("")
