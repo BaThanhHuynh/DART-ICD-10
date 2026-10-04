@@ -64,7 +64,7 @@ class GeneratorV2Tests(unittest.TestCase):
             MethodSpec("raps_dual", "raps", grid_size=51, raps_lambda=0.02, k_reg=3),
         ]
         for method in methods:
-            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
+            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
             self.assertGreaterEqual(result["intersection_coverage"], 0.0)
             self.assertLessEqual(result["intersection_coverage"], 1.0)
             self.assertGreaterEqual(result["average_set_size"], 1.0)

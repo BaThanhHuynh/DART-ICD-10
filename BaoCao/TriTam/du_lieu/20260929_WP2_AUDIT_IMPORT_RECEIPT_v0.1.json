@@ -1,0 +1,33 @@
+{
+  "source_filename": "20260929_WP2_KIEM_LAI_69_v0_6_Tam_xacnhan.xlsx",
+  "source_sha256": "2d50c351c3d15e1ddc8de0e1fecc3507ae93efe0f03a788c25a230318d2b4ff5",
+  "rows": 69,
+  "source_metadata_unchanged": true,
+  "result_counts": {
+    "pass": 66,
+    "uncertain": 2,
+    "reinstate": 1
+  },
+  "reason_handling": "verbatim from submitted workbook; no rewriting or AI decision",
+  "random_sample": {
+    "n": 48,
+    "reinstate": 0,
+    "uncertain": 0,
+    "two_sided_clopper_pearson_upper95": 0.07397278534728025,
+    "one_sided_clopper_pearson_upper95": 0.06050340934889431
+  },
+  "targeted": {
+    "n": 21,
+    "reinstate": 1,
+    "uncertain": 2,
+    "pass": 18
+  },
+  "action_threshold_4_reinstates_met": false,
+  "unresolved": [
+    "WP2-290",
+    "WP2-552"
+  ],
+  "reinstate": [
+    "WP2-334"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "status": "complete",
+  "classification": "supplementary",
+  "of_record": false,
+  "source_commit": "e08bdbe06c5ed491e66f5a14e2f8cc615412444b",
+  "locked_sha256": "b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29",
+  "cells": [
+    {
+      "cell": "unbalanced_30__high_ambiguity",
+      "rows": 400,
+      "raw_sha256": "70ad5be64b317948baa78b41e98e26424630b59881b1d71b3ece962da81cd887",
+      "metadata_sha256": "342255103c8846159a885135ffee2bba67f5327fc61046cdb34239b5f56996b0"
+    },
+    {
+      "cell": "unbalanced_30__id_moderate",
+      "rows": 400,
+      "raw_sha256": "fecd2248c9f7759f140d1c038acc30d81f8860548429e6707710e4c609e0ac23",
+      "metadata_sha256": "00da17a71cce9723d02c790214f2f4485bdac02d7b7b9834565d8e692fefa9db"
+    },
+    {
+      "cell": "unbalanced_30__long_tail",
+      "rows": 400,
+      "raw_sha256": "6b65e7173e31c45c6ac7cc97c1515a00c86dd2db2cf98c7d43edea942d9fc20e",
+      "metadata_sha256": "f9d94aad97b322a18b0369cea1759f24ede5c4f599ded87264cd8ed0098b1fd3"
+    },
+    {
+      "cell": "unbalanced_30__ood_cross_chapter",
+      "rows": 400,
+      "raw_sha256": "7a255de5af57eb8df9e9839797e01dbf3302cb30e10391cbdfba5a6d053b7d99",
+      "metadata_sha256": "b7660d53ad258c80b2d288da99687d93018cb4eccbfaed5d114e7f3be591b127"
+    },
+    {
+      "cell": "unbalanced_30__overconfident_shift",
+      "rows": 400,
+      "raw_sha256": "69a989b674d7e9bec5bb2f114a3c14fde2ee37a0d13af69dbb8479da48109edc",
+      "metadata_sha256": "3318c15be1af207d441b90575088a1852af442af09626756710557089482cf74"
+    },
+    {
+      "cell": "unbalanced_30__q_mismatch",
+      "rows": 400,
+      "raw_sha256": "b21d7647b3073738ef45eae47681235ba4fed219c571292ceaa1bfca0b69f6d2",
+      "metadata_sha256": "6b14e36a5d3a4aa98b6404fa66e166dda0ef983753d5a590795f97afec2193b1"
+    },
+    {
+      "cell": "unbalanced_40__high_ambiguity",
+      "rows": 400,
+      "raw_sha256": "1b910dfdf76580ea62496442db51fe67b4b83c86114adec4c243aaf69e8be115",
+      "metadata_sha256": "8db9811b19e9f0813465cec8b1fe8d7ece5d37e87061db9b0a390771aa9df153"
+    },
+    {
+      "cell": "unbalanced_40__id_moderate",
+      "rows": 400,
+      "raw_sha256": "d29b421985d41b69002eb3d924e29a7e087142eebf43af2ff19f3f6ad6f1cff6",
+      "metadata_sha256": "4500c133e04ef850e6644f3c5825715a11ed29488fcedd3d41f959bca26157b3"
+    },
+    {
+      "cell": "unbalanced_40__long_tail",
+      "rows": 400,
+      "raw_sha256": "7c1575915a10b341c75fdde9e2944076ba11630130def29de71a79cd7760e5c2",
+      "metadata_sha256": "ff48735bee34e5490fe3c4bb502b6fd8eb24ae4811133397e034e41f9ded146a"
+    },
+    {
+      "cell": "unbalanced_40__ood_cross_chapter",
+      "rows": 400,
+      "raw_sha256": "eec5b97912b656364aaba58acc130bb1b5167d18d52df252826cd0a9d6a2bbe2",
+      "metadata_sha256": "86190d9a5a17db58e83de572359e02d0a2c03babe83469fa2cb01df1faad5b0b"
+    },
+    {
+      "cell": "unbalanced_40__overconfident_shift",
+      "rows": 400,
+      "raw_sha256": "bfd7d1602e0026f927b3afd3192636d8aa4f2fda4c19b57124aca0a08a9c13b2",
+      "metadata_sha256": "0edae1f42d03abddca66e78a288a2cc771f3ccd6e421d73f1e0078baa09d6bdc"
+    },
+    {
+      "cell": "unbalanced_40__q_mismatch",
+      "rows": 400,
+      "raw_sha256": "da8c09de531866c847aade0d5724ebc8072330179c8de2125019fddf52a41b69",
+      "metadata_sha256": "a939c752158822a0347a927af56f071d89c04cbb44eb5a9c28746ee46e2ad46e"
+    }
+  ]
+}

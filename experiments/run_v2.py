@@ -111,9 +111,9 @@ def _task_worker(task: dict[str, Any]) -> list[dict[str, Any]]:
         )
         if key not in cache:
             cal_sequences = build_case_sequences(
-                spec, calibration_cases, method, "calibration"
+                spec, calibration_cases, method, "calibration", dataset_seed=task["seed"]
             )
-            test_sequences = build_case_sequences(spec, test_cases, method, "test")
+            test_sequences = build_case_sequences(spec, test_cases, method, "test", dataset_seed=task["seed"])
             cache[key] = (cal_sequences, test_sequences, None)
         cal_sequences, test_sequences, _ = cache[key]
         if method.calibration_mode not in TARGET_MODES and key not in dual_cache:
@@ -340,6 +340,8 @@ def main() -> None:
         "config_snapshot": config,
         "method_specs": methods_raw,
         "python_version": sys.version,
+        "PYTHONHASHSEED": os.environ.get("PYTHONHASHSEED"),
+        "u_scheme": "method_dataset_split_v1",
         "numpy_version": np.__version__,
         "config": str(args.config),
         "paired_datasets": len(tasks),

@@ -5,6 +5,8 @@ to be added to its key. These tests check the local and grid paths separately.
 """
 import hashlib
 import json
+import os
+import platform
 import unittest
 from dataclasses import asdict
 from pathlib import Path
@@ -62,8 +64,8 @@ def deterministic_snapshot():
                sim.MethodSpec("crsvp", "crsvp", max_complexity=3, grid_size=21)]
     spec, cal, test = cases()
     family = {m.name: canonical([
-        sim.build_case_sequences(spec, cal, m, "calibration"),
-        sim.build_case_sequences(spec, test, m, "test")]) for m in methods}
+        sim.build_case_sequences(spec, cal, m, "calibration", dataset_seed=11),
+        sim.build_case_sequences(spec, test, m, "test", dataset_seed=11)]) for m in methods}
     local = [sim.run_method_on_cases(spec, cal, test, m, .1, .2, dataset_seed=11) for m in methods]
     return canonical(dict(families=family, local=local, grid=run_v2._task_worker(task(methods))))
 
@@ -112,9 +114,48 @@ class RandomizedUTests(unittest.TestCase):
             fingerprints.append(hashlib.sha256(json.dumps(captured, sort_keys=True).encode()).hexdigest())
         self.assertEqual(len(set(fingerprints)), 1)
 
-    def test_5_deterministic_families_and_metrics_are_bit_identical(self):
+    def test_5_deterministic_families_ignore_randomization_stream(self):
+        spec, cal, _ = cases()
+        for family in ("flat", "hncs", "crsvp"):
+            method = sim.MethodSpec(family, family, gamma=.5, grid_size=21,
+                                    max_complexity=3)
+            expected = [sim.build_family_sequence(
+                spec.hierarchy, case.probabilities, method.family,
+                gamma=method.gamma, grid_size=method.grid_size,
+                raps_lambda=method.raps_lambda, k_reg=method.k_reg,
+                max_complexity=method.max_complexity, u=0.0) for case in cal]
+            for dataset_seed in (11, 12):
+                for split in ("calibration", "test"):
+                    with self.subTest(family=family, seed=dataset_seed, split=split):
+                        self.assertEqual(sim.build_case_sequences(
+                            spec, cal, method, split, dataset_seed=dataset_seed), expected)
+                first = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
+                                                dataset_seed=11)
+                other = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
+                                                dataset_seed=dataset_seed)
+                self.assertEqual(canonical(first), canonical(other))
+
+    def test_dataset_seed_is_required(self):
+        spec, cal, _ = cases()
+        method = sim.MethodSpec("aps", "aps", randomize=True)
+        with self.assertRaises(TypeError):
+            sim.build_case_sequences(spec, cal, method, "calibration")
+
+    def test_upper_layers_require_dataset_seed(self):
+        spec, cal, _ = cases()
+        method = sim.MethodSpec("flat", "flat")
+        with self.assertRaises(TypeError):
+            sim.run_method_on_cases(spec, cal, cal, method, .1, .2)
+        with self.assertRaises(TypeError):
+            sim.calibrate_case_sequences(spec, [], cal, method, .1, .2)
+
+    def test_6_frozen_snapshot_on_matching_runtime(self):
         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
         frozen = json.loads(path.read_text(encoding="utf-8"))
+        runtime = (platform.python_version(), np.__version__, os.getenv("PYTHONHASHSEED"))
+        required = (frozen["python"], frozen["numpy"], frozen["PYTHONHASHSEED"])
+        if runtime != required:
+            self.skipTest(f"Frozen snapshot requires Python/NumPy/hashseed {required}; got {runtime}")
         self.assertEqual(deterministic_snapshot(), frozen["snapshot"])
 
 

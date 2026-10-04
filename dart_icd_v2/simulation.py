@@ -306,15 +306,18 @@ def build_case_sequences(
     cases: Sequence[SyntheticCase],
     method: MethodSpec,
     split: str,
+    *,
+    dataset_seed: int,
 ) -> list[tuple[frozenset[str], ...]]:
     """Build one nested family per case, drawing randomization terms if asked.
 
     Calibration and test draw from separate streams derived from the method
-    seed, so a run is reproducible and the two splits never share draws.
+    and dataset seeds, so dataset repetitions resample U while APS/RAPS
+    with the same method seed retain common draws within each split.
     """
     if method.randomize:
         stream = _SPLIT_STREAM[split]
-        rng = np.random.default_rng([method.seed, stream])
+        rng = np.random.default_rng([method.seed, dataset_seed, stream])
         us = rng.uniform(size=len(cases))
     else:
         us = np.zeros(len(cases))
@@ -336,16 +339,16 @@ def run_method_on_cases(
     method: MethodSpec,
     alpha: float,
     delta: float,
-    dataset_seed: int = 0,
+    dataset_seed: int,
 ) -> dict[str, float | str]:
     calibration_sequences = build_case_sequences(
-        spec, calibration_cases, method, "calibration"
+        spec, calibration_cases, method, "calibration", dataset_seed=dataset_seed
     )
     index, calibration_details = calibrate_case_sequences(
         spec, calibration_sequences, calibration_cases, method, alpha, delta,
         dataset_seed=dataset_seed,
     )
-    test_sequences = build_case_sequences(spec, test_cases, method, "test")
+    test_sequences = build_case_sequences(spec, test_cases, method, "test", dataset_seed=dataset_seed)
     predictions = [frozenset(sequence[index]) for sequence in test_sequences]
     metrics = evaluate_predictions(
         predictions,
@@ -366,7 +369,7 @@ def run_method_on_cases(
 
 
 def calibrate_case_sequences(
-    spec, sequences, cases, method, alpha, delta, dataset_seed=0, dual_calibration=None,
+    spec, sequences, cases, method, alpha, delta, dataset_seed, dual_calibration=None,
 ):
     """One dispatch shared by the local and multiprocessing runners.
 

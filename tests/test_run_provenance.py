@@ -64,6 +64,8 @@ class ProvenanceTests(unittest.TestCase):
                            env={**os.environ, "MPLBACKEND": "Agg", "MPLCONFIGDIR": str(work / "mplconfig"),
                                 "PYTHONIOENCODING": "utf-8", "PYTHONHASHSEED": "0"})
             metadata = json.loads((work / "output" / "run_metadata.json").read_text(encoding="utf-8"))
+            self.assertEqual(metadata["PYTHONHASHSEED"], "0")
+            self.assertEqual(metadata["u_scheme"], "method_dataset_split_v1")
             self.assertEqual(metadata["repetitions"], 1)
             self.assertEqual(metadata["config_snapshot"]["repetitions"], 10)
             self.assertEqual(metadata["n_calibration_values"], [12])

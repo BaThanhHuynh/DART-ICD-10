@@ -1,0 +1,49 @@
+{
+  "source": "20260923_WP2_SCREENING_TriTam_v0.11.csv",
+  "source_sha256": "314652f95438d088309f8eb4d4fd9ae4e3cbbf6b27f6dc7c4b1e2f6a61e1d15c",
+  "scope": "Mechanical restoration of previously supplied raw responses; no new AI screening decisions",
+  "raw_response_counts": {
+    "previously_seen": 3,
+    "chưa chắc": 11,
+    "loại": 12,
+    "giữ": 4
+  },
+  "changed_ids": [
+    "WP2-117",
+    "WP2-128",
+    "WP2-137",
+    "WP2-141",
+    "WP2-165",
+    "WP2-166",
+    "WP2-177",
+    "WP2-193",
+    "WP2-261",
+    "WP2-276",
+    "WP2-370",
+    "WP2-394",
+    "WP2-483",
+    "WP2-536",
+    "WP2-571",
+    "WP2-572",
+    "WP2-575",
+    "WP2-589",
+    "WP2-610",
+    "WP2-619",
+    "WP2-620",
+    "WP2-623",
+    "WP2-639",
+    "WP2-642",
+    "WP2-646",
+    "WP2-647",
+    "WP2-658"
+  ],
+  "records": 670,
+  "warning": "Audit69 remains historical disputed evidence; not revalidated; approval fields retained as historical and not proof of independent reading",
+  "verification": "passed",
+  "output_sha256": "040c06e831a6a7eb9416fadeebfcb0155a7b403b06f05fe88ae77488478b42c8",
+  "decision_column_counts": {
+    "blank": 580,
+    "include": 10,
+    "exclude": 80
+  }
+}
