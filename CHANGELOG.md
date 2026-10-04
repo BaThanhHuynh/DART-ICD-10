@@ -3,6 +3,34 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-10-04
+
+### Code and tests
+
+- WP3B (Trí Tâm, PR #11, merged 2026-10-04): DEV-018 applied. U is drawn from
+  `default_rng([method.seed, dataset_seed, stream])`; `dataset_seed` has no default in
+  `build_case_sequences`, `run_method_on_cases` or `calibrate_case_sequences` (minutes v1.5
+  QD1); `run_metadata.json` records `PYTHONHASHSEED` and `u_scheme`. The frozen-snapshot
+  test now skips on any runtime other than the one that froze it; an in-process check
+  covers the deterministic families everywhere.
+- WP8 (Minh Hiền, PR #12, merged 2026-10-02): `q_vote` entropy (QD8); `--retest-list`
+  mandatory on real data with a round 2 (QD4, DEV-023), synthetic folders carry
+  `DU_LIEU_GIA.txt`; the G5b handling of QD5 printed in both reports.
+
+### Results
+
+- `results/wp3b_dev018_supplementary_20260929/`: APS/RAPS, 12 unbalanced cells × 200
+  seeds, supplementary, not of-record. Pending the independent review (DEV-020).
+
+### Governance
+
+- `DEVIATION_LOG.csv`: `applied_on` of DEV-018 and DEV-023 brought up to date;
+  `ARTIFACT_STATUS.csv` row for the supplementary results. `MANIFEST.csv` rebuilt in a
+  commit of its own.
+- Restored by Trí Tâm (QD10): five reports and the delegated author input of 18/09,
+  byte-identical to `649b850`; the 31/07 report docx back to the 05/09 version
+  (`894ab6c`, which is a commit, not a blob as minutes v1.5 says).
+
 ## Unreleased — 2026-09-29
 
 ### Protocol and docs
