@@ -1,0 +1,113 @@
+{
+  "checked_on": "2026-10-05",
+  "technical_checks": "pass",
+  "screening_rows": 670,
+  "audit_rows": 69,
+  "restored_adjacent_cells": 483,
+  "raw_responses_exact": 27,
+  "new_user_responses_exact": 3,
+  "decision_counts": {
+    "blank": 580,
+    "include": 11,
+    "exclude": 79
+  },
+  "audit_human_check_counts": {
+    "blank": 66,
+    "pass": 2,
+    "reinstate": 1
+  },
+  "pending_self_written_audit_ids": [
+    "WP2-022",
+    "WP2-035",
+    "WP2-036",
+    "WP2-042",
+    "WP2-056",
+    "WP2-060",
+    "WP2-071",
+    "WP2-076",
+    "WP2-079",
+    "WP2-080",
+    "WP2-094",
+    "WP2-099",
+    "WP2-106",
+    "WP2-112",
+    "WP2-125",
+    "WP2-127",
+    "WP2-142",
+    "WP2-144",
+    "WP2-149",
+    "WP2-197",
+    "WP2-213",
+    "WP2-218",
+    "WP2-231",
+    "WP2-238",
+    "WP2-251",
+    "WP2-256",
+    "WP2-257",
+    "WP2-265",
+    "WP2-274",
+    "WP2-295",
+    "WP2-305",
+    "WP2-319",
+    "WP2-322",
+    "WP2-336",
+    "WP2-346",
+    "WP2-351",
+    "WP2-363",
+    "WP2-383",
+    "WP2-385",
+    "WP2-396",
+    "WP2-401",
+    "WP2-411",
+    "WP2-421",
+    "WP2-430",
+    "WP2-439",
+    "WP2-450",
+    "WP2-454",
+    "WP2-463",
+    "WP2-472",
+    "WP2-484",
+    "WP2-494",
+    "WP2-502",
+    "WP2-503",
+    "WP2-513",
+    "WP2-514",
+    "WP2-529",
+    "WP2-541",
+    "WP2-551",
+    "WP2-553",
+    "WP2-555",
+    "WP2-562",
+    "WP2-571",
+    "WP2-582",
+    "WP2-606",
+    "WP2-611",
+    "WP2-617"
+  ],
+  "audit_groups": {
+    "random48": {
+      "n": 48,
+      "human_check_counts": {
+        "blank": 48
+      }
+    },
+    "targeted21_only": {
+      "n": 21,
+      "human_check_counts": {
+        "blank": 18,
+        "pass": 2,
+        "reinstate": 1
+      }
+    }
+  },
+  "hash_convention": "SHA256 after CRLF-to-LF only; BOM preserved",
+  "sha256_lf": {
+    "20260929_WP2_SCREENING_TriTam_v0.13.csv": "3cdb84697152fe29572b99c7479816cce9f724b8b8fe41190cabd009e0d7744a",
+    "20260929_WP2_EXCLUSION_AUDIT_v0.7.csv": "d3af2ef069cd111909f8c7994763a4a4184e4214e816dbc47ec053a9d1361127",
+    "20261005_WP2_PHAN_HOI_3_BAI_TriTam_v1.0.md": "9d62b5af273570bc9163efe4e8f4b022afaab1dd496a74b71f76112865390ebc",
+    "20261005_WP2_XAC_NHAN_NGAY_DOC_3_BAI.md": "4852a93f520c4e513492c9e2d99036080f2083c26c67ce3ada145edd8a86942d",
+    "20261005_WP2_SCREENING_TriTam_v0.14.csv": "17238c6fcd8bf420c9ac5a99f21d3060c8c04f79d15accd1bf954f00fccdc0a3",
+    "20261005_WP2_EXCLUSION_AUDIT_v0.8.csv": "9f68c50f67c3e8edcdeaeb8969f51214e03128d6aa7c8f8fd6cbb52f337e15cf"
+  },
+  "task_4_4_status": "technical_correction_ready;66_self_written_audit_reasons_pending;Hien_review_pending"
+}
