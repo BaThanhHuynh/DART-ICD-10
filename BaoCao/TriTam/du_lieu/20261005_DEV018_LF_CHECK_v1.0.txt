@@ -1,0 +1,42 @@
+Clean git archive outside repository; no .git required.
+Revision 8df0e6281a9197415566c2061b62a1ef643491c2
+Runtime 3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]
+lf: exit 0
+Verified LF receipt, 12 cells, 4800 rows; supplementary summary written.
+
+All 144 mean/MCSE values equal historical supplementary summary exactly.
+crlf: exit 0
+Verified LF receipt, 12 cells, 4800 rows; supplementary summary written.
+
+tampered_raw: exit 1
+Traceback (most recent call last):
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 91, in <module>
+    result = verify()
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 39, in verify
+    require(digest(lf(path.read_bytes())) == item['sha256_lf'], f"LF hash mismatch: {item['path']}")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 29, in require
+    raise ValueError(message)
+ValueError: LF hash mismatch: results/wp3b_dev018_supplementary_20260929/unbalanced_30__id_moderate/simulation_v2_runs.csv
+
+missing_receipt_entry: exit 1
+Traceback (most recent call last):
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 91, in <module>
+    result = verify()
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 54, in verify
+    require(len(paths) == len(set(paths)) and set(paths) == required, 'Incomplete or duplicate receipt inventory')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 29, in require
+    raise ValueError(message)
+ValueError: Incomplete or duplicate receipt inventory
+
+lf: exit 1
+Traceback (most recent call last):
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 90, in <module>
+    require(not args.output.exists(), 'Refusing to overwrite output')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Tam\AppData\Local\Temp\dart-lf-check-25ue5s10\BaoCao\TriTam\du_lieu\20261005_DEV018_summarize_supplement_v0.2.py", line 29, in require
+    raise ValueError(message)
+ValueError: Refusing to overwrite output
+
+Existing output overwrite rejected; no historical result modified.
