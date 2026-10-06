@@ -1,0 +1,167 @@
+diff --git a/tests/test_randomized_u.py b/tests/test_randomized_u.py
+index b59396c..e7b9537 100644
+--- a/tests/test_randomized_u.py
++++ b/tests/test_randomized_u.py
+@@ -5,6 +5,8 @@ to be added to its key. These tests check the local and grid paths separately.
+ """
+ import hashlib
+ import json
++import os
++import platform
+ import unittest
+ from dataclasses import asdict
+ from pathlib import Path
+@@ -62,8 +64,8 @@ def deterministic_snapshot():
+                sim.MethodSpec("crsvp", "crsvp", max_complexity=3, grid_size=21)]
+     spec, cal, test = cases()
+     family = {m.name: canonical([
+-        sim.build_case_sequences(spec, cal, m, "calibration"),
+-        sim.build_case_sequences(spec, test, m, "test")]) for m in methods}
++        sim.build_case_sequences(spec, cal, m, "calibration", dataset_seed=11),
++        sim.build_case_sequences(spec, test, m, "test", dataset_seed=11)]) for m in methods}
+     local = [sim.run_method_on_cases(spec, cal, test, m, .1, .2, dataset_seed=11) for m in methods]
+     return canonical(dict(families=family, local=local, grid=run_v2._task_worker(task(methods))))
+ 
+@@ -112,9 +114,48 @@ class RandomizedUTests(unittest.TestCase):
+             fingerprints.append(hashlib.sha256(json.dumps(captured, sort_keys=True).encode()).hexdigest())
+         self.assertEqual(len(set(fingerprints)), 1)
+ 
+-    def test_5_deterministic_families_and_metrics_are_bit_identical(self):
++    def test_5_deterministic_families_ignore_randomization_stream(self):
++        spec, cal, _ = cases()
++        for family in ("flat", "hncs", "crsvp"):
++            method = sim.MethodSpec(family, family, gamma=.5, grid_size=21,
++                                    max_complexity=3)
++            expected = [sim.build_family_sequence(
++                spec.hierarchy, case.probabilities, method.family,
++                gamma=method.gamma, grid_size=method.grid_size,
++                raps_lambda=method.raps_lambda, k_reg=method.k_reg,
++                max_complexity=method.max_complexity, u=0.0) for case in cal]
++            for dataset_seed in (11, 12):
++                for split in ("calibration", "test"):
++                    with self.subTest(family=family, seed=dataset_seed, split=split):
++                        self.assertEqual(sim.build_case_sequences(
++                            spec, cal, method, split, dataset_seed=dataset_seed), expected)
++                first = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
++                                                dataset_seed=11)
++                other = sim.run_method_on_cases(spec, cal, cal, method, .1, .2,
++                                                dataset_seed=dataset_seed)
++                self.assertEqual(canonical(first), canonical(other))
++
++    def test_dataset_seed_is_required(self):
++        spec, cal, _ = cases()
++        method = sim.MethodSpec("aps", "aps", randomize=True)
++        with self.assertRaises(TypeError):
++            sim.build_case_sequences(spec, cal, method, "calibration")
++
++    def test_upper_layers_require_dataset_seed(self):
++        spec, cal, _ = cases()
++        method = sim.MethodSpec("flat", "flat")
++        with self.assertRaises(TypeError):
++            sim.run_method_on_cases(spec, cal, cal, method, .1, .2)
++        with self.assertRaises(TypeError):
++            sim.calibrate_case_sequences(spec, [], cal, method, .1, .2)
++
++    def test_6_frozen_snapshot_on_matching_runtime(self):
+         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
+         frozen = json.loads(path.read_text(encoding="utf-8"))
++        runtime = (platform.python_version(), np.__version__, os.getenv("PYTHONHASHSEED"))
++        required = (frozen["python"], frozen["numpy"], frozen["PYTHONHASHSEED"])
++        if runtime != required:
++            self.skipTest(f"Frozen snapshot requires Python/NumPy/hashseed {required}; got {runtime}")
+         self.assertEqual(deterministic_snapshot(), frozen["snapshot"])
+ 
+ 
+diff --git a/tests/test_run_provenance.py b/tests/test_run_provenance.py
+index 9f276f8..3834749 100644
+--- a/tests/test_run_provenance.py
++++ b/tests/test_run_provenance.py
+@@ -64,6 +64,8 @@ class ProvenanceTests(unittest.TestCase):
+                            env={**os.environ, "MPLBACKEND": "Agg", "MPLCONFIGDIR": str(work / "mplconfig"),
+                                 "PYTHONIOENCODING": "utf-8", "PYTHONHASHSEED": "0"})
+             metadata = json.loads((work / "output" / "run_metadata.json").read_text(encoding="utf-8"))
++            self.assertEqual(metadata["PYTHONHASHSEED"], "0")
++            self.assertEqual(metadata["u_scheme"], "method_dataset_split_v1")
+             self.assertEqual(metadata["repetitions"], 1)
+             self.assertEqual(metadata["config_snapshot"]["repetitions"], 10)
+             self.assertEqual(metadata["n_calibration_values"], [12])
+diff --git a/tests/test_runner_integration.py b/tests/test_runner_integration.py
+index cd1b7fa..199afb6 100644
+--- a/tests/test_runner_integration.py
++++ b/tests/test_runner_integration.py
+@@ -30,7 +30,7 @@ class RunnerIntegrationTests(unittest.TestCase):
+             method = MethodSpec(
+                 f"crsvp_r{max_complexity}_dual", "crsvp", max_complexity=max_complexity
+             )
+-            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
++            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
+             self.assertGreaterEqual(result["intersection_coverage"], 0.0)
+             self.assertLessEqual(result["intersection_coverage"], 1.0)
+             self.assertGreaterEqual(result["average_set_size"], 1.0)
+@@ -40,12 +40,12 @@ class RunnerIntegrationTests(unittest.TestCase):
+         spec, cal, test = self._cases()
+         plain = run_method_on_cases(
+             spec, cal, test, MethodSpec("aps_dual", "aps", grid_size=51),
+-            alpha=0.1, delta=0.2,
++            alpha=0.1, delta=0.2, dataset_seed=0,
+         )
+         randomized = run_method_on_cases(
+             spec, cal, test,
+             MethodSpec("aps_rand_dual", "aps", grid_size=51, randomize=True, seed=3),
+-            alpha=0.1, delta=0.2,
++            alpha=0.1, delta=0.2, dataset_seed=0,
+         )
+         self.assertGreaterEqual(randomized["intersection_coverage"], 0.0)
+         self.assertLessEqual(randomized["intersection_coverage"], 1.0)
+@@ -56,8 +56,8 @@ class RunnerIntegrationTests(unittest.TestCase):
+     def test_randomized_run_is_reproducible_from_its_seed(self):
+         spec, cal, test = self._cases()
+         method = MethodSpec("aps_rand", "aps", grid_size=51, randomize=True, seed=7)
+-        first = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
+-        second = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
++        first = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
++        second = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
+         self.assertEqual(first["average_set_size"], second["average_set_size"])
+         self.assertEqual(
+             first["intersection_coverage"], second["intersection_coverage"]
+@@ -66,7 +66,7 @@ class RunnerIntegrationTests(unittest.TestCase):
+     def test_crsvp_runs_on_the_forty_label_unbalanced_tree(self):
+         spec, cal, test = self._cases(n_labels=40, shape="unbalanced")
+         method = MethodSpec("crsvp_r3_dual", "crsvp", max_complexity=3)
+-        result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
++        result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
+         self.assertGreaterEqual(result["average_set_size"], 1.0)
+ 
+     def test_target_methods_share_data_and_are_order_independent(self):
+@@ -102,15 +102,15 @@ class RunnerIntegrationTests(unittest.TestCase):
+                                    plausibility={case.primary: 1.0}) for case in test]
+         for mode in ("set_min_cp", "partial_max_cp", "mc_cp"):
+             method = MethodSpec(mode, "lac", mode, mc_samples=10)
+-            before = run_method_on_cases(spec, cal, test, method, .1, .2)
+-            after = run_method_on_cases(spec, cal, changed_targets, method, .1, .2)
++            before = run_method_on_cases(spec, cal, test, method, .1, .2, dataset_seed=0)
++            after = run_method_on_cases(spec, cal, changed_targets, method, .1, .2, dataset_seed=0)
+             self.assertEqual(before["calibrated_index"], after["calibrated_index"])
+             self.assertEqual(before["average_set_size"], after["average_set_size"])
+ 
+     def test_risk_ablations_select_their_own_thresholds(self):
+         spec, cal, test = self._cases()
+         results = {mode: run_method_on_cases(spec, cal, test, MethodSpec(mode, "flat", mode),
+-                                           alpha=.3, delta=.1)
++                                           alpha=.3, delta=.1, dataset_seed=0)
+                    for mode in ("dual", "intersection", "mass")}
+         self.assertNotEqual(results["intersection"]["calibrated_index"],
+                             results["mass"]["calibrated_index"])
+diff --git a/tests/test_simulation_v2.py b/tests/test_simulation_v2.py
+index 6f0dda7..0cd6de0 100644
+--- a/tests/test_simulation_v2.py
++++ b/tests/test_simulation_v2.py
+@@ -64,7 +64,7 @@ class GeneratorV2Tests(unittest.TestCase):
+             MethodSpec("raps_dual", "raps", grid_size=51, raps_lambda=0.02, k_reg=3),
+         ]
+         for method in methods:
+-            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2)
++            result = run_method_on_cases(spec, cal, test, method, alpha=0.1, delta=0.2, dataset_seed=0)
+             self.assertGreaterEqual(result["intersection_coverage"], 0.0)
+             self.assertLessEqual(result["intersection_coverage"], 1.0)
+             self.assertGreaterEqual(result["average_set_size"], 1.0)
