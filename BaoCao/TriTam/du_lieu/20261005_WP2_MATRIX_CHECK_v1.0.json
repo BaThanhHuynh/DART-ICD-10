@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-10-05",
+  "status": "technical_preparation_pass_human_verification_pending",
+  "rows": 25,
+  "old_rows_unchanged": 18,
+  "old_AI_extractions_preserved": 6,
+  "human_verifications_added": 0,
+  "verified_by_blank": 25,
+  "new_rows_pending_human_Guarantee": 7,
+  "six_PDF_hashes": [
+    {
+      "record_id": "WP2-261",
+      "sha256": "60817d85b4d2a8d07d046b126520f9347d6897e93d8011c8eabacfdae64a9cb8",
+      "matches_previous_source": true
+    },
+    {
+      "record_id": "WP2-387",
+      "sha256": "05d95197852f8d27b3a7d485942b0e2bd53e28c8033a7c4dc48527960763232c",
+      "matches_previous_source": true
+    },
+    {
+      "record_id": "WP2-150",
+      "sha256": "b6e9a838c3f596d6c593b189ecbd844ddedbb682abb5607580f7d7591bae1926",
+      "matches_previous_source": true
+    },
+    {
+      "record_id": "WP2-394",
+      "sha256": "ec010ffe4767ca57973636703379488ac6f45504b30fd57f4c94e12af09e3894",
+      "matches_previous_source": true
+    },
+    {
+      "record_id": "WP2-166",
+      "sha256": "d5d1f3b61ff2736c024a38c4fc657e25230d4ae75675aecc5d549715618a021c",
+      "matches_previous_source": true
+    },
+    {
+      "record_id": "WP2-572",
+      "sha256": "3e4d2fe72a201ad3cc635c4d5028c94e28262830bdadf300dce8ef206f2d2767",
+      "matches_previous_source": true
+    }
+  ],
+  "fulltext_334_status": "publisher_403;abstract_only;not_verified",
+  "screening_dependency": "tritam/week04-wp2-provenance@4baf320",
+  "of_record_changed": false,
+  "screening_changed": false,
+  "sha256_lf": {
+    "20260912_WP2_NOVELTY_MATRIX_v0.3.csv": "b1c405a195c04f0df0f2d4cc4a3109c82d7778377ba56a944ec18e794a1afa28",
+    "20260929_WP2_NOVELTY_MATRIX_DRAFT_v0.5.csv": "1e15630b3fbb1a9cafc7abd6b86368db6e9c7ca4551239dc249bf3f859b168d9",
+    "20261005_WP2_NOVELTY_MATRIX_DRAFT_v0.7.csv": "76cdc60536ba7c88b2d9478922f66d314a46a9d7537d9380b5080c5ecafccc44"
+  }
+}
