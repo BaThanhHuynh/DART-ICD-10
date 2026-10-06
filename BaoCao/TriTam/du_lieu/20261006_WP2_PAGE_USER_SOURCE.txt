@@ -1,0 +1,55 @@
+Số trang cụ thể
+
+WP2-261 — FavMac
+
+Theorem 4.5, 4.6, Eq. 18–23: trang 5 (Section 4.3–4.4 chắc chắn nằm trước trang 7, vì Figure 2 ở Section 6 xác nhận tại trang 7 qua marker ảnh gốc trong PDF — khớp gợi ý cũ)
+Proof Theorem 4.5 (Appendix A.3): trang 13
+Proof Theorem 4.6 (Appendix A.4): trang 14
+
+WP2-387 — Tree-based Multi-label CP
+
+Proposition 1–3, Theorem "-2" (Section 4): trang 11–12 (giữ theo gợi ý, đã verify nội dung khớp; không có marker riêng để tách chính xác hơn)
+
+WP2-150 — Cell-type annotation
+
+Công thức C_λ(x), Eq. 2–3 (Sections 2.2–2.3): trang 4–6 (giữ theo gợi ý, đã verify khớp)
+
+WP2-394 — Multi-Scale CP
+
+Mốc chắc chắn: Section 4 (Theoretical Results) mở đầu ~trang 5; Figure 1 (đầu Section 5) xác nhận tại trang 14 qua marker ảnh gốc.
+Ước lượng theo vị trí tương đối trong 9 trang giữa hai mốc đó (không có marker riêng từng theorem):
+Theorem 1: ~trang 5
+Theorem 2: ~trang 6
+Theorem 3 (proof dài nhất, Lagrange): ~trang 7–8
+Theorem 4: ~trang 9
+Theorem 5: ~trang 10–11
+
+WP2-166 — CRC under Non-Monotone Losses
+
+Theorem 1, Proposition 1–3 (Section 3.2): trang 7–8
+Proof (Appendix B.1): trang 24 trở đi
+
+WP2-572 — TRIAGE
+
+Section 3.3.2 (Three-Outcome Admission Rule): trang 10–11
+Câu guarantee chính (λ, Hoeffding–Bentkus, primal-dual): trang 11
+Figure 4: trang 11
+
+WP2-334 — N/A
+
+Đối chiếu WP2-166 và WP2-014
+
+Mình vừa đọc toàn văn cả hai bài (166 đã đọc trước đó, 014 vừa fetch). Đây không phải hai bài trùng nội dung dù tên gần giống nhau — cơ chế chứng minh khác hẳn nhau:
+
+WP2-166 đi theo hướng concentration trực tiếp: cố định một lưới hữu hạn Λ={λ_1,...,λ_m}, dùng Hoeffding + union bound trên lưới để ra một bound duy nhất E[L_{N+1}(λ̂)] ≤ α + D(m,n). Giả định loss bounded [0,B] i.i.d. (không chỉ exchangeable). Điểm mạnh riêng: có minimax lower bound Ω(√(log m/n)) (Proposition 1) chứng minh rate của họ là tối ưu — đây là thứ WP2-014 không có.
+
+WP2-014 (Angelopoulos, cùng tác giả bài CRC gốc) đi theo hướng hoàn toàn khác: quy mọi thứ về algorithmic stability (β-stability, kiểu leave-one-out). Theorem 1 là một meta-theorem tổng quát — chỉ cần exchangeability (không cần i.i.d.), áp dụng cho θ ở bất kỳ không gian nào: "nếu thuật toán β-stable so với một reference algorithm đã kiểm soát risk trên full data, thì thuật toán gốc cũng kiểm soát risk". Sau đó bài chứng minh β riêng cho từng lớp thuật toán khác nhau, không phải một bound chung:
+
+Grid search tổng quát (Proposition 2): dùng hàm Lambert W, không phải Hoeffding thường, ra rate Õ(1/√n).
+Loss liên tục Lipschitz (Proposition 3): β = L/(m(n+1)) — tất định, không cần concentration inequality.
+Selective classification (Proposition 4–5): β = 2max{α,1-α}E[K]/(n+1), với K là "số lần cắt ngưỡng", ước lượng bằng bootstrap.
+ERM đa chiều (Proposition 6–8, Theorem 2): mở rộng sang θ ∈ ℝ^d (đa chiều) qua gradient-stability — đây là phần mà WP2-166 không có (166 chỉ dừng ở λ vô hướng trên lưới 1 chiều). Có ứng dụng multigroup fairness (COMPAS) nhờ phần này.
+
+Cả hai đều có "sanity check" khôi phục CRC gốc khi loss đơn điệu — nhưng bằng cơ chế khác nhau: 166 cho D(m,n)→0 (bound chặt dần), 014 cho β=0 (stability triệt tiêu).
+
+Kết luận về trùng đóng góp: không trùng — hai cách tiếp cận độc lập, khác kỹ thuật chứng minh, khác phạm vi (166: 1-D, bound đơn, có minimax; 014: tổng quát hơn về số chiều và lớp thuật toán, không có minimax). Phần bạn cần tự quyết (vì chỉ bạn biết cơ chế guarantee thật của DART-ICD): DART-ICD gần với kiểu "concentration trên lưới hữu hạn" (166) hay kiểu "stability-based" (014) hơn — đây là câu hỏi 014 không tự trả lời được, Claude cũng không đoán thay được.
