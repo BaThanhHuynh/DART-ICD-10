@@ -1,0 +1,102 @@
+{
+  "received_on": "2026-10-06",
+  "reader_reported": "TriTam",
+  "read_on_reported": "2026-10-05",
+  "written_on_reported": "2026-10-06",
+  "authorship_statement": "User explicitly stated: lan nay la tu toi lam het. Record as self-read and self-written according to user, not as a new independent-reading claim.",
+  "source_sha256_raw": {
+    "20261006_WP2_GUARANTEE_USER_SOURCE.docx": "13cf49c6cc7f197cbe7f6848495cdd2c237f93035562ad84da0b64a57753ffa4",
+    "20261006_WP2_PAGE_USER_SOURCE.txt": "8a55ac22c697891b1dee00b54282ff80ddfc7007e9186087c846496378cd37b8"
+  },
+  "records": [
+    {
+      "record_id": "WP2-261",
+      "heading": "WP2-261 — FavMac",
+      "paragraphs": [
+        "Vị trí gợi ý khớp với PDF gốc. Nội dung xác nhận được:",
+        "Theorem 4.5 (expected cost control): với {Zi} exchangeable, threshold Tc (Eq. 18), ŜN+1 (Eq. 19) → E[C(ŜN+1; ZN+1)] ≤ c.",
+        "Theorem 4.6 (violation control): threshold Tc,δ (Eq. 21) → P{C(ŜN+1; ZN+1) ≤ c} ≥ 1 − δ.",
+        "Chứng minh ở Appendix A.3, A.4 — cả hai dựa trên exchangeability của Ci+, không cần giả định phân phối nào khác.",
+        "Eq. 18–23 đúng như gợi ý, khớp với mô tả trong CSV trước đó."
+      ]
+    },
+    {
+      "record_id": "WP2-387",
+      "heading": "WP2-387 — Tree-based Multi-label CP (TB)",
+      "paragraphs": [
+        "Số thứ tự định lý trong PDF khác với gợi ý (gợi ý ghi \"Proposition 2–3; Theorem -2\" — đây đúng là cách đánh số trong bản gốc, có một \"Theorem -2\" thật sự tồn tại trong bài, không phải lỗi trích xuất):",
+        "Proposition 1: validity của smoothed conformal p-value (phân phối uniform trên (0,1)).",
+        "Proposition 2: hierarchical testing với Σαi ≤ α → FWER control mạnh ở mức α.",
+        "Proposition 3: FWER của Procedure 2 (adaptive-alpha) nằm trong khoảng [α − 1/n, α].",
+        "Theorem \"-2\" (ký hiệu gốc trong bài): validity của prediction set — P{Y ∈ Ĉ} ≥ 1 − α; với Procedure 2 còn có chặn trên ≤ 1 − α + 1/n.",
+        "Vị trí: Section 4, đúng như gợi ý."
+      ]
+    },
+    {
+      "record_id": "WP2-150",
+      "heading": "WP2-150 — Conformal inference cho cell-type annotation (graph constraints)",
+      "paragraphs": [
+        "Vị trí gợi ý đúng (Sections 2.2–2.3):",
+        "Công thức Cλ(x): (prediction set theo ancestor trên DAG) và v = argmin... đúng như gợi ý \"equations 2–3 và công thức Cλ\".",
+        "Dùng Conformal Risk Control (Angelopoulos et al. 2022) làm nền, với loss function miscoverage, chọn λ̂ theo Eq. (3) của CRC gốc.",
+        "Không có chứng minh riêng mới trong bài cho phần core — nhóm tác giả áp dụng trực tiếp guarantee của CRC gốc (E[Lnew(λ̂)] ≤ α); đóng góp mới nằm ở cách xây Cλ(x) trên graph và resampling strategy cho label shift."
+      ]
+    },
+    {
+      "record_id": "WP2-394",
+      "heading": "WP2-394 — Multi-Scale Conformal Prediction",
+      "paragraphs": [
+        "Vị trí gợi ý khớp — nhưng có 5 theorem, không chỉ 1:",
+        "Theorem 1: coverage validity qua union bound — đúng như gợi ý.",
+        "Theorem 2: efficiency improvement (intersection set nhỏ hơn hoặc bằng từng scale).",
+        "Theorem 3: optimal allocation của αk qua Lagrange multiplier.",
+        "Theorem 4: conservative coverage dưới positive dependence giữa các scale.",
+        "Theorem 5: asymptotic optimality (hội tụ về minimal prediction set).",
+        "→ Nếu phiếu chỉ ghi \"Theorem 1; union-bound proof\" thì cần bổ sung, vì bài có khung lý thuyết rộng hơn nhiều so với gợi ý ban đầu."
+      ]
+    },
+    {
+      "record_id": "WP2-166",
+      "heading": "WP2-166 — Conformal Risk Control under Non-Monotone Losses",
+      "paragraphs": [
+        "Vị trí gợi ý đúng (Section 3.2, Theorem 1; Appendix B.1):",
+        "Theorem 1: E[LN+1(λ̂)] ≤ α + D(m,n), với D(m,n) = B√(log(2m)/2n) + B/(2√(2n·log(2m))), giả định loss bounded [0,B] i.i.d. theo từng λ trên lưới hữu hạn Λ = {λ1,...,λm}, tồn tại λ* ∈ Λ với R(λ*) < α.",
+        "Proposition 1: lower bound minimax Ω(√(log m / n)) — chứng minh rate tối ưu.",
+        "Proposition 2: Lipschitz refinement.",
+        "Proposition 3: exact control khi loss monotone (khôi phục guarantee CRC gốc).",
+        "Chứng minh ở Appendix B.1, đúng vị trí gợi ý."
+      ]
+    },
+    {
+      "record_id": "WP2-572",
+      "heading": "WP2-572 — TRIAGE",
+      "paragraphs": [
+        "Vị trí gợi ý đúng (Section 3.3.2; Figure 4). Đây là bài ứng dụng, không có theorem/proof riêng:",
+        "Không có chứng minh thống kê mới — TRIAGE kế thừa trực tiếp guarantee của Conformal Risk Control gốc (Angelopoulos et al., 2024, ref [17]), cùng pattern như WP2-150 (dùng CRC làm nền, không tự chứng minh). Đóng góp của bài nằm ở cách thiết kế admission rule và calibration cho bài toán lâm sàng.",
+        "Threshold λ hiệu chỉnh trên patient-disjoint split, dưới per-image under-grading loss: Lλ(x,y) = 1[r(ĉ|x) ≤ λ và ĉ under-grades y].",
+        "Per-patient risk mean bị chặn bằng Hoeffding–Bentkus upper confidence bound (δ = 0.10, α = 0.34) — khác với Hoeffding thường gặp ở các bài còn lại trong batch này (WP2-166, WP2-394).",
+        "Primal–dual coverage control: cập nhật Lagrange multiplier μ ≥ 0, nới threshold thành λ(1+μ) khi coverage tụt dưới target.",
+        "Admission rule 3 nhánh: Full Label (r(c*|x) ≤ λ và fine confidence ≥ τfine) / Partial Label (abnormal nhưng fine confidence thấp) / Rejection.",
+        "Figure 4(a): patient-grouped conformal risk calibrator — grid sweep đơn điệu theo λ, kiểm tra UCB qua Hoeffding–Bentkus, fallback về giá trị grid bảo thủ nhất nếu không λ nào được chứng nhận.",
+        "Figure 4(b): three-outcome admission rule workflow — relaxation λ(1+μ), kèm class-adaptive confidence floor [0.90, 0.98]."
+      ]
+    },
+    {
+      "record_id": "WP2-334",
+      "heading": "WP2-334 — chưa xác minh",
+      "paragraphs": [
+        "Maggot species, DART-HRMS: publisher trả về HTTP 403 (bài trên Analytical Chemistry, có DOI nhưng không có PDF mở). Cần truy cập qua thư viện trường hoặc nguồn khác."
+      ]
+    }
+  ],
+  "page_and_comparison_text_verbatim": "Số trang cụ thể\n\nWP2-261 — FavMac\n\nTheorem 4.5, 4.6, Eq. 18–23: trang 5 (Section 4.3–4.4 chắc chắn nằm trước trang 7, vì Figure 2 ở Section 6 xác nhận tại trang 7 qua marker ảnh gốc trong PDF — khớp gợi ý cũ)\nProof Theorem 4.5 (Appendix A.3): trang 13\nProof Theorem 4.6 (Appendix A.4): trang 14\n\nWP2-387 — Tree-based Multi-label CP\n\nProposition 1–3, Theorem \"-2\" (Section 4): trang 11–12 (giữ theo gợi ý, đã verify nội dung khớp; không có marker riêng để tách chính xác hơn)\n\nWP2-150 — Cell-type annotation\n\nCông thức C_λ(x), Eq. 2–3 (Sections 2.2–2.3): trang 4–6 (giữ theo gợi ý, đã verify khớp)\n\nWP2-394 — Multi-Scale CP\n\nMốc chắc chắn: Section 4 (Theoretical Results) mở đầu ~trang 5; Figure 1 (đầu Section 5) xác nhận tại trang 14 qua marker ảnh gốc.\nƯớc lượng theo vị trí tương đối trong 9 trang giữa hai mốc đó (không có marker riêng từng theorem):\nTheorem 1: ~trang 5\nTheorem 2: ~trang 6\nTheorem 3 (proof dài nhất, Lagrange): ~trang 7–8\nTheorem 4: ~trang 9\nTheorem 5: ~trang 10–11\n\nWP2-166 — CRC under Non-Monotone Losses\n\nTheorem 1, Proposition 1–3 (Section 3.2): trang 7–8\nProof (Appendix B.1): trang 24 trở đi\n\nWP2-572 — TRIAGE\n\nSection 3.3.2 (Three-Outcome Admission Rule): trang 10–11\nCâu guarantee chính (λ, Hoeffding–Bentkus, primal-dual): trang 11\nFigure 4: trang 11\n\nWP2-334 — N/A\n\nĐối chiếu WP2-166 và WP2-014\n\nMình vừa đọc toàn văn cả hai bài (166 đã đọc trước đó, 014 vừa fetch). Đây không phải hai bài trùng nội dung dù tên gần giống nhau — cơ chế chứng minh khác hẳn nhau:\n\nWP2-166 đi theo hướng concentration trực tiếp: cố định một lưới hữu hạn Λ={λ_1,...,λ_m}, dùng Hoeffding + union bound trên lưới để ra một bound duy nhất E[L_{N+1}(λ̂)] ≤ α + D(m,n). Giả định loss bounded [0,B] i.i.d. (không chỉ exchangeable). Điểm mạnh riêng: có minimax lower bound Ω(√(log m/n)) (Proposition 1) chứng minh rate của họ là tối ưu — đây là thứ WP2-014 không có.\n\nWP2-014 (Angelopoulos, cùng tác giả bài CRC gốc) đi theo hướng hoàn toàn khác: quy mọi thứ về algorithmic stability (β-stability, kiểu leave-one-out). Theorem 1 là một meta-theorem tổng quát — chỉ cần exchangeability (không cần i.i.d.), áp dụng cho θ ở bất kỳ không gian nào: \"nếu thuật toán β-stable so với một reference algorithm đã kiểm soát risk trên full data, thì thuật toán gốc cũng kiểm soát risk\". Sau đó bài chứng minh β riêng cho từng lớp thuật toán khác nhau, không phải một bound chung:\n\nGrid search tổng quát (Proposition 2): dùng hàm Lambert W, không phải Hoeffding thường, ra rate Õ(1/√n).\nLoss liên tục Lipschitz (Proposition 3): β = L/(m(n+1)) — tất định, không cần concentration inequality.\nSelective classification (Proposition 4–5): β = 2max{α,1-α}E[K]/(n+1), với K là \"số lần cắt ngưỡng\", ước lượng bằng bootstrap.\nERM đa chiều (Proposition 6–8, Theorem 2): mở rộng sang θ ∈ ℝ^d (đa chiều) qua gradient-stability — đây là phần mà WP2-166 không có (166 chỉ dừng ở λ vô hướng trên lưới 1 chiều). Có ứng dụng multigroup fairness (COMPAS) nhờ phần này.\n\nCả hai đều có \"sanity check\" khôi phục CRC gốc khi loss đơn điệu — nhưng bằng cơ chế khác nhau: 166 cho D(m,n)→0 (bound chặt dần), 014 cho β=0 (stability triệt tiêu).\n\nKết luận về trùng đóng góp: không trùng — hai cách tiếp cận độc lập, khác kỹ thuật chứng minh, khác phạm vi (166: 1-D, bound đơn, có minimax; 014: tổng quát hơn về số chiều và lớp thuật toán, không có minimax). Phần bạn cần tự quyết (vì chỉ bạn biết cơ chế guarantee thật của DART-ICD): DART-ICD gần với kiểu \"concentration trên lưới hữu hạn\" (166) hay kiểu \"stability-based\" (014) hơn — đây là câu hỏi 014 không tự trả lời được, Claude cũng không đoán thay được.",
+  "plain_text_limit": "Paragraph text omits Word superscript/subscript formatting. Original DOCX is authoritative for mathematical typography.",
+  "matrix_import_status": "received_verbatim;pending_corrections;no_verified_by_written",
+  "pending": [
+    "394 theorem pages include estimates",
+    "572 section and Figure 4 page mismatch; guarantee scope unresolved",
+    "166 proposition page claim requires correction",
+    "334 full text unavailable",
+    "matrix signatures must be entered by reader"
+  ]
+}
