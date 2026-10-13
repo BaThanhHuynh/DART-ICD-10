@@ -1,0 +1,21 @@
+case_id,annotator_id,round,annotated_at,primary_code,insufficient,time_spent_sec,notes
+TR01,AI01,1,2026-10-12,N10,false,60,"N30 vừa có dấu hiệu dương (tiểu buốt, rắt) vừa bị sổ mã ghi «nghiêng N10 hơn là N30 đơn thuần» ở cột phủ định. Một quá trình nhiễm khuẩn ngược dòng: nên gán cả N30 và N10 «Ủng hộ», hay chỉ N10? Hướng dẫn chưa nói khi hai mã là hai tầng của cùng một bệnh."
+TR02,AI01,1,2026-10-12,K21,false,60,
+TR03,AI01,1,2026-10-12,K35,false,60,"Sổ mã K35 ghi «K35 và mã phụ khoa cùng conditional hoặc supported tùy dữ kiện» khi thiếu thông tin kinh nguyệt — «tùy dữ kiện» không đủ cụ thể: ca này đau hố chậu phải điển hình nhưng thiếu kinh nguyệt/khí hư, có được «Ủng hộ» K35 không?"
+TR04,AI01,1,2026-10-12,,true,60,"Trẻ 5 tuổi: sổ mã 23 nhóm soạn cho người lớn (nhiều mã phụ khoa, tiền liệt tuyến). Hướng dẫn chưa nói ca nhi xử lý thế nào."
+TR05,AI01,1,2026-10-12,K85,false,60,"Nguyên nhân và hậu quả: sỏi mật (K80) là căn nguyên của viêm tụy cấp (K85). Gán cả hai «Ủng hộ» rồi chia điểm có đúng ý «mức tin vào từng mã» không, hay điểm chỉ dành cho bệnh cảnh cấp hiện tại? Sổ mã K85 cũng ghi «chẩn đoán cần men tụy/hình ảnh» — mâu thuẫn với định nghĩa «Ủng hộ = có dấu hiệu dương»."
+TR06,AI01,1,2026-10-12,N70,false,60,
+TR07,AI01,1,2026-10-12,N30,false,60,"«Không sốt, không đau lưng» có tính là điều phủ định để chọn «Loại trừ» N10 không? Định nghĩa «Loại trừ» chỉ nêu ví dụ đã mổ bỏ cơ quan; chưa rõ việc VẮNG triệu chứng chính có đủ để loại trừ. Đã để trống N10."
+TR08,AI01,1,2026-10-12,K35,false,60,
+TR09,AI01,1,2026-10-12,N30,false,60,"Sổ mã N10 nêu đúng tình huống này (ớn lạnh, chưa đo sốt) → dễ. Gợi ý: ví dụ cụ thể như vậy trong sổ mã rất hữu ích."
+TR10,AI01,1,2026-10-12,A09,false,60,
+TR11,AI01,1,2026-10-12,N70,false,60,Kinh đúng ngày có đủ để «Loại trừ» O00 không? Về lâm sàng chưa loại hẳn được nếu chưa thử thai. Đã để trống O00. Cột «Khi nào loại trừ» của N83 ghi «sốt cao kèm khí hư hôi (nghiêng N70)» — «nghiêng» không phải «loại trừ»; cột này đang trộn hai nghĩa.
+TR12,AI01,1,2026-10-12,,true,60,
+TR13,AI01,1,2026-10-12,K35,false,60,
+TR14,AI01,1,2026-10-12,K29,false,60,"Đã cắt túi mật: sổ mã nhắc chỉ loại trừ sỏi túi mật, không loại trừ sỏi ống mật chủ. Vì K80 gộp cả hai nên không chọn được «Loại trừ» K80 cho trọn mã → để trống. Mã gộp nhiều vị trí làm nhãn «Loại trừ» khó dùng."
+TR15,AI01,1,2026-10-12,K30,false,60,"Mâu thuẫn lớn nhất của bộ: thư/hướng dẫn định nghĩa «Ủng hộ» = có dấu hiệu dương, nhưng sổ mã K30 ghi «chưa nội soi thì thường chỉ conditional». Ca này đủ tiêu chuẩn triệu chứng (no sớm, đầy bụng, nhiều tháng, không dấu hiệu báo động). Theo định nghĩa thì «Ủng hộ», theo sổ mã thì «Cần thêm thông tin». Các bác sĩ sẽ tách đôi ở đây."
+TR16,AI01,1,2026-10-12,K29,false,60,
+TR17,AI01,1,2026-10-12,,false,60,Không chọn «Loại trừ» N20/N10 vì «đi tiểu bình thường» chưa đủ phủ định sỏi thận. Câu 2 rõ.
+TR18,AI01,1,2026-10-12,N20,false,60,
+TR19,AI01,1,2026-10-12,K80,false,60,"Như ca 15: sổ mã K80 ghi «chưa có hình ảnh xác nhận sỏi → conditional», nhưng cơn đau quặn mật điển hình là dấu hiệu dương rõ. Cần chốt: điều kiện xác nhận trong cột «Khi nào cần thêm thông tin» có lấn được định nghĩa «Ủng hộ» không."
+TR20,AI01,1,2026-10-12,K58,false,60,

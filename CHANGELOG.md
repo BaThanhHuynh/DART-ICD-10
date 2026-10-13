@@ -5,6 +5,41 @@ are listed separately so a result change is never mistaken for a code change.
 
 ## Unreleased — 2026-10-13
 
+### Code and tests
+
+- WP4/WP5: `BaoCao/VanHoang/du_lieu/20261013_WP4_WP5_verify_v0.2.py` reads key v0.2 and allows the
+  allocation of DEV-024 (two_supported 4-5, has_conditional 3-5, new case type out_of_codebook 0-1
+  with its own rule). 15 PASS, 0 FAIL on key v0.2; the v0.1 script is untouched and still gives
+  15 PASS on key v0.1.
+- WP5: `BaoCao/VanHoang/du_lieu/20261013_WP5_phieu_bac_si_v1.1.py` reads codebook v1.1 and names the
+  ballots `..._v1.1.xlsx`. Layout, formulas, drop-downs, protection and the `doc` reader are
+  unchanged: formulas, data validations, sheet protection and conditional formatting of ballot D01
+  v1.1 equal v1.0 by XML comparison; only seven text cells of the codebook sheet differ.
+- WP5: `BaoCao/VanHoang/du_lieu/20261013_WP5_phieu_bac_si_v1.2.py`: `doc` now refuses a case sheet
+  whose hidden case id (F1) or annotator id (F2) is empty, instead of writing empty ids. A ballot
+  re-saved without hidden column F was read by v1.1 with 20 empty ids and is now refused on all 20
+  sheets; the AI01 ballot with ids still gives byte-identical CSVs. `tao` is unchanged, so ballots
+  stay v1.1. The v1.1 email now points to `doc` of v1.2.
+
+### Data
+
+- `BaoCao/VanHoang/du_lieu/20261013_WP5_SO_MA_CHO_BAC_SI_v1.1.csv`: codebook for physicians. Seven
+  cells differ from v1.0 (conditional_notes of K30, K35, K80, K85, N83; contradiction_notes of K80,
+  N83). Wording from section 6.2 of the AI01 report; not yet reviewed by Van Hoang.
+- `BaoCao/VanHoang/du_lieu/20261013_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.2.csv`: only TR17
+  (insufficient to out_of_codebook) and TR20 (two_supported to has_conditional, K58 supported, K59
+  conditional) differ from v0.1. The case narratives are unchanged.
+
+### Protocol
+
+- `BaoCao/VanHoang/file_nop/20261013_WP5_ANNOTATION_PROTOCOL_v1.3.md` replaces v1.2: section 2 now
+  defines supported, conditional and contradicted as decided in QD-C to QD-F of the AI01 rehearsal
+  report; v1.2 stays as it was. Training-set allocation now deviates from table 7.1 of the 31/07
+  guidance (DEV-024).
+- `BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.1/`: ballots D01-D03 and the email,
+  rebuilt for guideline v1.3 and codebook v1.1; the v1.0 package stays as it was. Not sent: it waits
+  for Van Hoang's review of the codebook wording.
+
 ### Results
 
 - QD4 of minutes v1.6 applied: the randomized-versus-non-randomized APS figures in
@@ -14,7 +49,27 @@ are listed separately so a result change is never mistaken for a code change.
   `ood_cross_chapter` precision result is kept, and each text says the old figures came from
   one shared draw of U. No raw result, of-record table or WP3 conclusion changes.
 
+### Governance
+
+- DEV-024 added to `DEVIATION_LOG.csv`. `ARTIFACT_STATUS.csv` is unchanged: it does not track the
+  WP5 files that the new ones replace.
+
 ## Unreleased — 2026-10-12
+
+### Code and tests
+
+- WP5: `BaoCao/VanHoang/du_lieu/20261012_WP5_phieu_bac_si_v1.0.py` builds one Excel
+  ballot per physician (one sheet per case, drop-down lists, a check cell enforcing the
+  rules of annotation protocol v1.2 sections 3-5) and reads filled ballots back into the
+  workbook v1.2 CSV tables with the standard library only. Checked in Excel 16: ten
+  scenarios give the expected messages; a filled ballot read back passes
+  `workbook_check --du-lieu` with 0 violations.
+
+### Protocol
+
+- WP5 physician package `BaoCao/VanHoang/file_nop/20261012_WP5_GOI_GUI_BAC_SI_v1.0/`:
+  ballots D01-D03 and a paste-ready email replacing the 23/09 invitation, whose dates
+  have passed. No rule of protocol v1.2 changes.
 
 ### Results
 

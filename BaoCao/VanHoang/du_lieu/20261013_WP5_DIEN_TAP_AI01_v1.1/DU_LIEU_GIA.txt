@@ -1,0 +1,7 @@
+DU LIEU GIA - nhan do AI gan (ma AI01), KHONG phai nhan cua bac si.
+Muc dich duy nhat: dien tap 20 ca WP5 de soi cho huong dan gan nhan v1.2 con mo ho
+(xem BaoCao/VanHoang/file_nop/20261013_WP5_BAO_CAO_DIEN_TAP_AI01_v1.0.md).
+Ban v1.1 thay ban nhap v1.0: nhan va diem giu nguyen tung dong (41/41), chi ghi chu duoc nguoi dung
+rut gon (csv.zip 13/10 18:43; 9 ca xoa ghi chu, TR03 va TR04 viet lai). Ma ca 'Ca NN' doi ve TRNN,
+annotator_id rong doi ve AI01. Ban nhap v1.0 da xoa ngay 13/10 theo lenh cua Ba Thanh (Thung rac Windows).
+Tep nay la dau hieu analyze_pilot.py doc de coi thu muc la du lieu gia (QD4, DEV-023); KHONG BAO GIO chep tep nay vao thu muc du lieu that.
