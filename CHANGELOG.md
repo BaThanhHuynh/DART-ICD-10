@@ -3,6 +3,35 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-10-13
+
+### Results
+
+- QD4 of minutes v1.6 applied: the randomized-versus-non-randomized APS figures in
+  `docs/DECISION_WP3.md`, `docs/knowledge/tri_thuc_bay.md` 7.5 and
+  `BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md` now quote the DEV-018 supplementary
+  comparison of Tri Tam's WP3B report v1.3, with the two corrections of QD4: the negative
+  `ood_cross_chapter` precision result is kept, and each text says the old figures came from
+  one shared draw of U. No raw result, of-record table or WP3 conclusion changes.
+
+## Unreleased — 2026-10-12
+
+### Results
+
+- `results/wp3b_dev018_supplementary_20260929/` scientifically accepted (minutes v1.6
+  QD3): LF hash receipt passes, one cell re-run from scratch matches all 400 rows, the
+  impact figures of Trí Tâm's WP3B report v1.3 reproduce with independent code. Against
+  the old U the randomized APS/RAPS means move beyond 3 paired MCSE in 89 of 96 pairs;
+  the decision table is unchanged (APS/RAPS outside G2).
+
+### Governance
+
+- Minutes v1.6 (`BaoCao/BaThanh/file_nop/20261012_BIEN_BAN_QUYET_DINH_v1.6.md`): DEV-023
+  signed (QD1); DEV-018 application accepted, including the keyword-only `dataset_seed`
+  and the `u_scheme` label (QD2). `DEVIATION_LOG.csv` `applied_on` of DEV-018 and DEV-023
+  extended; `ARTIFACT_STATUS.csv` row of the supplementary run set to
+  `complete_scientifically_accepted`. The three wording changes of QD4 are not applied yet.
+
 ## Unreleased — 2026-10-04
 
 ### Code and tests

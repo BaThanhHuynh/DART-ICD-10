@@ -43,8 +43,11 @@ bao giờ dùng làm baseline.**
 
 ### 7.5. Randomization quan trọng hơn cả việc chọn họ tập
 
-Thêm số hạng randomization vào APS làm đổi kích thước tập **−68,4 % … −72,5 %** và độ
-chính xác **+150 % … +182 %** ở các ô dễ — lớn hơn mọi hiệu ứng quy được cho cấu trúc cây.
+Đối chiếu bổ sung DEV-018, ghép theo dataset seed, cho thấy APS randomized so với APS không
+randomized đổi kích thước tập **−63,8 % … −68,7 %** và độ chính xác **+143,3 % … +173,9 %** ở
+`id_moderate`/`long_tail` trên hai cây. Đây là kết quả supplementary, không thay of-record; cần xem
+đồng thời IC/MM và kết quả OOD. Số cũ ở đây là số của **một** lần rút U dùng chung cho mọi ô, mọi
+cây, mọi seed (biên bản v1.6 QĐ3), nên đã thay bằng số bổ sung; số cũ vẫn còn trong lịch sử git.
 Nhưng không đồng đều: độ chính xác **giảm** dưới `ood_cross_chapter`, kích thước tập
 **tăng** dưới `overconfident_shift`. Báo cáo cả hai biến thể, không xoá biến thể nào.
 

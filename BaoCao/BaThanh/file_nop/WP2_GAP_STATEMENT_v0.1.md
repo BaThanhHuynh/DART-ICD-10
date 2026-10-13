@@ -63,7 +63,7 @@ dẫn 31/07, cộng ràng buộc bằng chứng thực tế của repo
 | Có báo cáo kết quả âm | Chỉ chọn scenario thuận lợi để báo cáo |
 | HNCS có lợi **trong điều kiện mismatch đã định trước**, trên cây tổng hợp 30 và 40 nhãn, ở cùng mức rủi ro: tập nhỏ hơn, đơn giản hơn về cấu trúc, chính xác hơn so với cả flat và CRSVP-3, kèm MCSE ghép cặp | HNCS là lợi thế thuật toán tổng quát — sai: 10/12 ô không phân biệt được với flat |
 | CRSVP r = 1 trả toàn bộ không gian nhãn 37–85% số ca trên các cây này, đúng như bài gốc mô tả | Dùng CRSVP-1 làm baseline chính, hay coi coverage 0,888 của nó là đạt mục tiêu |
-| Randomization đổi kích thước tập −68,4% đến −72,5% và precision +150% đến +182% ở ô ID dễ, **và** làm hại ở `ood_cross_chapter` cùng `overconfident_shift` | Randomization luôn có lợi |
+| DEV-018 supplementary: APS randomized so với APS không randomized giảm size 63,8–68,7% và tăng precision 143,3–173,9% ở `id_moderate`/`long_tail`, **và** làm hại ở `ood_cross_chapter` (precision giảm 24,1–30,8%) cùng `overconfident_shift` (size tăng 45,6–50,2%). Không suy randomization luôn có lợi; xem IC/MM và hạn chế OOD. Không thay of-record. Số cũ là của một lần rút U dùng chung cho mọi ô (biên bản v1.6 QĐ3), đã thay bằng số bổ sung | Randomization luôn có lợi |
 | Mọi phương pháp đều hỏng dưới OOD cross-chapter (coverage 0,53 so với mục tiêu 0,90) | Có bảo đảm nào sống sót qua lệch phân phối mà không hiệu chỉnh lại |
 | Kết quả là mô phỏng thống kê trên dữ liệu tổng hợp | Bất kỳ tuyên bố nào về hiệu quả lâm sàng, độ an toàn, hay dùng được trên bệnh nhân |
 | κ = 0,47 (3 ký tự, n = 189) và κ = 0,41 (3 ký tự, n = 80) là **hai mẫu khác nhau** của MedicalGraph, trích từ `so_lieu_chot.json` | Trích Hit@5 = 11,60% / MRR = 0,064 từ `MedicalGraph/README.md` — xem §4 |

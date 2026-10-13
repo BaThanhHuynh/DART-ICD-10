@@ -92,13 +92,19 @@ evidence that the implementation is faithful rather than evidence against the
 method. CRSVP-3 is the meaningful comparator; CRSVP-1 should be reported but
 never used as the baseline.
 
-**Randomization matters more than the choice of set family.** Adding the
-randomization term to APS changes set size by -68.4% to -72.5% and precision by
-+150% to +182% in the easy in-distribution cells — larger than any effect
-attributable to hierarchy structure. The two exceptions are informative:
-precision *falls* under `ood_cross_chapter` (-31% to -37%) and set size *rises*
-under `overconfident_shift` (+35% to +37%), so randomization is not uniformly
-beneficial either. Both variants are reported.
+**Randomization matters more than the choice of set family.** In the DEV-018
+supplementary comparison, randomized APS versus non-randomized APS changes mean
+set size by -63.8% to -68.7% and precision by +143.3% to +173.9% across
+`id_moderate` and `long_tail` on both trees. The two exceptions are informative:
+precision *falls* under `ood_cross_chapter` (-24.1% to -30.8%) and mean set
+size *rises* under `overconfident_shift` (+45.6% to +50.2%), so randomization
+is not uniformly beneficial either. These supplementary, seed-paired results do
+not replace the of-record grid; intersection coverage and missed expert mass
+are reported alongside size and precision. The figures quoted here before came
+from a single draw of the randomization vector U, shared by every cell, tree
+and seed (decision minutes v1.6, QD3), so they are superseded by the
+supplementary figures; they remain in `results/wp3b_confirmatory_20260911/` and
+in git history, not deleted. Both variants are reported.
 
 This resolves item 1 of `docs/KNOWN_LIMITATIONS.md`, and it means the earlier
 observation of 0.990 coverage at alpha = 0.10 was substantially attributable to
