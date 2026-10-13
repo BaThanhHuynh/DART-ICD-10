@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-04T22:58:34. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T21:13:16. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**56 mã mục trong 7 tệp.**
+**72 mã mục trong 10 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -13,6 +13,22 @@
 | `4.3` | [`2026-10-04.md`](2026-10-04.md) | 46 | Rà PR #12 của Minh Hiền (q_vote, `--retest-list`, G5b) |
 | `4.4` | [`2026-10-04.md`](2026-10-04.md) | 59 | Đã cập nhật |
 | `4.5` | [`2026-10-04.md`](2026-10-04.md) | 67 | Việc còn treo (thay 29.7) |
+| `11.1` | [`2026-10-11.md`](2026-10-11.md) | 5 | AGENTS.md giảm từ 14.813 xuống 11.968 byte, bản đồ repo tách sang ban_do_repo.md |
+| `11.2` | [`2026-10-11.md`](2026-10-11.md) | 15 | Việc còn treo |
+| `12.1` | [`2026-10-12.md`](2026-10-12.md) | 8 | Trạng thái lúc vào phiên: sáu PR của Trí Tâm đã gộp, `main` trên máy chưa push |
+| `12.2` | [`2026-10-12.md`](2026-10-12.md) | 18 | Ký DEV-023, nghiệm thu DEV-018 — biên bản v1.6, phát hiện U cũ dời giá trị trung bình |
+| `12.3` | [`2026-10-12.md`](2026-10-12.md) | 38 | Phần bác sĩ: trợ lý không gán nhãn thay bác sĩ |
+| `12.4` | [`2026-10-12.md`](2026-10-12.md) | 53 | Việc còn treo (thay 4.5, đã thay bằng 12.6) |
+| `12.5` | [`2026-10-12.md`](2026-10-12.md) | 69 | Gói gửi bác sĩ: phiếu Excel mỗi ca một trang, tự kiểm luật, đọc ngược ra CSV đạt kiểm |
+| `12.6` | [`2026-10-12.md`](2026-10-12.md) | 93 | Việc còn treo (thay 12.4) |
+| `13.1` | [`2026-10-13.md`](2026-10-13.md) | 6 | Ba phiên liền bị ngắt giữa chừng khi kiểm phiếu AI01; quyết định nằm trong hộp hỏi của transcript |
+| `13.2` | [`2026-10-13.md`](2026-10-13.md) | 14 | Phiếu người dùng gửi lại trùng nhãn AI01 41/41 dòng; mất cột ẩn F; zip ghi sai mã ca |
+| `13.3` | [`2026-10-13.md`](2026-10-13.md) | 22 | Báo cáo diễn tập AI01: khớp khoá 15/17, ba ca lệch, 7 quyết định cho hướng dẫn v1.3 |
+| `13.4` | [`2026-10-13.md`](2026-10-13.md) | 28 | Dựng hướng dẫn v1.3, sổ mã v1.1, khoá v0.2, gói bác sĩ v1.1 và DEV-024; công thức phiếu không đổi |
+| `13.5` | [`2026-10-13.md`](2026-10-13.md) | 42 | `doc` v1.2 từ chối phiếu mất mã ca hoặc mã người gán; đã xoá bản nháp AI01 v1.0 |
+| `13.6` | [`2026-10-13.md`](2026-10-13.md) | 52 | Việc còn treo (thay 12.6, đã thay bằng 13.8) |
+| `13.7` | [`2026-10-13.md`](2026-10-13.md) | 82 | Phiên A: áp QĐ4 biên bản v1.6, soát dữ liệu cá nhân, commit bốn nhóm, push `main` |
+| `13.8` | [`2026-10-13.md`](2026-10-13.md) | 103 | Việc còn treo (thay 13.6) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |
