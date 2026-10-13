@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T21:13:16. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T21:36:58. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**72 mã mục trong 10 tệp.**
+**75 mã mục trong 10 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -28,7 +28,10 @@
 | `13.5` | [`2026-10-13.md`](2026-10-13.md) | 42 | `doc` v1.2 từ chối phiếu mất mã ca hoặc mã người gán; đã xoá bản nháp AI01 v1.0 |
 | `13.6` | [`2026-10-13.md`](2026-10-13.md) | 52 | Việc còn treo (thay 12.6, đã thay bằng 13.8) |
 | `13.7` | [`2026-10-13.md`](2026-10-13.md) | 82 | Phiên A: áp QĐ4 biên bản v1.6, soát dữ liệu cá nhân, commit bốn nhóm, push `main` |
-| `13.8` | [`2026-10-13.md`](2026-10-13.md) | 103 | Việc còn treo (thay 13.6) |
+| `13.8` | [`2026-10-13.md`](2026-10-13.md) | 103 | Việc còn treo (thay 13.6, đã thay bằng 13.11) |
+| `13.9` | [`2026-10-13.md`](2026-10-13.md) | 128 | Phiên B: sổ mã v1.2 rà cột «Loại trừ» của 23 mã theo QĐ-E, phiếu D01–D03 v1.2, DEV-025 |
+| `13.10` | [`2026-10-13.md`](2026-10-13.md) | 146 | Hướng dẫn v1.4 và thư v1.2: ví dụ «Loại trừ» đổi từ N83 sang K35, DEV-026 |
+| `13.11` | [`2026-10-13.md`](2026-10-13.md) | 158 | Việc còn treo (thay 13.8) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |

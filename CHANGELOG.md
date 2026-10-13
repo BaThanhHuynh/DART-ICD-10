@@ -20,6 +20,8 @@ are listed separately so a result change is never mistaken for a code change.
   re-saved without hidden column F was read by v1.1 with 20 empty ids and is now refused on all 20
   sheets; the AI01 ballot with ids still gives byte-identical CSVs. `tao` is unchanged, so ballots
   stay v1.1. The v1.1 email now points to `doc` of v1.2.
+- WP5: `BaoCao/VanHoang/du_lieu/20261013_WP5_phieu_bac_si_v1.3.py` differs from v1.2 only in the
+  codebook path (v1.2) and the ballot file names (`..._v1.2.xlsx`); `doc` is unchanged.
 
 ### Data
 
@@ -29,6 +31,10 @@ are listed separately so a result change is never mistaken for a code change.
 - `BaoCao/VanHoang/du_lieu/20261013_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.2.csv`: only TR17
   (insufficient to out_of_codebook) and TR20 (two_supported to has_conditional, K58 supported, K59
   conditional) differ from v0.1. The case narratives are unchanged.
+- `BaoCao/VanHoang/du_lieu/20261013_WP5_SO_MA_CHO_BAC_SI_v1.2.csv`: contradiction_notes of all 23
+  codes reclassified under QD-E (DEV-025); 35 cells differ from v1.1 (19 contradiction_notes, 16
+  conditional_notes). Reasons per clause in
+  `BaoCao/VanHoang/file_nop/20261013_WP5_DE_XUAT_SO_MA_v1.2.md`; not yet reviewed by Van Hoang.
 
 ### Protocol
 
@@ -39,6 +45,13 @@ are listed separately so a result change is never mistaken for a code change.
 - `BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.1/`: ballots D01-D03 and the email,
   rebuilt for guideline v1.3 and codebook v1.1; the v1.0 package stays as it was. Not sent: it waits
   for Van Hoang's review of the codebook wording.
+- `BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.2/`: ballots D01-D03 rebuilt for
+  codebook v1.2, equal to v1.1 except the 35 codebook cells, and letter v1.2 (guideline v1.4,
+  codebook v1.2, K35 example). Not sent.
+- `BaoCao/VanHoang/file_nop/20261013_WP5_ANNOTATION_PROTOCOL_v1.4.md` replaces v1.3: the example in
+  section 2 changes from N83 (ovary removed) to K35 (appendix removed), because the old one broke the
+  merged-site rule; section 1 points to codebook v1.2 and section 7 names the post-debrief release
+  v1.5 (DEV-026). No rule changes; v1.3 stays as it was.
 
 ### Results
 
@@ -53,6 +66,7 @@ are listed separately so a result change is never mistaken for a code change.
 
 - DEV-024 added to `DEVIATION_LOG.csv`. `ARTIFACT_STATUS.csv` is unchanged: it does not track the
   WP5 files that the new ones replace.
+- DEV-025 and DEV-026 added to `DEVIATION_LOG.csv`.
 
 ## Unreleased — 2026-10-12
 
