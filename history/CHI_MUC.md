@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T21:36:58. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T22:11:05. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**75 mã mục trong 10 tệp.**
+**79 mã mục trong 11 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -31,7 +31,11 @@
 | `13.8` | [`2026-10-13.md`](2026-10-13.md) | 103 | Việc còn treo (thay 13.6, đã thay bằng 13.11) |
 | `13.9` | [`2026-10-13.md`](2026-10-13.md) | 128 | Phiên B: sổ mã v1.2 rà cột «Loại trừ» của 23 mã theo QĐ-E, phiếu D01–D03 v1.2, DEV-025 |
 | `13.10` | [`2026-10-13.md`](2026-10-13.md) | 146 | Hướng dẫn v1.4 và thư v1.2: ví dụ «Loại trừ» đổi từ N83 sang K35, DEV-026 |
-| `13.11` | [`2026-10-13.md`](2026-10-13.md) | 158 | Việc còn treo (thay 13.8) |
+| `13.11` | [`2026-10-13.md`](2026-10-13.md) | 158 | Việc còn treo (thay 13.8, đã thay bằng 13.15 ở `2026-10-13_phan2.md`) |
+| `13.12` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 7 | Phiên B đã commit gộp một lần và push; manifest dựng lại ở `7b5f6f0`, chưa push |
+| `13.13` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 14 | Bốn tệp gửi đi ở 13.11: tự kiểm bằng dấu vết trong git |
+| `13.14` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 26 | Bản gửi Minh Hiền v1.1: nhận xét 30/09–13/10 và ý bổ trợ tuần 04 của Trí Tâm |
+| `13.15` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 48 | Việc còn treo (thay 13.11) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |
