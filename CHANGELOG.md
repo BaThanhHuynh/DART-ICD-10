@@ -3,6 +3,66 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-10-14
+
+### Code and tests
+
+- WP5: `BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.4.py`: `doc` reports how many case sheets
+  have an empty KIEM TRA cell (ballot saved outside Excel, so formulas carry no computed value) and
+  names the files; v1.3 skipped its 'Xong' check on those sheets silently (DEV-028). On the three
+  round-1 ballots it flags 40 sheets (D02, D03) and writes CSVs byte-identical to v1.3. `tao` is
+  unchanged; v1.3 is kept.
+- WP5: `BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.5.py`: `tao --gan-lai <list.json>` builds
+  the round-2 ballot (M13): only the list's primary annotator, only its cases, in its seeded order,
+  after checking `cases_sha256`; hidden cell F3 = 2 and `doc` writes that round. Round-1 ballots built
+  by v1.5 equal v1.4 part by part (except `core.xml`); `doc` v1.5 on the round-1 ballots gives the same
+  CSVs. Tested on a copy filled with D01's round-1 answers: 17 ballots, round 2, merged with round 1
+  `workbook_check` PASS; with round-2 dates 6 days after round 1, 17 violations (DEV-011). Ballot:
+  `BaoCao/VanHoang/file_nop/20261014_WP5_GOI_GAN_LAI_D01_v1.0/`.
+- WP5 (DRAFT, not locked): `BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.6.py` reads codebook
+  v1.3; the 'Bat dau' sheet adds the 'which codes to rate' sentence, the contradicted rule and the
+  sex/age rule (QD-C), and the no-fixed-ratio sentence. Ballots v1.3 differ from v1.2 only in the
+  'Bat dau' and 'So ma' sheets; the 20 case sheets are identical; `doc` gives the same round-1 CSVs.
+
+### Data
+
+- WP5: round 1 of the physician rehearsal in `BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/`:
+  raw ballots D01-D03 v1.2 in `phieu_goc/` (immutable), 60 ballots and 176 rating rows read by
+  `doc` v1.4, `workbook_check` v1.2 PASS with 0 violations (`KIEM_TRA_workbook_check.txt`).
+- WP5: `ma_an_danh.csv`: D01-D03 `da_cap`, `ngay_cap` 2026-10-14 (DEV-027).
+- WP5: round 2 (D01 retest, 17 cases) in `BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/`: raw
+  ballot in `phieu_goc/`, 17 ballots and 53 rating rows read by `doc` v1.5. Run the same day as round
+  1: `workbook_check` v1.2 on rounds 1 and 2 FAIL with 17 violations, all DEV-011, kept as they are
+  (DEV-029).
+
+- WP5 (DRAFT, not locked): `BaoCao/VanHoang/du_lieu/20261014_WP5_SO_MA_CHO_BAC_SI_v1.3.csv`: the
+  exclusion column of N41, N70, N83, N94, O00 adds '(only when the narrative points to this code)';
+  the other 202 cells equal v1.2.
+
+### Protocol
+
+- WP5 (DRAFT, not locked, for the debrief): guideline v1.5 (`20261014_WP5_ANNOTATION_PROTOCOL_v1.5.md`,
+  section 3 adds the no-fixed-ratio sentence), letter v1.3 (`20261014_WP5_GOI_GUI_BAC_SI_v1.3/`), and
+  the cover note `20261014_WP5_DE_XUAT_SUA_SAU_VONG2_v1.0.md` with options for the design key (TR11,
+  TR08, design_A_cond) and their measured effect on the case-type quota. The key is not changed.
+
+### Results
+
+- WP5: retest list by `experiments/select_retest.py`: 17/20 cases of D01 (TR04, TR12, TR17 have no
+  primary code), a finding to report under SAP M13 condition 2. Report and debrief list:
+  `BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG1_v1.0.md`.
+- WP5: round-2 retest numbers, descriptive only because the retest came 0 days after round 1
+  (DEV-029): primary code 17/17, class labels 52/53, JS 0 on 17/17, Spearman 1.0
+  (`ON_DINH_mo_ta.txt`). They measure recall, not stability. Report:
+  `BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG2_v1.0.md`.
+
+### Governance
+
+- DEV-027 (package v1.2 sent and round 1 run before Van Hoang's review; Ba Thanh approves the O00 and
+  N94 clauses as sent) and DEV-028 (ballots filled with openpyxl; `doc` v1.4).
+- DEV-029: round 2 run the same day as round 1, against DEV-011; Ba Thanh accepts it for lack of time,
+  numbers descriptive only, DEV-011 unchanged for the pilot.
+
 ## Unreleased — 2026-10-13
 
 ### Code and tests

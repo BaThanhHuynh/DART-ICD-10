@@ -1,7 +1,7 @@
 ma_an_danh,vai,vong_tham_gia,trang_thai,ngay_cap,ghi_chu
-D01,bac_si_gan_nhan_chinh,1;2,chua_cap_cho_ai,,"Theo quy uoc: D01 LUON la o cua bac si gan nhan chinh (retest_primary_annotator). Vai co truoc nguoi, nen ma nay duoc dinh nghia truoc khi tuyen bac si."
-D02,bac_si_gan_nhan_loi,1,chua_cap_cho_ai,,"Panel loi 3 nguoi (huong dan 31/07 muc 9.1)."
-D03,bac_si_gan_nhan_loi,1,chua_cap_cho_ai,,"Panel loi 3 nguoi."
+D01,bac_si_gan_nhan_chinh,1;2,da_cap,2026-10-14,"Theo quy uoc: D01 LUON la o cua bac si gan nhan chinh (retest_primary_annotator). Vai co truoc nguoi, nen ma nay duoc dinh nghia truoc khi tuyen bac si."
+D02,bac_si_gan_nhan_loi,1,da_cap,2026-10-14,"Panel loi 3 nguoi (huong dan 31/07 muc 9.1)."
+D03,bac_si_gan_nhan_loi,1,da_cap,2026-10-14,"Panel loi 3 nguoi."
 D04,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,"Panel mo rong 5-7 nguoi, chi cho 30-40 ca mo ho. Khong thuoc M02: Q1 chot 2026-09-10 (panel 3 bac si co dinh), xac nhan 2026-09-29 (bien ban v1.5)."
 D05,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,
 D06,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,

@@ -1,0 +1,37 @@
+{
+  "artifact": "WP8 test-retest list - SAP v1.0 M13, DEV-011",
+  "rule": "first_valid_after_round1",
+  "seed": 20260909,
+  "n_requested": 20,
+  "n_selected": 17,
+  "n_eligible": 17,
+  "primary_annotator": "D01",
+  "min_interval_days": 14,
+  "inputs_sha256": {
+    "annotations.csv": "f6f0c5fec250f88654df1299ec84f22e3f849946504f47a63c78d3a6edd44e99",
+    "plausibility.csv": "54198e3e7eeb1b4a20862c2541c234c76d83ee8e333593183582f31db172dfa9"
+  },
+  "cases": [
+    "TR13",
+    "TR09",
+    "TR14",
+    "TR19",
+    "TR18",
+    "TR02",
+    "TR10",
+    "TR07",
+    "TR08",
+    "TR15",
+    "TR11",
+    "TR05",
+    "TR01",
+    "TR16",
+    "TR06",
+    "TR20",
+    "TR03"
+  ],
+  "cases_sha256": "3d1b4300d8d3b3b3b4b924e999f736efa66ff48680e2c0a081733971682ea136",
+  "cases_sha256_of": "UTF-8 cua cac case_id noi bang xuong dong, dung thu tu chon",
+  "finding": "CHI 17 CA HOP LE < 20: phat hien phai bao cao (SAP M13 dieu kien 2), khong phai loi ky thuat",
+  "generated_at_utc": "2026-10-14T04:47:31+00:00"
+}

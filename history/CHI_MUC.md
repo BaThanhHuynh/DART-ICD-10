@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-14T09:58:53. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-14T13:13:21. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**79 mã mục trong 11 tệp.**
+**87 mã mục trong 12 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -35,7 +35,15 @@
 | `13.12` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 7 | Phiên B đã commit gộp một lần và push; manifest dựng lại ở `7b5f6f0`, chưa push |
 | `13.13` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 14 | Bốn tệp gửi đi ở 13.11: tự kiểm bằng dấu vết trong git |
 | `13.14` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 26 | Bản gửi Minh Hiền v1.1: nhận xét 30/09–13/10 và ý bổ trợ tuần 04 của Trí Tâm |
-| `13.15` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 48 | Việc còn treo (thay 13.11) |
+| `13.15` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 48 | Việc còn treo (thay 13.11, đã thay bằng 14.2 ở `2026-10-14.md`) |
+| `14.1` | [`2026-10-14.md`](2026-10-14.md) | 6 | Sửa chỉ mục bị đưa về bản cũ, sửa ba lỗi tài liệu, dựng manifest hai lần |
+| `14.2` | [`2026-10-14.md`](2026-10-14.md) | 15 | Việc còn treo (thay 13.15): đủ việc của Bá Thành và Văn Hoàng |
+| `14.3` | [`2026-10-14.md`](2026-10-14.md) | 78 | Đọc và kiểm vòng 1 buổi thử D01–D03, sửa `doc` v1.4, sinh danh sách gán lại 17 ca |
+| `14.4` | [`2026-10-14.md`](2026-10-14.md) | 93 | Việc còn treo sau vòng 1 (đã thay bằng 14.6) |
+| `14.5` | [`2026-10-14.md`](2026-10-14.md) | 107 | Vòng 2 làm cùng ngày vòng 1: D01 gán lại 17 ca, số chỉ để mô tả (DEV-029) |
+| `14.6` | [`2026-10-14.md`](2026-10-14.md) | 118 | Việc còn treo sau vòng 2 (đã thay bằng 14.8) |
+| `14.7` | [`2026-10-14.md`](2026-10-14.md) | 132 | Soạn nháp năm sửa đổi sau vòng 1–2: phiếu v1.6, sổ mã v1.3, hướng dẫn v1.5, thư v1.3 |
+| `14.8` | [`2026-10-14.md`](2026-10-14.md) | 143 | Việc còn treo (thay 14.6): buổi trao đổi, khoá năm sửa đổi |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |

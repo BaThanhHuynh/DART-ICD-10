@@ -1,0 +1,21 @@
+# workbook_check v1.2 tren ban gop <gop> = VONG1_v1.0 + VONG2_v1.0: annotations, plausibility, wp5_ngoai_so_ma noi vong 2 sau vong 1; debrief, adjudication cua vong 1. Chay 2026-10-14, ma tra ve 1.
+# 17 vi pham deu la DEV-011 (gan lai cung ngay vong 1). Ba Thanh chap nhan dung du lieu nay o DEV-029; khong sua du lieu, khong sua cong cu kiem.
+Phieu khong co ma chinh ma khong phai insufficient: 3 (hop le theo VH-6, nhung nam ngoai kappa M02 - phai bao cao)
+VI PHAM: annotations.csv: TR01/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR02/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR03/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR05/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR06/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR07/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR08/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR09/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR10/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR11/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR13/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR14/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR15/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR16/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR18/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR19/D01 gan lai sau 0 ngay < 14 (DEV-011)
+VI PHAM: annotations.csv: TR20/D01 gan lai sau 0 ngay < 14 (DEV-011)
+KHONG DAT - 17 vi pham - <gop>

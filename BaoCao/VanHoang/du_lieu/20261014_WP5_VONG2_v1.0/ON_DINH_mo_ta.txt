@@ -1,0 +1,12 @@
+# So do on dinh test-retest D01, vong 1 vs vong 2, 17 ca - CHI MO TA (DEV-029).
+# Gan lai cung ngay vong 1 (0 ngay < 14, DEV-011): so nay do tri nho, khong do on dinh; khong doc theo nguong nao.
+# Tinh bang ham cua experiments/analyze_pilot.py (check_retest_list, retest_primary_code, m10_class_label_retest, retest_jaccard, m06_js_values, m07_spearman), config configs/pilot_analysis.json, tren <gop>.
+M13 list problems: []
+primary chapter (17, 17)
+primary three_char (17, 17)
+M10 class label (agree, union): (52, 53)
+jaccard (mean, used, undef): (1.0, 17, 0)
+JS n 17 values [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+M07 spearman: 1.0
+# Khac nhau duy nhat giua hai vong (plausibility): TR08 N94 - vong 1 trong, vong 2 'contradicted'.
+# Diem chia cua 17 ca giong het vong 1. Ghi chu 17/17 ca viet lai khac chu; thoi gian tu ghi 15/17 ca it hon vong 1 dung 60 giay.
