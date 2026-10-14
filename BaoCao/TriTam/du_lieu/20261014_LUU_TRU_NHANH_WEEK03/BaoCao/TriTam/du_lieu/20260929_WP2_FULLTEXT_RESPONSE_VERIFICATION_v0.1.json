@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "rows": 24,
+  "unchanged_rows": 18,
+  "user_response_rows": 6,
+  "confirmed_read_date": "2026-09-29",
+  "original_images_hash_verified": 5,
+  "prior_rows_recoverable": true,
+  "AI_notes_unchanged": true,
+  "screening_decisions_changed": false,
+  "scientific_acceptance": false,
+  "transcription": "Preserved wording; normalized image line wrapping and mathematical typography",
+  "hashes": {
+    "20260929_WP2_FULLTEXT_RESPONSE_TriTam_v0.1.json": "630645aac93330cbe0831c67902cbb5f9aed601da535b70833e0067db2ae7ab4",
+    "20260929_WP2_NOVELTY_MATRIX_DRAFT_v0.6.csv": "0b7c541145551fec3a9ebab8b2c16dac4eb4d0be045b50bfd48c26bf80710a33"
+  }
+}

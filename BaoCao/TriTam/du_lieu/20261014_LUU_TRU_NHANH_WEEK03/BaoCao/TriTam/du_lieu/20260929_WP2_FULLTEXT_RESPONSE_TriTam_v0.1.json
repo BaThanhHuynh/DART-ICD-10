@@ -1,0 +1,118 @@
+{
+  "received_on": "2026-09-29",
+  "read_date_confirmation": "User explicitly confirmed all six on 29/09/2026 in chat",
+  "transcription_note": "Text transcribed from five images. Visual line wrapping and math typography normalized to Unicode/plain text; wording retained. Concerns are user statements, not independently adjudicated conclusions.",
+  "sources": [
+    {
+      "image": 1,
+      "file": "BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/01.png",
+      "original": "codex-clipboard-059db524-053a-4099-9fc8-fa7ffdd3737a.png",
+      "sha256": "2e565cb7e175c67bfe204777c60fef785afe12a3aec4519782a42a93e0881cc4"
+    },
+    {
+      "image": 2,
+      "file": "BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/02.png",
+      "original": "codex-clipboard-247e15f3-61af-4a33-85d4-c66f5ac17914.png",
+      "sha256": "8b1d48827cfd158d21fbf3908ef8dedebd970a143ca235e9db55ac5e85cbd624"
+    },
+    {
+      "image": 3,
+      "file": "BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/03.png",
+      "original": "codex-clipboard-05f936ed-8df5-4090-875a-7edc2c485895.png",
+      "sha256": "bc0d3ec38c7b2b75b302c4e9edcf8a040a8221d65de160cc2ba39f5c3c78ae1a"
+    },
+    {
+      "image": 4,
+      "file": "BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/04.png",
+      "original": "codex-clipboard-6c349b07-5db8-46d9-b2c2-10529b0a3a22.png",
+      "sha256": "85177e28d6b02f5f2087b92d8f28a8e2d7c451deb303b752cd32acf8bf6d65bb"
+    },
+    {
+      "image": 5,
+      "file": "BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/05.png",
+      "original": "codex-clipboard-702690cf-a119-42b9-a48b-47989e84e3fc.png",
+      "sha256": "1380cc82add5a9567c188e958bbb0a5a428974d0258764557dfa5f8b98a4b6be"
+    }
+  ],
+  "records": [
+    {
+      "record_id": "WP2-261",
+      "images": [
+        1
+      ],
+      "guarantee": "Thm 4.5 kiểm soát chi phí kỳ vọng E[C(Ŝ)] ≤ c. Thm 4.6 kiểm soát vi phạm P{C ≤ c} ≥ 1−δ. Cả hai chỉ marginal, cần exchangeability. C và V là hàm tập đơn điệu, bị chặn. Classifier nền huấn luyện riêng, cần cost proxy Ĉ và một \"universe\" U(x). Guarantee đúng với mọi U nhưng U kém thì kết quả rất bảo thủ.",
+      "difference": "bài này làm trên mã ICD/HCC (MIMIC), nhưng phân cấp chỉ xuất hiện dưới dạng trọng số mức độ nặng, không nằm trong cấu trúc tập dự đoán. Đại lượng được đảm bảo là chi phí, không phải độ phủ nhãn thật. Không có bất đồng chuyên gia.",
+      "concerns": "chỉ marginal, không theo từng mã hay từng bệnh nhân. Phần online chưa được chứng minh dưới distribution shift, chỉ nói có thể kết hợp với các phương pháp khác.",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    },
+    {
+      "record_id": "WP2-387",
+      "images": [
+        1
+      ],
+      "guarantee": "Với procedure 1 (α_i = α/c) và procedure 2 (tinh chỉnh λ*), P{Y ∈ Ĉ} ≥ 1−α, procedure 2 còn có cận trên 1−α+1/n. Chứng minh dựa trên p-value conformal đồng nhất và kiểm định phân cấp kiểm soát FWER với Σα_i ≤ α. Cần exchangeability và chia ba tập train/cal/tune.",
+      "difference": "cây được dựng bằng clustering khoảng cách Hamming trên các labelset, không dùng ontology có sẵn như ICD. Cây liệt kê 2^c labelset. Guarantee là độ phủ marginal của cả labelset. Không có CRC hay bất đồng chuyên gia.",
+      "concerns": "đánh số lệch (\"Theorem -2\", phần chứng minh ghi \"Proposition 5\"). Guarantee chỉ nêu cho cây đầy đủ, còn TB1 (chỉ dùng labelset có mặt trong dữ liệu) được nói là coverage thấp hơn.",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    },
+    {
+      "record_id": "WP2-150",
+      "images": [
+        2
+      ],
+      "guarantee": "CRC cho E[L(λ̂)] ≤ α với loss đơn điệu không tăng theo λ, bị chặn bởi B, tập lồng nhau. Với loss miscoverage thì P(Y ∉ C_λ̂) ≤ α. Điều kiện: nhãn là các nút lá của DAG, DAG không có chu trình, calibration và test exchangeable. Dưới label shift chỉ có phủ tiệm cận, và cần classifier nhất quán (mục 3).",
+      "difference": "hierarchy là ontology cố định (Cell Ontology). Đầu ra một tổ tiên cùng toàn bộ lá con. Mỗi mẫu chỉ có một nhãn thật, không phải multi-label. Không có ICD hay bất đồng chuyên gia.",
+      "concerns": "tính lồng nhau khi DAG nhiều cha chỉ được nêu qua cách xây dựng, mình không thấy chứng minh hình thức trong bản đọc. Trường hợp nhãn thật ở nút giữa mới ở mức đề xuất trong Discussion. Bạn cần ghi rõ phiên bản (bản tháng 6/2026 khác bản 2024).",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    },
+    {
+      "record_id": "WP2-394",
+      "images": [
+        2
+      ],
+      "guarantee": "K bộ conformal với điểm conformity khác nhau, mức α_k có Σα_k = α. Giao các tập có P(Y ∈ C) ≥ 1−α dưới exchangeability. Chứng minh chỉ là union bound (Bonferroni), không cần độc lập giữa các scale.",
+      "difference": "\"scale\" ở đây là nhiều hàm conformity, không phải phân cấp nhãn. Guarantee bảo thủ kiểu Bonferroni. Chỉ thử trên dữ liệu tổng hợp, không có y khoa hay ICD.",
+      "concerns": "Table 1 có overall coverage 0.867/0.883/0.867, thấp hơn 0.90 (nếu α = 0.1), và bài không giải thích. Văn bản nhắc \"ba scale\" nhưng thiết lập thí nghiệm chỉ có hai.",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    },
+    {
+      "record_id": "WP2-166",
+      "images": [
+        3
+      ],
+      "guarantee": "loss bị chặn [0,B], không cần đơn điệu, λ chọn từ lưới m điểm. Kết quả E[L(λ̂)] ≤ α + D(m,n) với D ≈ B√(log 2m/2n) + số hạng nhỏ. Muốn ≤ α thì dùng mức hiệu chỉnh α' = α − D. Cần L_i(λ) i.i.d. với mỗi λ (mạnh hơn exchangeable) và tồn tại λ* có R(λ*) < α. Có cận dưới minimax √(log m/n).",
+      "difference": "đây là lý thuyết CRC tổng quát, không có hierarchy, ICD hay cách xây tập. Guarantee ở dạng kỳ vọng và phải trả thêm D, nên cần n lớn so với log m.",
+      "concerns": "ở Bước 2 của chứng minh, phần dư B·P(tập khả thi rỗng) được \"hấp thụ\" vào D chỉ khi n đủ lớn, nên bất đẳng thức không đúng cho mọi n. Remark 1 nói R(λ_max) = 0 \"by construction\", nhưng thí nghiệm precision của chính bài có loss ở tập đầy đủ khá cao. Khi dùng α' thì cần R(λ*) < α', không phải < α.",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    },
+    {
+      "record_id": "WP2-572",
+      "images": [
+        4,
+        5
+      ],
+      "guarantee": "Mục này không có định lý hay chứng minh, chỉ là mô tả thủ tục. λ được calibrate trên tập giữ lại tách theo bệnh nhân. Loss là chỉ báo L_λ = 1[r(ĉ|x) ≤ λ và ĉ under-grade y]. Rủi ro trung bình theo từng bệnh nhân được chặn trên bằng UCB Hoeffding–Bentkus (δ = 0.10, α = 0.34).\nTheo Figure 4a, λ được chọn là giá trị lớn nhất trên lưới mà UCB(λ) ≤ α. Nếu không có giá trị nào đạt thì dùng giá trị bảo thủ nhất.\nĐiều kiện bài không nêu trong mục này: các bệnh nhân calibration i.i.d. hoặc exchangeable với bệnh nhân trong pool chưa gán nhãn, và ma trận chi phí R (ở mục 3.3.1, ảnh không có).\nĐại lượng được chặn là xác suất \"được nhận và under-grade\" (sự kiện chung), không phải tỷ lệ under-grade trong số mẫu đã nhận.",
+      "difference": "Đây là cổng nhận pseudo-label trong huấn luyện semi-supervised cho ảnh OCT, không phải tập dự đoán trả cho người dùng. Không có ICD, không có bất đồng chuyên gia.\n\"Hierarchical\" chỉ là hai đầu phân loại (bất thường/bình thường và loại bệnh), không nằm trong guarantee.\nGần nhất với tiêu chí (b) \"selective risk\", vì có lọc theo rủi ro lâm sàng bất đối xứng. Nhưng guarantee ở dạng chặn trên xác suất cao (1−δ) chứ không phải CRC kỳ vọng.",
+      "concerns": "1. Bài ghi \"conformal risk control [17]\", nhưng cơ chế thực tế là UCB với δ, tức kiểu RCPS/Learn-then-Test. Loss cũng không giảm theo λ (λ lớn thì nhận nhiều hơn), ngược với quy ước của CRC.\n2. Threshold dùng khi nhận mẫu là λ(1+μ). Figure 4b nói μ chỉ nới, không bao giờ siết dưới λ đã certify. Vậy ngưỡng thực tế ≥ ngưỡng được certify, và mức rủi ro α không còn được đảm bảo tại ngưỡng đó.\n3. Văn bản chỉ nói Hoeffding–Bentkus, nhưng Figure 4a ghi min(Hoeffding–Bentkus, Bernstein). Lấy min của hai cận cùng mức δ cần chia δ mới giữ được 1−δ, bài không nói.\n4. λ được calibrate lại theo từng epoch trên cùng tập calibration (giá trị thay đổi theo epoch, theo bản review máy trước đó). Bài không nói có hiệu chỉnh cho việc kiểm định lặp hay không.\n5. α = 0.34 là mức rủi ro khá cao và mục này không giải thích cách chọn. Số bệnh nhân trong calibration cũng không nêu, mà số này quyết định bán kính UCB.",
+      "verified_by": "Trí Tâm",
+      "verified_on": "2026-09-29",
+      "origin": "user_submitted_images_transcribed_by_AI",
+      "scope": "User response on requested full-text sections; unresolved concerns retained; not independent proof certification"
+    }
+  ]
+}
