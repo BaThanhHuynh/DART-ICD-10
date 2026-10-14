@@ -1,0 +1,13 @@
+Run date: 2026-10-14 (Asia/Saigon)
+Command: python BaoCao/TriTam/du_lieu/20261014_WP3B_verify_numpy_v1.0.py
+Independent raw-data NumPy verification
+Python: 3.12.14 NumPy: 2.3.5
+Impact JSON SHA256 LF: 761c3e6c1168f65fc33df150e46b9c1fa9540ad078f7f4e23f78c6a50babcbb9
+Input LF hashes matched: 48
+Method-cell contrasts: 24; paired seeds per contrast: 200
+Mean/MCSE values checked: 576
+Relative effect/MCSE values checked: 192
+Maximum absolute difference: 5.6843418860808015e-14
+Tolerance: 1e-12; failures: 0
+Scope: numerical verification only; no Git calls, no simulations, no source/data writes.
+PASS
