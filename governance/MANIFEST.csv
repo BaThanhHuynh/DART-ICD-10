@@ -1,6 +1,6 @@
 path,version,size_bytes,sha256,owner,description
 .gitattributes,2.1.1,356,c095e2465b9218dc231cbee244a77afb5e4a6bfae01cc2221f2689972bdd6c3f,research lead,Repository-level file
-.gitignore,2.1.1,209,a3f54614ff963f0688e2f9fc8739776c973ca5fe3cc106d67c76af7c1adc0cd6,research lead,Repository-level file
+.gitignore,2.1.1,264,07e300092747b96c1a6198e9408a73a801253348571eff8f84165db524b8262a,research lead,Repository-level file
 AGENTS_example.md,2.1.1,12388,5dacfed8a6e85c2ecf883ad979095ccdfa2261ae5aecb62be76411179009b141,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260905_WP1_verification_log_v1.0.txt,2.1.1,360,dd5eba402edd472eb4062475cb7f0be3dc007e02b7b57f45169ba78f2f079f3e,research lead,Repository-level file
@@ -609,12 +609,12 @@ docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx,2.1.1,5
 docs/document/DART_ICD_Simulation_v2.0.zip,2.1.1,4168745,2490b38afb6a91e696015876e4cd132ebe55304dd4528760bf3fbf86dd00eeda,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_All_Summary.csv,2.1.1,54162,c344ebf3780b1bac78be9b43df3e33991e04dbf712dd1d3838eb5873828f433c,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_Key_Comparisons.csv,2.1.1,2615,46bd0ee7552c8430504b2700dc1dee0788d880af3530fd8c6a6f76e016362e63,algorithm team,Technical documentation
-docs/knowledge/ban_do_repo.md,2.1.1,2855,7a0dd5b64af75733e39ce394d93d2395a4ffd325ea716bbfb3aa5ae7da0e7e8b,algorithm team,Technical documentation
+docs/knowledge/ban_do_repo.md,2.1.1,2855,bdb400e68b4f0bcb48a19e861886234601bda618359fd30d4b7a71e138c2b9a4,algorithm team,Technical documentation
 docs/knowledge/chi_muc.md,2.1.1,2903,d932b3818392125fa7cc494196758164e0e1aaf9bbe9d5021d322c76604e0320,algorithm team,Technical documentation
 docs/knowledge/luat_pilot.md,2.1.1,952,3ababa06d2689457f0d24e99c98e6ee90c3bfd9a8aa1ef3bb0b74530ccce1a6f,algorithm team,Technical documentation
 docs/knowledge/so_lieu_medicalgraph.md,2.1.1,1654,b9817c18d61d5c0c4e47dfd7d80d2c8b6907bdf3adf81472823baa30ad49b1ba,algorithm team,Technical documentation
 docs/knowledge/tham_so_xac_nhan.md,2.1.1,1146,b59fdcb22bb7505ffdde38d0c3f263a37553c6a67ff50b093987f427b484154d,algorithm team,Technical documentation
-docs/knowledge/trang_thai_wp.md,2.1.1,6009,0b26797dcb28cc3bf399d64537256e41ef71309dc9a14a2cf9639eba1a0e738e,algorithm team,Technical documentation
+docs/knowledge/trang_thai_wp.md,2.1.1,6080,9fdf0860cd8110ab625f14a0db75ba6a186f3de93ecdc7d29ff87be0726f5f3c,algorithm team,Technical documentation
 docs/knowledge/tri_thuc_bay.md,2.1.1,11965,42433c35c72dcf6c297cd6ac73120e5a5e4c77493f16abd40922a8287b19c76e,algorithm team,Technical documentation
 docs/KNOWN_LIMITATIONS.md,2.1.1,3722,13665fa9bcdba302e6ff6e067e9c2c00d9eb07c3196e3b785accd5afb7b0a60b,algorithm team,Technical documentation
 docs/SIMULATION_PROTOCOL_V2.md,2.1.1,2052,0029bd3858f811cbdcf3373e1034cb4a18ec7cbe097a02d2cacb5842b35ff3c1,algorithm team,Technical documentation
