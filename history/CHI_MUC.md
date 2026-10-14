@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-13T16:15:48. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-14T09:58:53. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**68 mã mục trong 10 tệp.**
+**79 mã mục trong 11 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -21,8 +21,21 @@
 | `12.4` | [`2026-10-12.md`](2026-10-12.md) | 53 | Việc còn treo (thay 4.5, đã thay bằng 12.6) |
 | `12.5` | [`2026-10-12.md`](2026-10-12.md) | 69 | Gói gửi bác sĩ: phiếu Excel mỗi ca một trang, tự kiểm luật, đọc ngược ra CSV đạt kiểm |
 | `12.6` | [`2026-10-12.md`](2026-10-12.md) | 93 | Việc còn treo (thay 12.4) |
-| `13.1` | [`2026-10-13.md`](2026-10-13.md) | 18 | Đường ống doc → workbook_check chạy đúng trên phiếu lưu bằng Excel thật |
-| `13.2` | [`2026-10-13.md`](2026-10-13.md) | 41 | Việc còn treo (thay 12.6) |
+| `13.1` | [`2026-10-13.md`](2026-10-13.md) | 6 | Ba phiên liền bị ngắt giữa chừng khi kiểm phiếu AI01; quyết định nằm trong hộp hỏi của transcript |
+| `13.2` | [`2026-10-13.md`](2026-10-13.md) | 14 | Phiếu người dùng gửi lại trùng nhãn AI01 41/41 dòng; mất cột ẩn F; zip ghi sai mã ca |
+| `13.3` | [`2026-10-13.md`](2026-10-13.md) | 22 | Báo cáo diễn tập AI01: khớp khoá 15/17, ba ca lệch, 7 quyết định cho hướng dẫn v1.3 |
+| `13.4` | [`2026-10-13.md`](2026-10-13.md) | 28 | Dựng hướng dẫn v1.3, sổ mã v1.1, khoá v0.2, gói bác sĩ v1.1 và DEV-024; công thức phiếu không đổi |
+| `13.5` | [`2026-10-13.md`](2026-10-13.md) | 42 | `doc` v1.2 từ chối phiếu mất mã ca hoặc mã người gán; đã xoá bản nháp AI01 v1.0 |
+| `13.6` | [`2026-10-13.md`](2026-10-13.md) | 52 | Việc còn treo (thay 12.6, đã thay bằng 13.8) |
+| `13.7` | [`2026-10-13.md`](2026-10-13.md) | 82 | Phiên A: áp QĐ4 biên bản v1.6, soát dữ liệu cá nhân, commit bốn nhóm, push `main` |
+| `13.8` | [`2026-10-13.md`](2026-10-13.md) | 103 | Việc còn treo (thay 13.6, đã thay bằng 13.11) |
+| `13.9` | [`2026-10-13.md`](2026-10-13.md) | 128 | Phiên B: sổ mã v1.2 rà cột «Loại trừ» của 23 mã theo QĐ-E, phiếu D01–D03 v1.2, DEV-025 |
+| `13.10` | [`2026-10-13.md`](2026-10-13.md) | 146 | Hướng dẫn v1.4 và thư v1.2: ví dụ «Loại trừ» đổi từ N83 sang K35, DEV-026 |
+| `13.11` | [`2026-10-13.md`](2026-10-13.md) | 158 | Việc còn treo (thay 13.8, đã thay bằng 13.15 ở `2026-10-13_phan2.md`) |
+| `13.12` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 7 | Phiên B đã commit gộp một lần và push; manifest dựng lại ở `7b5f6f0`, chưa push |
+| `13.13` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 14 | Bốn tệp gửi đi ở 13.11: tự kiểm bằng dấu vết trong git |
+| `13.14` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 26 | Bản gửi Minh Hiền v1.1: nhận xét 30/09–13/10 và ý bổ trợ tuần 04 của Trí Tâm |
+| `13.15` | [`2026-10-13_phan2.md`](2026-10-13_phan2.md) | 48 | Việc còn treo (thay 13.11) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |
