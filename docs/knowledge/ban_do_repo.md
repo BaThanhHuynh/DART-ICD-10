@@ -18,7 +18,7 @@
 | `configs/` | Cấu hình JSON cho từng khối chạy |
 | `results/` | Kết quả thô + summary. `results/confirmatory/` là bộ of-record |
 | `governance/` | Khoá phiên bản WP1 (xem BD.2) |
-| `tests/` | 11 tệp, **181 test** |
+| `tests/` | 13 tệp, **263 test** |
 | `docs/document/` | Hai `.docx` hướng dẫn gốc 31/07 — nguồn chân lý cho WP1–WP11 |
 
 ## BD.2 Tệp governance
@@ -28,7 +28,7 @@
 | `WP8_THRESHOLDS.json` | 🔴 Nguồn **duy nhất** của mọi ngưỡng go/no-go + quy tắc đọc CI (DEV-015). Sửa một ngưỡng = sửa cả tệp này, cả `WP8_GO_NOGO_RULES_v1.0.md`, cả `DEVIATION_LOG.csv`, trong **cùng một commit** |
 | `MANIFEST.csv` | Mọi tệp bàn giao + SHA-256 + người phụ trách. Sinh lại: `python governance/generate_manifest.py`; kiểm không ghi đè: `--check` |
 | `ARTIFACT_STATUS.csv` | Mỗi artifact **được dùng vào việc gì** và **cấm dùng vào việc gì** |
-| `DEVIATION_LOG.csv` | Mọi sai lệch protocol. Hiện có DEV-001…DEV-020. 🔴 `impact` **đóng băng tại lúc duyệt** — tiến độ về sau ghi ở `applied_on`, quyết định đổi thì thêm dòng mới, không sửa dòng cũ (DEV-019) |
+| `DEVIATION_LOG.csv` | Mọi sai lệch protocol. Hiện có DEV-001…DEV-026. 🔴 `impact` **đóng băng tại lúc duyệt** — tiến độ về sau ghi ở `applied_on`, quyết định đổi thì thêm dòng mới, không sửa dòng cũ (DEV-019) |
 | `LOCKED_PARAMETERS.json` | γ đã chọn theo (cây, kịch bản) + luật chọn + hash của summary validation |
 
 ## BD.3 Ánh xạ sang sơ đồ thư mục đánh số của tài liệu hướng dẫn (mục 14.2)
