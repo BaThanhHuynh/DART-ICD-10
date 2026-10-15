@@ -1,0 +1,19 @@
+{
+  "artifact": "WP5 danh sach gan lai sau buoi trao doi - huong dan v1.4 muc 7",
+  "rule": "cause in (guideline_error, taxonomy_error), xao bang seed",
+  "seed": 20260909,
+  "n_debrief": 10,
+  "n_selected": 7,
+  "debrief_sha256": "9204d7c618eb76cde27601099c72b00b5e2a95f0ed85c037bc87b99d0e37df2b",
+  "cases": [
+    "TR04",
+    "TR05",
+    "TR08",
+    "TR16",
+    "TR02",
+    "TR17",
+    "TR01"
+  ],
+  "cases_sha256": "aafd3fce78264dc02251e757bb143a0befe9f0a092fa28c3de4472e422f5b072",
+  "cases_sha256_of": "UTF-8 cua cac case_id noi bang xuong dong, dung thu tu chon"
+}

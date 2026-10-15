@@ -28,6 +28,10 @@ v1.6 (14/10/2026, NHAP - chua khoa, cho buoi trao doi): sua sau vong 1 (bao cao 
 (cot "Loai tru khi" cua N41, N70, N83, N94, O00). Trang "Bat dau": buoc 3 them cau "ghi ma nao"; quy tac them
 luat "Loai tru" va luat gioi/tuoi (QD-C), quy tac 1 them cau chia diem khong theo ty le co dinh (huong dan v1.5).
 Phieu vong 1 mang so v1.3, phieu gan lai v1.1. Trang ca, cong thuc, kiem tra va `doc` khong doi.
+15/10/2026 (van NHAP): them `tao --kiem-sau-trao-doi <danh sach>` cho lan gan lai 5-10 ca kho sau buoi trao
+doi (huong dan v1.4 muc 7): ca ba bac si, chi cac ca trong danh sach, theo thu tu cua danh sach (sinh bang
+20261015_WP5_chon_ca_kiem_sau_trao_doi_v1.0.py, kiem cases_sha256). Khong co o F3, nen `doc` ghi round 1 vao
+thu muc moi: day la lan gan dau tien theo huong dan moi, khong phai vong 2 test-retest (M13).
 """
 import argparse
 import csv
@@ -80,7 +84,19 @@ def _ca_gan_lai(path: Path, cases: list[dict], annotators: list[str]) -> list[di
     return [by_id[i] for i in ids]
 
 
-def tao(out_dir: Path, annotators: list[str], gan_lai: Path | None = None) -> None:
+def _ca_kiem(path: Path, cases: list[dict]) -> list[dict]:
+    ds = json.loads(path.read_text(encoding="utf-8"))
+    ids = ds["cases"]
+    if hashlib.sha256("\n".join(ids).encode("utf-8")).hexdigest() != ds["cases_sha256"]:
+        sys.exit(f"{path}: cases_sha256 khong khop danh sach ca - tep da bi sua, sinh lai bang script chon ca")
+    by_id = {c["case_id"]: c for c in cases}
+    missing = [i for i in ids if i not in by_id]
+    if missing:
+        sys.exit(f"{path}: ca khong co trong {CASES.name}: {missing}")
+    return [by_id[i] for i in ids]
+
+
+def tao(out_dir: Path, annotators: list[str], gan_lai: Path | None = None, kiem: Path | None = None) -> None:
     from openpyxl import Workbook
     from openpyxl.formatting.rule import FormulaRule
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Protection, Side
@@ -91,6 +107,8 @@ def tao(out_dir: Path, annotators: list[str], gan_lai: Path | None = None) -> No
     vong, ten = "1", "20261014_WP5_PHIEU_GAN_NHAN_{}_v1.3.xlsx"
     if gan_lai:
         cases, vong, ten = _ca_gan_lai(gan_lai, cases, annotators), "2", "20261014_WP5_PHIEU_GAN_LAI_{}_v1.1.xlsx"
+    if kiem:
+        cases, ten = _ca_kiem(kiem, cases), "20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_{}_v1.0.xlsx"
     n = len(cases)
     out_dir.mkdir(parents=True, exist_ok=False)
 
@@ -125,13 +143,17 @@ def tao(out_dir: Path, annotators: list[str], gan_lai: Path | None = None) -> No
         start.title = "Bắt đầu"
         start.column_dimensions["A"].width = 12
         start.column_dimensions["B"].width = 95
-        loai = "Phiếu gán lại (vòng 2)" if vong == "2" else "Phiếu gán nhãn"
+        loai = "Phiếu gán lại (vòng 2)" if vong == "2" else ("Phiếu gán lại sau buổi trao đổi" if kiem
+                                                                  else "Phiếu gán nhãn")
         put(start, "A1", f"{loai} — buổi thử hướng dẫn DART-ICD ({n} ca tự dựng)", big, align=None)
         put(start, "A2", f"Mã của anh/chị: {ann}  (đã ghi sẵn, không cần sửa). Tên thật không ghi ở đâu trong tệp.",
             bold, align=None)
         if vong == "2":
             put(start, "A3", f"Gán lại: làm như lần trước, nhưng không mở lại phiếu lần trước. Thứ tự ca đã đổi. "
                 f"Tối đa 2 giờ cho cả {n} ca.", bold, align=None)
+        if kiem:
+            put(start, "A3", "Gán lại theo hướng dẫn mới: làm như vòng 1, nhưng không mở lại phiếu vòng 1 và tài "
+                "liệu buổi trao đổi. Thứ tự ca đã đổi.", bold, align=None)
         steps = [
             ("Bước 1", "Bấm vào «Ca 01» ở bảng tiến độ bên dưới (hoặc tab «Ca 01» ở đáy màn hình). Đọc lời kể."),
             ("Bước 2", "Trả lời 2 câu: lời kể có đủ thông tin không; chẩn đoán anh/chị nghĩ tới có nằm ngoài 23 mã không."),
@@ -435,8 +457,11 @@ if __name__ == "__main__":
     t.add_argument("--ra", type=Path, required=True)
     t.add_argument("ma", nargs="+")
     t.add_argument("--gan-lai", type=Path)
+    t.add_argument("--kiem-sau-trao-doi", type=Path)
     d = sub.add_parser("doc")
     d.add_argument("--ra", type=Path, required=True)
     d.add_argument("tep", nargs="+", type=Path)
     a = p.parse_args()
-    tao(a.ra, a.ma, a.gan_lai) if a.lenh == "tao" else doc(a.ra, a.tep)
+    if a.lenh == "tao" and a.gan_lai and a.kiem_sau_trao_doi:
+        sys.exit("Chon mot trong --gan-lai va --kiem-sau-trao-doi")
+    tao(a.ra, a.ma, a.gan_lai, a.kiem_sau_trao_doi) if a.lenh == "tao" else doc(a.ra, a.tep)

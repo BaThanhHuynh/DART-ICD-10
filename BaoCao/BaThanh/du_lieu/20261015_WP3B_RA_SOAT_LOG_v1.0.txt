@@ -1,0 +1,23 @@
+Python 3.14.7 numpy 2.5.2
+dong bang doc duoc: {'blocks': 48, 'delta': 24, 'pct': 24} so gia tri so: 624 sai lech lon nhat (bang khoi/delta): 4.991156298153436e-07
+KHONG KHOP: 0
+APS size 4 o de: (-68.703, -63.782)  precision: (143.271, 173.936)
+u30 id_moderate APS size: -64.193
+overconf APS size: (45.63, 50.171)  RAPS: (44.081, 46.437)
+OOD precision APS: (-30.75, -24.054)  RAPS: (-32.097, -25.7)
+  OOD unbalanced_30__ood_cross_chapter APS {'Size': -1.4938, 'Precision': -0.0346, 'IC': -0.2299, 'MM': 0.1784}
+  OOD unbalanced_30__ood_cross_chapter RAPS {'Size': -1.2685, 'Precision': -0.0373, 'IC': -0.2249, 'MM': 0.1716}
+  OOD unbalanced_40__ood_cross_chapter APS {'Size': -1.7325, 'Precision': -0.0248, 'IC': -0.2166, 'MM': 0.1661}
+  OOD unbalanced_40__ood_cross_chapter RAPS {'Size': -1.4053, 'Precision': -0.0276, 'IC': -0.2087, 'MM': 0.1576}
+cac o (kich ban) con lai, APS size %: {'unbalanced_30__high_ambiguity': -23.5, 'unbalanced_30__q_mismatch': -23.1, 'unbalanced_40__high_ambiguity': -21.1, 'unbalanced_40__q_mismatch': -24.3}
+cac o (kich ban) con lai, APS precision %: {'unbalanced_30__high_ambiguity': 36.6, 'unbalanced_30__q_mismatch': 54.1, 'unbalanced_40__high_ambiguity': 34.5, 'unbalanced_40__q_mismatch': 64.1}
+rand cu -> rand moi: so cap (o x ho x chi so) lech > 3 MCSE: 89 / 96
+randomize cua comparator aps_dual/raps_dual: ['False']
+4 o de x 2 ho, delta MM: 0.043153 .. 0.069842 | MCSE lon nhat 0.003108
+4 o de x 2 ho, delta IC: 0.006033 .. 0.011417
+4 o de x 2 ho, MM % tuong doi: 32.0 .. 58.6
+high_ambiguity/q_mismatch RAPS size %: (-20.41, -11.198)  precision %: (31.286, 36.042)
+high_ambiguity/q_mismatch APS size %: (-24.3, -21.118)  precision %: (34.528, 64.056)
+
+# Chay lai o unbalanced_30__id_moderate, aps_dual + raps_dual, ma o commit 94bd332, PYTHONHASHSEED=0, cau hinh tu configs/wp3b/unbalanced_30__id_moderate.json chi giu hai phuong phap nay:
+400 dong, 46 cot chung; dong khac: 0; cot khac: []; lech lon nhat: 0.0

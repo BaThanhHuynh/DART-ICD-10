@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-14T13:13:21. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-15T17:52:31. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**87 mã mục trong 12 tệp.**
+**97 mã mục trong 13 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -44,6 +44,16 @@
 | `14.6` | [`2026-10-14.md`](2026-10-14.md) | 118 | Việc còn treo sau vòng 2 (đã thay bằng 14.8) |
 | `14.7` | [`2026-10-14.md`](2026-10-14.md) | 132 | Soạn nháp năm sửa đổi sau vòng 1–2: phiếu v1.6, sổ mã v1.3, hướng dẫn v1.5, thư v1.3 |
 | `14.8` | [`2026-10-14.md`](2026-10-14.md) | 143 | Việc còn treo (thay 14.6): buổi trao đổi, khoá năm sửa đổi |
+| `15.1` | [`2026-10-15.md`](2026-10-15.md) | 6 | Rà tiến độ bốn người sau 14/10, cập nhật dòng WP2, WP3, WP5 của `trang_thai_wp.md` |
+| `15.2` | [`2026-10-15.md`](2026-10-15.md) | 19 | Việc còn treo (thay 14.8, đã thay bằng 15.4) |
+| `15.3` | [`2026-10-15.md`](2026-10-15.md) | 43 | Rà độc lập WP3B v1.4: số khớp raw, lời văn thiếu MM tăng ở ô dễ |
+| `15.4` | [`2026-10-15.md`](2026-10-15.md) | 56 | Việc còn treo (thay 15.2, đã thay bằng 15.6) |
+| `15.5` | [`2026-10-15.md`](2026-10-15.md) | 65 | Soạn gói buổi trao đổi sau vòng 1: tài liệu Word cho bác sĩ, thư mời, phiếu chủ trì |
+| `15.6` | [`2026-10-15.md`](2026-10-15.md) | 81 | Việc còn treo (thay 15.4, đã thay bằng 15.8) |
+| `15.7` | [`2026-10-15.md`](2026-10-15.md) | 92 | Bác sĩ xin làm trao đổi và gán lại trong hôm nay: thêm chế độ phiếu, luật chọn ca, nháp DEV-030 |
+| `15.8` | [`2026-10-15.md`](2026-10-15.md) | 106 | Việc còn treo (thay 15.6, đã thay bằng 15.10): chiều 15/10 |
+| `15.9` | [`2026-10-15.md`](2026-10-15.md) | 115 | Họp trao đổi xong: ghi `debrief.csv`, chọn 7 ca, dựng phiếu gán lại và hướng dẫn Word |
+| `15.10` | [`2026-10-15.md`](2026-10-15.md) | 128 | Việc còn treo (thay 15.8) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |
