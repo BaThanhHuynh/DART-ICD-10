@@ -1,0 +1,24 @@
+code,decision,merge_into,note
+A09,keep,,"Giữ: Ca tiêu chảy nhiễm trùng/tiêu chảy cấp đời thường có tần suất cao, duy nhất đại diện cho Chương I (A00–B99). Chỉ gộp các tác nhân tiêu chảy thường gặp (A02.0, A03, A04, A08); không gộp tả (A00) hay thương hàn (A01)."
+K21,keep,,Giữ: Tần suất cao nhất trong dữ liệu bác sĩ. Trục chẩn đoán trào ngược/ợ nóng; loại bỏ việc gán mã triệu chứng R (R06/R07/R10/R12) theo đề xuất codebook. Bổ sung cờ an toàn tim mạch nếu có đau ngực gắng sức.
+K27,drop,,"Bỏ: Chẩn đoán loét đòi hỏi bằng chứng nội soi, triệu chứng lâm sàng đơn thuần khó tách bạch với K29/K30; không có ca bác sĩ. Ca có tiền sử/kết quả nội soi xác định loét xử lý ghi chú ngoài sổ, không ép gán về K29."
+K29,keep,,"Giữ: Mã trục kinh điển của hội chứng đau thượng vị; giao thoa phân biệt lâm sàng có giá trị nghiên cứu với K21, K30, K85. Đau bụng mơ hồ không định vị tối đa gán conditional."
+K30,keep,,"Giữ có điều kiện: Chẩn đoán loại trừ theo Rome IV, chồng lấn thực chất với K29/K21. Báo cáo kết quả tách riêng do KG chưa có thực thể (hoặc bổ sung thực thể KG trước khi khóa). Có dấu hiệu báo động -> loại trừ (contradicted)."
+K35,keep,,"Giữ: Cấp cứu bụng ngoại khoa kinh điển, trục đau hố chậu phải; giao thoa phân biệt trọng yếu với N70, N83, N20."
+K52,drop,,"Bỏ: Bất đồng A09-K52 chủ yếu do thiếu dữ kiện xét nghiệm phân/tiền sử dị ứng, không phải khác biệt lâm sàng. Tiêu chảy cấp không rõ căn nguyên quy về A09; nguyên nhân do thuốc/dị ứng xử lý ngoài sổ."
+K58,keep,,"Giữ: Trục rối loạn chức năng ruột, áp dụng tiêu chuẩn Rome IV (đau tái diễn liên quan đại tiện ≥1 ngày/tuần trong 3 tháng). Phân biệt với K59 dựa trên triệu chứng đau bụng liên quan đại tiện."
+K59,keep,,Giữ (khu trú K59.0): Cặp phân biệt kinh điển với K58 thể táo bón; không có đau bụng liên quan đại tiện nổi bật.
+K60,drop,,"Bỏ: KG rất mỏng (3 triệu chứng dương, 0 âm), 0 ca bác sĩ trong tập mẫu. Triệu chứng đau rát dữ dội khi đại tiện không có búi trĩ xử lý ngoài sổ hoặc xem xét conditional ở K64."
+K64,keep,,"Giữ: Bệnh lý hậu môn trực tràng phổ biến, phân biệt xuất huyết tiêu hóa dưới thông thường. Khi đánh giá dữ liệu bác sĩ cần quy đổi mã cũ I84 sang K64."
+K80,keep,,"Giữ: Trục bệnh lý sỏi mật/đường mật (cơn đau quặn mật), độ phủ KG tốt; nhận gộp K81 để bao quát toàn bộ phổ bệnh lý sỏi mật - viêm túi mật (theo ICD-10 sỏi túi mật kèm viêm túi mật cấp là K80.0)."
+K81,merge,K80,Gộp vào K80: Trên 90% viêm túi mật trên lâm sàng là do sỏi (theo WHO ICD-10 đã mã hóa K80.0/K80.1); gộp vào K80 để thống nhất trục bệnh học túi mật - sỏi mật và tránh phân tán bất đồng mã không cần thiết.
+K85,keep,,"Giữ: Cấp cứu bụng nội/ngoại khoa nặng, chẩn đoán phân biệt then chốt của đau thượng vị dữ dội lan sau lưng sau rượu/mỡ; cần cờ an toàn cảnh báo nặng dù chỉ conditional."
+N10,keep,,Giữ: Nhiễm khuẩn tiết niệu trên cấp; trục supported/conditional đối xứng với N30. Lưu ý an toàn: đau quặn thắt lưng kèm sốt rét run là sỏi tắc nghẽn nhiễm khuẩn (xem xét cả N10 và N20).
+N20,keep,,"Giữ: Cơn đau quặn thận cấp, sỏi niệu quản; chẩn đoán phân biệt trực tiếp với K35 (hố chậu phải) và N10 (đau hông lưng)."
+N30,keep,,Giữ: Nhiễm khuẩn tiết niệu dưới phổ biến; loại bỏ bất đồng mức mã bằng cách bỏ N39.
+N39,drop,,Bỏ: Mã không xác định vị trí gây bất đồng mức mã giả tạo với N30/N10 (chiếm 6/6 ca bất đồng cũ). Áp dụng quy tắc: không sốt/không đau hông -> N30 conditional; có sốt/đau hông -> N10 conditional.
+N41,drop,,Bỏ: Mã nam khoa đơn độc duy nhất gây nhiễu và vi phạm luật loại trừ theo giới tính (như ghi nhận ở buổi thử 14-15/10). Ca nam đau tầng sinh môn kèm tiểu buốt xếp conditional vào N30 hoặc ngoài sổ.
+N70,keep,,"Giữ: Viêm nhiễm phụ khoa cấp, chẩn đoán phân biệt then chốt với ruột thừa cấp K35 ở nữ. Thống nhất gộp cách gọi viêm phần phụ/viêm vùng chậu về N70 trong sổ."
+N83,keep,,"Giữ: Cấp cứu ngoại phụ khoa không viêm (xoắn nang/vỡ nang buồng trứng N83.2, N83.5), chẩn đoán phân biệt sinh tử với K35 ở nữ tuổi sinh đẻ; độ phủ KG tốt (3/3), cùng thuộc Chương XIV."
+N94,drop,,Bỏ: Thống kinh đời thường ít giá trị phân biệt cấp cứu; KG có lỗi ánh xạ sai nghiêm trọng (neo vào G40 động kinh và K22.0 co thắt tâm vị); ca đau kinh ngoài chu kỳ/thứ phát chuyển ngoài sổ (N80).
+O00,drop,,Bỏ khỏi danh mục mã đích để không mở rộng thêm Chương XV (giữ trần sổ mã). BẮT BUỘC áp dụng Cờ an toàn lâm sàng trong hướng dẫn/codebook: mọi ca nữ tuổi sinh đẻ đau bụng dưới/chậm kinh phải có cờ loại trừ chửa ngoài tử cung.

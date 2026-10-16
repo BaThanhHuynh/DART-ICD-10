@@ -11,6 +11,9 @@ BaoCao/BaThanh/du_lieu/20260916_TONGHOP_MANIFEST_CHECK_truoc_v1.0.txt,2.1.1,592,
 BaoCao/BaThanh/du_lieu/20260916_TONGHOP_TESTS_v1.0.txt,2.1.1,608,4674a03493aca9bd14648ceb22016ff63eb509a21380c30f61f3ef6f679ea1be,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260916_TONGHOP_TIEN_DO_v1.0.csv,2.1.1,2939,aa5fcee7042044ede8fd643920604d25e66d531b82f3312a90fd4cbe1855affd,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/20260926_TONGHOP_DOI_SOAT_MANIFEST_v0.1.md,2.1.1,29210,ce7d1da0c8d7fdc8fdb6c021963cd85a0a9695feecd5a435b4e36981f3043dbd,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20261015_WP3B_RA_SOAT_LOG_v1.0.txt,2.1.1,1951,2f08f9c964bc51fd387d7a05bf74b85530d4d1aeea97d3e14b7e5f71ac01bd06,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20261015_WP3B_ra_soat_v1.0.py,2.1.1,7319,3b815bcee04e43ed1a81f3889a5d9e8ea7cd5d2d3f161d6dd6929ead459a56fd,research lead,Repository-level file
+BaoCao/BaThanh/du_lieu/20261016_WP7_cam_ket_adj01_word_v1.0.py,2.1.1,4880,8c9bb1d528715df1d77345c7b6104f22431a80cf89c01e09c98909c69518e922,research lead,Repository-level file
 BaoCao/BaThanh/du_lieu/README.md,2.1.1,1571,b2b8bc2568abc8718e43e632d18bbbebe5e8c70940c56b3cc608ed0218beda35,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/20260911_WP8_BIEN_BAN_QUYET_DINH_v1.0.md,2.1.1,3815,44adcc0d88f89dfe46e3030e3cc0b7a4e37cf9fa6edbf13c6095b0c4877cddec,research lead,Repository-level file
@@ -23,10 +26,14 @@ BaoCao/BaThanh/file_nop/20260929_GUI_MINH_HIEN_v1.0.docx,2.1.1,14459,2a542eca82d
 BaoCao/BaThanh/file_nop/20260929_HUONG_DAN_VAN_HOANG_v1.0.docx,2.1.1,13060,8c72f27acfe96f590a6049ff413e0f346c28ee9ee3ac561a3cf5f8a4210c410a,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/20261012_BIEN_BAN_QUYET_DINH_v1.6.md,2.1.1,6724,fecc906a71aa7d3fd4aad3a0c842d329ac7e7059bdc190af2cb0eebf99c925cc,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/20261013_GUI_MINH_HIEN_v1.1.docx,2.1.1,13775,f2b546d163055a24c6d126dcb57b4425aabdd8f69647fcbacb54d47112f0adc0,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/20261015_WP3B_RA_SOAT_BAO_CAO_V1.4_v1.0.md,2.1.1,7187,f759c7424cf1f400bdc2461e0cdf1d4325370158ae9621646fd75182686e7ce5,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/20261016_BIEN_BAN_QUYET_DINH_v1.7.md,2.1.1,5351,7e2b05d1990af3d798f544bc6ff619c563d2148f82d44feed47e7f0b1f74f3f9,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/20261016_WP7_GOI_MOI_ADJ01_v1.0/20261016_WP7_CAM_KET_BAO_MAT_ADJ01_v1.0.docx,2.1.1,36674,c78f96d1cdc8cde7cbf964a1cbcef46d69d11dabde3f584151b73364bc952e0a,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/20261016_WP7_GOI_MOI_ADJ01_v1.0/20261016_WP7_THU_MOI_ADJ01_v1.0.md,2.1.1,6585,ff0fab0608c7644a74bfa6a331e98c9b8d283caa2671ab4829399a693b035fc1,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-05.md,2.1.1,9105,538eca5161d45ff190b1430b832118193988eb035842573af51417670bc26b7a,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-16.md,2.1.1,12576,3b2fe5fa52e5b75d8a898e8f1bf81b32d521f3a6079cb4332cbcf959859262fe,research lead,Repository-level file
-BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md,2.1.1,7029,d75593d351d488ec6c99c98c66332f52181167b5a4088ddb19ba0d3da34c0912,research lead,Repository-level file
-BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md,2.1.1,8083,2081668469f48aadc55e98044a3f797a00c7f298c86942a8eade31263fde6fa9,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md,2.1.1,7648,1d7790e07dd3b37ecfe95a452ce4554e21137ade044b258fe04788caaf807a59,research lead,Repository-level file
+BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md,2.1.1,8539,66adfce7cf44823ac191194859c8bc452edcf078033e671a47cf1c4d332534c8,research lead,Repository-level file
 BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md,2.1.1,12245,4cb589c2a93ec151ee0182414df0a866c36238c49151b6ece4160f3f692829a8,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/MinhHien/du_lieu/20260909_WP8_PILOT_SCHEMA_v0.1.md,2.1.1,8504,5bfe5e8373f23e60ab4c5c27efda20b4f80baa6cf51c3e288164fd0892146fd6,research lead,Repository-level file
@@ -393,6 +400,32 @@ BaoCao/TriTam/du_lieu/20261006_WP2_PAGE_USER_SOURCE.txt,2.1.1,4236,071271cb62f42
 BaoCao/TriTam/du_lieu/20261006_WP2_READER_RESPONSE_v1.0.json,2.1.1,11512,f6df382647ff9e6eb0383b430182d578b6a4dadc5d640fda758b22b316c6e561,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20261006_WP3B_DEV018_IMPACT_v1.0.json,2.1.1,71898,761c3e6c1168f65fc33df150e46b9c1fa9540ad078f7f4e23f78c6a50babcbb9,research lead,Repository-level file
 BaoCao/TriTam/du_lieu/20261006_WP3B_DEV018_impact_v1.0.py,2.1.1,7193,0a95e11fd8c217cf9491713af5a033057af482cbae7151a038bb12b0a04e84cb,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_RESPONSE_TriTam_v0.1.json,2.1.1,10996,2468b91cf9a42934b9eba19fd8a037506f73174ba631cdd5f1c652b6a2804642,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_RESPONSE_VERIFICATION_v0.1.json,2.1.1,662,fbdabdfdfab1ce24fb4e996f31cea661b120cf35e502d48db8d32c55913cf257,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/01.png,2.1.1,270197,2e565cb7e175c67bfe204777c60fef785afe12a3aec4519782a42a93e0881cc4,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/02.png,2.1.1,248813,8b1d48827cfd158d21fbf3908ef8dedebd970a143ca235e9db55ac5e85cbd624,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/03.png,2.1.1,150162,bc0d3ec38c7b2b75b302c4e9edcf8a040a8221d65de160cc2ba39f5c3c78ae1a,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/04.png,2.1.1,217039,85177e28d6b02f5f2087b92d8f28a8e2d7c451deb303b752cd32acf8bf6d65bb,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_FULLTEXT_Tam_SUBMITTED_v0.1/05.png,2.1.1,150077,1380cc82add5a9567c188e958bbb0a5a428974d0258764557dfa5f8b98a4b6be,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/du_lieu/20260929_WP2_NOVELTY_MATRIX_DRAFT_v0.6.csv,2.1.1,37983,0b7c541145551fec3a9ebab8b2c16dac4eb4d0be045b50bfd48c26bf80710a33,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/file_nop/20260929_BAOCAO_TUAN03_TriTam_DRAFT_v0.1.md,2.1.1,6871,86974e8eabf49c7fde3b968860b7eb6ba42929f9121414b0f18bbf955d8240ea,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/file_nop/20260929_BAOCAO_TUAN03_TriTam_DRAFT_v0.2.md,2.1.1,7438,9cb82a1f770b3d01b223879ca62ae8d73fd74a46234e5cc96de0d733556c5e77,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/file_nop/20260929_WEEK03_COMMIT_HANDOFF_v0.1.md,2.1.1,3268,bac0a5f7def7cdaaf86906b6ae3832fd9e2bfddbb8c3e008b8b128f0df35a84c,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/BaoCao/TriTam/file_nop/20260929_WP2_FULLTEXT_RESPONSE_HANDOFF_v0.1.md,2.1.1,3436,6888e9ba2f64d7ed35cc1bd77b31b2955456e170ee4cfb50be13efeb1f812c79,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/README_v1.0.md,2.1.1,5646,482b7045adc7a5f4a88b1b84e02b7c0d026dccf85f54eec57ea47d427aede81f,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHANH_WEEK03/WEEK03_HISTORY_v1.0.bundle,2.1.1,993719,155f611babef4444c7c3ba4ba0e8266700508e8fd1b532985915ecf363660d39,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_WP3B_NUMPY_CHECK_v1.0.txt,2.1.1,598,43cadde9c6237dc260f024d3b855f5ca59daa84dd3b86e139d60b8805d8e576d,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261014_WP3B_verify_numpy_v1.0.py,2.1.1,2811,a01cfc7d79fb1e080faed24e0dba56df43703f38910d4bd0f06bbabb61e8a341,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_5_2_CHECK_v1.0.json,2.1.1,705,3f6483a2f9b30d4e1312e4d3069be2a3b6182a744930b9db9e9c0cfca56d081f,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_5_2_USER_CONFIRMED_v1.0.json,2.1.1,8433,0406b4ce68961a29f486e4a1478f721ccfad851808c758bb7f9705851a776005,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_5_3_USER_SOURCE_v1.0.json,2.1.1,10877,1fa02d26b74ac66422e36768ad81a3d9c1343a9cb671fd8a2f8f7d3d5fb850e9,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_BLIND_FOLLOWUP_v1.0.json,2.1.1,6169,fe4ef3009e7b09bc13f2dc318df2a65f8dd5594e5df128cd3ee7c218d12fa887,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_EXCLUSION_AUDIT_v0.9.csv,2.1.1,707013,18e57b9faf6aa6a365dbb49678da553555c20b0b95e38b173c60e1060d786cbb,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_MATRIX_CHECK_v1.0.json,2.1.1,203,5f3886076cee3f5b340973e65492d51a9cb1b6be85be29169013a7a69c6edfbd,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_NOVELTY_MATRIX_DRAFT_v0.8.csv,2.1.1,34219,e0156e600b7c24761791030710e9d761633e7800b15796b4997a43fd7a7933f8,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_PAGE_CHECK_v1.0.json,2.1.1,1229,05cdb93dfedb9d988c63af2f5f8b017078210b5c71876e08dc32c1653304a9b8,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_PRISMA_PARTIAL_v0.13.json,2.1.1,5559,6fd7b7a3ab1fb5fbc4b57426a5f1c3be853fa3e8c06c2a56224a04fced497223,research lead,Repository-level file
+BaoCao/TriTam/du_lieu/20261016_WP2_SCREENING_TriTam_v0.15.csv,2.1.1,3452016,46e980423f084072cf0545b9edbf2bda4802709c9fd4e7f1f2d2e42aca524bef,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260909_WP2_BAOCAO_TriTam_v0.1.md,2.1.1,8538,c2854249d9752a9ece795a907cc09ab48a733ed9158fe2e90bb6d951976bcd2f,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260909_WP2_NOVELTY_MATRIX_v0.1.md,2.1.1,10688,cb81020acf80346187a1b81411e3abfad63b4b9b1024c4f84c66056a4ff33e88,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20260909_WP2_SCREENING_GUIDE_v0.1.md,2.1.1,1957,34775dae10ffd8d79cd1798d30ac2047010c0bf7ccf20ac4a0f6df3fa078a2c9,research lead,Repository-level file
@@ -468,6 +501,9 @@ BaoCao/TriTam/file_nop/20261005_WP2_PROVENANCE_CHECK_v1.0.md,2.1.1,2223,de4ba4fa
 BaoCao/TriTam/file_nop/20261005_WP2_SEARCH_PROTOCOL_v1.4.md,2.1.1,7308,232c860fe7edcdf79f1918243f3b75abcf16290812e7afcd3c972c75e3f39390,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20261006_WP2_READER_RESPONSE_REVIEW_v1.0.md,2.1.1,4561,578264dcf699623b0e362a28b056cb2d96d5fe9321aa35424c3d5d272fcbfa23,research lead,Repository-level file
 BaoCao/TriTam/file_nop/20261006_WP3B_BASELINE_REPORT_v1.3.md,2.1.1,16069,59053c56074e4a40afec2cf2cd7c682518aec242476eb5900935769e754374a9,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20261014_NHAT_KY_GUI_TUAN05_v1.0.md,2.1.1,4934,ce94513a4dde78bda370237f5efb00c0f46b0da81e8c6e1716cdf19256f231ef,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20261014_WP3B_BASELINE_REPORT_v1.4.md,2.1.1,19193,32bcb448645a56efcc4493c1eed4cf5654cf28dd2fb0da1872138eef6b0e6a5f,research lead,Repository-level file
+BaoCao/TriTam/file_nop/20261016_BAOCAO_TUAN05_TriTam_v1.0.md,2.1.1,5102,4c882965e40d684ac46900f9a25d2c0e436e248dfa10b577a8f2b687f4355555,research lead,Repository-level file
 BaoCao/TriTam/README.md,2.1.1,1396,2dc662c7a6c8b9a468a0a2d44e94360dba081e20453b99b0ac903a4847b8d4fd,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260910_WP4_audit_medicalgraph_v0.1.py,2.1.1,21843,ffb781e08415113a228fff3199e143f9f8bc1e0d41b23703c3d655adeff98434,research lead,Repository-level file
@@ -490,7 +526,7 @@ BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/adjudication.csv,2.1.1,101,c1
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/annotations.csv,2.1.1,87,addcad1c8c47c2d6bfd38a9162dd1c6dd889dd97e386f586bedc0edacc072b49,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/debrief.csv,2.1.1,43,07c0b419a703497735f30eb90ce41c38db024e5d0e10ddb31572e4d91f4f90fb,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/gia_tri_hop_le.json,2.1.1,4139,5a332f300bff6f67240ba6117eb1f4e25a458e9c8899fe1e92c5014c1f972f0b,research lead,Repository-level file
-BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv,2.1.1,848,7cc3dc53c3446ce6437b6143894151012c08d5322238300fdde3314c8cb9f58d,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv,2.1.1,851,22b646a8a756e2cf87efd2c8f89892992304cbc4b515e939760b5fc39a7a8cb3,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/plausibility.csv,2.1.1,45,bf45baecd2212478503106d78f7f70961dbb5a5f3688b006ba86b4594ac2530a,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/README_TU_DIEN_DU_LIEU.md,2.1.1,4808,e0719f1ca007d83312186a9e8f53dfa8e32f6f4da050c53aa4f6a0aacd2fdacc,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/wp5_ngoai_so_ma.csv,2.1.1,67,282bfff1d2c16970f51ef265444ec9caebebb1316e6aebe6a3bf851fdea18c38,research lead,Repository-level file
@@ -512,6 +548,57 @@ BaoCao/VanHoang/du_lieu/20261013_WP5_phieu_bac_si_v1.3.py,2.1.1,22379,8d6a19cd04
 BaoCao/VanHoang/du_lieu/20261013_WP5_SO_MA_CHO_BAC_SI_v1.1.csv,2.1.1,18059,c665a439033f337771e58d6612ac0fd0cf31b483fa48206fd41cb7e4eeb919e7,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20261013_WP5_SO_MA_CHO_BAC_SI_v1.2.csv,2.1.1,20924,4f71c668ff24c99c3747a98ec4e2374513f520384aed982050ad54117370b847,research lead,Repository-level file
 BaoCao/VanHoang/du_lieu/20261013_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.2.csv,2.1.1,5338,ab6af5036c6651483c3c6bd8b98c6078df0c599eb8f070ce4392ec407bc7c08a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.4.py,2.1.1,23023,df70af23dbec872b826cf5c3cdaedcd0efa4ca3efac26823cc1c8984b70a66fd,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.5.py,2.1.1,25299,7f89a1e08e7fc25edd17e36002cef169c9b9bc6a5d7c2876be5ba57551ebef3a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.6.py,2.1.1,28304,a1ad6c3b50cc1ddb8bd05a2243d942fed68fc8533c4ad1343bc3d30e22c947d6,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_SO_MA_CHO_BAC_SI_v1.3.csv,2.1.1,21164,ac49c183c81236ece0c654ece64f52a1ca707e05f532315ca55ac87b03e368bf,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/adjudication.csv,2.1.1,101,c121feac7d0461d68da6626bd2f18aa057f785c0e87af7ae7eb2a6f0e7532b35,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/annotations.csv,2.1.1,23302,f6f0c5fec250f88654df1299ec84f22e3f849946504f47a63c78d3a6edd44e99,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/danh_sach_gan_lai.json,2.1.1,1000,be741d114fbc416622ebdf8515dcd0f9dc2e61dd0c6d9e252e0ea2a6ccb483ce,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/debrief.csv,2.1.1,43,07c0b419a703497735f30eb90ce41c38db024e5d0e10ddb31572e4d91f4f90fb,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/KIEM_TRA_workbook_check.txt,2.1.1,183,850edb5775a6f64208a835a657cb73a5ee88d865094a510848b99e0ed90bf030,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/phieu_goc/20261013_WP5_PHIEU_GAN_NHAN_D01_v1.2.xlsx,2.1.1,87622,f4d6bd6d231c5093440d8ac62d51226e0ae35226c95d19819c47e9a5256072af,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/phieu_goc/20261013_WP5_PHIEU_GAN_NHAN_D02_v1.2.xlsx,2.1.1,100499,a6c63d367c25054fe2901f7c00b66f2f5cf95b9f79b6bfe2db39709192e438de,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/phieu_goc/20261013_WP5_PHIEU_GAN_NHAN_D03_v1.2.xlsx,2.1.1,99966,cdf7097388bb63157423b6543da9ab2eec5fe990c1154b8f0a66f6ae3859e731,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/plausibility.csv,2.1.1,5185,54198e3e7eeb1b4a20862c2541c234c76d83ee8e333593183582f31db172dfa9,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG1_v1.0/wp5_ngoai_so_ma.csv,2.1.1,1298,f43c39fbaa38745be6d22cf4ab2b870664ed8ef25a802125b6f32347766aba45,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/adjudication.csv,2.1.1,101,c121feac7d0461d68da6626bd2f18aa057f785c0e87af7ae7eb2a6f0e7532b35,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/annotations.csv,2.1.1,4036,e901e91eef6231e660221548d092f054484d34c4e73253de2bc315ca6f6f318a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/debrief.csv,2.1.1,43,07c0b419a703497735f30eb90ce41c38db024e5d0e10ddb31572e4d91f4f90fb,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/KIEM_TRA_workbook_check.txt,2.1.1,1663,9fa96405de06dba1a940de12c6f74f4a4742c1d7b9f06cb50e307789d0886f11,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/ON_DINH_mo_ta.txt,2.1.1,909,25a3777a04aa0fb241a199375048ee35b1eb2b246711a0e03c419071c534163c,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/phieu_goc/20261014_WP5_PHIEU_GAN_LAI_D01_v1.0.xlsx,2.1.1,76862,ed3516d101086a49b117fe164b46cdd96419779b67bfd88ab9d6fdf362ca319b,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/plausibility.csv,2.1.1,1594,2974a345c125f9cdc0ad65332c2501a97f7fc32e5dece0ba600cd00aeee2b300,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261014_WP5_VONG2_v1.0/wp5_ngoai_so_ma.csv,2.1.1,356,aeafd036c486bf5fdf6c4142b665f675071bde56b66649cff7e40004afbd5f8a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_chon_ca_kiem_sau_trao_doi_v1.0.py,2.1.1,2771,e23e28b34e5410370b925f52ef5652091ed552cec09cb564533c5b5d5a29b189,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/adjudication.csv,2.1.1,101,c121feac7d0461d68da6626bd2f18aa057f785c0e87af7ae7eb2a6f0e7532b35,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/annotations.csv,2.1.1,23302,f6f0c5fec250f88654df1299ec84f22e3f849946504f47a63c78d3a6edd44e99,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/danh_sach_kiem_sau_trao_doi.json,2.1.1,590,ee8089465367b9046d2a5762442b04510337fa08a8c088d28412f6470cfd2843,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/debrief.csv,2.1.1,427,9204d7c618eb76cde27601099c72b00b5e2a95f0ed85c037bc87b99d0e37df2b,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/KIEM_TRA_workbook_check.txt,2.1.1,69,cb5f48da15a8e7d0c06e9722a57b659fb0e9a2bbd2d37e81ad76bde7edc3528a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/plausibility.csv,2.1.1,5185,54198e3e7eeb1b4a20862c2541c234c76d83ee8e333593183582f31db172dfa9,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/wp5_ngoai_so_ma.csv,2.1.1,1298,f43c39fbaa38745be6d22cf4ab2b870664ed8ef25a802125b6f32347766aba45,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/adjudication.csv,2.1.1,101,c121feac7d0461d68da6626bd2f18aa057f785c0e87af7ae7eb2a6f0e7532b35,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/annotations.csv,2.1.1,8275,167bd0b1746194d9e8731f7a7b4abd3e4745da3ed8e68c846403e19e3f7ef99a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/debrief.csv,2.1.1,43,07c0b419a703497735f30eb90ce41c38db024e5d0e10ddb31572e4d91f4f90fb,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/KIEM_TRA_workbook_check.txt,2.1.1,196,480ac8f7bfbd5abba77e3f63279754855528cd7bd2bd4df0e30d4a77d4d6a40e,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/phieu_goc/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D01_v1.0.xlsx,2.1.1,42547,95034efee7723c00057c7896f1f841e8bf93883647fbf4c3a5924b106edc4d8a,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/phieu_goc/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D02_v1.0.xlsx,2.1.1,42863,7b9d78c383e174ff40826579fbd842be62283264c382b1b475a2c2c9b1d2473d,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/phieu_goc/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D03_v1.0.xlsx,2.1.1,44049,327cd77d2e6b740764e54ee360ef30f1d5e5d1b72df9bc69c47f57ff058f1fe3,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/plausibility.csv,2.1.1,1523,2e4b9c64a1bb89a797cdf03a6a535f6694db07d10fd5ec2847bbe3c24dc7d16d,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/wp5_ngoai_so_ma.csv,2.1.1,645,11850a19b61ea3e84c79527d08796939276f7542c6241543e9d0933fd2fbda8b,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_huong_dan_word_v1.0.py,2.1.1,4244,c15c17c542275873a07fbf4607256a0b218735b0e06d63a05221ae1abf56200e,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261015_WP5_tai_lieu_trao_doi_v1.0.py,2.1.1,11287,c5078a36e967928b3357a379e86d59311a3f9ad098f7cf765964fc7e2c7465d4,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP4_PHIEU_HOI_DONG_TRA_LOI_v1.0.xlsx,2.1.1,21884,0caa26165dac221ff58e1783070cec3dcbea068c853c7959358f48d7cf701bbe,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP4_phieu_hoi_dong_v1.0.py,2.1.1,18446,6009ca94dd4e0af76bfb7029e48874e702dcf150921c8f4eecf9cbfa0bac184d,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP4_QUYET_DINH_HOI_DONG_v1.0/quyet_dinh_hoi_dong.csv,2.1.1,5601,5c0742cc85fcfeb2f1f4f74966d6d4004d40f5d0702fb52a8bf5adfd9566f401,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP4_SO_MA_UNG_VIEN_v0.5.csv,2.1.1,55286,0a58cf7e71f81d6d4bafc26b48088a5f3bb7bb58f5be546a4b5d6fa6f65669b3,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP4_WP5_verify_v0.3.py,2.1.1,8908,21b1dfbbefc498f1417d112843c9a202abf7007f91d2d527e776f2211fb95682,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP5_huong_dan_word_v1.1.py,2.1.1,4395,7bd918fe650985905fbb3a133c46f0c25ac151d99b7a998ea9eee6b86102a64e,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP5_phieu_bac_si_v1.7.py,2.1.1,30387,48e594053eb3ad437acd0f562c42ba07b292e91a7f0479de4dda26ef31e43296,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP5_SO_MA_CHO_BAC_SI_v1.4.csv,2.1.1,16446,274240c2f38f3aea385d165f2b06837e1eea93321d286f8d7e76fdc6af0aaf74,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/20261016_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.3.csv,2.1.1,5537,512e5c9d06a251d45ed4ca954bb3d6c41c7d24e73d55f0535c535eeb9a04cf22,research lead,Repository-level file
+BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.0.csv,2.1.1,28673,69ab96a737e6d733ea1a41fd3f7bea90ff5f4fa56f12413d6efc18058468ebb3,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/.gitkeep,2.1.1,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20260910_BAN_NHAP_TroLy_cho_VanHoang_v0.1.md,2.1.1,11710,27ffb50605976c7fd45ef6e0cd9125e5cfbb93bb5300ee4f891598383eb6316c,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20260910_WP4_AUDIT_MEDICALGRAPH_v0.1.md,2.1.1,4938,bc82986f6ca47a812aade6227f231001b2f899fb46c25b1689548745975dd2ae,research lead,Repository-level file
@@ -543,8 +630,33 @@ BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.2/20261013_WP5_PHIEU_GAN
 BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.2/20261013_WP5_PHIEU_GAN_NHAN_D02_v1.2.xlsx,2.1.1,96260,1cc3aeb4a1605883b6a1fb53a5a06918ff34c960e07d11f91978dac5f987c75b,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.2/20261013_WP5_PHIEU_GAN_NHAN_D03_v1.2.xlsx,2.1.1,96258,4cf7caa71c50d081063649a2c883bb945b58f4cd15a6bdd79896d654d9225f77,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/20261013_WP5_GOI_GUI_BAC_SI_v1.2/20261013_WP5_THU_GUI_BAC_SI_v1.2.md,2.1.1,9043,5bb5203aac3ca6bab196ede71a96cca97d3f90091ad1b4af5e7ccbb1c214c01e,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_ANNOTATION_PROTOCOL_v1.5.md,2.1.1,11568,30a430ed48d252d9715cf30c7026095823d033c8dd215df84514baefaad05664,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG1_v1.0.md,2.1.1,7554,ffbf689b6beb1a0c5d0d0d73758fadcdc2145e8b2c4742e0bf5d57257d707cf2,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG2_v1.0.md,2.1.1,3984,6cd5c41b50640f62c530876278cd1c8226593f051f060bc9d94696730763851d,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_DE_XUAT_SUA_SAU_VONG2_v1.0.md,2.1.1,8375,9a83820604ad4f59e7a485f63724c8a4b22c969940fdc31d28dbc5734968f75d,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_GOI_GAN_LAI_D01_v1.0/20261014_WP5_PHIEU_GAN_LAI_D01_v1.0.xlsx,2.1.1,84202,d1a8ae1a2ce0432a2e303221a4caeb936edfd889e5eadcda7fea7d6147df596e,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261014_WP5_GOI_GUI_BAC_SI_v1.3/20261014_WP5_THU_GUI_BAC_SI_v1.3.md,2.1.1,9795,5fb61adc5c583c99621acacbe5bbbb291a972016609ab5f6949ca03a289c5b13,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_GAN_LAI_SAU_TRAO_DOI_v1.0/20261015_WP5_HUONG_DAN_GAN_NHAN_v1.5.docx,2.1.1,39763,7c65816a7ff09c7e151bc752a51e642595c024add6d755d8b76ec27dbcc5841e,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_GAN_LAI_SAU_TRAO_DOI_v1.0/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D01_v1.0.xlsx,2.1.1,42798,d3fe56499602f5237cc6320d8a82b16bb4c24e02727e2639be52a42a3f3a4eab,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_GAN_LAI_SAU_TRAO_DOI_v1.0/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D02_v1.0.xlsx,2.1.1,42794,a466dcec62f4a82c99917f58a18aea3478b77dd3c67bd124eba48ee47ec18da6,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_GAN_LAI_SAU_TRAO_DOI_v1.0/20261015_WP5_PHIEU_KIEM_SAU_TRAO_DOI_D03_v1.0.xlsx,2.1.1,42795,8f06c14404a0e748370a4c22e11edce18a74f9aa7203ed14ba424d6414003e0b,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_TRAO_DOI_v1.0/20261015_WP5_TAI_LIEU_TRAO_DOI_v1.0.docx,2.1.1,40422,e54c4e83e7d61644288c7783391f656622f8543ea05a650e29fe74ec6bd7cf95,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_GOI_TRAO_DOI_v1.0/20261015_WP5_THU_MOI_TRAO_DOI_v1.0.md,2.1.1,3557,ef01943b2967cd31494a47fea7333ddd17b67a62684331db3c4995ab3384ae0e,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261015_WP5_PHIEU_CHU_TRI_TRAO_DOI_v1.0.md,2.1.1,9932,8c5dba826fd5d50bd81a9c481c6746f5364fe4075129513fa981c5cab7a10297,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP4_GOI_HOI_DONG_v1.0/20261016_WP4_PHIEU_HOI_DONG_v1.0.xlsx,2.1.1,20432,3983523a2eef0aebebc07ced8681e9d2fefda5cd9f35e87275d64d9e11ab6f76,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP4_GOI_HOI_DONG_v1.0/20261016_WP4_THU_HOI_DONG_v1.0.md,2.1.1,6198,08a2b03da021699f3cbf72a22e32efbb844e0a477bf50e61d675af02f440cdbf,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_ANNOTATION_PROTOCOL_v1.6.md,2.1.1,14443,7033a2c4dc913831740fd6ae52a7485df820ff11594621425850876ab9f71685,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_BAO_CAO_GAN_LAI_SAU_TRAO_DOI_v1.0.md,2.1.1,5608,f7701477cafe8768646f19048f4d4824e7cd682f13467d883eb2b27d438abc24,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_DE_XUAT_KHOA_SUA_DOI_v1.0.md,2.1.1,7915,34619eedff085c7c6c33689d49246413673eb115207ada9f443d52b2cad9f07a,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GAN_LAI_D01_v1.1/20261016_WP5_PHIEU_GAN_LAI_D01_v1.1.xlsx,2.1.1,84199,1df8f08c2eed38c81537fb70ed0e0f899c671ab88816da33b9b6586f8d88fbf3,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GAN_LAI_D01_v1.1/20261016_WP5_THU_GAN_LAI_D01_v1.1.md,2.1.1,9559,9576462a7694d4dfa96e9f5fbab3447002d00b56763983aa50e8b0274a13b835,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GUI_BAC_SI_v1.4/20261016_WP5_HUONG_DAN_GAN_NHAN_v1.6.docx,2.1.1,40434,c680aa74f769a4b350bb9d6ed1fe9dce324920977f736e85e5ff92ce9ef0e0f2,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GUI_BAC_SI_v1.4/20261016_WP5_THU_GUI_BAC_SI_v1.4.md,2.1.1,11223,e78dbde7e693b0671de73ddec69c8eb39970a522d708ede907644045f7b7911b,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md,2.1.1,2757,337d423cb5a73ade5156b60df7e10f9ff12495386976536946409e8386c0a06f,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/20261016_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.3.md,2.1.1,16358,f9cd9cbd1c1e624ecb5f4eb8b300ebeaf32ddb4ef61bafa07f82e9e3b87aec70,research lead,Repository-level file
 BaoCao/VanHoang/file_nop/BAOCAO_VanHoang_2026-09-21.md,2.1.1,8536,1b7d4efeaca5f465570790689dbb4c2eda9f1d8c4cf347d256a08926dab55cbe,research lead,Repository-level file
-CHANGELOG.md,2.1.1,25730,35192c14341c198c49c5258afa2dc536071a700f75fd0bfeb6dab619353bd524,research lead,Repository-level file
+BaoCao/VanHoang/file_nop/WP4_CODEBOOK_v1.0.md,2.1.1,2988,897ce8e81b23a0ae8cab90c04b61dfb92e6bc5fb8dd2872546ca555df4466660,research lead,Repository-level file
+CHANGELOG.md,2.1.1,37458,84951bbe3618f786a50857ad943fbbb00e07fc6ee7970fcfb036eeb7b44953ab,research lead,Repository-level file
 configs/confirm_high_ambiguity.json,2.1.1,799,46cc99c3b81c5424ba0d4584e565f0db0d96ecf1fd16f2d909b9bed71687deda,algorithm team,Simulation configuration
 configs/confirm_high_ambiguity_12.json,2.1.1,797,e28d2eb8f2c477863b5d01e7e965c31365795ba3c170c91c5a77fda2b093c3fc,algorithm team,Simulation configuration
 configs/confirm_high_ambiguity_30.json,2.1.1,920,7f581275ed429bc7425a699e2f6cc2fd63baefd41916e93f3c924422d8a01a05,algorithm team,Simulation configuration
@@ -602,7 +714,7 @@ dart_icd_v2/families.py,2.1.1,5083,f52d61704d6c49287ce6b8de8470a93175d6b39661e50
 dart_icd_v2/hierarchy.py,2.1.1,4684,b55d3e6b901621aeb88856f9541293457c02b0beb66c9dde482f4d85db28f9d5,algorithm team,Simulation v2 library module
 dart_icd_v2/simulation.py,2.1.1,16410,d220777fdfcbc09db51f22abd948f194e267b447050413a1956a1a1e416d6f1a,algorithm team,Simulation v2 library module
 dart_icd_v2/target_baselines.py,2.1.1,5676,307093a4313bab7986652adc0bb35a7a8f10821790b3a96bf75865b30d1b9456,algorithm team,Simulation v2 library module
-docs/DECISION_WP3.md,2.1.1,6912,de4bfc9b6af102aa0f646031cb7b5a2e0bc0b52716e9f05259b55d74f2ca9f18,algorithm team,Technical documentation
+docs/DECISION_WP3.md,2.1.1,7138,8c39253630a200e9eba4ea3cefdc216f6cbea9ce84cfea6c09296d5e1f2849dd,algorithm team,Technical documentation
 docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md,2.1.1,33778,70edf0cb8d23a26ee56664c574a164d7ecd775be8b549ffd53d47f91b9bdaa2c,algorithm team,Technical documentation
 docs/document/DART_ICD_BaoCao_ChiTiet_KetQua_Va_NoiDung_DaThucHien_31-07-2026.docx,2.1.1,596398,df98d564712432dab1a4d9fbc399e7e2f8ad30df8eae8e71b403bef9dd79f7df,algorithm team,Technical documentation
 docs/document/DART_ICD_HuongDan_ChiTiet_CacViec_TiepTheo_31-07-2026.docx,2.1.1,57683,d32b918f3681b32cccce4b243fa5b08f75e553bedd3eb96c7075ff88463e6e79,algorithm team,Technical documentation
@@ -610,12 +722,12 @@ docs/document/DART_ICD_Simulation_v2.0.zip,2.1.1,4168745,2490b38afb6a91e69601587
 docs/document/DART_ICD_Simulation_v2_All_Summary.csv,2.1.1,54162,c344ebf3780b1bac78be9b43df3e33991e04dbf712dd1d3838eb5873828f433c,algorithm team,Technical documentation
 docs/document/DART_ICD_Simulation_v2_Key_Comparisons.csv,2.1.1,2615,46bd0ee7552c8430504b2700dc1dee0788d880af3530fd8c6a6f76e016362e63,algorithm team,Technical documentation
 docs/knowledge/ban_do_repo.md,2.1.1,2855,bdb400e68b4f0bcb48a19e861886234601bda618359fd30d4b7a71e138c2b9a4,algorithm team,Technical documentation
-docs/knowledge/chi_muc.md,2.1.1,2903,d932b3818392125fa7cc494196758164e0e1aaf9bbe9d5021d322c76604e0320,algorithm team,Technical documentation
+docs/knowledge/chi_muc.md,2.1.1,2903,c52a3e1d52d27803f3d0eda2effbcb230c4f616bb19f6db9282c5c3545d7174b,algorithm team,Technical documentation
 docs/knowledge/luat_pilot.md,2.1.1,952,3ababa06d2689457f0d24e99c98e6ee90c3bfd9a8aa1ef3bb0b74530ccce1a6f,algorithm team,Technical documentation
 docs/knowledge/so_lieu_medicalgraph.md,2.1.1,1654,b9817c18d61d5c0c4e47dfd7d80d2c8b6907bdf3adf81472823baa30ad49b1ba,algorithm team,Technical documentation
 docs/knowledge/tham_so_xac_nhan.md,2.1.1,1146,b59fdcb22bb7505ffdde38d0c3f263a37553c6a67ff50b093987f427b484154d,algorithm team,Technical documentation
-docs/knowledge/trang_thai_wp.md,2.1.1,6080,9fdf0860cd8110ab625f14a0db75ba6a186f3de93ecdc7d29ff87be0726f5f3c,algorithm team,Technical documentation
-docs/knowledge/tri_thuc_bay.md,2.1.1,11965,42433c35c72dcf6c297cd6ac73120e5a5e4c77493f16abd40922a8287b19c76e,algorithm team,Technical documentation
+docs/knowledge/trang_thai_wp.md,2.1.1,9239,34ed66031530b834a9c2b454bcc9065f94f7bb35700be8de48fdfde2c9074cb6,algorithm team,Technical documentation
+docs/knowledge/tri_thuc_bay.md,2.1.1,12501,f95eb2acb3389595cd52c6ffcda8739abc862481d77a755c3dcfa337521c29b0,algorithm team,Technical documentation
 docs/KNOWN_LIMITATIONS.md,2.1.1,3722,13665fa9bcdba302e6ff6e067e9c2c00d9eb07c3196e3b785accd5afb7b0a60b,algorithm team,Technical documentation
 docs/SIMULATION_PROTOCOL_V2.md,2.1.1,2052,0029bd3858f811cbdcf3373e1034cb4a18ec7cbe097a02d2cacb5842b35ff3c1,algorithm team,Technical documentation
 docs/SIMULATION_V2_README.md,2.1.1,2874,5bbd339d727e15f8d6832aa8e69a3c1cbc9c0a1f4f439dc666a8e3553d3b67e0,algorithm team,Technical documentation
@@ -633,7 +745,7 @@ experiments/run_v2.py,2.1.1,16881,91a55e7604d87a64f8ac1f83c2ecd4f9abea826c5a2589
 experiments/select_gamma.py,2.1.1,5415,2f1ae61952a6b70abf4aa05d471f96ca15fd2c2ebb75a6a8b324d7fee0ca1a0b,algorithm team,Experiment runner or analysis script
 experiments/select_retest.py,2.1.1,4887,d4c30a88b6dbfeff86951f5fe1dec6be329aecff15f2845e8978c68c002970b8,algorithm team,Experiment runner or analysis script
 governance/ARTIFACT_STATUS.csv,2.1.1,5371,e2607300b7070c09ef98d545b0b370870532bcc48ffb1d87c07f265d2377065e,research lead,"Version lock, manifest and deviation records"
-governance/DEVIATION_LOG.csv,2.1.1,31731,dd6534b18a5a72738a3ec5a62176fc2d3436780a8817a986c769adec133f5cef,research lead,"Version lock, manifest and deviation records"
+governance/DEVIATION_LOG.csv,2.1.1,49902,ea73e4e8efa78681cf488dd69ad44faff87ea4d5fce1e76cd688730f2f0cfb32,research lead,"Version lock, manifest and deviation records"
 governance/generate_manifest.py,2.1.1,7398,008e8ed4423b5f7834fa0b8ac1063f6d547f640ff864c8e7bb1ebbb3a2712b36,research lead,"Version lock, manifest and deviation records"
 governance/LOCKED_PARAMETERS.json,2.1.1,5677,b5714f0e4fda211a2bc1166732fa0243444d04725d4d2f58a7f2198e8a8c9f29,research lead,"Version lock, manifest and deviation records"
 governance/WP8_THRESHOLDS.json,2.1.1,5179,f3593c20f27a60c5f2a862316233248f48debf26da72b7502045c8a57ff73caf,research lead,"Version lock, manifest and deviation records"
@@ -647,8 +759,11 @@ history/2026-10-04.md,2.1.1,5299,58ae0c4c7e1a229853f6baf0b6562dc033ea8ac11406bcb
 history/2026-10-11.md,2.1.1,1399,9ac0f9533ffee19b7d346227279f1dad4aeff20e1e86f1be4602d72f30f8c929,research lead,Repository-level file
 history/2026-10-12.md,2.1.1,7732,9fdacaf5afd57f36f8b2def6d4eeb5e184cc035a031b6cee548648da7781b5ba,research lead,Repository-level file
 history/2026-10-13.md,2.1.1,15053,bca80fd4a3bd55463461f09f6651a6ece8e652dc7c904767e97a4bfb63350e3f,research lead,Repository-level file
-history/2026-10-13_phan2.md,2.1.1,4598,426bd214fd9817e6a6ed74e0fc2da6cae99610dc56ec98499b193b5c65192ff7,research lead,Repository-level file
-history/CHI_MUC.md,2.1.1,10125,91b4dfff52596e66f64e58aa32c2419d38121e5cbb0dd01e06d208f86a01fc33,research lead,Repository-level file
+history/2026-10-13_phan2.md,2.1.1,4641,d6906732e65d6f538394adde278d1afcb38419afe03df9e9903a431364e8c612,research lead,Repository-level file
+history/2026-10-14.md,2.1.1,12038,84e9110bdd1d21d2c7a82daee9fc0292ec5f9a8df1e6c0326353cf808d7570ea,research lead,Repository-level file
+history/2026-10-15.md,2.1.1,11088,0f262460ab442d799bde11892e98cbcf8e7fbf9c0f36381d8fa0fc6308ef0a2b,research lead,Repository-level file
+history/2026-10-16.md,2.1.1,15765,4845f53ee2ae7f95edf07456e4e908fd238177f87e2d68a078ce85ccc9124d9c,research lead,Repository-level file
+history/CHI_MUC.md,2.1.1,14983,b36df3ac806984fa0db35896360c327eb1597381b3800fc86b87cccc0eb9bf89,research lead,Repository-level file
 LICENSE,2.1.1,1067,ffa4cfe92869b5671db49c0d6f096a46f8c1c18e6733ecb45279012920617975,research lead,Repository-level file
 MANIFEST_SHA256.txt,2.1.1,17154,97db97619682b642beb85dbae13e917dfe6e49c8be1bb06f266a7e4ff774548f,research lead,Repository-level file
 pyproject.toml,2.1.1,433,c501192d56bf90299d0d38d25bba5906e8788a503720a82205f164439190de6b,research lead,Repository-level file

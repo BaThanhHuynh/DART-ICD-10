@@ -93,14 +93,17 @@ method. CRSVP-3 is the meaningful comparator; CRSVP-1 should be reported but
 never used as the baseline.
 
 **Randomization matters more than the choice of set family.** In the DEV-018
-supplementary comparison, randomized APS versus non-randomized APS changes mean
-set size by -63.8% to -68.7% and precision by +143.3% to +173.9% across
-`id_moderate` and `long_tail` on both trees. The two exceptions are informative:
-precision *falls* under `ood_cross_chapter` (-24.1% to -30.8%) and mean set
-size *rises* under `overconfident_shift` (+45.6% to +50.2%), so randomization
-is not uniformly beneficial either. These supplementary, seed-paired results do
-not replace the of-record grid; intersection coverage and missed expert mass
-are reported alongside size and precision. The figures quoted here before came
+supplementary comparison against the matching non-randomized family, APS changes
+mean set size by −63.8% to −68.7% and precision by +143.3% to +173.9% across
+`id_moderate` and `long_tail` on both trees, but missed expert mass rises
+by +0.043 to +0.070 (absolute) in all eight family × cell pairs there, while
+intersection coverage rises by only +0.006 to +0.011. Under `high_ambiguity` and
+`q_mismatch`, size falls by 11–24% and precision rises by 31–64%. Under
+`ood_cross_chapter`, precision falls by 24.1–30.8% (APS) and 25.7–32.1% (RAPS).
+Under `overconfident_shift`, mean set size rises by 45.6–50.2% (APS) and
+44.1–46.4% (RAPS). Ranges are min–max over cells, not confidence intervals;
+per-cell MCSEs are in WP3B report v1.4. These supplementary results do not
+replace the of-record grid. The figures quoted here before came
 from a single draw of the randomization vector U, shared by every cell, tree
 and seed (decision minutes v1.6, QD3), so they are superseded by the
 supplementary figures; they remain in `results/wp3b_confirmatory_20260911/` and

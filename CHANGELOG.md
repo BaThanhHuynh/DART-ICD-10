@@ -14,11 +14,29 @@ are listed separately so a result change is never mistaken for a code change.
 - WP5: `BaoCao/VanHoang/du_lieu/20261015_WP5_chon_ca_kiem_sau_trao_doi_v1.0.py` picks the re-annotation
   cases from `debrief.csv` (cause guideline_error or taxonomy_error, seeded order) and refuses to
   overwrite its output.
+- WP4: `BaoCao/VanHoang/du_lieu/20261016_WP4_phieu_hoi_dong_v1.0.py`: `tao` builds the committee Excel (23
+  codes of candidate codebook v0.4, Keep/Drop/Merge list, kept-count cell red above 15, AI-draft review
+  columns labelled as such); `doc` reads it back to CSV and refuses a missing decision, a merge without
+  a kept target, or more than 15 kept codes.
+- WP7: `BaoCao/BaThanh/du_lieu/20261016_WP7_cam_ket_adj01_word_v1.0.py` builds the ADJ01 confidentiality
+  commitment (Word) from WP6 dossier v0.3 section 4.
+- WP5: `BaoCao/VanHoang/du_lieu/20261016_WP5_phieu_bac_si_v1.7.py` (DEV-036) builds form v1.4: 15-code table from physician
+  codebook v1.4; start page step 3 «ghi mã nào» rewritten (B1), examples in X/Y/Z form, rules 6-8
+  (ectopic-pregnancy note, K21 and symptom R codes, N70/N73).
+- WP5: `BaoCao/VanHoang/du_lieu/20261016_WP5_huong_dan_word_v1.1.py` (DEV-037) builds the Word copy of guideline v1.6 into the v1.4
+  package; conversion unchanged from v1.0.
+- WP4/WP5: `BaoCao/VanHoang/du_lieu/20261016_WP4_WP5_verify_v0.3.py` (DEV-038) checks the locked codebook, key v0.3 and physician
+  codebook v1.4 cell by cell: 16 PASS, 0 FAIL.
 
 ### Data
 
 - WP5: codebook `BaoCao/VanHoang/du_lieu/20261014_WP5_SO_MA_CHO_BAC_SI_v1.3.csv` locked on 2026-10-16,
   unchanged (DEV-031).
+- WP4: pilot codebook `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.0.csv` locked on 2026-10-16 (DEV-033): 15 codes, the ten section-3.6 fields from
+  physician codebook v1.3 plus the committee's sentences ([Hội đồng 16/10]), committee_notes, and a
+  review_status stating that no physician has reviewed the text word by word.
+- WP5: training-case key v0.3 `BaoCao/VanHoang/du_lieu/20261016_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.3.csv`: TR14 and
+  TR19 become one_supported after the K81 merge; one_supported 7 is above the DEV-024 cap (DEV-034).
 - WP5: debrief of 2026-10-15 in `BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/`: round-1 CSVs copied
   as they were, `debrief.csv` with 10 rows (7 guideline_error, 3 substantive_clinical_disagreement),
   `workbook_check` PASS, case list of 7 in `danh_sach_kiem_sau_trao_doi.json`.
@@ -26,22 +44,67 @@ are listed separately so a result change is never mistaken for a code change.
   `BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/`: raw ballots in `phieu_goc/`
   (immutable), 21 ballots and 51 rating rows read by `doc` v1.6, `workbook_check` v1.2 PASS with 0
   violations (DEV-030). D03 was saved outside Excel: 7 KIEM TRA cells empty, as in DEV-028.
+- WP5: physician codebook `BaoCao/VanHoang/du_lieu/20261016_WP5_SO_MA_CHO_BAC_SI_v1.4.csv` (DEV-035): the 15 codes and nine
+  columns of `WP4_CODEBOOK_v1.0`; only «hướng dẫn v1.3» becomes «hướng dẫn v1.6» (17 cells).
 
 ### Protocol
 
 - WP5: guideline `BaoCao/VanHoang/file_nop/20261014_WP5_ANNOTATION_PROTOCOL_v1.5.md` locked on
   2026-10-16; only its draft block changes (DEV-031). Letter v1.3 stays draft.
+- WP6 (DRAFT): `BaoCao/VanHoang/file_nop/20261016_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.3.md` fills the adjudicator
+  row and the access list from decision record v1.5 QD12-14 and updates the pre-pilot checklist to
+  2026-10-16; v0.2 is kept. The four unit details stay blank; awaiting Van Hoang's review.
+- WP4: committee package `BaoCao/VanHoang/file_nop/20261016_WP4_GOI_HOI_DONG_v1.0/` (letter and Excel),
+  deadline 1 day after sending (decision record v1.7 QD3); replaces the unsent letter of 2026-09-23
+  section 3.
+- WP7: ADJ01 invitation `BaoCao/BaThanh/file_nop/20261016_WP7_GOI_MOI_ADJ01_v1.0/`: agreement in
+  principle now, commitment signed when the pilot is scheduled (QD4).
+- WP5: D01 retest package `BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GAN_LAI_D01_v1.1/`, to send on or
+  after 2026-10-28 (QD6): ballot v1.2 by script v1.5, equal part by part to the 2026-10-14 retest ballot
+  except `docProps/core.xml`, renamed so it does not share that ballot's name. Its deviation row is
+  drafted in the letter, not logged.
+- WP5: plan to rebuild the physician codebook, ballots, guideline, verify script and letter on the
+  15-code codebook: `BaoCao/VanHoang/file_nop/20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md` (not done yet).
+- WP5 (not locked): guideline `BaoCao/VanHoang/file_nop/20261016_WP5_ANNOTATION_PROTOCOL_v1.6.md` and Word copy (DEV-037): 15-code
+  codebook, «ghi mã nào» rewritten (B1), four committee rules of 2026-10-16, out-of-codebook example no longer a
+  training case. Training key v0.3 unchanged (B2: 5a-5c recorded as findings).
+- WP5 (draft): letter `BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GUI_BAC_SI_v1.4/20261016_WP5_THU_GUI_BAC_SI_v1.4.md` (DEV-039): form v1.4, guideline v1.6.
 
 ### Results
 
+- WP4: committee decision on the 23 candidate codes, entered by Ba Thanh from the committee's reply
+  (DEV-032): keep 15, drop 7, merge K81 into K80, in `BaoCao/VanHoang/du_lieu/20261016_WP4_QUYET_DINH_HOI_DONG_v1.0/`
+  and `BaoCao/VanHoang/du_lieu/20261016_WP4_SO_MA_UNG_VIEN_v0.5.csv` (only `committee_decision` and
+  `committee_notes` change from v0.4). `WP4_CODEBOOK_v1.0` is not locked yet.
 - WP5 (descriptive, 7 synthetic cases): disagreement between the three physicians did not fall after
   the debrief; all 7 guideline_error disagreements recurred unchanged, and 5 of 6 sex-only N41
   exclusions were dropped (`BaoCao/VanHoang/file_nop/20261016_WP5_BAO_CAO_GAN_LAI_SAU_TRAO_DOI_v1.0.md`).
+- WP3B (wording only, no number of record changed): the DEV-018 supplementary paragraph in
+  `docs/DECISION_WP3.md`, `docs/knowledge/tri_thuc_bay.md` §7.5 and
+  `BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v0.1.md` now states that missed expert mass rises by +0.043
+  to +0.070 in all eight easy family x cell pairs while intersection coverage rises by only +0.006 to
+  +0.011, and adds the `high_ambiguity`/`q_mismatch` ranges and the RAPS ranges under OOD and
+  overconfident shift (decision record v1.7 QD1; review
+  `BaoCao/BaThanh/file_nop/20261015_WP3B_RA_SOAT_BAO_CAO_V1.4_v1.0.md`).
 
 ### Governance
 
 - `governance/DEVIATION_LOG.csv`: DEV-030 (re-annotation 1 day after round 1, labels seen in the
   debrief) and DEV-031 (lock of form v1.3, codebook v1.3, guideline v1.5).
+- `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`: four outdated status lines (Table 6,
+  guideline, baseline details, condition 3) now match the repo.
+- `BaoCao/BaThanh/file_nop/20261016_BIEN_BAN_QUYET_DINH_v1.7.md`: A1(a) wording, receipt of Tri Tam's
+  packages, committee deadline of 1 day, ADJ01 invitation, Van Hoang's deadline, D01 retest from
+  2026-10-28. The four unit details and the group decisions B1-B3 stay open.
+- `governance/DEVIATION_LOG.csv`: DEV-032 (committee decisions entered by the team lead from the
+  committee's reply; original kept outside the repo), DEV-033 (lock of WP4_CODEBOOK_v1.0) and DEV-034
+  (training key v0.3, quota relaxed).
+- `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`: the codebook line points to the locked
+  `WP4_CODEBOOK_v1.0`.
+- `governance/MANIFEST.csv` regenerated with `governance/generate_manifest.py` after all edits of the day
+  (before: 108 files added and 11 changed since the previous manifest).
+- `governance/DEVIATION_LOG.csv`: DEV-035 to DEV-039 (WP5 rebuilt on the 15-code pilot codebook; group
+  decisions B1, B2 and N73 of 2026-10-16).
 
 ## Unreleased — 2026-10-14
 

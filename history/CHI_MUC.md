@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-16T14:57:39. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-16T17:46:54. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**103 mã mục trong 14 tệp.**
+**115 mã mục trong 14 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -59,7 +59,19 @@
 | `16.3` | [`2026-10-16.md`](2026-10-16.md) | 28 | Soạn nháp khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: sửa trong tệp, DEV-031, CHANGELOG |
 | `16.4` | [`2026-10-16.md`](2026-10-16.md) | 35 | Việc còn treo (thay 15.10, đã thay bằng 16.6) |
 | `16.5` | [`2026-10-16.md`](2026-10-16.md) | 44 | Áp dụng khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: DEV-031, CHANGELOG 2026-10-16 |
-| `16.6` | [`2026-10-16.md`](2026-10-16.md) | 54 | Việc còn treo (thay 16.4) |
+| `16.6` | [`2026-10-16.md`](2026-10-16.md) | 54 | Việc còn treo (thay 16.4, đã thay bằng 16.8) |
+| `16.7` | [`2026-10-16.md`](2026-10-16.md) | 63 | Rà tiến độ toàn dự án; soạn hồ sơ WP6 v0.3, sửa outline WP11, nháp biên bản v1.7 |
+| `16.8` | [`2026-10-16.md`](2026-10-16.md) | 76 | Việc còn treo (thay 16.6, đã thay bằng 16.10) |
+| `16.9` | [`2026-10-16.md`](2026-10-16.md) | 86 | Biên bản v1.7 và ba gói gửi bác sĩ: hội đồng WP4, mời ADJ01, gán lại D01 từ 28/10 |
+| `16.10` | [`2026-10-16.md`](2026-10-16.md) | 101 | Việc còn treo (thay 16.8, đã thay bằng 16.12) |
+| `16.11` | [`2026-10-16.md`](2026-10-16.md) | 111 | Hội đồng WP4 trả lời (giữ 15, Bá Thành nhập hộ, DEV-032); người phân xử đồng ý về nguyên tắc |
+| `16.12` | [`2026-10-16.md`](2026-10-16.md) | 122 | Việc còn treo (thay 16.10, đã thay bằng 16.14) |
+| `16.13` | [`2026-10-16.md`](2026-10-16.md) | 132 | Khoá WP4_CODEBOOK_v1.0 (15 mã, DEV-033), đáp án đào tạo v0.3 (DEV-034), kế hoạch WP5 |
+| `16.14` | [`2026-10-16.md`](2026-10-16.md) | 142 | Việc còn treo (thay 16.12, đã thay bằng 16.16) |
+| `16.15` | [`2026-10-16.md`](2026-10-16.md) | 149 | Cập nhật cuối ngày: AGENTS.md §5 thêm sổ mã khoá, outline WP11, dựng lại MANIFEST.csv |
+| `16.16` | [`2026-10-16.md`](2026-10-16.md) | 157 | Việc còn treo (thay 16.14, đã thay bằng 16.18) |
+| `16.17` | [`2026-10-16.md`](2026-10-16.md) | 164 | Dựng lại WP5 theo 15 mã: sổ mã bác sĩ v1.4, phiếu v1.4, hướng dẫn v1.6, verify v0.3, thư v1.4 |
+| `16.18` | [`2026-10-16.md`](2026-10-16.md) | 181 | Việc còn treo (thay 16.16) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |

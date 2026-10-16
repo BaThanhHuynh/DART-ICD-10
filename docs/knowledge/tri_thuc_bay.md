@@ -45,11 +45,16 @@ bao giờ dùng làm baseline.**
 
 Đối chiếu bổ sung DEV-018, ghép theo dataset seed, cho thấy APS randomized so với APS không
 randomized đổi kích thước tập **−63,8 % … −68,7 %** và độ chính xác **+143,3 % … +173,9 %** ở
-`id_moderate`/`long_tail` trên hai cây. Đây là kết quả supplementary, không thay of-record; cần xem
-đồng thời IC/MM và kết quả OOD. Số cũ ở đây là số của **một** lần rút U dùng chung cho mọi ô, mọi
-cây, mọi seed (biên bản v1.6 QĐ3), nên đã thay bằng số bổ sung; số cũ vẫn còn trong lịch sử git.
-Nhưng không đồng đều: độ chính xác **giảm** dưới `ood_cross_chapter`, kích thước tập
-**tăng** dưới `overconfident_shift`. Báo cáo cả hai biến thể, không xoá biến thể nào.
+`id_moderate`/`long_tail` trên hai cây. Đổi lại, khối lượng chuyên gia bị bỏ sót (MM)
+**tăng** +0,043 … +0,070 (tuyệt đối) ở cả tám cặp ô dễ (APS/RAPS × bốn ô), trong khi IC chỉ
+tăng +0,006 … +0,011. Dưới `high_ambiguity` và `q_mismatch`, kích thước tập giảm 11–24 % và độ chính
+xác tăng 31–64 %. Đây là kết quả supplementary, không thay of-record; cần xem đồng thời IC/MM và kết
+quả OOD. Số cũ ở đây là số của **một** lần rút U dùng chung cho mọi ô, mọi cây, mọi seed (biên bản
+v1.6 QĐ3), nên đã thay bằng số bổ sung; số cũ vẫn còn trong lịch sử git. Nhưng không đồng đều: độ
+chính xác **giảm** 24,1–30,8 % (APS) và 25,7–32,1 % (RAPS) dưới `ood_cross_chapter`, kích thước tập
+**tăng** 45,6–50,2 % (APS) và 44,1–46,4 % (RAPS) dưới `overconfident_shift`. Các khoảng là min–max
+qua các ô, không phải khoảng tin cậy; MCSE từng ô nằm trong báo cáo WP3B v1.4. Báo cáo cả hai biến
+thể, không xoá biến thể nào.
 
 ### 7.6. Họ dựa trên điểm sụp dưới lệch nhiệt độ; họ dựa trên hạng thì không
 
