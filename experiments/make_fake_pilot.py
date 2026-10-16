@@ -16,18 +16,26 @@ Every output folder also gets DU_LIEU_GIA.txt, the marker analyze_pilot.py reads
 to treat the folder as synthetic (QD4, DEV-023). Without it the folder counts as
 real, and its round 2 without an M13 test-retest list stops the analysis.
 
+DEV-042: when the config's out_of_codebook_flag is on, annotations gain an
+out_of_codebook column and adjudication an out_of_codebook_final column (the two
+optional columns of the workbook v1.2 dictionary), and the last two cases are out
+of the codebook. Off, the output is byte for byte what it was before.
+
 Usage:
-    python experiments/make_fake_pilot.py --output <dir> [--seed 20260909]
+    python experiments/make_fake_pilot.py --output <dir> [--seed 20260909] [--config <json>]
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import json
 import random
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Sequence
+
+ROOT = Path(__file__).resolve().parents[1]
 
 # Placeholder labels. They mirror the ICD *shape* -- one chapter character, a
 # three-character group, then a fuller code -- because the analysis truncates to
@@ -83,7 +91,9 @@ def write_marker(folder: Path) -> Path:
     return path
 
 
-def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str, list[dict[str, Any]]]:
+def build(
+    n_cases: int, n_annotators: int, n_retest: int, seed: int, out_of_codebook: bool = False
+) -> dict[str, list[dict[str, Any]]]:
     rng = random.Random(seed)
     annotators = [f"D{i+1:02d}" for i in range(n_annotators)]
     cases = [f"C{i+1:03d}" for i in range(n_cases)]
@@ -108,6 +118,11 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
             edge = "insufficient"         # no distribution at all
         elif index == 4:
             edge = "no_supported"         # conditional only, A_sup empty
+        # DEV-042: the out-of-codebook cases go at the back, outside the retested cases.
+        elif out_of_codebook and index == n_cases - 2:
+            edge = "out_of_codebook"      # every annotator flags it
+        elif out_of_codebook and index == n_cases - 1:
+            edge = "out_of_codebook_split"  # the last annotator rates it inside the codebook
 
         insufficient = edge == "insufficient"
         n_sup = 1 if edge in ("single_code", "identical_rounds") else rng.choice([1, 1, 2, 2, 3])
@@ -132,6 +147,14 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
             else:
                 primary = rng.choice([c for c in FAKE_CODES if c not in conditional])
             ballot = list(supported) + ([primary] if primary and primary not in supported else [])
+            # DEV-042, guideline v1.6 section 5: out of the codebook is not INSUFFICIENT.
+            # The ballot supports nothing and leaves the primary empty. It is blanked
+            # after the draws, so the random stream -- every other case, every debrief
+            # cause -- is the one the flag-off data was drawn from.
+            flags_ooc = edge == "out_of_codebook" or (
+                edge == "out_of_codebook_split" and annotator != annotators[-1])
+            if flags_ooc:
+                primary = ""
 
             rounds = [1] + ([2] if case in retest_cases and annotator == annotators[0] else [])
             for rnd in rounds:
@@ -144,6 +167,7 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                     "insufficient": str(insufficient).lower(),
                     "time_spent_sec": rng.randint(120, 900),
                     "notes": "",
+                    **({"out_of_codebook": str(flags_ooc).lower()} if out_of_codebook else {}),
                 })
 
                 if insufficient:
@@ -166,6 +190,8 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                     total = sum(weights)
                     points = [max(1, round(100 * w / total)) for w in weights]
                     points[0] += 100 - sum(points)
+                    if flags_ooc:  # drawn, not written: see the primary code above
+                        codes = []
                     for code, pts in zip(codes, points):
                         plausibility.append({
                             "case_id": case, "annotator_id": annotator, "round": rnd,
@@ -177,14 +203,16 @@ def build(n_cases: int, n_annotators: int, n_retest: int, seed: int) -> dict[str
                         "code": code, "class": "conditional", "points": 0,
                     })
 
+        adjudicated_out = edge in ("out_of_codebook", "out_of_codebook_split")
         adjudication.append({
             "case_id": case,
-            "A_sup_final": ";".join(supported),
+            "A_sup_final": "" if adjudicated_out else ";".join(supported),
             "A_cond_final": ";".join(conditional),
             "contradicted_final": "",
             "insufficient_final": str(insufficient).lower(),
             "adjudicated_at": (START + timedelta(days=25)).isoformat(),
             "adjudicator_id": "ADJ01",
+            **({"out_of_codebook_final": str(adjudicated_out).lower()} if out_of_codebook else {}),
         })
 
     # Debrief covers exactly the cases where round-1 primary codes disagree.
@@ -216,19 +244,24 @@ def main() -> None:
     parser.add_argument("--annotators", type=int, default=3)
     parser.add_argument("--retest", type=int, default=20)
     parser.add_argument("--seed", type=int, default=20260909)
+    # The config analyze_pilot.py reads by default: data generated under one flag
+    # and analysed under the other is refused by validate (DEV-042).
+    parser.add_argument("--config", type=Path, default=ROOT / "configs" / "pilot_analysis.json")
     args = parser.parse_args()
 
+    ooc = bool(json.loads(args.config.read_text(encoding="utf-8")).get("out_of_codebook_flag"))
     args.output.mkdir(parents=True, exist_ok=True)
-    tables = build(args.cases, args.annotators, args.retest, args.seed)
+    tables = build(args.cases, args.annotators, args.retest, args.seed, ooc)
 
     _write(args.output / "annotations.csv", tables["annotations"],
            ["case_id", "annotator_id", "round", "annotated_at", "primary_code",
-            "insufficient", "time_spent_sec", "notes"])
+            "insufficient", "time_spent_sec", "notes"] + (["out_of_codebook"] if ooc else []))
     _write(args.output / "plausibility.csv", tables["plausibility"],
            ["case_id", "annotator_id", "round", "code", "class", "points"])
     _write(args.output / "adjudication.csv", tables["adjudication"],
            ["case_id", "A_sup_final", "A_cond_final", "contradicted_final",
-            "insufficient_final", "adjudicated_at", "adjudicator_id"])
+            "insufficient_final", "adjudicated_at", "adjudicator_id"]
+           + (["out_of_codebook_final"] if ooc else []))
     _write(args.output / "debrief.csv", tables["debrief"],
            ["case_id", "cause", "cause_secondary", "debriefed_at"])
     write_marker(args.output)

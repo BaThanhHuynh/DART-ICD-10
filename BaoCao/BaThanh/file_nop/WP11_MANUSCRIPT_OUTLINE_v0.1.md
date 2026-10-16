@@ -19,7 +19,7 @@ nói rõ nguồn đó **đã có** hay **chưa có**.
 |---|---|---|---|---|
 | 1 | Introduction | Giới hạn của single-gold; nhiệm vụ differential diagnosis; contribution statement thận trọng | κ hai bác sĩ và khoảng cách ID/độc lập của MedicalGraph: `so_lieu_chot.json` (κ = 0,4706 mức 3 ký tự, n = 189; Hit@1 = 3,31% trên tập độc lập so với 87,67% cùng phân phối) | **Đã có** (repo MedicalGraph, có bám SHA-256) |
 | 2 | Related Work | Expert disagreement; partial/ambiguous labels; CRC; hierarchical CP; NLP lâm sàng tiếng Việt | `BaoCao/TriTam/du_lieu/WP2_NOVELTY_MATRIX_v1.0.csv` + `.md` | 🔴 **Chưa có** — WP2, Trí Tâm |
-| 3 | Benchmark | Nguồn ca; taxonomy; annotation; `A_sup`/`A_cond`/`q_vote`/`q_sup`; agreement; ethics | `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.0.csv`; 20 ca WP5; pilot 100 ca; hồ sơ WP6 | 🔴 **Chưa có** — WP4/5/6, Văn Hoàng |
+| 3 | Benchmark | Nguồn ca; taxonomy; annotation; `A_sup`/`A_cond`/`q_vote`/`q_sup`; agreement; ethics | `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.1.csv`; 20 ca WP5; pilot 100 ca; hồ sơ WP6 | 🔴 **Chưa có** — WP4/5/6, Văn Hoàng |
 | 4 | Method | Base model; họ HNCS/Flat; hai loss; hiệu chỉnh nhiều rủi ro | `dart_icd_v2/families.py`, `dart_icd_v2/crsvp.py`, `docs/SIMULATION_PROTOCOL_V2.md` | **Đã có** |
 | 5 | Theory | Tối ưu DP; tính lồng nhau; áp dụng split CP/CRC và giới hạn | `docs/superpowers/specs/2026-09-01-wp1-wp3-design.md`; DEV-001 trong `governance/DEVIATION_LOG.csv` (knapsack trên cây thay cho liệt kê tổ hợp) | **Đã có** — phần chứng minh formal còn phải viết |
 | 6 | Experiments | Simulation; ID/OOD; baseline; ablation; kiểm định thống kê | `results/confirmatory/` (12 ô × 200 dataset ghép cặp), `results/validation_gamma/`, `docs/DECISION_WP3.md` | **Đã có** cho họ tập hiện tại; 🔴 **thiếu** 3 nhóm baseline WP3-bổ sung |
@@ -63,7 +63,7 @@ lần. Ghi thành DEV-006 và giao WP3-bổ sung (Trí Tâm) sửa `experiments/
 | Mục | Trạng thái |
 |---|---|
 | Annotation guideline và phiếu gán nhãn | Cho buổi thử: hướng dẫn v1.5, phiếu v1.3, sổ mã bác sĩ v1.3, khoá 16/10 (DEV-031). Protocol v1.1 không có trên đĩa (DEV-016). Bản cho pilot chờ sổ mã WP4 |
-| Sổ mã và taxonomy tree | Sổ mã pilot `WP4_CODEBOOK_v1.0` khoá 16/10 (15 mã, DEV-033); chữ lâm sàng chưa bác sĩ duyệt từng chữ |
+| Sổ mã và taxonomy tree | Sổ mã pilot `WP4_CODEBOOK_v1.1` (15 mã, khoá 16/10, DEV-033; N70, N83 sửa theo D02, D03, hội đồng duyệt chữ mới, DEV-045); chữ lâm sàng các ô khác chưa bác sĩ duyệt từng chữ |
 | Novelty matrix | 🔴 Chưa có — WP2 |
 | Simulation configuration và raw results | **Đã có** — `configs/`, `results/`, `MANIFEST_SHA256.txt` |
 | Full baseline details và hyperparameters | CRSVP + flat + HNCS; ba nhóm WP3-bổ sung set-min CP, partial-max CP, Monte Carlo CP (DEV-008) và risk ablation đã có. Chưa có credal-region (hướng dẫn ghi «nếu khả thi») |

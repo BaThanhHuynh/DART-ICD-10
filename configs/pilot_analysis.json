@@ -11,7 +11,9 @@
     "nao khac.",
     "2026-09-21: Van Hoang dien retest_primary_annotator = D01 (o cua vai, workbook v1.2),",
     "cho Ba Thanh dong ky. Con mo: out_of_codebook_flag (Van Hoang de xuat giu false cho pilot),",
-    "codebook_size (committee_decision cua so ma v0.3 con trong)."
+    "codebook_size (committee_decision cua so ma v0.3 con trong).",
+    "2026-10-16: BAT out_of_codebook_flag = true (DEV-042, buoc 2 cua DEV-013). Khong doi khoa",
+    "nao khac."
   ],
 
   "_status": "OFFICIAL",
@@ -52,8 +54,8 @@
   "retest_primary_annotator": "D01",
   "_retest_primary_annotator": "CHOT 2026-09-21 (Van Hoang, cho Ba Thanh dong ky) - ma an danh cua bac si chinh (Q4). D01 la O CUA VAI, khong phai ten mot nguoi: bang ma an danh cua workbook v1.2 dinh nghia D01 = bac si gan nhan chinh TRUOC khi tuyen bac si, nen dien o nay khong phu thuoc vao viec ai duoc tuyen. Nguon: BaoCao/VanHoang/du_lieu/20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv va annotation protocol v1.2 muc 9; quy uoc do Minh Hien de xuat o schema v0.3 muc 6. experiments/select_retest.py tu choi chay khi con null, va KHONG nhan gia tri tu dong lenh: cho chon bac si tren dong lenh la de ai do thu D01, D02, D03 roi giu danh sach vua y.",
 
-  "out_of_codebook_flag": false,
-  "_out_of_codebook_flag": "VH-5 CHUA CHOT (Van Hoang / Ba Thanh). false = protocol hien hanh, khong co co. true = annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final; ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), va la mot hang muc rieng trong kappa (M02, nhu Q3). Bat len = doi SAP da khoa -> can dong DEVIATION_LOG TRUOC (ban nhap: 20260911_WP8_PHAN_HOI_BA_THANH_v0.1.md muc 4.2, ma DEV-013 - DEV-012 da thuoc Tri Tam tu 12/09).",
+  "out_of_codebook_flag": true,
+  "_out_of_codebook_flag": "CHOT 2026-10-16 theo DEV-042 (Ba Thanh, buoc 2 cua DEV-013): true. annotations co cot out_of_codebook, adjudication co cot out_of_codebook_final - hai cot tuy chon cua tu dien workbook v1.2; phieu v1.8 (doc) ghi va checker v1.3 kiem theo dung co nay. Ca ngoai so ma KHONG BAO GIO tinh la INSUFFICIENT (M03), la mot hang muc rieng trong kappa (M02, nhu Q3), va roi mau so in_codebook cua M03/M05/M09 theo trang thai da phan xu (DEV-013). false = protocol truoc DEV-042, khong co cot; doi lai = dong DEVIATION_LOG moi.",
 
   "out_of_codebook_denominator": "in_codebook",
   "_out_of_codebook_denominator": "CHOT 2026-09-16 theo DEV-013: in_codebook. 'all_cases' = N_ca; 'in_codebook' = N_ca tru so ca ngoai so ma. Ap cho MOI dai luong chia cho N_ca: M03 (G6), M05 (G4), M09 (G1). Con null thi bat co se bi tu choi, khong mac dinh.",

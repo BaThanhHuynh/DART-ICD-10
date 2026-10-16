@@ -1,0 +1,4 @@
+DU LIEU GIA - khong mang bat ky y nghia thuc nghiem nao.
+Muc dich duy nhat: cho analyze_pilot.py chay het moi nhanh truoc khi
+co du lieu that.
+Tep nay la dau hieu analyze_pilot.py doc de coi thu muc la du lieu gia (QD4, DEV-023); KHONG BAO GIO chep tep nay vao thu muc du lieu that.

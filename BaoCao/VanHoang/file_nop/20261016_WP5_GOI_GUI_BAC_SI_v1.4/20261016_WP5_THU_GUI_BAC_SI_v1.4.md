@@ -1,7 +1,7 @@
 # Thư gửi bác sĩ — buổi thử hướng dẫn gán nhãn (bản dán vào email)
 
 - **Ngày soạn:** 2026-10-16 · **Người gửi:** Bá Thành (biên bản v1.5 QĐ9)
-- 🟡 **NHÁP — chưa khoá, chưa gửi.** Dựng lại theo sổ mã pilot 15 mã (`WP4_CODEBOOK_v1.0`, DEV-033), kế
+- **Khoá 2026-10-16 (DEV-040), chưa gửi.** Bá Thành duyệt; Văn Hoàng chưa duyệt câu chữ. Dựng lại theo sổ mã pilot 15 mã (`WP4_CODEBOOK_v1.0`, DEV-033), kế
   hoạch `20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md` mục 1 (DEV-039). Gói này chưa có phiếu: phiếu
   v1.4 dựng lúc gửi, bằng lệnh ở «Cách gửi» bước 0. Bản Word hướng dẫn v1.6 nằm cùng thư mục.
 - **Thay cho:** thư v1.3 (`20261014_WP5_GOI_GUI_BAC_SI_v1.3/`, giữ nguyên, không sửa) cho mọi lần gửi

@@ -7,6 +7,27 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Code and tests
 
+- WP5 (DEV-048, decision 5a): check script `BaoCao/VanHoang/du_lieu/20261016_WP4_WP5_verify_v0.5.py` reads key
+  v0.5; two_supported quota 3-5 instead of 4-5; other checks as v0.4 (16 PASS). v0.4 unchanged.
+- WP4/WP5 (DEV-045 to DEV-047, decision 5b): check script `BaoCao/VanHoang/du_lieu/20261016_WP4_WP5_verify_v0.4.py`
+  reads codebook v1.1, physician codebook v1.5 and key v0.4 (checks as v0.3; 16 PASS). Form script
+  `BaoCao/VanHoang/du_lieu/20261016_WP5_phieu_bac_si_v1.9.py` reads physician codebook v1.5; only the CODEBOOK
+  constant and the form numbers change (v1.5, retest v1.3, post-debrief v1.2). Word script
+  `BaoCao/VanHoang/du_lieu/20261016_WP5_huong_dan_word_v1.2.py` builds the v1.7 Word copy. v0.3, v1.8, v1.1 unchanged.
+- WP8: `experiments/make_fake_pilot.py` (DEV-042) writes `out_of_codebook` and `out_of_codebook_final` when
+  the config's `out_of_codebook_flag` is on (new `--config`, default `configs/pilot_analysis.json`). The last two
+  cases are out of the codebook (C099 flagged by all three annotators, C100 by two of three), both adjudicated
+  out; their ballots are blanked after the random draws, so every other case and every debrief cause is
+  unchanged. Flag off: the four CSVs are byte-identical to `pilot_gia_v0.3`.
+- WP8: `tests/test_analyze_pilot.py` (DEV-042): hand-built rows and `_fake_tables` carry the column when the
+  shipped flag is on; the three flag-off tests set the flag off explicitly instead of relying on the shipped
+  config; one new test (two out-of-codebook fake cases; no column with the flag off). 264 tests OK, 1 skipped.
+- WP5: `BaoCao/VanHoang/du_lieu/20261016_WP5_phieu_bac_si_v1.8.py` (DEV-042): `doc` reads `out_of_codebook_flag`;
+  when it is on, `annotations.csv` gains `out_of_codebook` (from question 2, same source as `wp5_ngoai_so_ma.csv`)
+  and the `adjudication.csv` template gains `out_of_codebook_final`. `tao` unchanged (form v1.4).
+- WP5: `BaoCao/VanHoang/du_lieu/20261016_WP5_workbook_check_v1.3.py` (DEV-042): with the flag on it accepts the
+  dictionary's optional columns (true/false only); self-test 9 checks. The flag itself is turned on by the WP8
+  entries above.
 - WP5: `BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.6.py` locked on 2026-10-16 (DEV-031); only
   the two draft lines of its header change. Its 2026-10-15 addition `tao --kiem-sau-trao-doi <list.json>`
   builds the post-debrief re-annotation ballots for all three physicians, only the list's cases, in its
@@ -30,6 +51,20 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Data
 
+- WP5: training-case key v0.5 `BaoCao/VanHoang/du_lieu/20261016_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.5.csv`
+  (DEV-048, option A of 5a): TR11 K35 becomes conditional and the case has_conditional, as D02 and D03 said;
+  two_supported 3. v0.4 unchanged.
+- WP4: pilot codebook `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.1.csv` (DEV-045, decision 5b): only the N70 and
+  N83 contradiction_notes cells change, adding the removal of both ovaries in the words proposed by D02 and D03;
+  companion `BaoCao/VanHoang/file_nop/WP4_CODEBOOK_v1.1.md`. The WP4 committee approved the new wording the same day.
+  v1.0 unchanged.
+- WP5: physician codebook `BaoCao/VanHoang/du_lieu/20261016_WP5_SO_MA_CHO_BAC_SI_v1.5.csv` (DEV-045): the same two
+  cells. v1.4 unchanged.
+- WP5: training-case key v0.4 `BaoCao/VanHoang/du_lieu/20261016_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.4.csv`
+  (DEV-046): TR08 adds N83 to design_contradicted, still has_contradicted. v0.3 unchanged.
+- WP5: D02 and D03 answered the 5a-5c questions on 2026-10-16, raw text `BaoCao/VanHoang/du_lieu/20261016_WP5_Y_KIEN_5A_5C_THO_v1.0.md`
+  (immutable), summary `BaoCao/VanHoang/file_nop/20261016_WP5_Y_KIEN_5A_5C_TONG_HOP_v1.0.md`. Key and codebook unchanged.
+- WP7: `ma_an_danh.csv` assigns `ADJ01` on 2026-10-16; the adjudicator accepted (DEV-041).
 - WP5: codebook `BaoCao/VanHoang/du_lieu/20261014_WP5_SO_MA_CHO_BAC_SI_v1.3.csv` locked on 2026-10-16,
   unchanged (DEV-031).
 - WP4: pilot codebook `BaoCao/VanHoang/du_lieu/WP4_CODEBOOK_v1.0.csv` locked on 2026-10-16 (DEV-033): 15 codes, the ten section-3.6 fields from
@@ -49,6 +84,23 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Protocol
 
+- WP6: dossier v0.5 `BaoCao/VanHoang/file_nop/20261016_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.5.md`: section 7, the
+  codebook row (v0.4 still said the codebook was not locked) and the protocol row (pilot set of DEV-047, 5a-5c
+  outcome). v0.4 unchanged.
+- WP5: pilot set moved to physician codebook v1.5 and locked (DEV-047): guideline v1.7
+  `BaoCao/VanHoang/file_nop/20261016_WP5_ANNOTATION_PROTOCOL_v1.7.md` (header, section 1, section 7) with Word copy and
+  letter v1.6 in `BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GUI_BAC_SI_v1.5/` (script v1.9, form v1.5, Word v1.7;
+  email body unchanged). Guideline v1.6, letter v1.5 and the v1.4 package folder unchanged.
+- WP5: letter v1.5 `BaoCao/VanHoang/file_nop/20261016_WP5_GOI_GUI_BAC_SI_v1.4/20261016_WP5_THU_GUI_BAC_SI_v1.5.md`
+  (DEV-044): Word guideline attached; sending steps use form script v1.8 and checker v1.3. Letter v1.4 unchanged.
+- WP8: `configs/pilot_analysis.json` `out_of_codebook_flag` = true (DEV-042, step 2 of DEV-013); its note points
+  to DEV-042 instead of «VH-5 CHUA CHOT». Out-of-codebook cases now leave the `in_codebook` denominator of
+  M03/G6, M05/G4 and M09/G1 by their adjudicated status. No pilot data exists yet.
+- WP5: guideline v1.6 (and Word copy), form v1.4 and letter v1.4 locked on 2026-10-16 (DEV-040), approved by
+  Ba Thanh without Van Hoang's review of the wording.
+- WP6: dossier v0.4 `BaoCao/VanHoang/file_nop/20261016_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.4.md`: ADJ01 accepted,
+  channel chosen; ethics confirmation reported by Ba Thanh, written document not in the repository.
+- WP7: reply to the adjudicator `BaoCao/BaThanh/file_nop/20261016_WP7_TRA_LOI_ADJ01_v1.0.md` sent (DEV-041).
 - WP5: guideline `BaoCao/VanHoang/file_nop/20261014_WP5_ANNOTATION_PROTOCOL_v1.5.md` locked on
   2026-10-16; only its draft block changes (DEV-031). Letter v1.3 stays draft.
 - WP6 (DRAFT): `BaoCao/VanHoang/file_nop/20261016_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.3.md` fills the adjudicator
@@ -72,6 +124,10 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Results
 
+- WP8 (synthetic data, no evidential value): fake run with the flag on,
+  `BaoCao/MinhHien/du_lieu/20261016_WP8_KET_QUA_PILOT_GIA_v0.6.txt` and skeleton
+  `20261016_WP8_KHUNG_BAO_CAO_PILOT_DEMO_v0.5.md` on new fake data `pilot_gia_v0.4`: the N_ca denominators drop by
+  the two out-of-codebook cases and the kappa values move slightly; no go/no-go reading changes from v0.5.
 - WP4: committee decision on the 23 candidate codes, entered by Ba Thanh from the committee's reply
   (DEV-032): keep 15, drop 7, merge K81 into K80, in `BaoCao/VanHoang/du_lieu/20261016_WP4_QUYET_DINH_HOI_DONG_v1.0/`
   and `BaoCao/VanHoang/du_lieu/20261016_WP4_SO_MA_UNG_VIEN_v0.5.csv` (only `committee_decision` and
@@ -89,6 +145,18 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Governance
 
+- `governance/DEVIATION_LOG.csv`: DEV-048 (key v0.5, decision 5a). `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`:
+  the two codebook lines point to `WP4_CODEBOOK_v1.1`.
+- Approvals of 2026-10-16 reported by Ba Thanh in session, recorded in applied_on: WP4 committee on the N70/N83
+  wording (DEV-045); Van Hoang on the wording of guideline v1.7 and letter v1.6 (DEV-047). Status lines of
+  `WP4_CODEBOOK_v1.1.md`, guideline v1.7 and letter v1.6 updated. Form v1.5 check cells computed in Excel: as designed.
+- `governance/DEVIATION_LOG.csv`: DEV-045 (codebook v1.1 and physician codebook v1.5), DEV-046 (key v0.4,
+  verify v0.4) and DEV-047 (pilot set on codebook v1.5), from Ba Thanh's decision 5b of 2026-10-16.
+  `AGENTS.md` section 5 points to `WP4_CODEBOOK_v1.1`.
+- Minutes v1.8 `BaoCao/BaThanh/file_nop/20261016_BIEN_BAN_QUYET_DINH_v1.8.md`. DEV-043: in the WP5 rehearsal the
+  11 'leave blank or conditional' clauses accept both answers when labels are compared with the key.
+- DEV-042: DEV-013 step 2 decided (out_of_codebook_flag on); ballot reader v1.8 and checker v1.3 done on
+  2026-10-16; the WP8 fake-pilot generator, the test fixtures and the flag itself followed the same day.
 - `governance/DEVIATION_LOG.csv`: DEV-030 (re-annotation 1 day after round 1, labels seen in the
   debrief) and DEV-031 (lock of form v1.3, codebook v1.3, guideline v1.5).
 - `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`: four outdated status lines (Table 6,

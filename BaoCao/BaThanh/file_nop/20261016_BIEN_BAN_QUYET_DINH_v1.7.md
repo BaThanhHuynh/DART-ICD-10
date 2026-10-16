@@ -57,9 +57,10 @@ Số chỉ để mô tả: D01 đã gán các ca này ngày 14/10 (DEV-029) và 
 ## Còn chưa quyết
 
 - **A5:** bốn thông tin của đơn vị cho hồ sơ WP6 và ngày hết nghĩa vụ liên hệ.
-- **B1 (nhóm):** năm ca «ghi mã nào» không đổi sau gán lại. Đề xuất: giữ `debrief.csv`, viết lại câu «ghi
-  mã nào» có ví dụ trước pilot.
-- **B2 (nhóm):** đáp án 5a–5c (`20261014_WP5_DE_XUAT_SUA_SAU_VONG2_v1.0.md` mục 2).
+- **B1:** xong 16/10 — Bá Thành chọn viết lại câu «ghi mã nào» có ví dụ: hướng dẫn v1.6 mục 2 (DEV-037),
+  trang «Bắt đầu» phiếu v1.4 (DEV-036).
+- **B2:** xong 16/10 — giữ đáp án v0.3, ghi 5a–5c là phát hiện (`CHANGELOG.md` 2026-10-16). Câu hỏi cho lần
+  trao đổi sau với bác sĩ: `BaoCao/VanHoang/file_nop/20261016_WP5_CAU_HOI_5A_5C_v1.0.md`.
 - **B3:** xong 16/10 — hội đồng chọn 15 mã (DEV-032), `WP4_CODEBOOK_v1.0` khoá (DEV-033). Dựng lại WP5 theo
   `20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md`.
 

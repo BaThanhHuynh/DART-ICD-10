@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-16T17:46:54. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-16T22:34:28. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**115 mã mục trong 14 tệp.**
+**135 mã mục trong 16 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -71,7 +71,27 @@
 | `16.15` | [`2026-10-16.md`](2026-10-16.md) | 149 | Cập nhật cuối ngày: AGENTS.md §5 thêm sổ mã khoá, outline WP11, dựng lại MANIFEST.csv |
 | `16.16` | [`2026-10-16.md`](2026-10-16.md) | 157 | Việc còn treo (thay 16.14, đã thay bằng 16.18) |
 | `16.17` | [`2026-10-16.md`](2026-10-16.md) | 164 | Dựng lại WP5 theo 15 mã: sổ mã bác sĩ v1.4, phiếu v1.4, hướng dẫn v1.6, verify v0.3, thư v1.4 |
-| `16.18` | [`2026-10-16.md`](2026-10-16.md) | 181 | Việc còn treo (thay 16.16) |
+| `16.18` | [`2026-10-16.md`](2026-10-16.md) | 181 | Việc còn treo (thay 16.16, đã thay bằng 16.20) |
+| `16.19` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 6 | Soạn câu hỏi 5a–5c cho lần trao đổi sau; biên bản v1.7 ghi B1, B2 đã quyết |
+| `16.20` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 23 | Việc còn treo (thay 16.18, đã thay bằng 16.22) |
+| `16.21` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 35 | Nháp trả lời người phân xử ADJ01; tính ô KIỂM TRA phiếu v1.4 không cần Excel; cập nhật trang_thai_wp |
+| `16.22` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 52 | Việc còn treo (thay 16.20, đã thay bằng 16.24) |
+| `16.23` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 67 | Bá Thành quyết Q1, Q2, Q4, Q5 của thư ADJ01; trả lời v1.0 sẵn để gửi |
+| `16.24` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 74 | Việc còn treo (thay 16.22, đã thay bằng 16.26) |
+| `16.25` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 87 | Phần Văn Hoàng: ADJ01 nhận lời, khoá WP5 (DEV-040), hồ sơ WP6 v0.4, quyết DEV-013 bước 2 |
+| `16.26` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 103 | Việc còn treo (thay 16.24, đã thay bằng 16.28) |
+| `16.27` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 117 | Cài phần WP5 của DEV-042: script phiếu v1.8, checker v1.3; cờ vẫn tắt |
+| `16.28` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 133 | Việc còn treo (thay 16.26, đã thay bằng 16.30) |
+| `16.29` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 147 | Phần WP8 của DEV-042: dữ liệu giả có hai cột ngoài sổ mã, test theo cấu hình, cờ bật |
+| `16.30` | [`2026-10-16_phan2.md`](2026-10-16_phan2.md) | 168 | Việc còn treo (thay 16.28, đã thay bằng 16.32) |
+| `16.31` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 5 | Biên bản v1.8, thư bác sĩ v1.5 kèm Word (DEV-043, DEV-044); D02, D03 trả lời 5a–5c |
+| `16.32` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 22 | Việc còn treo (thay 16.30) |
+| `16.33` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 36 | Quyết định 5b: sổ mã khoá v1.1 (N70, N83 thêm vế cắt hai buồng trứng), đáp án v0.4, bộ pilot mới (DEV-045 đến  |
+| `16.34` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 57 | Việc còn treo (thay 16.32) |
+| `16.35` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 71 | Ô KIỂM TRA phiếu v1.5 tính bằng Excel thật; hội đồng WP4 duyệt chữ N70, N83; Văn Hoàng duyệt hướng dẫn v1.7, t |
+| `16.36` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 85 | Việc còn treo (thay 16.34) |
+| `16.37` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 98 | Quyết định 5a (phương án A): đáp án v0.5, TR11 K35 «Cần thêm» (DEV-048); hồ sơ WP6 v0.5, WP11 outline trỏ sổ m |
+| `16.38` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 112 | Việc còn treo (thay 16.36) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |

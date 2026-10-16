@@ -6,4 +6,4 @@ D04,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,"Panel mo rong 5-7 nguoi, chi cho 30
 D05,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,
 D06,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,
 D07,bac_si_panel_mo_rong,1,chua_cap_cho_ai,,
-ADJ01,nguoi_phan_xu,-,chua_cap_cho_ai,,"Phan xu (huong dan 31/07 muc 9.2 buoc 8). Khong gan nhan vong 1."
+ADJ01,nguoi_phan_xu,-,da_cap,2026-10-16,"Phan xu (huong dan 31/07 muc 9.2 buoc 8). Khong gan nhan vong 1. Nhan loi 2026-10-16 (Ba Thanh bao, DEV-041); ten giu ngoai repo (QD12); chua ky cam ket."

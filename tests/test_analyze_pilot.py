@@ -46,6 +46,9 @@ sr = _load("select_retest")
 T = ap.load_thresholds()
 MARGIN = T["margin"]
 CONFIG = json.loads((ROOT / "configs" / "pilot_analysis.json").read_text(encoding="utf-8"))
+# DEV-042: with the shipped out_of_codebook_flag on, validate() wants the column on
+# every annotation row. Hand-built rows follow the config, not a copy of the flag.
+OOC_COLUMN = {"out_of_codebook": "false"} if CONFIG["out_of_codebook_flag"] else {}
 
 
 def _config(**overrides):
@@ -68,7 +71,7 @@ def _ann(case, annotator, rnd, day, insufficient=False, **extra):
     return dict({"case_id": case, "annotator_id": annotator, "round": str(rnd),
                  "annotated_at": (date(2026, 10, 1) + timedelta(days=day)).isoformat(),
                  "primary_code": "",
-                 "insufficient": str(insufficient).lower()}, **extra)
+                 "insufficient": str(insufficient).lower(), **OOC_COLUMN}, **extra)
 
 
 def _tables(annotations, plausibility, adjudication=()):
@@ -78,7 +81,7 @@ def _tables(annotations, plausibility, adjudication=()):
 
 def _fake_tables(seed=20260909):
     """make_fake_pilot output as it reads back from CSV: every value a string."""
-    built = fake.build(100, 3, 20, seed)
+    built = fake.build(100, 3, 20, seed, CONFIG["out_of_codebook_flag"])
     tables = {name: [{k: str(v) for k, v in row.items()} for row in rows]
               for name, rows in built.items()}
     # Generated data, marked as such: the flag load_pilot sets from the marker file
@@ -503,7 +506,8 @@ class OutOfCodebookTests(unittest.TestCase):
     ]
 
     def test_flag_off_keeps_the_rule_of_sap_v1(self):
-        self.assertEqual(ap.m03_insufficient(self.ADJ, [], _config()), (2, 4))
+        self.assertEqual(ap.m03_insufficient(self.ADJ, [], _config(out_of_codebook_flag=False)),
+                         (2, 4))
 
     def test_an_out_of_codebook_case_never_counts_as_insufficient(self):
         config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="all_cases")
@@ -549,8 +553,21 @@ class OutOfCodebookTests(unittest.TestCase):
 
     def test_a_column_present_while_the_flag_is_off_is_refused(self):
         annotations = [_ann("C1", "D01", 1, 0, out_of_codebook="false")]
-        problems = ap.validate(_tables(annotations, []), _config())
+        problems = ap.validate(_tables(annotations, []), _config(out_of_codebook_flag=False))
         self.assertIn("bo qua lang le", problems[0])
+
+    def test_the_fake_pilot_has_out_of_codebook_cases_only_under_the_flag(self):
+        """DEV-042: on, the in_codebook branch has cases to drop; off, no column at all."""
+        built = fake.build(100, 3, 20, 20260909, True)
+        tables = {name: [{k: str(v) for k, v in row.items()} for row in rows]
+                  for name, rows in built.items()}
+        tables["du_lieu_gia"] = True
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="in_codebook")
+        res = ap.analyse(tables, config)
+        self.assertEqual((res["N_ooc"], res["M03"][1]), (2, 98))
+        off = fake.build(100, 3, 20, 20260909)
+        self.assertNotIn("out_of_codebook", off["annotations"][0])
+        self.assertNotIn("out_of_codebook_final", off["adjudication"][0])
 
     def test_in_codebook_moves_every_n_ca_denominator_together(self):
         """M03, M05 and M09 must describe the same population."""
@@ -712,10 +729,10 @@ _HASHSEED_PROBE = """
 import hashlib, json, sys
 sys.path.insert(0, sys.argv[1])
 from experiments import analyze_pilot as ap, make_fake_pilot as fk
-built = fk.build(100, 3, 20, 20260909)
+config = json.load(open(sys.argv[2], encoding="utf-8"))
+built = fk.build(100, 3, 20, 20260909, config["out_of_codebook_flag"])
 tables = {n: [{k: str(v) for k, v in r.items()} for r in rows] for n, rows in built.items()}
 tables["du_lieu_gia"] = True
-config = json.load(open(sys.argv[2], encoding="utf-8"))
 config["bootstrap_resamples"] = 50
 res = ap.analyse(tables, config)
 print(hashlib.sha256(repr(sorted((k, repr(v)) for k, v in res.items())).encode()).hexdigest())
@@ -1043,7 +1060,7 @@ class DescriptiveSap7Tests(unittest.TestCase):
 
     def _row(self, case, ann, rnd, code, insufficient="false"):
         return {"case_id": case, "annotator_id": ann, "round": str(rnd),
-                "primary_code": code, "insufficient": insufficient}
+                "primary_code": code, "insufficient": insufficient, **OOC_COLUMN}
 
     def test_raw_agreement_on_the_three_textbook_units(self):
         self.assertEqual(ap.raw_agreement([["A", "A", "A"]]), 1.0)
@@ -1268,7 +1285,7 @@ class QVoteTests(unittest.TestCase):
 
     def _row(self, case, ann, rnd, code, insufficient="false", **extra):
         return dict({"case_id": case, "annotator_id": ann, "round": str(rnd),
-                     "primary_code": code, "insufficient": insufficient}, **extra)
+                     "primary_code": code, "insufficient": insufficient, **OOC_COLUMN}, **extra)
 
     def _case(self, *codes, case="C1"):
         """One round-1 ballot per code; 'INSUFF' stands for the flag, '' for VH-6."""
@@ -1306,7 +1323,7 @@ class QVoteTests(unittest.TestCase):
                 self._row("C1", "D03", 1, "YY1.1", out_of_codebook="false")]
         ent, _ = ap.q_vote_entropy(rows, _config(out_of_codebook_flag=True))
         self.assertAlmostEqual(ent[0], self._h(2 / 3, 1 / 3))
-        self.assertEqual(ap.q_vote_entropy(rows, _config()), ([0.0], 0))
+        self.assertEqual(ap.q_vote_entropy(rows, _config(out_of_codebook_flag=False)), ([0.0], 0))
 
     def test_a_ballot_without_a_primary_code_leaves_r_i(self):
         self.assertEqual(ap.q_vote_entropy(self._case("YY1.1", "YY1.1", ""), _config()), ([0.0], 0))

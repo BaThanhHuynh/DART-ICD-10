@@ -1,7 +1,7 @@
 # Hướng dẫn gán nhãn DART-ICD — v1.6
 
 - **Soạn:** 2026-10-16, dựng lại theo sổ mã pilot 15 mã `WP4_CODEBOOK_v1.0` (DEV-033) và kế hoạch
-  `20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md` mục 1 (DEV-037). **Chưa khoá**, chưa bác sĩ nào dùng.
+  `20261016_WP5_KE_HOACH_DUNG_LAI_15_MA_v1.0.md` mục 1 (DEV-037). **Khoá 2026-10-16** (DEV-040): Bá Thành duyệt; Văn Hoàng chưa duyệt câu chữ. Chưa bác sĩ nào dùng.
 - **Người soạn:** Văn Hoàng (Data + Annotation QC) cho v1.2; v1.3 đến v1.6 sửa theo quyết định của Bá
   Thành, trợ lý (Claude) soạn câu chữ, **chờ Văn Hoàng duyệt** (báo cáo AI01 mục 8)
 - **Dùng cho:** 20 ca đào tạo **tổng hợp**, gán độc lập theo sổ mã pilot 15 mã. Gói gán lại D01 từ
