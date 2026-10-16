@@ -1,0 +1,32 @@
+{
+  "checked_by": "AI",
+  "checked_on": "2026-10-16",
+  "method": "pypdf text extraction at specified PDF pages; no theorem validity certification",
+  "results": {
+    "261": {
+      "pdf_pages_1_based": "5; Appendix A.3:13; A.4:14",
+      "pdf_sha256": "60817d85b4d2a8d07d046b126520f9347d6897e93d8011c8eabacfdae64a9cb8"
+    },
+    "387": {
+      "pdf_pages_1_based": "Proposition2:11; Proposition3/Theorem-2:12",
+      "pdf_sha256": "05d95197852f8d27b3a7d485942b0e2bd53e28c8033a7c4dc48527960763232c"
+    },
+    "150": {
+      "pdf_pages_1_based": "Eq2–3:5; miscoverage:6",
+      "pdf_sha256": "b6e9a838c3f596d6c593b189ecbd844ddedbb682abb5607580f7d7591bae1926"
+    },
+    "394": {
+      "pdf_pages_1_based": "Theorem1:4; proof ends:5",
+      "pdf_sha256": "ec010ffe4767ca57973636703379488ac6f45504b30fd57f4c94e12af09e3894"
+    },
+    "166": {
+      "pdf_pages_1_based": "Theorem1:7; Proposition1:9; B.1:24; Proposition1 proof:26",
+      "pdf_sha256": "d5d1f3b61ff2736c024a38c4fc657e25230d4ae75675aecc5d549715618a021c"
+    },
+    "572": {
+      "pdf_pages_1_based": "Section3.3.2:11; UCB/Figure4:12",
+      "pdf_sha256": "3e4d2fe72a201ad3cc635c4d5028c94e28262830bdadf300dce8ef206f2d2767"
+    }
+  },
+  "WP2-334": "not accessed"
+}

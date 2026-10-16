@@ -1,0 +1,151 @@
+{
+  "created_on": "2026-10-16",
+  "pre_adjudication": {
+    "n": 20,
+    "labels": [
+      "giữ",
+      "loại",
+      "chưa chắc"
+    ],
+    "counts": {
+      "('loại', 'giữ')": 3,
+      "('loại', 'loại')": 6,
+      "('chưa chắc', 'giữ')": 11
+    },
+    "observed_agreement": 0.3,
+    "chance_agreement": 0.135,
+    "unweighted_three_category_kappa": 0.1907514450867052,
+    "exposed": [
+      "WP2-261",
+      "WP2-572",
+      "WP2-166",
+      "WP2-394"
+    ],
+    "exposed_outside_exclusion": [],
+    "mapping_check": "30/30 title and abstract exact match",
+    "note": "Three-category unweighted kappa using original responses on20prespecified IDs. Both readers declare extraction assistance without keep/exclude suggestions. Not binary kappa; later11include responses excluded."
+  },
+  "TriTam_assistance_declaration": {
+    "received_on": "2026-10-14",
+    "reader": "TriTam",
+    "scope": "Original reading of 30 abstracts; not the prior 69-record audit or five guarantee screenshots",
+    "ai_assist": "extraction",
+    "assistance": "Translation and summarization; no include/exclude suggestions, according to reader declaration",
+    "source_quote": "cung giong nhu anh Hien co ai extraction thoi chu ko co goi y giu hay loai",
+    "original_decisions_preserved": true,
+    "followup_11_include_excluded_from_original_kappa": true
+  },
+  "post_disclosure_followup": {
+    "received_on": "2026-10-14",
+    "actor": "TriTam",
+    "source_quote": "gio giai phieu phieu doc mu cua anh Hien trc roi minh bat dau cong viec chinh, 11 bai do toi quyet dinh giu nha",
+    "stage": "after_disclosure_of_second_reader_results",
+    "use_for_pre_adjudication_kappa": false,
+    "new_read_date": null,
+    "rows": [
+      {
+        "stt": 6,
+        "record_id": "WP2-193",
+        "title_short": "CREDO",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Phù hợp với DART ICD nếu dự án cần biểu diễn bất định của mô hình và tạo dự đoán có độ tin cậy cao."
+      },
+      {
+        "stt": 7,
+        "record_id": "WP2-575",
+        "title_short": "Trustworthy Decisions Reliability Set",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Hữu ích khi cần đưa ra quyết định đáng tin cậy trong điều kiện thông tin về mô hình còn hạn chế."
+      },
+      {
+        "stt": 11,
+        "record_id": "WP2-370",
+        "title_short": "Bacterial infection foci",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Liên quan đến hiệu chỉnh mô hình và định lượng bất định, giúp đánh giá độ tin cậy của kết quả dự đoán."
+      },
+      {
+        "stt": 13,
+        "record_id": "WP2-276",
+        "title_short": "Generalized HCP",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Phù hợp nếu DART ICD cần dự đoán theo cấu trúc phân cấp hoặc nhiều cấp độ nhãn."
+      },
+      {
+        "stt": 14,
+        "record_id": "WP2-647",
+        "title_short": "Noise Robustness Online CP",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Giúp nghiên cứu độ bền của phương pháp dự đoán khi dữ liệu đầu vào có nhiễu."
+      },
+      {
+        "stt": 16,
+        "record_id": "WP2-536",
+        "title_short": "Taming Variability (LLM CRC)",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Cung cấp hướng tiếp cận kiểm soát rủi ro và biến thiên của kết quả, đặc biệt nếu dự án sử dụng LLM."
+      },
+      {
+        "stt": 17,
+        "record_id": "WP2-165",
+        "title_short": "CRC for CT semantic UQ",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Có giá trị tham khảo về định lượng bất định và kiểm soát rủi ro trong các hệ thống phân tích ảnh y tế."
+      },
+      {
+        "stt": 20,
+        "record_id": "WP2-483",
+        "title_short": "SAFER",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Phù hợp nếu DART ICD sử dụng LLM và cần lọc kết quả để đáp ứng các giới hạn rủi ro."
+      },
+      {
+        "stt": 25,
+        "record_id": "WP2-639",
+        "title_short": "CMRM",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Hữu ích khi dữ liệu huấn luyện có nhãn sai hoặc nhiễu, giúp tăng tính ổn định của mô hình."
+      },
+      {
+        "stt": 26,
+        "record_id": "WP2-642",
+        "title_short": "Conformal Rule-Based Multi-label",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Phù hợp nếu DART ICD cần phân loại nhiều nhãn và sử dụng các quy tắc để hỗ trợ dự đoán đáng tin cậy."
+      },
+      {
+        "stt": 30,
+        "record_id": "WP2-117",
+        "title_short": "C3R (multi-domain retrieval)",
+        "original_decision": "chưa chắc",
+        "followup_decision": "giữ",
+        "followup_reason": "Hữu ích nếu dự án làm việc với dữ liệu từ nhiều miền và cần kiểm soát sai lệch giữa các miền mà không phụ thuộc vào nhãn."
+      }
+    ],
+    "remaining_disagreements": [
+      "WP2-610",
+      "WP2-141",
+      "WP2-589"
+    ],
+    "ai_assist_TriTam_reading": "extraction (reader declaration 2026-10-14); no include/exclude suggestions",
+    "ai_assist_MinhHien": "extraction",
+    "reasons_received_on": "2026-10-14",
+    "reason_source": "User chat, verbatim; not independently verified scientific conclusions"
+  },
+  "remaining_disagreements": [
+    "WP2-610",
+    "WP2-141",
+    "WP2-589"
+  ],
+  "consensus_complete": false
+}

@@ -1,0 +1,51 @@
+{
+  "received_on": "2026-10-16",
+  "comparison_response": {
+    "received_on": "2026-10-16",
+    "source": "User chat; paragraph line wrapping normalized only",
+    "reader_dates_not_yet_confirmed": true,
+    "comparisons": {
+      "WP2-261": "Cây nhãn: không (multi-label phẳng; HCC chỉ dùng để gán trọng số). Bất đồng chuyên gia: không (một tập nhãn thật Y). Đầu ra dạng tập: có. Rủi ro: kiểm soát một cost c (kỳ vọng hoặc xác suất vượt c) và tối đa hóa value; không có hai ràng buộc đồng thời kiểu \"không giao tập chấp nhận\" + \"khối lượng đánh giá bị bỏ ngoài\". Không dùng CRC theo nghĩa hiệu chỉnh nhiều rủi ro; guarantee đến từ lập luận exchangeability trên C⁺. Có xử lý online (QuantileTree), DART-ICD không nhắc.",
+      "WP2-387": "Cây nhãn: có, nhưng cây dựng từ dữ liệu bằng hierarchical clustering trên labelset (Hamming), nút là tập con labelset, không phải cây ICD cho trước. Bất đồng chuyên gia: không. Đầu ra dạng tập: có (tập labelset). Rủi ro: một mục tiêu duy nhất, coverage ≥ 1−α qua kiểm soát FWER theo từng layer; không dùng CRC và không có hai rủi ro. Đây là bài gần DART-ICD nhất về cấu trúc cây, nhưng khác ở nguồn cây và ở cơ chế bảo đảm (multiple testing, không phải CRC).",
+      "WP2-150": "Cây/đồ thị nhãn: có (Cell Ontology, DAG cho trước, giống tinh thần cây ICD-10). Đầu ra dạng tập trên cấu trúc: có (tập lá là hậu duệ của một tổ tiên, tức biểu diễn theo nút). Dùng CRC: có, cùng khung với DART-ICD. Bất đồng chuyên gia: không (mỗi tế bào một nhãn thật y_i). Rủi ro: một loss (miscoverage; phần Discussion nói có thể thay bằng loss khác, ví dụ 1(L(Y_i) ⊄ C_λ) cho nhãn không phải lá), không có hai rủi ro đồng thời. Xử lý label shift bằng resampling (bảo đảm tiệm cận), trong khi DART-ICD chưa có bảo đảm dưới lệch phân phối.",
+      "WP2-394": "Cây nhãn: không (các \"scale\" là các hàm score, nhãn vẫn phẳng). Bất đồng chuyên gia: không. Đầu ra dạng tập: có (giao các set theo scale). Rủi ro: một mục tiêu coverage ≥ 1−α qua union bound với Σα_k = α; không dùng CRC, không có hai rủi ro.",
+      "WP2-166": "Cây nhãn: không. Bất đồng chuyên gia: không. Đầu ra: họ tập C(x;λ) tổng quát, thực nghiệm là multilabel và object detection, không có cấu trúc cây. Rủi ro: một loss bị chặn kiểm soát trong kỳ vọng; bài không xét hai rủi ro. Giống DART-ICD ở chỗ cùng khung CRC và hiệu chỉnh ngưỡng λ; đóng góp là bảo đảm khi loss không đơn điệu, với phần dư O(√(log m / n)). Bài không đề cập bất đồng chuyên gia hay cây ICD.",
+      "WP2-572": "chưa xác minh",
+      "WP2-334": "chưa xác minh"
+    },
+    "user_access_note": "toi ko mo dc 2 bai cuoi",
+    "guarantee_fields_not_supplied_in_this_message": true,
+    "verified_by_not_supplied": true
+  },
+  "triage_and_166_014_response": {
+    "received_on": "2026-10-16",
+    "source": "User chat; line wrapping normalized only",
+    "WP2-572": {
+      "Guarantee": "trong hai tramg không thấy định lý hay mệnh đề, cũng không có số phương trình. Văn bản chỉ mô tả cách hiệu chỉnh: ngưỡng λ được calibrate trên split held-out tách theo bệnh nhân, dùng conformal risk control [17] với loss under-grading theo ảnh L_λ(x,y) = 1[r(ĉ|x) ≤ λ và ĉ under-grades y]. Rủi ro trung bình theo bệnh nhân được chặn bằng Hoeffding–Bentkus UCB (δ = 0.10, α = 0.34). Primal–dual cập nhật μ ≥ 0, nới ngưỡng thành λ(1+μ) khi coverage thấp hơn mục tiêu.\nGiả định: Có thể suy ra cần exchangeability giữa các bệnh nhân (split patient-disjoint) và loss bị chặn\nTrang: 3.3.2, figure 4 trang 11 va 12\nPhân biệt, theo ghi chú định vị:\n(a) Hoeffding–Bentkus UCB là bảo đảm xác suất cao (≥ 1−δ) cho rủi ro tổng thể, khác CRC kỳ vọng E[L] ≤ α. Văn bản gọi chung là \"conformal risk control\" nhưng lại dùng UCB.\n(b) Nếu có bảo đảm thì chỉ áp cho loss under-grading của luật nhận mẫu, không phải cho cả pipeline (τ_fine, nhánh Partial Label, loss không giám sát, mô hình học sau đó).\n(c) Bước nới λ(1+μ) là chỉnh theo dữ liệu sau hiệu chỉnh; trong ảnh không thấy bảo đảm cho ngưỡng đã nới.\n(d) Tài liệu [17] chưa xác minh được là bài nào.",
+      "Khác gì DART-ICD": "Cây nhãn: không thấy cây; có hai đầu nhãn (coarse/ABNORMAL và fine), tức hai mức nhãn, không phải cây kiểu ICD. Bất đồng chuyên gia: không thấy trong phần đã gửi. Đầu ra dạng tập: không; mỗi mẫu nhận một trong ba kết cục (Full Label / Partial Label / Rejection) để quyết định có nhận pseudo-label cho học bán giám sát hay không. Rủi ro: một rủi ro under-grading qua CRC/UCB cộng một ràng buộc coverage bằng primal–dual (coverage ở đây theo ngữ cảnh có vẻ là tỷ lệ mẫu được nhận; ảnh không định nghĩa rõ). Đó là hai đại lượng với cơ chế khác nhau, không phải hai rủi ro như DART-ICD (không giao tập chấp nhận và khối lượng đánh giá bị bỏ ngoài)."
+    },
+    "comparison_166_014": "Bài 166 xét loss bị chặn trong [0,B], không cần đơn điệu, tham số λ trên lưới hữu hạn m điểm, dữ liệu i.i.d.; bảo đảm E[L] ≤ α + D(m,n) với D cỡ √(log m / n), chọn α' = α − D thì ≤ α, và có chặn dưới minimax cùng bậc.\nBài 014 xét loss có thể không đơn điệu và tham số nhiều chiều, chỉ yêu cầu thuật toán chọn tham số có tính ổn định: CRC cổ điển là 0-stable với loss đơn điệu, còn thuật toán kém ổn định thì bảo đảm lỏng hơn và hằng số ổn định β phải được ước lượng. Khác biệt chính: 166 trả một phí thống kê tường minh theo (m, n) nhưng chỉ trên lưới rời rạc, còn 014 không giới hạn lưới hay số chiều nhưng bảo đảm phụ thuộc β.",
+    "verified_by": null,
+    "verified_on": null,
+    "scope_note": "Reader-supplied statements; not independently validated by assistant in this intake. Receipt date is not verification date."
+  },
+  "date_confirmation": "16/10 luon nha fen",
+  "signature_authorization": "toi luoi qua nen ban cu dien ten toi vao ho toi voi",
+  "verified_by_transcribed": "TriTam",
+  "verified_on_confirmed": "2026-10-16",
+  "signature_scope": "Only submitted content, not missing guarantees or WP2-334",
+  "missing_guarantees": [],
+  "unverified": [
+    "WP2-334"
+  ],
+  "latest_guarantee_response": {
+    "WP2-261": "Thm 4.5 (eq 20): E[C(Ŝ_{N+1};Z_{N+1})] ≤ c, với Ŝ theo eq 19, ngưỡng T_c eq 18.\nThm 4.6 (eq 23): P{C(Ŝ_{N+1};Z_{N+1}) ≤ c} ≥ 1−δ, ngưỡng T_{c,δ} eq 21–22.\nGiả định: {Z_i}, i=1..N+1 exchangeable (Def 3.1); c ∈ (0,C_max], δ ∈ (0,1); C ∈ [0,C_max]; base classifier train trên split riêng. Bảo đảm marginal, không điều kiện theo X.\nChứng minh Appendix A.3–A.4, không phụ thuộc chất lượng proxy Ĉ/V̂. Trang: chưa xác minh.",
+    "WP2-387": "Prop 2: hierarchical testing với Σα_i ≤ α kiểm soát mạnh FWER ở mức α.\nProp 3: procedure 2 (α_i = λ*α) có α − 1/n ≤ FWER ≤ α.\nTheorem −2 (đánh số của bản nguồn): P{Y_{n+1} ∈ Ĉ_test} ≥ 1−α cho cả hai procedure; procedure 2 còn ≤ 1−α+1/n.\nGiả định: exchangeability; mỗi layer đúng một giả thuyết thật; chia train/cal/tune.\nCần kiểm: Appendix A.3 đề \"Proof of Proposition 5\" nhưng là Prop 3; mẫu số p-value không nhất quán (Eq 5 dùng n, Eq 11/12/15 dùng n₂+1 hoặc n+1); guarantee hình thức có áp cho TB1 (chỉ labelset có mặt) không.\nTrang: chưa xác minh.",
+    "WP2-150": "Không có theorem đánh số. Eq 2: E[L_new(λ̂)] ≤ α; eq 3: λ̂ = inf{λ : R̂_n(λ) ≤ α − (B−α)/n}; với loss miscoverage thì P(Y_new ∉ C_λ̂(X_new)) ≤ α. Bảo đảm thừa hưởng từ CRC (Angelopoulos et al. 2022), bài không tự chứng minh.\nGiả định: calibration và test exchangeable; C_λ nested; loss đơn điệu không tăng theo λ, bị chặn B; nhãn là nút lá của DAG. Dưới label shift: không có bảo đảm; resampling chỉ cho coverage tiệm cận.\nCần kiểm: tính nested của C_λ được khẳng định, chưa thấy chứng minh. Trang: chưa xác minh.",
+    "WP2-394": "Theorem 1: K predictor với α_k, Σα_k = α; C_n = ∩_k C_n^(k); (X_i,Y_i), i=1..n+1 exchangeable ⇒ P(Y_{n+1} ∈ C_n) ≥ 1−α. Chứng minh bằng union bound trên các E_k.\nCần kiểm: bài không nói α_k phải cố định trước khi thấy dữ liệu; \"conformity\" nhưng p-value dùng 1{A_i ≥ A_{n+1}} (quy ước nonconformity). Trang: chưa xác minh (ghi chú nói PDF4).",
+    "WP2-166": "Section 3.2, Theorem 1: L_i(λ) ∈ [0,B], i.i.d. với mỗi λ, lưới Λ có m điểm, tồn tại λ* với R(λ*) < α; λ̂ = inf{λ : n/(n+1)·R̂_n(λ) + B/(n+1) ≤ α}, inf∅ = λ_m ⇒ E[L_{n+1}(λ̂)] ≤ α + D(m,n),\nD = B√(log(2m)/(2n)) + B/(2√(2n·log(2m))); dùng α' = α − D thì ≤ α. Không cần đơn điệu.\nProposition 1: chặn dưới minimax cùng bậc √(log m / n). Chứng minh Appendix B.1.\nCần kiểm: Theorem ghi R(λ*) < α, còn Remark 1 và B.1 dùng ≤ α; Step 2 của B.1 chỉ ra ≤ α + B·P(tập rỗng) nhưng Step 4 dùng ≤ α (\"absorbed\"); α' = α − D cần D < α. Trang: chưa xác minh.",
+    "WP2-572": "Trong hai ảnh không thấy định lý hay mệnh đề. Mô tả: λ calibrate bằng CRC [17] trên split patient-disjoint với loss L_λ(x,y) = 1[r(ĉ|x) ≤ λ và ĉ under-grades y]; rủi ro trung bình theo bệnh nhân chặn bằng Hoeffding–Bentkus UCB (δ = 0.10, α = 0.34); primal–dual nới ngưỡng thành λ(1+μ) khi coverage thấp.\nGiả định: ảnh không nêu. Lưu ý: UCB là bảo đảm xác suất cao, khác CRC kỳ vọng; bảo đảm (nếu có) chỉ áp cho loss của luật nhận mẫu, không áp cho cả pipeline; không thấy bảo đảm sau khi nới λ(1+μ). Trang: chưa xác minh.",
+    "WP2-334": "chưa xác minh (không mở được toàn văn, publisher trả HTTP 403)."
+  },
+  "page_check_authorization": "con so trang toi de chua xac minh de co gi ban tu dien ho toi nha"
+}
