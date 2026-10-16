@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "rows": 25,
+  "scoped_reader_signatures": 6,
+  "guarantees_match_user_source": 7,
+  "page_checks_by_AI": 6,
+  "unverified_fulltext": [
+    "WP2-334"
+  ],
+  "not_of_record": true
+}
