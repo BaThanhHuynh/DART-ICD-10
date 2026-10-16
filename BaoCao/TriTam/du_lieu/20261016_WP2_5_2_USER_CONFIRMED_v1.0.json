@@ -1,0 +1,285 @@
+{
+  "received_on": "2026-10-16",
+  "source": "TriTam user message",
+  "read_on": "2026-10-16",
+  "written_on": "2026-10-16",
+  "ai_assist": "extraction",
+  "audit_sample_match": "48/48 exact ID set; no duplicates",
+  "audit_responses": [
+    {
+      "record_id": "WP2-022",
+      "decision_raw": "pass",
+      "reason_raw": "Anode pin Na, “conformal” là lớp phủ vật liệu"
+    },
+    {
+      "record_id": "WP2-035",
+      "decision_raw": "pass",
+      "reason_raw": "Multi-teacher KD, không có conformal prediction"
+    },
+    {
+      "record_id": "WP2-036",
+      "decision_raw": "pass",
+      "reason_raw": "Autoencoder cho MD, “conformational” là cấu hình phân tử"
+    },
+    {
+      "record_id": "WP2-042",
+      "decision_raw": "pass",
+      "reason_raw": "Review bioelectronics, conformal encapsulation"
+    },
+    {
+      "record_id": "WP2-056",
+      "decision_raw": "pass",
+      "reason_raw": "Process mining, “conformance checking”"
+    },
+    {
+      "record_id": "WP2-060",
+      "decision_raw": "pass",
+      "reason_raw": "Vật lý FQH, “conformal Hilbert space”"
+    },
+    {
+      "record_id": "WP2-071",
+      "decision_raw": "pass",
+      "reason_raw": "Đồ họa SurfaceNets, “conformal mesh”"
+    },
+    {
+      "record_id": "WP2-076",
+      "decision_raw": "pass",
+      "reason_raw": "Thiên văn, “conforms to” nghĩa thường"
+    },
+    {
+      "record_id": "WP2-079",
+      "decision_raw": "pass",
+      "reason_raw": "Vật liệu nhiệt điện nanocellulose"
+    },
+    {
+      "record_id": "WP2-080",
+      "decision_raw": "pass",
+      "reason_raw": "Mực in 3D, laser “surface conformal”"
+    },
+    {
+      "record_id": "WP2-099",
+      "decision_raw": "pass",
+      "reason_raw": "Hi-C, “chromatin conformation”"
+    },
+    {
+      "record_id": "WP2-106",
+      "decision_raw": "pass",
+      "reason_raw": "Quang học chiroptical, “conformal inheritance”"
+    },
+    {
+      "record_id": "WP2-127",
+      "decision_raw": "pass",
+      "reason_raw": "Anten “conformal array” cho UAV"
+    },
+    {
+      "record_id": "WP2-197",
+      "decision_raw": "pass",
+      "reason_raw": "Magnonics, conformal coating"
+    },
+    {
+      "record_id": "WP2-218",
+      "decision_raw": "pass",
+      "reason_raw": "Spline T-mesh, “conformality” là toán khác"
+    },
+    {
+      "record_id": "WP2-231",
+      "decision_raw": "pass",
+      "reason_raw": "FEM H(div)-conforming"
+    },
+    {
+      "record_id": "WP2-251",
+      "decision_raw": "pass",
+      "reason_raw": "Aerogel, conformal coating"
+    },
+    {
+      "record_id": "WP2-257",
+      "decision_raw": "pass",
+      "reason_raw": "Supercapacitor, “conformal conversion”"
+    },
+    {
+      "record_id": "WP2-265",
+      "decision_raw": "pass",
+      "reason_raw": "Vật lý thống kê Fokker-Planck"
+    },
+    {
+      "record_id": "WP2-274",
+      "decision_raw": "pass",
+      "reason_raw": "Cảm biến áp suất, “conformal interface”"
+    },
+    {
+      "record_id": "WP2-295",
+      "decision_raw": "pass",
+      "reason_raw": "Polymer bottlebrush, “conformational”"
+    },
+    {
+      "record_id": "WP2-305",
+      "decision_raw": "pass",
+      "reason_raw": "Mô phỏng polystyrene"
+    },
+    {
+      "record_id": "WP2-322",
+      "decision_raw": "pass",
+      "reason_raw": "Thiên văn HVC, “conforming” nghĩa thường"
+    },
+    {
+      "record_id": "WP2-346",
+      "decision_raw": "pass",
+      "reason_raw": "Polymer SAW trên lattice fractal"
+    },
+    {
+      "record_id": "WP2-363",
+      "decision_raw": "pass",
+      "reason_raw": "HIP-NN-TS, “conformational energy”"
+    },
+    {
+      "record_id": "WP2-383",
+      "decision_raw": "pass",
+      "reason_raw": "Protein conformations"
+    },
+    {
+      "record_id": "WP2-385",
+      "decision_raw": "pass",
+      "reason_raw": "MGCN dự đoán tính chất phân tử"
+    },
+    {
+      "record_id": "WP2-396",
+      "decision_raw": "pass",
+      "reason_raw": "Nanochannel, “conformal SNC”"
+    },
+    {
+      "record_id": "WP2-401",
+      "decision_raw": "pass",
+      "reason_raw": "Mạng protein"
+    },
+    {
+      "record_id": "WP2-421",
+      "decision_raw": "pass",
+      "reason_raw": "Polymer vòng, “conformations”"
+    },
+    {
+      "record_id": "WP2-439",
+      "decision_raw": "pass",
+      "reason_raw": "Điện cực, conformal grafting"
+    },
+    {
+      "record_id": "WP2-450",
+      "decision_raw": "pass",
+      "reason_raw": "GeoBPE, “backbone conformations”"
+    },
+    {
+      "record_id": "WP2-463",
+      "decision_raw": "pass",
+      "reason_raw": "Thuyết tương đối, “conformally flat”"
+    },
+    {
+      "record_id": "WP2-472",
+      "decision_raw": "pass",
+      "reason_raw": "Dòng khách Expo, “conforming” nghĩa thường"
+    },
+    {
+      "record_id": "WP2-484",
+      "decision_raw": "pass",
+      "reason_raw": "Single-atom coating, conformal coating"
+    },
+    {
+      "record_id": "WP2-494",
+      "decision_raw": "pass",
+      "reason_raw": "Hydrogel, “conformal application”"
+    },
+    {
+      "record_id": "WP2-502",
+      "decision_raw": "pass",
+      "reason_raw": "Silk electronics, “conformal biosensors”"
+    },
+    {
+      "record_id": "WP2-513",
+      "decision_raw": "pass",
+      "reason_raw": "Quang xúc tác, conformal ZnO"
+    },
+    {
+      "record_id": "WP2-529",
+      "decision_raw": "pass",
+      "reason_raw": "SwinLip, “Conformer” là kiến trúc speech, không phải CP"
+    },
+    {
+      "record_id": "WP2-541",
+      "decision_raw": "pass",
+      "reason_raw": "Hình thành sao, “conform to” scaling"
+    },
+    {
+      "record_id": "WP2-553",
+      "decision_raw": "pass",
+      "reason_raw": "Mạng conformation protein"
+    },
+    {
+      "record_id": "WP2-555",
+      "decision_raw": "pass",
+      "reason_raw": "Cortical folding, “conformations”"
+    },
+    {
+      "record_id": "WP2-562",
+      "decision_raw": "pass",
+      "reason_raw": "Gauss-Bonnet, “conformal constraints” của lý thuyết trường"
+    },
+    {
+      "record_id": "WP2-571",
+      "decision_raw": "pass",
+      "reason_raw": "TeMLM, “conformance checklist” là audit, không phải CP; ICD-9 chỉ là nhãn dữ liệu"
+    },
+    {
+      "record_id": "WP2-582",
+      "decision_raw": "pass",
+      "reason_raw": "Điện cực Ag@Au, conformal Au coating"
+    },
+    {
+      "record_id": "WP2-606",
+      "decision_raw": "pass",
+      "reason_raw": "β-Cores robust Bayesian, “conform” nghĩa thường"
+    },
+    {
+      "record_id": "WP2-611",
+      "decision_raw": "pass",
+      "reason_raw": "SAR quinone, không liên quan"
+    },
+    {
+      "record_id": "WP2-617",
+      "decision_raw": "pass",
+      "reason_raw": "Survival risk ratio ICD-9/AI"
+    }
+  ],
+  "six_screening_responses": [
+    {
+      "record_id": "WP2-010",
+      "decision_raw": "reinstate",
+      "reason_raw": "Dùng conformal prediction để tỉa candidate set, có chứng minh giữ conformal validity. Đúng đối tượng của đợt rà."
+    },
+    {
+      "record_id": "WP2-011",
+      "decision_raw": "reinstate",
+      "reason_raw": "Dùng conformal prediction để dựng credal set cho pseudo-label, có guarantee về validity."
+    },
+    {
+      "record_id": "WP2-013",
+      "decision_raw": "reinstate",
+      "reason_raw": "Mở rộng CP cho class có cấu trúc phân cấp và vẫn giữ coverage guarantee. Rất gần hướng multi-scale/hierarchical CP."
+    },
+    {
+      "record_id": "WP2-014",
+      "decision_raw": "reinstate",
+      "reason_raw": "Conformal risk control cho loss không đơn điệu, có guarantee theo stability. Đây là bài lõi."
+    },
+    {
+      "record_id": "WP2-015",
+      "decision_raw": "reinstate",
+      "reason_raw": "Đề xuất multi-expert CRC (Score Averaging, Decision Voting, MC3) và giữ exchangeability."
+    },
+    {
+      "record_id": "WP2-020",
+      "decision_raw": "pass",
+      "reason_raw": "Selective prediction/abstention dựa trên uncertainty (HUQ-2), không dùng conformal prediction và không có coverage guarantee. Chỉ liên quan gián tiếp vì có dự đoán mã ICD-10."
+    }
+  ],
+  "pending": [],
+  "official_tables_updated": true,
+  "confirmation": "User: toi doc va viet vao ngay hnay con 020 van giu nha; all six include; original pass/reinstate strings retained."
+}

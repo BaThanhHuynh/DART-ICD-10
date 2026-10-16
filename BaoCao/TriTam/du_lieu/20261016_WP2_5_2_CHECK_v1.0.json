@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-16",
+  "status": "PASS",
+  "files": [
+    {
+      "file": "20261016_WP2_EXCLUSION_AUDIT_v0.9.csv",
+      "rows": 69,
+      "updated_ids": 48,
+      "outside_rows_unchanged": true,
+      "sha256_lf": "18e57b9faf6aa6a365dbb49678da553555c20b0b95e38b173c60e1060d786cbb"
+    },
+    {
+      "file": "20261016_WP2_SCREENING_TriTam_v0.15.csv",
+      "rows": 670,
+      "updated_ids": 54,
+      "outside_rows_unchanged": true,
+      "sha256_lf": "46e980423f084072cf0545b9edbf2bda4802709c9fd4e7f1f2d2e42aca524bef"
+    }
+  ],
+  "verbatim_reasons_matched": 54,
+  "read_and_write_date": "2026-10-16",
+  "ai_assist": "extraction",
+  "pending_targeted": 18,
+  "no_consensus_or_kappa_changes": true
+}
