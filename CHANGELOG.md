@@ -3,6 +3,46 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-10-16
+
+### Code and tests
+
+- WP5: `BaoCao/VanHoang/du_lieu/20261014_WP5_phieu_bac_si_v1.6.py` locked on 2026-10-16 (DEV-031); only
+  the two draft lines of its header change. Its 2026-10-15 addition `tao --kiem-sau-trao-doi <list.json>`
+  builds the post-debrief re-annotation ballots for all three physicians, only the list's cases, in its
+  order, after checking `cases_sha256`; `doc` writes round 1 (not an M13 retest).
+- WP5: `BaoCao/VanHoang/du_lieu/20261015_WP5_chon_ca_kiem_sau_trao_doi_v1.0.py` picks the re-annotation
+  cases from `debrief.csv` (cause guideline_error or taxonomy_error, seeded order) and refuses to
+  overwrite its output.
+
+### Data
+
+- WP5: codebook `BaoCao/VanHoang/du_lieu/20261014_WP5_SO_MA_CHO_BAC_SI_v1.3.csv` locked on 2026-10-16,
+  unchanged (DEV-031).
+- WP5: debrief of 2026-10-15 in `BaoCao/VanHoang/du_lieu/20261015_WP5_DEBRIEF_v1.0/`: round-1 CSVs copied
+  as they were, `debrief.csv` with 10 rows (7 guideline_error, 3 substantive_clinical_disagreement),
+  `workbook_check` PASS, case list of 7 in `danh_sach_kiem_sau_trao_doi.json`.
+- WP5: re-annotation of the 7 cases by D01-D03 on 2026-10-15 in
+  `BaoCao/VanHoang/du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/`: raw ballots in `phieu_goc/`
+  (immutable), 21 ballots and 51 rating rows read by `doc` v1.6, `workbook_check` v1.2 PASS with 0
+  violations (DEV-030). D03 was saved outside Excel: 7 KIEM TRA cells empty, as in DEV-028.
+
+### Protocol
+
+- WP5: guideline `BaoCao/VanHoang/file_nop/20261014_WP5_ANNOTATION_PROTOCOL_v1.5.md` locked on
+  2026-10-16; only its draft block changes (DEV-031). Letter v1.3 stays draft.
+
+### Results
+
+- WP5 (descriptive, 7 synthetic cases): disagreement between the three physicians did not fall after
+  the debrief; all 7 guideline_error disagreements recurred unchanged, and 5 of 6 sex-only N41
+  exclusions were dropped (`BaoCao/VanHoang/file_nop/20261016_WP5_BAO_CAO_GAN_LAI_SAU_TRAO_DOI_v1.0.md`).
+
+### Governance
+
+- `governance/DEVIATION_LOG.csv`: DEV-030 (re-annotation 1 day after round 1, labels seen in the
+  debrief) and DEV-031 (lock of form v1.3, codebook v1.3, guideline v1.5).
+
 ## Unreleased — 2026-10-14
 
 ### Code and tests

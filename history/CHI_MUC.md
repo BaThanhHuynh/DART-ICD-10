@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-15T17:52:31. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-16T14:57:39. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**97 mã mục trong 13 tệp.**
+**103 mã mục trong 14 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -53,7 +53,13 @@
 | `15.7` | [`2026-10-15.md`](2026-10-15.md) | 92 | Bác sĩ xin làm trao đổi và gán lại trong hôm nay: thêm chế độ phiếu, luật chọn ca, nháp DEV-030 |
 | `15.8` | [`2026-10-15.md`](2026-10-15.md) | 106 | Việc còn treo (thay 15.6, đã thay bằng 15.10): chiều 15/10 |
 | `15.9` | [`2026-10-15.md`](2026-10-15.md) | 115 | Họp trao đổi xong: ghi `debrief.csv`, chọn 7 ca, dựng phiếu gán lại và hướng dẫn Word |
-| `15.10` | [`2026-10-15.md`](2026-10-15.md) | 128 | Việc còn treo (thay 15.8) |
+| `15.10` | [`2026-10-15.md`](2026-10-15.md) | 128 | Việc còn treo (thay 15.8, đã thay bằng 16.4) |
+| `16.1` | [`2026-10-16.md`](2026-10-16.md) | 5 | Nhận phiếu gán lại 7 ca × 3 bác sĩ: `doc` và `workbook_check` ĐẠT, ghi DEV-030 |
+| `16.2` | [`2026-10-16.md`](2026-10-16.md) | 20 | So vòng 1 với gán lại trên 7 ca: bất đồng không giảm, 7/7 lặp y nguyên |
+| `16.3` | [`2026-10-16.md`](2026-10-16.md) | 28 | Soạn nháp khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: sửa trong tệp, DEV-031, CHANGELOG |
+| `16.4` | [`2026-10-16.md`](2026-10-16.md) | 35 | Việc còn treo (thay 15.10, đã thay bằng 16.6) |
+| `16.5` | [`2026-10-16.md`](2026-10-16.md) | 44 | Áp dụng khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: DEV-031, CHANGELOG 2026-10-16 |
+| `16.6` | [`2026-10-16.md`](2026-10-16.md) | 54 | Việc còn treo (thay 16.4) |
 | `19.1` | [`2026-09-19.md`](2026-09-19.md) | 19 | Bốn quyết định đã ký, ghi thành DEV-017 đến DEV-020 |
 | `19.2` | [`2026-09-19.md`](2026-09-19.md) | 39 | Sửa hồ sơ hỏng: trả `impact` của DEV-006 và DEV-008 về nguyên văn lúc duyệt |
 | `19.3` | [`2026-09-19.md`](2026-09-19.md) | 50 | Đổi đầu mối điều phối: Minh Hiền nhận phần Trí Tâm, vai rà độc lập giữ nguyên |

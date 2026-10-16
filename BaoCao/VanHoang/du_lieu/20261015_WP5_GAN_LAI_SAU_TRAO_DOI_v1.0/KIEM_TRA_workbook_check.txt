@@ -1,0 +1,2 @@
+Phieu khong co ma chinh ma khong phai insufficient: 3 (hop le theo VH-6, nhung nam ngoai kappa M02 - phai bao cao)
+DAT - 0 vi pham - BaoCao\VanHoang\du_lieu\20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0

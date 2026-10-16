@@ -1,8 +1,7 @@
 # Hướng dẫn gán nhãn DART-ICD — v1.5
 
-- 🟡 **NHÁP — chưa khoá.** Soạn 14/10 theo báo cáo vòng 1 mục 4 (`20261014_WP5_BAO_CAO_VONG1_v1.0.md`).
-  Khoá sau buổi trao đổi, khi các điểm sửa được xác nhận là `guideline_error`; lúc khoá ghi ngày khoá
-  và một dòng sai lệch. Chưa khoá thì bác sĩ vẫn dùng v1.4.
+- **Khoá:** 2026-10-16, sau buổi trao đổi 15/10 (DEV-031). Soạn 14/10 theo báo cáo vòng 1 mục 4
+  (`20261014_WP5_BAO_CAO_VONG1_v1.0.md`). Bác sĩ đã dùng bản này (Word) ở lần gán lại 15/10 (DEV-030).
 - **Người soạn:** Văn Hoàng (Data + Annotation QC) cho v1.2; v1.3 đến v1.5 sửa theo quyết định của Bá
   Thành, trợ lý (Claude) soạn câu chữ, **chờ Văn Hoàng duyệt** (báo cáo AI01 mục 8)
 - **Dùng cho:** buổi thử guideline WP5 — 3 bác sĩ gán độc lập 20 ca đào tạo **tổng hợp**

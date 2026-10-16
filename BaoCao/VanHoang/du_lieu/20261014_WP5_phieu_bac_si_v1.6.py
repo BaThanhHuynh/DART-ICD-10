@@ -24,11 +24,11 @@ v1.5 (14/10/2026): `tao --gan-lai` dung phieu vong 2 (M13, huong dan v1.4 muc 8)
 sach, chi cac ca trong danh sach, theo dung thu tu cua danh sach (da xao bang seed khoa truoc), sau khi kiem
 cases_sha256. Cung bo cuc va so ma voi phieu vong 1; o an F3 = 2, `doc` doc o nay de ghi round. Phieu vong 1
 khong co F3 va duoc doc la round 1, nen `tao` khong --gan-lai cho ra phieu v1.2 nhu cu.
-v1.6 (14/10/2026, NHAP - chua khoa, cho buoi trao doi): sua sau vong 1 (bao cao vong 1 muc 4). Doc so ma v1.3
+v1.6 (14/10/2026, KHOA 16/10/2026 sau buoi trao doi 15/10, DEV-031): sua sau vong 1 (bao cao vong 1 muc 4). Doc so ma v1.3
 (cot "Loai tru khi" cua N41, N70, N83, N94, O00). Trang "Bat dau": buoc 3 them cau "ghi ma nao"; quy tac them
 luat "Loai tru" va luat gioi/tuoi (QD-C), quy tac 1 them cau chia diem khong theo ty le co dinh (huong dan v1.5).
 Phieu vong 1 mang so v1.3, phieu gan lai v1.1. Trang ca, cong thuc, kiem tra va `doc` khong doi.
-15/10/2026 (van NHAP): them `tao --kiem-sau-trao-doi <danh sach>` cho lan gan lai 5-10 ca kho sau buoi trao
+15/10/2026: them `tao --kiem-sau-trao-doi <danh sach>` cho lan gan lai 5-10 ca kho sau buoi trao
 doi (huong dan v1.4 muc 7): ca ba bac si, chi cac ca trong danh sach, theo thu tu cua danh sach (sinh bang
 20261015_WP5_chon_ca_kiem_sau_trao_doi_v1.0.py, kiem cases_sha256). Khong co o F3, nen `doc` ghi round 1 vao
 thu muc moi: day la lan gan dau tien theo huong dan moi, khong phai vong 2 test-retest (M13).
