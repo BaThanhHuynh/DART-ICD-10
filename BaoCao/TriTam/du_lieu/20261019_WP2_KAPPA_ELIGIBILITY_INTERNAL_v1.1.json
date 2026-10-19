@@ -1,0 +1,139 @@
+{
+  "created_on": "2026-10-19",
+  "scope": "INTERNAL_DO_NOT_SEND_TO_SECOND_READER",
+  "authority": "PhieuGopY_20261004_TriTam_Tuan04, viec 4.3; PhieuGopY_20261017_TriTam_Tuan06, viec 6.3",
+  "excluded_before_second_response": [
+    "WP2-002",
+    "WP2-010",
+    "WP2-020",
+    "WP2-128",
+    "WP2-177",
+    "WP2-137",
+    "WP2-572",
+    "WP2-261",
+    "WP2-394",
+    "WP2-166"
+  ],
+  "eligible_ids": [
+    "WP2-610",
+    "WP2-620",
+    "WP2-646",
+    "WP2-193",
+    "WP2-575",
+    "WP2-370",
+    "WP2-276",
+    "WP2-647",
+    "WP2-571",
+    "WP2-536",
+    "WP2-165",
+    "WP2-619",
+    "WP2-483",
+    "WP2-623",
+    "WP2-658",
+    "WP2-639",
+    "WP2-642",
+    "WP2-141",
+    "WP2-589",
+    "WP2-117"
+  ],
+  "eligible_count": 20,
+  "uncertain_rule": "Uncertain is a third nominal category, not missing and not recoded to include/exclude. Counts also reported separately.",
+  "second_reader_response_received": true,
+  "kappa": 0.1907514450867052,
+  "blind_file": "20260917_WP2_BLIND_READING_30_v0.2.csv",
+  "blind_file_sha256": "d9666ee62f1ae670c2bce901ad353fd92030413055dce0a2ec5a98f1ef7a784d",
+  "supersedes": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+  "second_reader_received_on": "2026-10-13",
+  "second_reader_received_channel": "Zalo; TriTam declaration 2026-10-14",
+  "second_reader_source": "BaoCao/MinhHien/du_lieu/20261013_WP2_DOC_MU_30_MinhHien.xlsx",
+  "second_reader_source_sha256": "bf49f251a4c09a1469e137c8675b724c9b932bae7cc5e88d9219b37d1735ec27",
+  "kappa_kind": "unweighted_three_category_original_responses",
+  "kappa_ci95": [
+    0.07692307692307694,
+    0.2996108949416343
+  ],
+  "observed_agreement": 0.3,
+  "observed_agreement_ci95": [
+    0.1,
+    0.5
+  ],
+  "exclusion_reasons": [
+    {
+      "record_id": "WP2-002",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-010",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-020",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-128",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-177",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-137",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-572",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-261",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-394",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-166",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    }
+  ],
+  "ai_assist": {
+    "TriTam": "extraction",
+    "MinhHien": "extraction"
+  },
+  "consensus_complete": false,
+  "post_disclosure_11_used": false,
+  "report": "20261019_WP2_KAPPA_REPORT_v1.0.json"
+}

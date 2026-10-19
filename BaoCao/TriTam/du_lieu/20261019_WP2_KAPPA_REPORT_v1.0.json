@@ -1,0 +1,343 @@
+{
+  "created_on": "2026-10-19",
+  "task": "6.3",
+  "stage": "original_responses_before_adjudication",
+  "source_sha256_raw_bytes": {
+    "BaoCao/MinhHien/du_lieu/20261013_WP2_DOC_MU_30_MinhHien.xlsx": "bf49f251a4c09a1469e137c8675b724c9b932bae7cc5e88d9219b37d1735ec27",
+    "BaoCao/TriTam/du_lieu/20260923_WP2_BLIND_RESPONSE_TriTam_v0.1.md": "1c77f038baf94702572162649dcedd6344f0d159f1f273e6b8e80c1d53d40e31",
+    "BaoCao/TriTam/du_lieu/20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json": "8cecd964fcedd0a99714676f1a4235f270e7850fe652b34e8f10893745be8e97",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_BLIND_SAMPLE_INTERNAL_v0.2.json": "df5d5e594cd9f6485428bbce8173fad287750a845057e7812717b2b74cf83445",
+    "BaoCao/TriTam/du_lieu/20260917_WP2_BLIND_READING_30_v0.2.csv": "d9666ee62f1ae670c2bce901ad353fd92030413055dce0a2ec5a98f1ef7a784d",
+    "BaoCao/TriTam/du_lieu/20261016_WP2_BLIND_FOLLOWUP_v1.0.json": "194b83d44e40b4435bfe95d45f61b1a8030a64ae6ef23a14bd1cc507dce3b3e6"
+  },
+  "source_hash_discrepancy": {
+    "assignment_expected_download_sha256": "c7c7b82af3e286ff4e20660988f0674a2ffaa353e040eb9aa7f2b4409d65737e",
+    "repo_xlsx_sha256": "bf49f251a4c09a1469e137c8675b724c9b932bae7cc5e88d9219b37d1735ec27",
+    "resolution": "Read repo source as requested. On 19/10 compared original Downloads copy (expected hash) with repo: all 31 x 8 cell values/formulas identical. Byte identity is NOT claimed.",
+    "differing_zip_parts": [
+      "docProps/core.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "comparison_is_session_evidence": true
+  },
+  "mapping_check": "30/30 title and abstract exact; stt 1..30 in original mapping order",
+  "n": 20,
+  "labels": [
+    "giữ",
+    "loại",
+    "chưa chắc"
+  ],
+  "row_reader": "TriTam",
+  "column_reader": "MinhHien",
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      6,
+      0
+    ],
+    [
+      11,
+      0,
+      0
+    ]
+  ],
+  "row_totals": [
+    0,
+    9,
+    11
+  ],
+  "column_totals": [
+    14,
+    6,
+    0
+  ],
+  "observed_agreement": 0.3,
+  "chance_agreement": 0.135,
+  "unweighted_three_category_kappa": 0.1907514450867052,
+  "kappa_exact_fraction": "33/173",
+  "ci95": {
+    "method": "paired article bootstrap; percentile 2.5% and 97.5%; numpy quantile linear",
+    "resamples": 100000,
+    "seed": 20261019,
+    "generator": "numpy.random.PCG64",
+    "sample_size_each": 20,
+    "confidence_level": 0.95,
+    "undefined_kappa_replicates": 0,
+    "undefined_rule": "Exclude pe=1 replicates only from kappa quantiles; report their number. Never impute zero.",
+    "observed_agreement_ci95": [
+      0.1,
+      0.5
+    ],
+    "kappa_ci95": [
+      0.07692307692307694,
+      0.2996108949416343
+    ],
+    "valid_kappa_replicates": 100000
+  },
+  "uncertain_counts": {
+    "TriTam": 11,
+    "MinhHien": 0
+  },
+  "uncertain_rule": "Uncertain is a third nominal category, not missing and not recoded to include/exclude. Counts also reported separately.",
+  "jointly_decided_subset": {
+    "n": 9,
+    "agreement_count": 6,
+    "agreement_fraction": 0.6666666666666666,
+    "agreement_ids": [
+      "WP2-620",
+      "WP2-646",
+      "WP2-571",
+      "WP2-619",
+      "WP2-623",
+      "WP2-658"
+    ],
+    "disagreement_ids": [
+      "WP2-610",
+      "WP2-141",
+      "WP2-589"
+    ],
+    "interpretation": "Descriptive selected subset only; not a replacement for the 20-article kappa."
+  },
+  "ai_assist": {
+    "TriTam": "extraction",
+    "MinhHien": "extraction"
+  },
+  "ai_assist_scope": "Readers declare translation/summarization only, no keep/exclude suggestions. TriTam declaration received 14/10 in BLIND_FOLLOWUP; MinhHien in original XLSX.",
+  "analysis_assistance": "AI extraction, calculation and report drafting; no new screening decisions or adjudication.",
+  "MinhHien_pre_exposure_limitation_verbatim": "Trước khi đọc (13/10), Hiền đã biết tổng số câu trả lời của Trí Tâm (giữ / loại / để trống) qua phiếu góp ý 02/10 và 04/10, và đã đọc nhận xét của Trí Tâm về 7 bài được các phiếu trước nêu tên (đã loại khỏi kappa). Hiền không mở tệp sàng lọc v0.13/v0.14 trước khi đọc. AI chỉ dịch và tóm tắt, không gợi ý giữ/loại.",
+  "exposed_by_MinhHien": [
+    "WP2-261",
+    "WP2-572",
+    "WP2-166",
+    "WP2-394"
+  ],
+  "exposed_outside_exclusion": [],
+  "exclusions": [
+    {
+      "record_id": "WP2-002",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-010",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-020",
+      "reason": "Trí Tâm đã xem trước và nhận ra bài trong phản hồi gốc 23/09.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Phản hồi gốc nhận diện bài đã xem."
+    },
+    {
+      "record_id": "WP2-128",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-177",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-137",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-572",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-261",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-394",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    },
+    {
+      "record_id": "WP2-166",
+      "reason": "Nhận xét của Trí Tâm đã được nêu trong phiếu góp ý trước lượt Hiền đọc; loại trước theo phiếu tuần 04 ngày 04/10, việc 4.3.",
+      "authority": "PhieuGopY_20261004_TriTam_Tuan04, việc 4.3; xác nhận lại ở PhieuGopY_20261017_TriTam_Tuan06, việc 6.3",
+      "local_trace": "20261005_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.0.json",
+      "evidence_scope": "Dẫn quyết định loại trước của phiếu 04/10 qua eligibility v1.0; không khẳng định phiếu 02/10 hay 04/10 là nơi đầu tiên nêu tên bài. Bản DOCX cũ không còn tại đường dẫn đã cung cấp."
+    }
+  ],
+  "original_pairs": [
+    {
+      "stt": 1,
+      "record_id": "WP2-610",
+      "TriTam_original": "loại",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 3,
+      "record_id": "WP2-620",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 4,
+      "record_id": "WP2-646",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 6,
+      "record_id": "WP2-193",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 7,
+      "record_id": "WP2-575",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 11,
+      "record_id": "WP2-370",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 13,
+      "record_id": "WP2-276",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 14,
+      "record_id": "WP2-647",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 15,
+      "record_id": "WP2-571",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 16,
+      "record_id": "WP2-536",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 17,
+      "record_id": "WP2-165",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 18,
+      "record_id": "WP2-619",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 20,
+      "record_id": "WP2-483",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 21,
+      "record_id": "WP2-623",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 24,
+      "record_id": "WP2-658",
+      "TriTam_original": "loại",
+      "MinhHien_original": "loại"
+    },
+    {
+      "stt": 25,
+      "record_id": "WP2-639",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 26,
+      "record_id": "WP2-642",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 28,
+      "record_id": "WP2-141",
+      "TriTam_original": "loại",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 29,
+      "record_id": "WP2-589",
+      "TriTam_original": "loại",
+      "MinhHien_original": "giữ"
+    },
+    {
+      "stt": 30,
+      "record_id": "WP2-117",
+      "TriTam_original": "chưa chắc",
+      "MinhHien_original": "giữ"
+    }
+  ],
+  "post_disclosure_11_used": false,
+  "consensus_complete": false,
+  "limitations": [
+    "Only 20 prespecified eligible articles; large sampling uncertainty and asymmetric category use (11 vs 0 uncertain).",
+    "Percentile interval is approximate and conditional on the empirical paired sample; it does not repair prior exposure, AI assistance, or selection of 20 from 30.",
+    "Not evidence of two fully independent blind readings; not a screening-accuracy or error-rate estimate.",
+    "Three jointly decided disagreements await direct human discussion; no adjudication enters this report."
+  ],
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.3.5"
+  },
+  "references": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html"
+  ],
+  "checks": {
+    "point_matches_original": true,
+    "rational_count_crosscheck": true,
+    "bootstrap_first_100_rational_crosscheck": true,
+    "input_hashes_unchanged": true,
+    "enumerated_empirical_bootstrap_percentiles": [
+      0.07692307692307693,
+      0.29961089494163423
+    ],
+    "enumerated_check_note": "Matches simulation endpoints within 1e-14; enumeration checks the empirical bootstrap law, not population coverage."
+  },
+  "prisma_update": "Deferred to task 6.6, a single v0.14 release per assignment."
+}
