@@ -152,10 +152,10 @@ class RandomizedUTests(unittest.TestCase):
     def test_6_frozen_snapshot_on_matching_runtime(self):
         path = Path(__file__).parent / "fixtures" / "dev018_deterministic_baseline.json"
         frozen = json.loads(path.read_text(encoding="utf-8"))
-        runtime = (platform.python_version(), np.__version__, os.getenv("PYTHONHASHSEED"))
-        required = (frozen["python"], frozen["numpy"], frozen["PYTHONHASHSEED"])
+        runtime = (".".join(platform.python_version_tuple()[:2]), np.__version__, os.getenv("PYTHONHASHSEED"))
+        required = (".".join(frozen["python"].split(".")[:2]), frozen["numpy"], frozen["PYTHONHASHSEED"])
         if runtime != required:
-            self.skipTest(f"Frozen snapshot requires Python/NumPy/hashseed {required}; got {runtime}")
+            self.skipTest(f"Frozen snapshot requires Python major.minor/NumPy/hashseed {required}; got {runtime}")
         self.assertEqual(deterministic_snapshot(), frozen["snapshot"])
 
 
