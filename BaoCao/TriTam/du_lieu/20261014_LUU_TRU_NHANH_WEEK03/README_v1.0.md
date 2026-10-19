@@ -58,3 +58,8 @@ Có thể kiểm: `git bundle verify BaoCao/TriTam/du_lieu/20261014_LUU_TRU_NHAN
 4. Chỉ xử lý đúng 9 nhánh week03; không xóa week04 hoặc nhánh người khác. Phiên này không xóa nhánh.
 
 AI hỗ trợ thao tác sao lưu và kiểm hash. Người dùng tự commit/push; Hiền quyết sau khi kiểm.
+
+
+## Cập nhật ngày 19/10/2026 — việc 6.1
+
+Các câu “chưa commit/push”, “chưa có Hiền kiểm” và giới hạn chỉ xóa tuần 03 ở trên là trạng thái lịch sử ngày 14/10. Bản sao đã commit 94bd332 và có trên main. Phiếu tuần 06 ghi Hiền kiểm đạt ngày 17/10, cho xóa chín nhánh tuần 03 và sáu nhánh tuần 04. Ngày 19/10 đã kiểm lại 12/12 tệp, bundle và các tip, rồi xóa đủ 15 nhánh remote; không còn origin/tritam/*. Tệp sao lưu, bundle và worktree local được giữ. Xem [nhật ký tuần 06](../../file_nop/20261019_NHAT_KY_GUI_TUAN06_v1.0.md) để tra hash và kết quả.

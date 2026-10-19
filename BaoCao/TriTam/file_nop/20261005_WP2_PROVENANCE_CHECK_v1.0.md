@@ -41,3 +41,8 @@ Chưa phát hành screening v0.14, audit v0.8, PRISMA v0.12 hoặc protocol v1.4
 đợi đủ đầu vào để chỉ tạo một bản mỗi loại trong tuần. Chưa đổi số PRISMA,
 chưa đưa 334 vào ma trận, không nâng of-record và không đóng DEV017.
 Gói này là kiểm kỹ thuật chuẩn bị, không phải nghiệm thu hoàn thành việc 4.4.
+
+
+## Cập nhật ngày 19/10/2026 — việc 6.1
+
+Đoạn “chưa phát hành” ở trên là trạng thái lúc kiểm ban đầu, không còn là trạng thái hiện hành. Screening v0.14, audit v0.8, PRISMA v0.12 và protocol v1.4 đã được phát hành; bằng chứng và phạm vi sửa tại [CORRECTION_REVIEW v1.0](20261005_WP2_CORRECTION_REVIEW_v1.0.md). Các bản này đã vào main. Cập nhật này không xóa hạn chế nguồn gốc Claude hoặc tự đóng DEV-017. Xem [nhật ký tuần 06](20261019_NHAT_KY_GUI_TUAN06_v1.0.md).
