@@ -1,0 +1,92 @@
+{
+  "created_on": "2026-10-19",
+  "task": "6.5",
+  "result": "PASS",
+  "rows": 25,
+  "confirmed_ids": [
+    "WP2-261",
+    "WP2-387",
+    "WP2-150",
+    "WP2-394",
+    "WP2-166",
+    "WP2-572"
+  ],
+  "changed_fields": {
+    "WP2-261": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ],
+    "WP2-387": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ],
+    "WP2-150": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ],
+    "WP2-394": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ],
+    "WP2-166": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ],
+    "WP2-572": [
+      "Guarantee",
+      "verified_by",
+      "pdf_pages_1_based",
+      "evidence_locator",
+      "verified_on",
+      "verification_note",
+      "verification_scope",
+      "page_checked_by",
+      "page_checked_on"
+    ]
+  },
+  "unaffected_rows_unchanged": 19,
+  "WP2_334_unchanged": true,
+  "scientific_text_preserved_except_page_marker": true,
+  "source_sha256": {
+    "20261016_WP2_NOVELTY_MATRIX_DRAFT_v0.8.csv": "e0156e600b7c24761791030710e9d761633e7800b15796b4997a43fd7a7933f8",
+    "20261019_WP2_NOVELTY_MATRIX_DRAFT_v0.9.csv": "a13274cc8a69634fc324e9a278696f4cf479876b3a66060ca5c0cb73c00e3e51",
+    "20261019_WP2_6_5_USER_CONFIRMATION_v1.0.json": "f2e062d45f7c91280d1736b1b9cf67a56973e611fea1af8b6a4744cf4b7c50b6"
+  },
+  "provenance": "User-entered six confirmations in chat; AI transcribed, removed Markdown bold and normalized date to ISO. Locators were previously suggested by AI; not independent reading certification.",
+  "review_status": "pending_Hien_review"
+}

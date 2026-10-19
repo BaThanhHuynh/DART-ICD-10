@@ -1,0 +1,49 @@
+{
+  "received_on": "2026-10-19",
+  "source": "User chat: six individually entered page/name/date confirmations",
+  "ai_assistance": "AI previously suggested locators; user states PDF pages checked and submitted each confirmation. AI transcribes the response, not a new independent reading or scientific approval.",
+  "rows": [
+    {
+      "record_id": "WP2-261",
+      "page_location_as_submitted": "Theorem 4.5, 4.6: **trang 5**. Chứng minh Appendix A.3: **trang 13**; A.4: **trang 14**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    },
+    {
+      "record_id": "WP2-387",
+      "page_location_as_submitted": "Proposition 2: **trang 11**. Proposition 3 và Theorem “−2” theo cách đánh số bản nguồn: **trang 12**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    },
+    {
+      "record_id": "WP2-150",
+      "page_location_as_submitted": "Công thức (2), (3): **trang 5**. Diễn giải miscoverage: **trang 6**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    },
+    {
+      "record_id": "WP2-394",
+      "page_location_as_submitted": "Theorem 1: **trang 4**; phần chứng minh kết thúc ở **trang 5**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    },
+    {
+      "record_id": "WP2-166",
+      "page_location_as_submitted": "Theorem 1: **trang 7**. Proposition 1: **trang 9**. Chứng minh Theorem 1, Appendix B.1: **trang 24**; chứng minh Proposition 1: **trang 26**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    },
+    {
+      "record_id": "WP2-572",
+      "page_location_as_submitted": "Mục 3.3.2: **trang 11**. Đoạn UCB, nới ngưỡng và Figure 4: **trang 12**. Đây là mô tả thủ tục, **không phải vị trí một định lý**.",
+      "verified_by_as_submitted": "Tam",
+      "date_as_submitted": "19/10/2026",
+      "verified_on_iso": "2026-10-19"
+    }
+  ]
+}
