@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-19",
+  "task": "6.4b",
+  "source_report": "20261014_WP3B_BASELINE_REPORT_v1.4.md",
+  "source_sha256": "32bcb448645a56efcc4493c1eed4cf5654cf28dd2fb0da1872138eef6b0e6a5f",
+  "new_report": "20261019_WP3B_BASELINE_REPORT_v1.5.md",
+  "new_sha256": "9575c20f5116d233c78fbb3f61048505b14d874355e0fcd89c0af3629fef55ca",
+  "all_existing_table_lines_identical": true,
+  "easy_family_cell_pairs": 8,
+  "R4": {
+    "MM_delta_range": [
+      0.04315311864575477,
+      0.06984213969374646
+    ],
+    "IC_delta_range": [
+      0.006033333333333337,
+      0.011416666666666667
+    ],
+    "MM_max_mcse": 0.0031078075459063845,
+    "MM_relative_percent": [
+      32.00058071680254,
+      58.56137642496429
+    ]
+  },
+  "R5": {
+    "APS": {
+      "size": [
+        -24.29998995756697,
+        -21.118353402127354
+      ],
+      "precision": [
+        34.52774241585486,
+        64.05607191300686
+      ]
+    },
+    "RAPS": {
+      "size": [
+        -20.41025992260539,
+        -11.198237760115337
+      ],
+      "precision": [
+        31.286344659235677,
+        36.04171364198374
+      ]
+    }
+  },
+  "numerical_verification": {
+    "input_LF_hashes": 48,
+    "mean_mcse_values": 576,
+    "relative_mcse_values": 192,
+    "max_absolute_error": 5.684341886080802e-14,
+    "tolerance": 1e-12,
+    "result": "PASS"
+  },
+  "simulation_rerun": false,
+  "review_status": "pending_BaThanh_review_no_receipt_yet"
+}
