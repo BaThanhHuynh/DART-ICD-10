@@ -1,0 +1,225 @@
+{
+  "registry_total": 670,
+  "export_source": "20260923_WP2_PRISMA_PARTIAL_v0.9.json",
+  "query_completion": {
+    "PubMed": 15,
+    "arXiv": 15,
+    "ACL": 15
+  },
+  "complete_public_queries": 45,
+  "scopus_total": null,
+  "wos_total": null,
+  "ieee_total": null,
+  "acm_total": null,
+  "institution_access": "UTH access not confirmed; absence of subscription not established",
+  "scope_note": "375 query occurrences apply to PubMed/arXiv batch only. ACL contributes 6 query occurrences and 4 unique ACL works; do not sum database unique counts as cross-source deduplicated studies.",
+  "updated_on": "2026-10-19",
+  "status": "partial_not_final",
+  "screening_source": "20261019_WP2_SCREENING_TriTam_v0.16.csv",
+  "audit_source": "20261019_WP2_EXCLUSION_AUDIT_v0.10.csv",
+  "protocol_source": "../file_nop/20261005_WP2_SEARCH_PROTOCOL_v1.4.md",
+  "decision_column_counts": {
+    "blank": 580,
+    "include": 11,
+    "exclude": 79
+  },
+  "counts_interpretation": "Column contents only, including historical AI-origin decisions; not human-validated inclusion totals or consensus. No new search/export in this correction.",
+  "blind_raw_response_counts": {
+    "previously_seen": 3,
+    "chưa chắc": 11,
+    "loại": 12,
+    "giữ": 4
+  },
+  "independent_reader_agreement": null,
+  "kappa": 0.1907514450867052,
+  "final_included_studies": null,
+  "audit_result_counts": {
+    "pass": 68,
+    "reinstate": 1
+  },
+  "audit_groups": {
+    "random48": {
+      "n": 48,
+      "human_check_counts": {
+        "pass": 48
+      }
+    },
+    "targeted21_only": {
+      "n": 21,
+      "human_check_counts": {
+        "pass": 20,
+        "reinstate": 1
+      }
+    }
+  },
+  "pending_self_written_audit_ids": [],
+  "new_user_decisions": {
+    "WP2-094": "exclude",
+    "WP2-112": "exclude",
+    "WP2-125": "exclude",
+    "WP2-142": "exclude",
+    "WP2-144": "exclude",
+    "WP2-149": "exclude",
+    "WP2-213": "exclude",
+    "WP2-238": "exclude",
+    "WP2-256": "exclude",
+    "WP2-319": "exclude",
+    "WP2-336": "exclude",
+    "WP2-351": "exclude",
+    "WP2-411": "exclude",
+    "WP2-430": "exclude",
+    "WP2-454": "exclude",
+    "WP2-503": "exclude",
+    "WP2-514": "exclude",
+    "WP2-551": "exclude"
+  },
+  "new_user_read_date": "2026-10-19",
+  "source_disclosure": "18 targeted audit responses supplied in completed worksheet; Tam, 19/10/2026, Claude extraction. Earlier AI records and 16/10 random48 responses remain preserved. 20261019_WP2_6_6_USER_RESPONSE_v1.0.json",
+  "audit_random_sample_exact_upper_95_two_sided": 0.07397278534728025,
+  "audit_interval_note": "New 2026-10-16 self-written responses: 0 reinstatements /48 fixed random sample. Binomial Clopper-Pearson: two-sided 95% interval [0, 1-0.025^(1/48)]; one-sided upper95% 1-0.05^(1/48). Sampling without replacement; these binomial bounds do not use finite-population correction. Neither proves a rate below5%; not an independent re-screening after AI exposure. Targeted21 excluded from denominator. Earlier withdrawn audit is not retroactively validated. Week06 clarification: this upper bound is descriptive of the rereading after Claude exposure, not independent validation of the original AI exclusion process. The targeted 18 added this week do not change the random48 denominator or its 0/48 count.",
+  "tier_source": "20260929_WP2_INCLUDE_TIERS_v0.2.csv",
+  "tier_status": "historical_AI_priority_not_recomputed_not_current_inclusion",
+  "reinstated_pending_screening": [],
+  "included_pending_fulltext_matrix": [
+    "WP2-334"
+  ],
+  "review_status": "task6.6_18_responses_recorded_pending_Hien_review;not_final_consensus",
+  "kappa_eligibility": {
+    "sample_n": 30,
+    "excluded_ids": [
+      "WP2-002",
+      "WP2-010",
+      "WP2-020",
+      "WP2-128",
+      "WP2-177",
+      "WP2-137",
+      "WP2-572",
+      "WP2-261",
+      "WP2-394",
+      "WP2-166"
+    ],
+    "eligible_ids": [
+      "WP2-610",
+      "WP2-620",
+      "WP2-646",
+      "WP2-193",
+      "WP2-575",
+      "WP2-370",
+      "WP2-276",
+      "WP2-647",
+      "WP2-571",
+      "WP2-536",
+      "WP2-165",
+      "WP2-619",
+      "WP2-483",
+      "WP2-623",
+      "WP2-658",
+      "WP2-639",
+      "WP2-642",
+      "WP2-141",
+      "WP2-589",
+      "WP2-117"
+    ],
+    "eligible_n": 20,
+    "note": "Original 20 prespecified paired responses; uncertain is third label; post-disclosure 11 excluded; consensus incomplete.",
+    "second_reader_response_received": true,
+    "source": "20261019_WP2_KAPPA_ELIGIBILITY_INTERNAL_v1.1.json"
+  },
+  "audit_random_sample_exact_upper_95_one_sided": 0.06050340934889431,
+  "audit_random_sample_observed_reinstatement_rate": 0,
+  "kappa_report_source": "20261019_WP2_KAPPA_REPORT_v1.0.json",
+  "kappa_details": {
+    "n": 20,
+    "labels": [
+      "giữ",
+      "loại",
+      "chưa chắc"
+    ],
+    "row_reader": "TriTam",
+    "column_reader": "MinhHien",
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        6,
+        0
+      ],
+      [
+        11,
+        0,
+        0
+      ]
+    ],
+    "row_totals": [
+      0,
+      9,
+      11
+    ],
+    "column_totals": [
+      14,
+      6,
+      0
+    ],
+    "observed_agreement": 0.3,
+    "chance_agreement": 0.135,
+    "ci95": {
+      "method": "paired article bootstrap; percentile 2.5% and 97.5%; numpy quantile linear",
+      "resamples": 100000,
+      "seed": 20261019,
+      "generator": "numpy.random.PCG64",
+      "sample_size_each": 20,
+      "confidence_level": 0.95,
+      "undefined_kappa_replicates": 0,
+      "undefined_rule": "Exclude pe=1 replicates only from kappa quantiles; report their number. Never impute zero.",
+      "observed_agreement_ci95": [
+        0.1,
+        0.5
+      ],
+      "kappa_ci95": [
+        0.07692307692307694,
+        0.2996108949416343
+      ],
+      "valid_kappa_replicates": 100000
+    },
+    "uncertain_counts": {
+      "TriTam": 11,
+      "MinhHien": 0
+    },
+    "jointly_decided_subset": {
+      "n": 9,
+      "agreement_count": 6,
+      "agreement_fraction": 0.6666666666666666,
+      "agreement_ids": [
+        "WP2-620",
+        "WP2-646",
+        "WP2-571",
+        "WP2-619",
+        "WP2-623",
+        "WP2-658"
+      ],
+      "disagreement_ids": [
+        "WP2-610",
+        "WP2-141",
+        "WP2-589"
+      ],
+      "interpretation": "Descriptive selected subset only; not a replacement for the 20-article kappa."
+    },
+    "ai_assist": {
+      "TriTam": "extraction",
+      "MinhHien": "extraction"
+    },
+    "MinhHien_pre_exposure_limitation_verbatim": "Trước khi đọc (13/10), Hiền đã biết tổng số câu trả lời của Trí Tâm (giữ / loại / để trống) qua phiếu góp ý 02/10 và 04/10, và đã đọc nhận xét của Trí Tâm về 7 bài được các phiếu trước nêu tên (đã loại khỏi kappa). Hiền không mở tệp sàng lọc v0.13/v0.14 trước khi đọc. AI chỉ dịch và tóm tắt, không gợi ý giữ/loại.",
+    "post_disclosure_11_used": false,
+    "consensus_complete": false
+  },
+  "consensus_complete": false,
+  "remaining_blind_disagreements": [
+    "WP2-610",
+    "WP2-141",
+    "WP2-589"
+  ]
+}
