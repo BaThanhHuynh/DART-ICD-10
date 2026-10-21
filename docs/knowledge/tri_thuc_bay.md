@@ -165,7 +165,7 @@ khi DEV-018 vào production, test 1–3 phải xanh; còn đỏ là lỗi thật
 
 ### 7.13. Dựng `MANIFEST.csv` khi cây còn thay đổi chưa commit: mã băm không kiểm lại được từ git
 
-**Triệu chứng.** Đối soát 26/09 (`history/2026-09-26.md` mục 26.10): năm tệp (`.gitignore`, ba
+**Triệu chứng.** Đối soát 26/09 (`history/archive/2026-09-26.md` mục 26.10): năm tệp (`.gitignore`, ba
 tệp `docs/knowledge/`, `history/CHI_MUC.md`) có mã băm trong manifest không khớp bản nào trong
 lịch sử git. Không còn cách nào biết manifest đã băm nội dung gì.
 

@@ -64,7 +64,7 @@
   "_adjudication_present": "CO CAN CU (doi chieu 2026-09-11): huong dan 31/07 dong 347 'To chuc adjudication; giu nguyen toan bo nhan ca nhan'. Gia tri true GIU NGUYEN, chi cap nhat chu thich nay. Nhanh false van cai san, khong chay.",
 
   "codebook_size": 15,
-  "_codebook_size": "A7. Tu WP4, CHUA CHOT - cho Van Hoang. Chi dung de doi chieu, khong vao cong thuc nao.",
+  "_codebook_size": "A7. Tu WP4: 15 ma, khoa 2026-10-16 (WP4_CODEBOOK_v1.0, DEV-033); ban hien hanh v1.1 (DEV-045), van 15 ma. Chi dung de doi chieu, khong vao cong thuc nao.",
 
   "bootstrap_resamples": 10000,
   "bootstrap_seed": 20260909,

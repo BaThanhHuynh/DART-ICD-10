@@ -3,6 +3,32 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-10-21
+
+### Code and tests
+
+- `configs/pilot_analysis.json`: the `_codebook_size` comment no longer says «CHUA CHOT»; it cites
+  `WP4_CODEBOOK_v1.0` locked 2026-10-16 (DEV-033) and the current v1.1 (DEV-045), both 15 codes. Comment only:
+  `codebook_size` stays 15. Reported by Minh Hien (report 17/10, section 2).
+
+### Protocol
+
+- WP6: dossier v0.6 `BaoCao/VanHoang/file_nop/20261021_WP6_HO_SO_DU_LIEU_DAO_DUC_v0.6.md` (v0.5 unchanged).
+  Correction: no ethics committee has accepted the dossier yet and there is no approval certificate; the
+  «committee confirmed» line of v0.4 and v0.5 was wrong (corrected by Ba Thanh 21/10). The team's institution has
+  no committee in the field, so review goes to an institution-level committee of another organisation (Circular
+  43/2024/TT-BYT art. 4(4)). Section 1 cites Circulars 43/2024 and 33/2025; the gate row, the section-7 approval
+  row, the summary table and the steps to open the gate are updated. WP6 gate stays closed.
+
+### Governance
+
+- Minutes v1.9 `BaoCao/BaThanh/file_nop/20261021_BIEN_BAN_QUYET_DINH_v1.9.md`: corrects the ethics-committee note
+  of v1.8 (v1.8 unchanged); decision to ask the supervisor to contact a committee. Draft letter to the supervisor
+  `BaoCao/BaThanh/file_nop/20261021_WP6_THU_GUI_THAY_HDDD_v1.0.md` (Ba Thanh sends it). No DEV row: the deviation
+  log has no ethics-committee entry.
+- `governance/DEVIATION_LOG.csv`: DEV-015 `applied_on` records the code switch-over and the document-versus-JSON
+  test, landed 2026-09-20 in `28a583a` (Minh Hien); only that column changes. Reported by Minh Hien (17/10).
+
 ## Unreleased — 2026-10-16
 
 ### Code and tests
