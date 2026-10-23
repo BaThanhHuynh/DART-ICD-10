@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-21T21:57:08. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-22T13:27:20. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**93 mã mục trong 11 tệp.**
+**107 mã mục trong 12 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -101,3 +101,17 @@
 | `21.7` | [`2026-10-21.md`](2026-10-21.md) | 88 | Việc còn treo (thay 21.5) |
 | `21.8` | [`2026-10-21.md`](2026-10-21.md) | 102 | Báo cáo tiến độ gửi thầy theo template Word (15 trang) và gói số liệu zip 26 tệp kèm README |
 | `21.9` | [`2026-10-21.md`](2026-10-21.md) | 127 | Việc còn treo (thay 21.7) |
+| `22.1` | [`2026-10-22.md`](2026-10-22.md) | 1 | Đối chiếu bản nhận xét của AI ngoài với báo cáo 21/10, gói zip và Hướng dẫn 31/07: đúng nửa, sai ba chỗ nguy h |
+| `22.2` | [`2026-10-22.md`](2026-10-22.md) | 26 | Việc còn treo (thay 21.9) |
+| `22.3` | [`2026-10-22.md`](2026-10-22.md) | 40 | Báo cáo v1.1 và gói số liệu v1.1 theo danh sách 22.1 (vá XML theo ô, Word xuất PDF 11 trang) |
+| `22.4` | [`2026-10-22.md`](2026-10-22.md) | 59 | Việc còn treo (thay 22.2) |
+| `22.5` | [`2026-10-22.md`](2026-10-22.md) | 73 | Đổi tên theo mẫu tuần 1: `BaoCaoTuan_01_DART-ICD-10_20261021.docx` và zip `…_TUAN_01`; v1.0 đã bị xoá khỏi cây |
+| `22.6` | [`2026-10-22.md`](2026-10-22.md) | 85 | Việc còn treo (thay 22.4) |
+| `22.7` | [`2026-10-22.md`](2026-10-22.md) | 99 | Rà lần 2 trước khi gửi thầy: mục 5 để trống theo Bá Thành, thêm bước sau câu 2 và cổng WP5 |
+| `22.8` | [`2026-10-22.md`](2026-10-22.md) | 111 | Việc còn treo (thay 22.6) |
+| `22.9` | [`2026-10-22.md`](2026-10-22.md) | 125 | Không gửi thư HĐĐĐ: Bá Thành chỉ nhắn thầy hỏi rõ — bỏ ba chỗ nhắc thư trong báo cáo, một dòng README zip |
+| `22.10` | [`2026-10-22.md`](2026-10-22.md) | 135 | Việc còn treo (thay 22.8) |
+| `22.11` | [`2026-10-22.md`](2026-10-22.md) | 150 | Quyền 4 nguồn WP2: Hướng dẫn 4.2 chỉ liệt kê 7 CSDL, không nói UTH; nhóm chưa hỏi thư viện; IEEE tìm miễn phí |
+| `22.12` | [`2026-10-22.md`](2026-10-22.md) | 162 | Việc còn treo (thay 22.10) |
+| `22.13` | [`2026-10-22.md`](2026-10-22.md) | 176 | Báo cáo: nguồn WP2 theo 22.11 — câu 2 mục 4 chỉ xin thầy duyệt thay Scopus/WoS, sáu dòng «chờ quyền UTH» sửa |
+| `22.14` | [`2026-10-22.md`](2026-10-22.md) | 182 | Việc còn treo (thay 22.12) |

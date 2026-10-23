@@ -1,6 +1,6 @@
 {
   "release_version": "2.1.1",
-  "git_commit": "db4a5d1ac1f46041024d2ca8b34f9b50ef004938",
-  "file_count": 1285,
+  "git_commit": "6a230b78347c4d5cf36ada65a0cf789834543903",
+  "file_count": 1286,
   "note": "MANIFEST.csv excludes itself; a manifest cannot contain its own hash."
 }
