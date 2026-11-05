@@ -1,0 +1,26 @@
+# Môi trường đã dùng để chạy lại ở bản sạch (05/11/2026)
+# Bản sạch = `git archive 6a230b7` giải nén vào thư mục trống, venv mới, không dùng .venv của nhóm.
+
+Python        : 3.14.7 (tags/v3.14.7:823f032, Aug  5 2026) [MSC v.1944 64 bit (AMD64)]
+numpy         : 2.5.3
+OS            : Microsoft Windows 10 Pro, 10.0.19045.6466
+PYTHONHASHSEED: 0   (bắt buộc; không đặt thì kết quả thay đổi theo mỗi lần chạy — tri_thuc_bay 7.12, KNOWN_LIMITATIONS #11)
+PYTHONIOENCODING: utf-8
+Máy           : cùng máy với nhóm (4 luồng; workers=4)
+
+# LỆCH so với môi trường chuẩn của biên bản v1.5 (Python 3.13 + numpy 2.5.3):
+# máy này chỉ có Python 3.14.7, không có 3.13. numpy đúng 2.5.3. Chưa chạy được trên 3.13.
+
+# pip freeze của venv sạch
+contourpy==1.4.0
+cycler==0.12.1
+-e . (dart-icd-simulation-v2==2.1.1, cài từ bản giải nén của 6a230b7)
+fonttools==4.68.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.3
+packaging==26.3
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6

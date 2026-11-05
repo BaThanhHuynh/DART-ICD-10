@@ -108,7 +108,9 @@ Bằng chứng: 12 ô xác nhận (2 dạng cây × 6 kịch bản), 200 tập d
   nhãn). **Bốn chỉ số cùng tốt lên** — đây là cải thiện đa mục tiêu thật, không phải đánh
   đổi.
 - So với baseline công bố gần nhất (**CRSVP-3**, Mortier et al., AISTATS 2026): HNCS
-  Pareto-trội ở cả hai ô `q_mismatch`.
+  **không** trội Pareto: tập nhỏ hơn, đơn giản hơn, chính xác hơn, nhưng bỏ sót khối lượng chuyên gia gần
+  gấp đôi ở hai ô `q_mismatch` (+97 % / +93 %, vẫn dưới δ = 0,20) và xấu hơn ở `high_ambiguity` (sửa 05/11 theo
+  GVHD: `BaoCao/BaThanh/file_nop/20261105_WP3_KIEM_TOAN_KET_LUAN_HNCS_v1.0.md`).
 - **Ở 10/12 ô còn lại HNCS không phân biệt được với baseline phẳng.** Trong điều kiện dễ,
   `flat`, `hncs` (γ = 0) và `crsvp_r3` cho dự đoán **trùng khít từng bit**.
 

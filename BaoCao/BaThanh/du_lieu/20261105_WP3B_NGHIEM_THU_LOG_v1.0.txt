@@ -1,0 +1,50 @@
+Thoi diem: 2026-11-05T11:49:40+07:00
+Python: 3.14.7 | NumPy: 2.5.3 | Windows-10-10.0.19045-SP0
+Dong bang doc duoc: {'khoi': 48, 'delta': 24, 'pct': 24} (ky vong 48/24/24)
+So muc so trong 3 bang: 625
+Khoang trong loi van:
+  khop  [dong 9] size thay đổi -63,782% đến -68,703%
+  khop  [dong 9] precision +143,271% đến +173,936%
+  khop  [dong 9] size -64,193
+  khop  [dong 9] APS +45,630% đến +50,171%; RAPS +44,081% đến +46,437%
+  khop  [dong 11] MM tăng từ +0.043153 đến +0.069842
+  khop  [dong 11] (tương đối +32.0% đến +58.6%)
+  khop  [dong 11] IC chỉ tăng +0.006033 đến +0.011417
+  khop  [dong 11] MCSE của hiệu MM lớn nhất là 0.003108
+  min(dMM/MCSE) tren 8 cap = 15.09
+  khop  [dong 13] APS giảm size 21.1–24.3% và tăng precision 34.5–64.1%
+  khop  [dong 131] 24,1–30,8% (APS)
+  khop  [dong 131] 45,6–50,2% (APS)
+  khop  [dong 13] RAPS giảm size 11.2–20.4% và tăng precision 31.3–36.0%
+  khop  [dong 131] 25,7–32,1% (RAPS)
+  khop  [dong 131] 44,1–46,4% (RAPS)
+  khop  [dong 133] reduces size by 63.8–68.7% and increases precision by 143.3–173.9%
+  khop  [dong 133] increases by 0.043–0.070
+  khop  [dong 133] increases by only 0.006–0.011
+So muc loi van: 23
+
+== (b) Vecto U ==
+  U moi: 200/200 vecto khac nhau; |r| max giua cac seed 0.369; |r| max giua U va luong du lieu cung seed 0.222
+
+== (c)(d) Seed va input ==
+  corr(size goc, size DEV018) ghep dung seed: min 0.207, trung vi 0.379; dich 1 seed: max |r| 0.089
+  unbalanced_30__high_ambiguity: goc@1bd2026 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_30__id_moderate: goc@1bd2026 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_30__long_tail: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_30__ood_cross_chapter: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_30__overconfident_shift: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_30__q_mismatch: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__high_ambiguity: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__id_moderate: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__long_tail: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__ood_cross_chapter: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__overconfident_shift: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  unbalanced_40__q_mismatch: goc@d222013 dirty=True hashseed=None; DEV018@e08bdbe dirty=True hashseed=0; nguon khac: ['dart_icd_v2/simulation.py', 'experiments/run_v2.py']
+  hash LF tinh lai: 48 muc IMPACT + 24 muc SUPPLEMENTARY_RUN.json (CRLF cu)
+
+== Tuyen bo §2 cua bao cao ==
+  log NUMPY_CHECK dan o §2: ('2026-10-14', '3.12.14', '2.3.5')
+
+KET QUA: 894/896 muc khop; 2 sai lech
+ - dong 99 | bao cao ghi chay 19/10, Python 3.13.0 / NumPy 2.5.3; log duoc dan ghi ngay 2026-10-14, Python 3.12.14, NumPy 2.3.5
+ - V1_5_CHECK_v1.0.json:new_sha256 | hash bao cao hien tai 8ec9397cd568 vs bien nhan 9575c20f5116

@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-10-22T13:27:20. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-05T14:37:37. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**107 mã mục trong 12 tệp.**
+**114 mã mục trong 13 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -13,6 +13,13 @@
 | `4.3` | [`2026-10-04.md`](2026-10-04.md) | 46 | Rà PR #12 của Minh Hiền (q_vote, `--retest-list`, G5b) |
 | `4.4` | [`2026-10-04.md`](2026-10-04.md) | 59 | Đã cập nhật |
 | `4.5` | [`2026-10-04.md`](2026-10-04.md) | 67 | Việc còn treo (thay 29.7) |
+| `5.1` | [`2026-11-05.md`](2026-11-05.md) | 1 | Hướng dẫn GVHD 05/11 đối chiếu repo: 9 điểm khớp, 2 lệch nhỏ; câu Pareto sai vì hàm «Pareto test» chỉ xét 4 ch |
+| `5.2` | [`2026-11-05.md`](2026-11-05.md) | 14 | Kiểm toán WP3 + hai câu Pareto của Bá Thành đã sửa (dàn ý v0.2, DINH_HUONG dòng 111) |
+| `5.3` | [`2026-11-05.md`](2026-11-05.md) | 20 | Nghiệm thu baseline v1.5: 894/896 khớp từ raw, (a)–(c) PASS, (d) PENDING, trả Trí Tâm sửa S1/S2 |
+| `5.4` | [`2026-11-05.md`](2026-11-05.md) | 28 | Đóng băng `6a230b7`: tag cục bộ `v1.0-wp3-confirmatory`, gói `release/v1.0/`, chạy lại trên môi trường sạch |
+| `5.5` | [`2026-11-05.md`](2026-11-05.md) | 37 | DEV-049 (WP2 sàng lọc lại), D01, hai thư, hai Word giao việc |
+| `5.6` | [`2026-11-05.md`](2026-11-05.md) | 45 | Chẩn đoán γ đổi theo PYTHONHASHSEED: một nguyên nhân gốc, `simulation.py:146` |
+| `5.7` | [`2026-11-05.md`](2026-11-05.md) | 72 | Việc còn treo |
 | `11.1` | [`2026-10-11.md`](2026-10-11.md) | 5 | AGENTS.md giảm từ 14.813 xuống 11.968 byte, bản đồ repo tách sang ban_do_repo.md |
 | `11.2` | [`2026-10-11.md`](2026-10-11.md) | 15 | Việc còn treo |
 | `12.1` | [`2026-10-12.md`](2026-10-12.md) | 8 | Trạng thái lúc vào phiên: sáu PR của Trí Tâm đã gộp, `main` trên máy chưa push |

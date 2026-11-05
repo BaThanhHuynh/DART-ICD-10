@@ -5,6 +5,8 @@
 
 > Đây là trạng thái, đổi thường xuyên. Cập nhật ở ĐÂY, `AGENTS.md` chỉ giữ một dòng trỏ.
 
+> 🔴 **05/11/2026 — GVHD gửi hướng dẫn mới. Trạng thái hiện hành nằm ở `BaoCao/BaThanh/file_nop/20261105_DECISION_AND_DEVIATION_v1.0.md` mục 4; bảng dưới là lịch sử tới 22/10.** Thay đổi chính: WP1, WP3 hạ xuống «Đang hiệu đính» (tag cục bộ `v1.0-wp3-confirmatory`, câu Pareto rút lại, baseline v1.5 trả sửa S1/S2) · WP2 sàng lọc lại toàn bộ bằng hai người (DEV-049) · WP6 rút ghi chú 16/10 «HĐĐĐ đã xác nhận» vì không có văn bản, cổng đóng · WP7 NO-GO / pending.
+
 ---
 
 | WP | Nội dung | Trạng thái |
