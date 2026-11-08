@@ -1718,7 +1718,7 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     elif res["N_retest_rows"]:
         add("| Danh sách test–retest (M13) | ⚠️ **chưa đối chiếu** — chạy lại với `--retest-list` |")
     add(f"| Bước phân xử | {'có' if config.get('adjudication_present') else 'không'} |")
-    add(f"| Cỡ sổ mã trong cấu hình | {config.get('codebook_size')} (A7 — chờ sổ mã WP4 v1.0) |")
+    add(f"| Cỡ sổ mã trong cấu hình | {config.get('codebook_size')} (A7 — sổ mã WP4 v1.1 đã khoá, DEV-045) |")
     add("| Cờ `OUT_OF_CODEBOOK` (VH-5) | " + ("tắt — chưa chốt" if denominator is None else
         f"bật · mẫu số `{denominator}` · {res['N_ooc']} ca ngoài sổ mã") + " |")
     add("")
