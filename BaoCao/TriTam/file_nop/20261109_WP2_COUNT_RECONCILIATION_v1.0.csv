@@ -1,0 +1,5 @@
+﻿"source_file","date","interpretation","count","reason_for_difference"
+"20260919_WP2_SCREENING_TriTam_v0.7.csv","2026-09-19","Historical decisions: include=191, exclude=477","668","640 delegated AI decisions and 28 earlier decisions. Two ACL records not yet present."
+"20260923_WP2_RECORD_REGISTRY_v0.6.json","2026-09-23","Bibliographic IDs","670","WP2-669 and WP2-670 added by ACL; both eligible in proposed current registry."
+"20261019_WP2_PRISMA_PARTIAL_v0.14.json","2026-10-19","Decision column: blank=580, include=11, exclude=79","670","Different decision provenance; not final screening or study counts."
+"20261109_WP2_MASTER_REGISTRY_v2.csv","2026-11-09","Proposed current bibliographic snapshot for Ba Thanh approval","670","Original IDs preserved, no new records or cross-ID merges; reader labels absent."
