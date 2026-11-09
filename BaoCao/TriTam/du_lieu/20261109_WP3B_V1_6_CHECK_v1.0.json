@@ -1,0 +1,19 @@
+{
+  "task": "7.1",
+  "date": "2026-11-09",
+  "old_report": "20261019_WP3B_BASELINE_REPORT_v1.5.md",
+  "old_sha256": "8ec9397cd5686df2b612ee081c15d0d2bc747540aa3cad7ef3773635cd38404b",
+  "new_report": "20261109_WP3B_BASELINE_REPORT_v1.6.md",
+  "new_sha256": "430508a5a2dd00d00039d6eff7bbc29eab718f1d331a7909f4c9c25fbe7ee121",
+  "hash_convention": "SHA-256 UTF-8 file bytes after CRLF to LF; preserve final newline",
+  "log": "20261014_WP3B_NUMPY_CHECK_v1.0.txt",
+  "log_sha256_lf": "43cadde9c6237dc260f024d3b855f5ca59daa84dd3b86e139d60b8805d8e576d",
+  "numpy_verification": "Existing 2026-10-14 log: Python 3.12.14, NumPy 2.3.5. Not rerun.",
+  "table_lines_compared": 102,
+  "all_table_lines_identical": true,
+  "working_copy_checks": "PASS",
+  "committed_blob_check": "Run after user commit",
+  "same_input": "PENDING: no dataset fingerprint; both blocks git_dirty=true",
+  "delivery": "PENDING: no send or receipt claimed",
+  "independent_review": "PENDING: Ba Thanh"
+}
