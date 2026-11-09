@@ -1,0 +1,174 @@
+TY  - CONF
+TI  - Label Dependencies-Aware Set Prediction Networks for Multi-Label Text Classification
+T2  - ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+SP  - 11206
+EP  - 11210
+AU  - X. Du
+AU  - Q. Han
+AU  - Y. Sun
+AU  - C. Lv
+AU  - M. Sun
+PY  - 2024
+KW  - Correlation
+KW  - Convolution
+KW  - Text categorization
+KW  - Acoustics
+KW  - Convolutional neural networks
+KW  - Task analysis
+KW  - Speech processing
+KW  - multi-label text classification
+KW  - set prediction network
+KW  - graph convolutional network
+KW  - Bhattacharyya distance
+DO  - 10.1109/ICASSP48485.2024.10447036
+JO  - ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+IS  - 
+SN  - 2379-190X
+VO  - 
+VL  - 
+JA  - ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+Y1  - 14-19 April 2024
+AB  - Multi-label text classification involves extracting all relevant labels from a sentence. Given the unordered nature of these labels, we propose approaching the problem as a set prediction task. To address the correlation between labels, we leverage Graph Convolutional Networks and construct an adjacency matrix based on the statistical relations between labels. Additionally, we enhance recall ability by applying the Bhattacharyya distance to the output distributions of the set prediction networks. We evaluate the effectiveness of our approach on two multi-label datasets and demonstrate its superiority over previous baselines through experimental results.
+ER  - 
+
+TY  - CONF
+TI  - Least-Ambiguous Multi-Label Classifier
+T2  - 2025 IEEE 37th International Conference on Tools with Artificial Intelligence (ICTAI)
+SP  - 686
+EP  - 691
+AU  - M. T. Hagos
+AU  - C. Lundström
+PY  - 2025
+KW  - Training
+KW  - Deep learning
+KW  - Bridges
+KW  - Annotations
+KW  - Learning (artificial intelligence)
+KW  - Benchmark testing
+KW  - Predictive models
+KW  - Robustness
+KW  - Calibration
+KW  - Multi-Label Learning
+KW  - Single-Positive Multi-Label Learning
+KW  - Deep Learning
+DO  - 10.1109/ICTAI66417.2025.00098
+JO  - 2025 IEEE 37th International Conference on Tools with Artificial Intelligence (ICTAI)
+IS  - 
+SN  - 2375-0197
+VO  - 
+VL  - 
+JA  - 2025 IEEE 37th International Conference on Tools with Artificial Intelligence (ICTAI)
+Y1  - 3-5 Nov. 2025
+AB  - Multi-label learning often requires identifying all relevant labels for training instances, but collecting full label annotations is costly and labor-intensive. In many datasets, only a single positive label is annotated per training instance, despite the presence of multiple relevant labels. This setting, known as single-positive multi-label learning (SPMLL), presents a significant challenge due to its extreme form of partial supervision. We propose a model-agnostic approach to SPMLL that draws on conformal prediction to produce calibrated set-valued outputs, enabling reliable multi-label predictions at test time. Our method bridges the supervision gap between single-label training and multi-label evaluation without relying on label distribution assumptions. We evaluate our approach on 12 benchmark datasets, demonstrating consistent improvements over existing baselines and practical applicability.
+ER  - 
+
+TY  - JOUR
+TI  - RGB-Based Set Prediction Transformer of 6D Pose Estimation for Robotic Grasping Application
+T2  - IEEE Access
+SP  - 138047
+EP  - 138060
+AU  - X. Ning
+AU  - B. Yang
+AU  - S. Huang
+AU  - Z. Zhang
+AU  - B. Pan
+PY  - 2024
+KW  - Transformers
+KW  - Grasping
+KW  - Robots
+KW  - Robot kinematics
+KW  - Pose estimation
+KW  - Feature extraction
+KW  - Indexes
+KW  - Pose estimation
+KW  - robotic grasping
+KW  - set prediction
+KW  - transformer
+DO  - 10.1109/ACCESS.2024.3462970
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 12
+VL  - 12
+JA  - IEEE Access
+Y1  - 2024
+AB  - Precise pose estimation of textureless objects from RGB images without the use of depth information remains a significant challenge in computer vision. This paper introduces an RGB-based method for 6D pose estimation, designed for robotic grasping in 6 degrees of freedom. We proposed a novel network named the Region-based Keypoint Detection Transformer, which leverages the concept of set prediction. This network generates numerous set points, establishing a fuzzy representation of keypoints. These set points are interpreted as keypoints using a voting mechanism for PnP-based 6D pose solving and refinement, guiding robotic precise grasping actions. To facilitate the training of set points, specialized losses are introduced, including a set-based coordinate loss and a soft index probability loss for multi-label classification. Evaluated on the LineMOD dataset, our method achieved an ADD(-S) accuracy of 92.92 % and a 2D projection accuracy of 98.72 %. Additionally, practical robotic grasping experiments were conducted in real-world environments, covering both static and dynamic grasping, as well as bin-picking tasks. The picking success rate and completion rate reached 93.02 % and 100.00 % respectively, with the success rate surpassing the optimal baseline by 2.11 %. These results demonstrate the accuracy and robustness of our method in cluttered environments. The code is available at https://github.com/Nx1021/RKDT.
+ER  - 
+
+TY  - JOUR
+TI  - Conformal Distributed Remote Inference in Sensor Networks Under Reliability and Communication Constraints
+T2  - IEEE Transactions on Signal Processing
+SP  - 1485
+EP  - 1500
+AU  - M. Zhu
+AU  - M. Zecchin
+AU  - S. Park
+AU  - C. Guo
+AU  - C. Feng
+AU  - P. Popovski
+AU  - O. Simeone
+PY  - 2025
+KW  - Servers
+KW  - Reliability
+KW  - Multi label classification
+KW  - Accuracy
+KW  - Vectors
+KW  - Target tracking
+KW  - Sensor fusion
+KW  - Bayes methods
+KW  - Aggregates
+KW  - Wireless communication
+KW  - Conformal risk control
+KW  - online learning
+KW  - distributed sensor networks
+KW  - multi-label tasks
+DO  - 10.1109/TSP.2025.3549222
+JO  - IEEE Transactions on Signal Processing
+IS  - 
+SN  - 1941-0476
+VO  - 73
+VL  - 73
+JA  - IEEE Transactions on Signal Processing
+Y1  - 2025
+AB  - This paper presents communication-constrained distributed conformal risk control (CD-CRC) framework, a novel decision-making framework for sensor networks under communication constraints. Targeting multi-label classification problems, such as segmentation, CD-CRC dynamically adjusts local and global thresholds used to identify significant labels with the goal of ensuring a target false negative rate (FNR), while adhering to communication capacity limits. CD-CRC builds on online exponentiated gradient descent to estimate the relative quality of the observations of different sensors, and on online conformal risk control (CRC) as a mechanism to control local and global thresholds. CD-CRC is proved to offer deterministic worst-case performance guarantees in terms of FNR and communication overhead, while the regret performance in terms of false positive rate (FPR) is characterized as a function of the key hyperparameters. Simulation results highlight the effectiveness of CD-CRC, particularly in communication resource-constrained environments, making it a valuable tool for enhancing the performance and reliability of distributed sensor networks.
+ER  - 
+
+TY  - JOUR
+TI  - Multi-Modal Pre-Symptomatic Plant Disease Detection Using AIoT
+T2  - IEEE Access
+SP  - 154792
+EP  - 154821
+AU  - K. M. Mamatha
+AU  - V. N. Joshi
+AU  - V. V. Bhat
+PY  - 2026
+KW  - Modeling
+KW  - Diseases
+KW  - Image sensors
+KW  - Industrial plants
+KW  - Plants (biology)
+KW  - Training
+KW  - Timing
+KW  - Forecasting
+KW  - Signal detection
+KW  - Accuracy
+KW  - Plant disease detection
+KW  - graph neural networks
+KW  - physics informed neural networks
+KW  - precision agriculture
+KW  - IoT sensors
+KW  - conformal prediction
+KW  - edge computing
+KW  - multi-modal fusion
+DO  - 10.1109/ACCESS.2026.3739861
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 14
+VL  - 14
+JA  - IEEE Access
+Y1  - 2026
+AB  - Plant diseases account for an estimated 20 to 40% of annual global crop loss, worsened by improper crop maintenance and inefficient nutrient management. Existing detection methods largely rely on visual classification of leaf imagery, identifying disease only 7-14 days after the infection after the visibility of the symptoms. With respect to this work proposes a Multi-Modal framework that integrates IoT-based soil sensing with visual disease classification, using an Adaptive Graph Attention Network to model dynamic, disease-conditioned sensor interdependencies in place of fixed correlation thresholds. A Physics-Informed Neural Network built on a biological Nitrogen Immunity Disease, ordinary differential equation system forecasts disease trajectories over a 7-day horizon from historical sensor data, while a biological interaction matrix enables multi-label detection of co-infection cases. A confidence adaptive fusion engine dynamically weights sensor and visual inputs based on the disease progression stage, and conformal prediction provides distribution-free uncertainity quantification with guaranteed a  $\geq 90$ % coverage. The proposed framework is designed for deployment on low-cost ESP32-based edge hardware for practical agricultural applications. On a 23-class synthetic benchmark, proposed model achieves a 99.75% classification accuracy, 100% macro AUC-ROC and 307.6ms inference latency. Two independent McNemar statical tool is used for tested ablation experiments, which assess the individual contribution of graph and physics-informed components. The framework produces biologically plausible 7-day forecasts, and we present it as an evaluated, edge-deployable architecture with transparently reported evaluation methodology - empirical validation of multi-day pre-symptomatic lead time on more realistic or real field data remains identified future work.
+ER  - 
+
+

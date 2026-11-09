@@ -1,0 +1,790 @@
+TY  - CONF
+TI  - Fault Prediction of Shield Machine Based on Rough Set and BP Neural Network
+T2  - 2017 4th International Conference on Information Science and Control Engineering (ICISCE)
+SP  - 994
+EP  - 998
+AU  - H. Han
+AU  - X. Gao
+PY  - 2017
+KW  - Rough sets
+KW  - Predictive models
+KW  - Biological neural networks
+KW  - Heuristic algorithms
+KW  - Training
+KW  - Data models
+KW  - Rough set
+KW  - Neural Network
+KW  - Shield machine
+KW  - Attribute reduction
+KW  - Fault prediction
+DO  - 10.1109/ICISCE.2017.210
+JO  - 2017 4th International Conference on Information Science and Control Engineering (ICISCE)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2017 4th International Conference on Information Science and Control Engineering (ICISCE)
+Y1  - 21-23 July 2017
+AB  - In order to accomplish the fault prediction of complicated and enormous mechanical equipment, this paper proposed a fault prediction model for complicated mechanical equipment that based on rough sets theory and BP neural network . Firstly, the discretization of continuous data was implemented by the discretization algorithm based on dynamic hierarchical clustering in rough set theory; secondly, an improved algorithm based on discernibility function attribute reduction was used to reduce the decision table to remove redundant attributes of decision table, then the reduced data were input into BP neural network for fault prediction. Finally, case studies are conducted to predict the failure of cutterhead of shield machine.The experimental results showed that the prediction model can effectively reduced the input information, simplified the neural network architecture, shortened the training time and improved the efficiency and accuracy of fault prediction.
+ER  - 
+
+TY  - JOUR
+TI  - Deep Learning With Conformal Prediction for Hierarchical Analysis of Large-Scale Whole-Slide Tissue Images
+T2  - IEEE Journal of Biomedical and Health Informatics
+SP  - 371
+EP  - 380
+AU  - H. Wieslander
+AU  - P. J. Harrison
+AU  - G. Skogberg
+AU  - S. Jackson
+AU  - M. Fridén
+AU  - J. Karlsson
+AU  - O. Spjuth
+AU  - C. Wählby
+PY  - 2021
+KW  - Deep learning
+KW  - Lung
+KW  - Image segmentation
+KW  - Drugs
+KW  - Biomedical imaging
+KW  - Informatics
+KW  - Semantics
+KW  - Conformal prediction
+KW  - deep learning
+KW  - digital pathology
+KW  - hierarchical analysis
+DO  - 10.1109/JBHI.2020.2996300
+JO  - IEEE Journal of Biomedical and Health Informatics
+IS  - 2
+SN  - 2168-2208
+VO  - 25
+VL  - 25
+JA  - IEEE Journal of Biomedical and Health Informatics
+Y1  - Feb. 2021
+AB  - With the increasing amount of image data collected from biomedical experiments there is an urgent need for smarter and more effective analysis methods. Many scientific questions require analysis of image sub-regions related to some specific biology. Finding such regions of interest (ROIs) at low resolution and limiting the data subjected to final quantification at full resolution can reduce computational requirements and save time. In this paper we propose a three-step pipeline: First, bounding boxes for ROIs are located at low resolution. Next, ROIs are subjected to semantic segmentation into sub-regions at mid-resolution. We also estimate the confidence of the segmented sub-regions. Finally, quantitative measurements are extracted at full resolution. We use deep learning for the first two steps in the pipeline and conformal prediction for confidence assessment. We show that limiting final quantitative analysis to sub-regions with full confidence reduces noise and increases separability of observed biological effects.
+ER  - 
+
+TY  - JOUR
+TI  - A Trustworthy AI Framework for Nuclear Power Plant Accident Triage With Conformalized Causal Transformers
+T2  - IEEE Access
+SP  - 126285
+EP  - 126299
+AU  - A. O. Aseeri
+PY  - 2026
+KW  - Calibration
+KW  - Licenses
+KW  - Modeling
+KW  - Timing
+KW  - Nuclear facility regulation
+KW  - Accidents
+KW  - Labeling
+KW  - Seeds (agriculture)
+KW  - Safety
+KW  - Transformers
+KW  - Conformal prediction
+KW  - causal transformers
+KW  - nuclear power plant accident triage
+KW  - safety-critical decision support
+KW  - uncertainty quantification
+DO  - 10.1109/ACCESS.2026.3723691
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 14
+VL  - 14
+JA  - IEEE Access
+Y1  - 2026
+AB  - Safety-critical decision-support systems must operate under partial observability and strict time constraints while communicating uncertainty in a statistically defensible manner. In early event identification, the available evidence is often insufficient to uniquely identify the underlying event, making single-label predictions brittle and operationally risky. We present REACT (Robust Event Analysis with Conformal Triage), a framework for sequential decision support that combines a causal Transformer with split conformal prediction to generate calibrated set-valued outputs on a fixed decision-time grid. The causal Transformer processes multivariate telemetry using strict temporal masking, while split conformal calibration converts class scores into prediction sets with finite-sample marginal coverage guarantees under the declared calibration rule. To improve quantile stability when calibration data are sparse at early decision times, REACT supports causal moving-window pooling of nonconformity scores. Under this pooled construction, the formal coverage target is the induced pooled decision-time bin rather than strict time-specific coverage. We further introduce a hierarchical configuration-selection procedure that first enforces validity through lower confidence bounds on empirical coverage and then prioritizes prediction-set efficiency and advisory timeliness. Experiments on the NPPAD benchmark, including ablations of scoring rules, pooling strategies, and advisory thresholds, characterize the empirical trade-offs among coverage, prediction-set size, and advisory timeliness under the evaluated simulator distribution.
+ER  - 
+
+TY  - CONF
+TI  - Conformal Risk-Adaptive Navigation for Mobile Robot in Crowded Environments
+T2  - 2026 IEEE Intelligent Vehicles Symposium (IV)
+SP  - 1026
+EP  - 1033
+AU  - W. Zhan
+AU  - Y. Zhang
+AU  - P. G. Zhao
+PY  - 2026
+KW  - Equations
+KW  - Safety
+KW  - Uncertainty
+KW  - Navigation
+KW  - Printing
+KW  - Modeling
+KW  - Tagging
+KW  - Timing
+KW  - Optimization
+KW  - Robots
+DO  - 10.1109/IV66570.2026.11624051
+JO  - 2026 IEEE Intelligent Vehicles Symposium (IV)
+IS  - 
+SN  - 2642-7214
+VO  - 
+VL  - 
+JA  - 2026 IEEE Intelligent Vehicles Symposium (IV)
+Y1  - 22-25 June 2026
+AB  - Mobile robots navigating in dense crowds experience performance degradation under distribution shifts between training and deployment. We propose Conformal Risk-Adaptive Model Predictive Control (CRA-MPC), the first method combining probabilistic ensemble learning with online adaptive conformal calibration to achieve real-time safety boundary adjustment in dynamic crowds. Our hierarchical framework integrates a Probabilistic Ensemble Neural Network (PENN) for long-horizon waypoint selection with an Adaptive Conformal Unit (ACU) for short-term safety calibration, feeding uncertainty estimates into dynamic control barrier functions within risk-adaptive MPC. In moderate crowds with perception noise, CRA-MPC achieves 92% success rate—10% higher than state-of-the-art learning methods—while reducing collision rates from 13% to 5%. Under severe uncertainty, CRA-MPC maintains operational capability and outperforms all baselines fail infeasibility or excessive collisions. The framework achieves 97% solver feasibility without requiring warm-up, enabling immediate adaptation to changing crowd dynamics. The code and demo videos are publicly available on our project website https://sites.google.com/view/acr-mpc/home
+ER  - 
+
+TY  - CONF
+TI  - Hierarchical Clustering Split for Low-Bias Evaluation of Drug-Target Interaction Prediction
+T2  - 2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)
+SP  - 641
+EP  - 644
+AU  - P. Bai
+AU  - F. Miljković
+AU  - Y. Ge
+AU  - N. Greene
+AU  - B. John
+AU  - H. Lu
+PY  - 2021
+KW  - Drugs
+KW  - Deep learning
+KW  - Performance evaluation
+KW  - Conferences
+KW  - Biological system modeling
+KW  - Predictive models
+KW  - Data models
+KW  - Drug-target interaction
+KW  - data bias
+KW  - data splitting strategy
+KW  - performance evaluation
+DO  - 10.1109/BIBM52615.2021.9669515
+JO  - 2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)
+Y1  - 9-12 Dec. 2021
+AB  - Drug-target interaction (DTI) prediction is important in drug discovery and chemogenomics studies. Machine learning, particularly deep learning, has advanced this area significantly over the past few years. However, a significant gap between the performance reported in academic papers and that in practical drug discovery settings, e.g. the random-split-based evaluation strategy tends to be too optimistic in estimating the prediction performance in real-world settings. Such performance gap is largely due to hidden data bias in experimental datasets and inappropriate data split. In this paper, we construct a low-bias DTI dataset and study more challenging data split strategies to improve performance evaluation for real-world settings. Specifically, we study the data bias in a popular DTI dataset, BindingDB, and re-evaluate the prediction performance of three state-of-the-art deep learning models using five different data split strategies: random split, cold drug split, scaffold split, and two hierarchical-clustering-based splits. In addition, we comprehensively examine six performance metrics. Our experimental results confirm the overoptimism of the popular random split and show that hierarchical-clustering-based splits are far more challenging and can provide potentially more useful assessment of model generalizability in real-world DTI prediction settings.
+ER  - 
+
+TY  - JOUR
+TI  - Wafer Map Defect Pattern Recognition via Hierarchical Slimmable Network
+T2  - IEEE Transactions on Instrumentation and Measurement
+SP  - 2520917
+EP  - 2520917
+AU  - T. D. Le
+AU  - D. T. Nguyen
+AU  - J. Choi
+AU  - J. S. Ahn
+AU  - S. Mondal
+AU  - V. H. M. Doan
+AU  - J. Oh
+PY  - 2026
+KW  - Labeling
+KW  - Modeling
+KW  - Routing
+KW  - Head
+KW  - Training
+KW  - Media
+KW  - Accuracy
+KW  - STEM
+KW  - Calibration
+KW  - Educational institutions
+KW  - Computational efficiency
+KW  - conformal prediction
+KW  - hierarchical classification
+KW  - semiconductor inspection
+KW  - slimmable neural networks
+KW  - uncertainty quantification (UQ)
+KW  - wafer map defect pattern recognition (DPR)
+DO  - 10.1109/TIM.2026.3742081
+JO  - IEEE Transactions on Instrumentation and Measurement
+IS  - 
+SN  - 1557-9662
+VO  - 75
+VL  - 75
+JA  - IEEE Transactions on Instrumentation and Measurement
+Y1  - 2026
+AB  - Wafer map defect pattern recognition (DPR) is critical for semiconductor yield monitoring, yet inspection systems span a wide range of computational tiers, making it costly to train and maintain separate models for each deployment target. Compute-adaptive methods assume a flat-label space without statistical calibration of the routing decision; hierarchical methods operate on fixed-width architectures without statistical calibration; domain-specific approaches require per-tier data-level interventions. To address these limitations jointly, this article proposes HierSlimNet, a hierarchical slimmable network that couples each width multiplier to a distinct label granularity (from binary detection to full eight-class recognition), routes samples via uncertainty-based criteria incorporating conformal prediction sets with distribution-free marginal coverage at the medium and fine exits, and structurally mitigates class imbalance by directing the dominant none-class to exit at the binary head. Evaluated on WM-811K, HierSlimNet achieves 97.40% defect accuracy and 95.90% defect macro-F1 at static full width, and 95.97% defect macro-F1 under dynamic routing at 0.34 GFLOPs ( $3.8\times $  reduction relative to static full-width inference) with only 3.49 M parameters, enabling controllable accuracy–efficiency tradeoffs without retraining.
+ER  - 
+
+TY  - CONF
+TI  - Hierarchical Feature Pooling with Structure Learning: A New Method for Pedestrian Detection
+T2  - 2013 IEEE Conference on Computer Vision and Pattern Recognition Workshops
+SP  - 578
+EP  - 583
+AU  - X. Wang
+AU  - L. Cao
+AU  - R. Feris
+AU  - A. Data
+AU  - T. X. Han
+PY  - 2013
+KW  - Feature extraction
+KW  - Vectors
+KW  - Training
+KW  - Object detection
+KW  - Visualization
+KW  - Deformable models
+KW  - Detectors
+DO  - 10.1109/CVPRW.2013.162
+JO  - 2013 IEEE Conference on Computer Vision and Pattern Recognition Workshops
+IS  - 
+SN  - 2160-7516
+VO  - 
+VL  - 
+JA  - 2013 IEEE Conference on Computer Vision and Pattern Recognition Workshops
+Y1  - 23-28 June 2013
+AB  - Objects such as pedestrians exhibit large intra-class variations, posing significant challenges for visual object detection. State-of-the-art part-based models explicitly model object deformations, but are limited in their ability to handle image variations incurred by other geometric and photometric changes, such as human pose, lighting, occlusions, and large appearance variations. In this paper, we propose a novel approach which uses a spatially-biased hierarchical scheme to map features into a high-dimensional space that better represents the rich set of object appearance and local deformation variations. We propose a new algorithm to jointly learn the classification function and feature pooling in this high-dimensional space, in a structured prediction setting. Our approach achieves the best detection performance on the INRIA pedestrian dataset.
+ER  - 
+
+TY  - JOUR
+TI  - Phoneme–Prosody Dual-Path Alignment and Cross-Accent Uncertainty Calibration for Hierarchical L2 English Pronunciation Assessment
+T2  - IEEE Access
+SP  - 1
+EP  - 1
+AU  - Q. Du
+PY  - 2026
+KW  - Licenses
+KW  - Modeling
+KW  - Nuclear facility regulation
+KW  - Calibration
+KW  - Point cloud compression
+KW  - Training
+KW  - Weighted sum model
+KW  - Speech
+KW  - Testing
+KW  - Uncertainty
+KW  - Automatic pronunciation assessment
+KW  - computer-assisted pronunciation training
+KW  - optimal transport
+KW  - uncertainty quantification
+KW  - conformal prediction
+KW  - accent robustness
+DO  - 10.1109/ACCESS.2026.3749433
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 
+VL  - 
+JA  - IEEE Access
+Y1  - 
+AB  - Automatic pronunciation assessment (APA) is widely deployed in online language learning and large-scale speaking tests, yet hierarchical models depend on external forced alignment, return uncalibrated point scores, and lose reliability when learners' first languages differ from the training population. This paper presents DPAC-Net, a dual-path alignment and calibration network. A phoneme path replaces hard boundaries with monotonic-prior soft attention and differentiable goodness-of-pronunciation features, while a syllable-level prosody path encodes speaker-normalized pitch, energy, and duration against a native rhythm reference. The two paths are coupled by an entropic optimal transport plan with a linguistic structure prior, for which hierarchical forced assignment is proved to be a limiting case. Deep evidential heads score phones, words, and utterances, and propagate variance through an uncertainty-weighted consistency loss. A decoupled calibration module combines weak gradient reversal, accent-conditioned temperature scaling, and density-ratio weighted conformal prediction, so that accent changes confidence rather than the score. On speechocean762, DPAC-Net attains 0.714 phone-level and 0.824 utterance-level correlation. Under leave-one-L1-out evaluation on L2-ARCTIC it raises average phone correlation from 0.584 to 0.602 and narrows the worst-case coverage gap between accents from 0.080 to 0.023, reaching 0.702 correlation in zero-shot transfer to EpaDB at lower inference cost than sampling-based estimators.
+ER  - 
+
+TY  - CONF
+TI  - Hierarchical Spatio-Temporal Uncertainty Quantification for Distributed Energy Adoption
+T2  - 2025 IEEE Power & Energy Society General Meeting (PESGM)
+SP  - 1
+EP  - 5
+AU  - W. Zhou
+AU  - S. Zhu
+AU  - F. Qiu
+AU  - X. Wu
+PY  - 2025
+KW  - Uncertainty
+KW  - Substations
+KW  - Aggregates
+KW  - Power system dynamics
+KW  - Predictive models
+KW  - Power grids
+KW  - Distributed power generation
+KW  - Stakeholders
+KW  - Integrated circuit modeling
+KW  - Forecasting
+KW  - Distributed energy resource
+KW  - uncertainty quantification
+KW  - spatio-temporal hierarchical prediction
+DO  - 10.1109/PESGM52009.2025.11225027
+JO  - 2025 IEEE Power & Energy Society General Meeting (PESGM)
+IS  - 
+SN  - 1944-9933
+VO  - 
+VL  - 
+JA  - 2025 IEEE Power & Energy Society General Meeting (PESGM)
+Y1  - 27-31 July 2025
+AB  - The rapid deployment of distributed energy resources (DER) has introduced significant spatio-temporal uncertainties in power grid management, necessitating accurate multilevel forecasting methods. However, existing approaches often produce overly conservative uncertainty intervals at individual spatial units and fail to properly capture uncertainties when aggregating predictions across different spatial scales. This paper presents a novel hierarchical spatio-temporal model based on the conformal prediction framework to address these challenges. Our approach generates circuit-level DER growth predictions and efficiently aggregates them to the substation level while maintaining statistical validity through a tailored non-conformity score. Applied to a decade of DER installation data from a local utility network, our method demonstrates superior performance over existing approaches, particularly in reducing prediction interval widths while maintaining coverage.
+ER  - 
+
+TY  - CONF
+TI  - Hierarchical Uncertainty-Driven Adaptive Ensemble for Cost-Sensitive Stream Fraud Detection
+T2  - 2026 Fourth International Conference on Distributed Computing and High Performance Computing (DCHPC)
+SP  - 1
+EP  - 6
+AU  - F. Moradi
+AU  - M. Tarif
+AU  - M. Homaei
+AU  - O. Mogollon-Gutierrez
+AU  - A. Caro
+PY  - 2026
+KW  - Modeling
+KW  - Uncertainty
+KW  - Signal detection
+KW  - Fraud
+KW  - Streams
+KW  - Costing
+KW  - Costs
+KW  - Printing
+KW  - Accuracy
+KW  - Equations
+KW  - Concept drift
+KW  - fraud detection
+KW  - ensemble learning
+KW  - uncertainty quantification
+KW  - streaming learning
+DO  - 10.1109/DCHPC69296.2026.11517252
+JO  - 2026 Fourth International Conference on Distributed Computing and High Performance Computing (DCHPC)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 Fourth International Conference on Distributed Computing and High Performance Computing (DCHPC)
+Y1  - 10-11 May 2026
+AB  - Financial fraud detection faces a critical challenge: fraudulent patterns evolve continuously while traditional models remain static after training. This paper presents an adaptive ensemble framework combining incremental learning with hierarchical uncertainty quantification for streaming fraud detection under concept drift. The approach integrates Adaptive Random Forest, incremental SVM, online neural networks, and Bayesian networks with ADWIN-based drift detection and conformal prediction. Evaluated on IEEE-CIS dataset (590,540 transactions) with temporal validation, the framework achieves 92.3% accuracy and F1-score of 0.843 while adapting to distribution shifts within 1,053 samples. Calibrated uncertainty (ECE=0.074) is maintained through dynamic recalibration. The system processes transactions at 8.7ms median latency with 47.5% ROI compared to weekly retraining. Results demonstrate that temporal evaluation reveals 5-8% performance gaps masked by random splits, and incremental adaptation outperforms periodic retraining in cost-performance trade-offs.
+ER  - 
+
+TY  - JOUR
+TI  - Personalized Blood Glucose Prediction in IoMT Systems: A Static Feature-guided Multi-scale Graph Diffusion Method
+T2  - IEEE Internet of Things Journal
+SP  - 1
+EP  - 1
+AU  - J. Gao
+AU  - M. Liu
+AU  - C. Guo
+AU  - Y. Liu
+AU  - W. W. Wang
+AU  - P. Li
+PY  - 2026
+KW  - Glucose
+KW  - Blood
+KW  - Timing
+KW  - Modeling
+KW  - Fluctuations
+KW  - Modules (abstract algebra)
+KW  - Evolution (biology)
+KW  - Correlation
+KW  - Forecasting
+KW  - Internet of Things
+KW  - Internet of Medical Things
+KW  - continuous glucose management
+KW  - personalized health
+KW  - dynamic–static fusion
+DO  - 10.1109/JIOT.2026.3747854
+JO  - IEEE Internet of Things Journal
+IS  - 
+SN  - 2327-4662
+VO  - 
+VL  - 
+JA  - IEEE Internet of Things Journal
+Y1  - 
+AB  - Intelligent Internet of Medical Things (IoMT) systems leverage wearable sensors and continuous monitoring devices to capture patient-specific information in real time, yielding massive volumes of continuous physiological data. A prominent application based on these data is blood glucose prediction, where the availability of dense time-series data has driven the development of large-scale artificial intelligence methods for personalized diabetes management. However, previous methods still face three critical challenges in IoMT: ① They commonly construct single-scale topological correlations to capture dependencies across time steps of continuous blood glucose data, which struggles to capture periodic evolution patterns at different time scales. ② They leverage time-domain local aggregation mechanisms which are susceptible to the non-stationary fluctuation characteristics of blood glucose, to distill topological correlations across time steps on temporal graphs, leading to prediction degradation. ③ They only leverage patient-specific continuous blood glucose data, namely dynamic features, to learn fluctuation patterns, which ignores fruitful and useful static physiological features of patients, e.g., the body mass index and the venous blood glucose. To this end, a static feature-guided multi-scale graph diffusion model (STEAM) is proposed for achieving accurate personalized continuous glucose prediction. Specifically, a multi-scale graph construction module is designed to leverage the wavelet transform to decouple glucose fluctuations into multiple fully-connected temporal graphs, learning multi-hierarchical topological correlations between time steps of continuous blood glucose. Then, a Fourier graph diffusion module is devised via utilizing multi-order Fourier operators to adaptively propagate temporal information across different time steps on temporal graphs, which fully captures the periodic evolution patterns at each time scale. Afterwards, a dynamic–static representation fusion module is proposed via leveraging patient-specific physiological features to dynamically distill periodic fluctuation patterns from multi-scale blood glucose features, which leverages personalized information of patients to improve prediction performance of long-term blood glucose. Finally, comprehensive experiments on a real-world type 2 diabetes dataset demonstrate the superiority of STEAM under different prediction settings.
+ER  - 
+
+TY  - BOOK
+TI  - Modern Time Series Forecasting with Python: Industry-ready machine learning and deep learning time series analysis with PyTorch and pandas
+SP  - 1
+EP  - 
+AU  - Manu Joseph
+AU  - Jeffrey Tackes
+AU  - Christoph Bergmeir
+PY  - 2024
+DO  - 
+PB  - Packt Publishing
+SN  - 9781835883198
+UR  - http://ieeexplore.ieee.org/document/10769098
+AB  - Learn traditional and cutting-edge machine learning (ML) and deep learning techniques and best practices for time series forecasting, including global forecasting models, conformal prediction, and transformer architecturesKey FeaturesApply ML and global models to improve forecasting accuracy through practical examplesEnhance your time series toolkit by using deep learning models, including RNNs, transformers, and N-BEATSLearn probabilistic forecasting with conformal prediction, Monte Carlo dropout, and quantile regressionsPurchase of the print or Kindle book includes a free eBook in PDF formatBook DescriptionPredicting the future, whether it's market trends, energy demand, or website traffic, has never been more crucial. This practical, hands-on guide empowers you to build and deploy powerful time series forecasting models. Whether you’re working with traditional statistical methods or cutting-edge deep learning architectures, this book provides structured learning and best practices for both. Starting with the basics, this data science book introduces fundamental time series concepts, such as ARIMA and exponential smoothing, before gradually progressing to advanced topics, such as machine learning for time series, deep neural networks, and transformers. As part of your fundamentals training, you’ll learn preprocessing, feature engineering, and model evaluation. As you progress, you’ll also explore global forecasting models, ensemble methods, and probabilistic forecasting techniques. This new edition goes deeper into transformer architectures and probabilistic forecasting, including new content on the latest time series models, conformal prediction, and hierarchical forecasting. Whether you seek advanced deep learning insights or specialized architecture implementations, this edition provides practical strategies and new content to elevate your forecasting skills.What you will learnBuild machine learning models for regression-based time series forecastingApply powerful feature engineering techniques to enhance prediction accuracyTackle common challenges like non-stationarity and seasonalityCombine multiple forecasts using ensembling and stacking for superior resultsExplore cutting-edge advancements in probabilistic forecasting and handle intermittent or sparse time seriesEvaluate and validate your forecasts using best practices and statistical metricsWho this book is forThis book is ideal for data scientists, financial analysts, quantitative analysts, machine learning engineers, and researchers who need to model time-dependent data across industries, such as finance, energy, meteorology, risk analysis, and retail. Whether you are a professional looking to apply cutting-edge models to real-world problems or a student aiming to build a strong foundation in time series analysis and forecasting, this book will provide the tools and techniques you need. Familiarity with Python and basic machine learning concepts is recommended.
+ER  - 
+
+TY  - CONF
+TI  - AdaSports-Traj: Role- and Domain-Aware Adaptation for Multi-Agent Trajectory Modeling in Sports
+T2  - 2025 IEEE International Conference on Data Mining (ICDM)
+SP  - 1652
+EP  - 1661
+AU  - Y. Xu
+AU  - Y. Fu
+PY  - 2025
+KW  - Training
+KW  - Adaptation models
+KW  - Weak supervision
+KW  - Protocols
+KW  - Scalability
+KW  - Contrastive learning
+KW  - Trajectory
+KW  - Standards
+KW  - Optimization
+KW  - Sports
+KW  - Multi-agent trajectory modeling
+KW  - sports analytics
+KW  - hierarchical contrastive learning
+KW  - disentangled representations
+DO  - 10.1109/ICDM65498.2025.00178
+JO  - 2025 IEEE International Conference on Data Mining (ICDM)
+IS  - 
+SN  - 2374-8486
+VO  - 
+VL  - 
+JA  - 2025 IEEE International Conference on Data Mining (ICDM)
+Y1  - 12-15 Nov. 2025
+AB  - Trajectory prediction in multi-agent sports scenarios is inherently challenging due to the structural heterogeneity across agent roles (e.g., players vs. ball) and dynamic distribution gaps across different sports domains. Existing unified frameworks often fail to capture these structured distributional shifts, resulting in suboptimal generalization across roles and domains. We propose AdaSports-Traj, an adaptive trajectory modeling framework that explicitly addresses both intra-domain and inter-domain distribution discrepancies in sports. At its core, AdaSports-Traj incorporates a Role- and Domain-Aware Adapter to conditionally adjust latent representations based on agent identity and domain context. Additionally, we introduce a Hierarchical Contrastive Learning objective, which separately supervises role-sensitive and domain-aware representations to encourage disentangled latent structures without introducing optimization conflict. Experiments on three diverse sports datasets, BasketballU, Football-U, and Soccer-U, demonstrate the effectiveness of our adaptive design, achieving strong performance in both unified and cross-domain trajectory prediction settings.
+ER  - 
+
+TY  - CONF
+TI  - SP-BO: Simulation-Pruning Bayesian Optimization via Conformal Filtering for Efficient Analog Sizing
+T2  - 2026 International Symposium of Electronics Design Automation (ISEDA)
+SP  - 236
+EP  - 241
+AU  - X. Liu
+AU  - Z. Tao
+AU  - Y. Shi
+AU  - Z. Wang
+AU  - Z. Li
+AU  - Z. Zhang
+AU  - H. Wang
+AU  - S. Chen
+AU  - T. -J. Lin
+AU  - Q. Chen
+AU  - L. He
+PY  - 2026
+KW  - Optimization
+KW  - Timing
+KW  - Printing
+KW  - Simulation
+KW  - Modeling
+KW  - Design automation
+KW  - Design methodology
+KW  - Equations
+KW  - Analog circuits
+KW  - Conferences
+KW  - Analog circuit sizing
+KW  - Bayesian optimization
+KW  - conformal prediction
+KW  - covariate shift
+KW  - simulation acceleration
+DO  - 10.1109/ISEDA70083.2026.11751404
+JO  - 2026 International Symposium of Electronics Design Automation (ISEDA)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 International Symposium of Electronics Design Automation (ISEDA)
+Y1  - 8-10 May 2026
+AB  - Analog circuit sizing is dominated by expensive SPICE simulations. While Bayesian optimization (BO) improves search efficiency, many simulated candidates still violate design specifications, leading to wasted computation. We propose Simulation-Pruned Bayesian Optimization (SP-BO), a specification-aware framework that integrates conformal prediction with BO to filter infeasible candidates before simulation. A surrogate model trained on an offline Sobol-sampled database is equipped with weighted conformal prediction and online recalibration to provide reliable uncertainty bounds under distribution shift. Candidates whose predictive bounds cannot satisfy specifications are safely rejected using approximate probabilistic screening, while safeguard mechanisms ensure robust exploration. Across nine analog circuit topologies, SP-BO reduces wall-clock optimization time by up to 86.6% (59.5% on average) without degrading final design quality. We further demonstrate scalability in a hierarchical 12-bit SAR ADC flow, achieving a 50% runtime reduction while preserving system-level performance.
+ER  - 
+
+TY  - CONF
+TI  - Artificial Intelligence-Driven Weather Forecasting: A Deep Learning Foundation Model with Physics-Informed Attention for High-Resolution Meteorological Prediction
+T2  - 2025 7th International Conference on Robotics, Intelligent Control and Artificial Intelligence (RICAI)
+SP  - 613
+EP  - 616
+AU  - J. Chen
+PY  - 2025
+KW  - Deep learning
+KW  - Precipitation
+KW  - Attention mechanisms
+KW  - Foundation models
+KW  - Atmospheric modeling
+KW  - Weather forecasting
+KW  - Learning (artificial intelligence)
+KW  - Transformers
+KW  - Probabilistic logic
+KW  - Forecasting
+KW  - Foundation Models
+KW  - Weather Forecasting
+KW  - Transformer Attention
+KW  - Ensemble Prediction
+KW  - Physics-Informed Learning
+DO  - 10.1109/RICAI68060.2025.11385305
+JO  - 2025 7th International Conference on Robotics, Intelligent Control and Artificial Intelligence (RICAI)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2025 7th International Conference on Robotics, Intelligent Control and Artificial Intelligence (RICAI)
+Y1  - 14-16 Nov. 2025
+AB  - Short-term weather forecasting faces fundamental challenges in capturing complex atmospheric dynamics from high-frequency observations while maintaining thermodynamic consistency. We present a comprehensive deep learning framework that integrates hierarchical temporal embedding, transformer-based foundation model adaptation, and probabilistic ensemble prediction for meteorological time series forecasting. Our methodology introduces physics-aware attention mechanisms that encode domain knowledge including temperature-humidity coupling and pressure-wind geostrophic balance, combined with Low-Rank Adaptation for parameter-efficient fine-tuning. Evaluated on $\mathbf{1 0}$-minute resolution measurements spanning 20 atmospheric variables, our approach achieves superior performance in synoptic-scale circulation prediction and extreme precipitation forecasting at 5-day lead times. The foundation model demonstrates interpretable attention patterns aligned with established physical relationships, while the dynamic ensemble framework maintains scale-appropriate uncertainty quantification across forecast horizons through conformal prediction intervals.
+ER  - 
+
+TY  - JOUR
+TI  - Per-Species Conformal Calibration for LiDAR Forest Inventory: Coverage Imbalance and Extrapolation Failure
+T2  - IEEE Geoscience and Remote Sensing Letters
+SP  - 2507103
+EP  - 2507103
+AU  - R. M. A. Donha
+AU  - A. Vignatti
+PY  - 2026
+KW  - Modeling
+KW  - Calibration
+KW  - Laser radar
+KW  - Forests
+KW  - Radio frequency
+KW  - Gain
+KW  - Uncertainty
+KW  - Measurement
+KW  - Testing
+KW  - Training
+KW  - Conformal prediction
+KW  - covariate shift
+KW  - forest inventory
+KW  - LiDAR
+KW  - Mondrian calibration
+KW  - per-species coverage
+KW  - species stratification
+DO  - 10.1109/LGRS.2026.3734030
+JO  - IEEE Geoscience and Remote Sensing Letters
+IS  - 
+SN  - 1558-0571
+VO  - 23
+VL  - 23
+JA  - IEEE Geoscience and Remote Sensing Letters
+Y1  - 2026
+AB  - Split conformal prediction provides distribution-free coverage guarantees for forest attribute estimates derived from airborne LiDAR—but only marginally. Using a 1003-plot, four-species subtropical inventory and nine ensemble/regression methods evaluated under spatially stratified GroupKFold, we show that marginal coverage close to nominal (0.888–0.898 at 90%) masks per-species imbalance of up to 0.17 in coverage: one species is systematically over-covered (0.996), while another is under-covered (0.808). Mondrian calibration, applied over prespecified species groups, reduces this dispersion by 23%–79%; exact conditional coverage for every covariate value is theoretically unattainable, but per-group calibration is both achievable and operationally necessary. Under leave-one-species-out (LOSO) extrapolation, the guarantee collapses entirely: nominal 90% coverage ranges 13.4%–97.3% (mean 58.6%) across 16 attribute  $\times $  species combinations, showing that marginal conformal validity does not survive taxonomic covariate shift. To explain why species drives both accuracy and calibration, we apply bootstrap variance partitioning: species information raises  $R^{2}$  by 0.035–0.270 (95% CI excludes zero on 3/4 attributes), while region contributes nothing distinguishable from zero—confirmed independently by a linear Bayesian model with species-level shrinkage matching or exceeding a three-level hierarchical ensemble (HEL) on every attribute ( $R^{2}$  up to 0.849). Finally, we identify the mechanism behind HEL’s LOSO failure—an algebraic identity reducing to its global Gradient Boosting expert, whose prediction variance exceeds Random Forest’s under this shift despite near-identical bias—and validate a costless fix.
+ER  - 
+
+TY  - CONF
+TI  - From Signals to Features to Insights: Multi-Level Novelty Detection for Fast Scientific Discovery
+T2  - 2025 IEEE 43rd VLSI Test Symposium (VTS)
+SP  - 1
+EP  - 4
+AU  - D. Naik
+AU  - N. Darabi
+AU  - S. Tayebati
+AU  - D. Jayasuriya
+AU  - S. Nasrin
+AU  - D. Shekar
+AU  - C. Mills
+AU  - B. Parpillon
+AU  - F. Fahim
+AU  - M. S. Neubauer
+AU  - A. R. Trivedi
+PY  - 2025
+KW  - Uncertainty
+KW  - Monte Carlo methods
+KW  - Filtering
+KW  - Very large scale integration
+KW  - Feature extraction
+KW  - Energy efficiency
+KW  - Robustness
+KW  - Real-time systems
+KW  - Sensors
+KW  - Anomaly detection
+KW  - Low latency detection
+KW  - uncertainty quantification
+KW  - particle hit detection
+DO  - 10.1109/VTS65138.2025.11022786
+JO  - 2025 IEEE 43rd VLSI Test Symposium (VTS)
+IS  - 
+SN  - 2375-1053
+VO  - 
+VL  - 
+JA  - 2025 IEEE 43rd VLSI Test Symposium (VTS)
+Y1  - 28-30 April 2025
+AB  - Most scientific discoveries depend on identifying novel signals hidden in massive, noisy datasets generated by modern experiments. Traditional novelty detection methods are often insufficient in speed, robustness, and adaptability to resource-constrained environments. We discuss a perspective on a hierarchical framework for multi-level novelty detection spanning sensor signals, feature representations, and model outputs. At the signal level, we discuss analog circuits that extract statistical densities and moments in real-time, enabling interpretable and energy-efficient filtering. At the feature level, we introduce Likelihood Regret, an unsupervised measure that detects anomalies by retraining generative models on shared latent representations, with optimizations for embedded deployment. At the output level, we leverage predictive uncertainty, applying both compute-efficient Monte Carlo reuse and Monte Carlo-free techniques like evidential learning and conformal inference. Our framework demonstrates how integrating novelty detection across the sensing-to-inference can accelerate insights in domains such as high-energy physics.
+ER  - 
+
+TY  - CONF
+TI  - HALE-CAST: Real-Time Edge Crowd Anomaly Detection with D2STT
+T2  - 2026 2nd International Conference on Information, Implementation and Innovation in Technology (I2ITCON)
+SP  - 1
+EP  - 6
+AU  - A. J
+AU  - S. J
+AU  - V. M
+AU  - V. V
+PY  - 2026
+KW  - Modeling
+KW  - Labeling
+KW  - Anomaly detection
+KW  - Timing
+KW  - Cameras
+KW  - Printing
+KW  - Quantization (signal)
+KW  - Transformers
+KW  - Videos
+KW  - Casting
+KW  - Crowd-anomalies
+KW  - graph-tokens
+KW  - temporal-transformer
+KW  - uncertainty
+KW  - self-supervised
+KW  - quantization
+KW  - UBnormal
+KW  - ShanghaiTech
+DO  - 10.1109/I2ITCON69735.2026.11747925
+JO  - 2026 2nd International Conference on Information, Implementation and Innovation in Technology (I2ITCON)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 2nd International Conference on Information, Implementation and Innovation in Technology (I2ITCON)
+Y1  - 30-31 July 2026
+AB  - Anomaly detection in urban CCTV surveillance should be accurate, fast and robust to occlusion and dynamic scene change. For the first time, we introduce HALE-CAST (Hierarchical Attention and Light Edge) for crowd anomaly detection in real-time with three novel contributions: (1) an interaction-graph tokeniser which abstracts spotted groups to graph tokens of their characteristics like density, velocity, and proximity paired up with their corresponding RGB patch; (2) a novel dual-granularity temporal transformer that cross-attends short clips (micro-motion) and long windows (macro-trend); and (3) uncertainty-aware adaptive thresholding empirically using temperature scaling and conformal risk bounds calibrating alarms per camera, reducing false alarms. HALE-CAST pretrains on unlabeled surveillance streams (in a masked-token fashion) and, at fine-tuning time, is independent from labels. The assessment employs three real datasets from Shanghai Tech Campus (multi-scene), UBnormal (various abnormal occurrences) and UCSD Ped2 (pedestrian anomalies), in addition to cross-dataset transfer for robustness evaluation. HALE-CAST (Google Colab (Tesla T4)) has 96.2%, 92.8% and 98.4% frame-level AUCs on Shanghai Tech, UBNormal and UCSD Ped2, respectively, at an FAR of 5.6% and an inference speed of 34.5 fps using INT8 quantisation over a resolution of 224×224. Shanghai Tech shows an improvement of 6.4 points in AUC compared to a CNN-LSTM baseline, along with a 52% reduction in false alarms, which makes it suitable for deployments it suitable for deployment on edge machines and laptop-class GPUs. The quantised model is only 5.9 MB in size and has an end-to-end latency of less than 40 ms.
+ER  - 
+
+TY  - CONF
+TI  - Prediction intervals for electric load forecast: Evaluation for different profiles
+T2  - 2015 18th International Conference on Intelligent System Application to Power Systems (ISAP)
+SP  - 1
+EP  - 6
+AU  - V. Almeida
+AU  - J. Gama
+PY  - 2015
+KW  - Load forecasting
+KW  - Substations
+KW  - Reliability
+KW  - Calibration
+KW  - Clustering algorithms
+KW  - Prediction algorithms
+KW  - load forecasting
+KW  - prediction intervals
+KW  - hierarchical clustering
+KW  - Kullback-Leibler divergence
+DO  - 10.1109/ISAP.2015.7325539
+JO  - 2015 18th International Conference on Intelligent System Application to Power Systems (ISAP)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2015 18th International Conference on Intelligent System Application to Power Systems (ISAP)
+Y1  - 11-16 Sept. 2015
+AB  - Electricity industries throughout the world have been using load profiles for many years. Electrical load data contain valuable information that can be useful for both electricity producers and consumers. Load forecasting is a fundamental and important task to operate power systems efficiently and economically. Currently, prediction intervals (PIs) are assuming increasing importance comparatively to point forecast that cannot properly handle forecast uncertainties, since they are capable to compromise informativeness and correctness. This paper aims to demonstrate that different demand profiles clearly influence PIs reliability and width. The evaluation is performed using data from different customers on the basis of their electricity behavior using hierarchical clustering, and taking the Kullback-Leibler divergence as the distance metric. PIs are obtained using two different strategies: (1) dual perturb and combine algorithm and (2) conformal prediction. It was possible to demonstrate that different demand profiles clearly influence PI reliability and width for both models. The knowledge retrieved from the analysis of the load patterns is useful and can be used to support the selection of the best method to interval forecast, considering a specific location. And also, it can support the selection of an optimum confidence level, considering that a too wide PI conveys little information and is of no use for decision making.
+ER  - 
+
+TY  - JOUR
+TI  - Robust Indoor Localization via Conformal Methods and Variational Bayesian Adaptive Filtering
+T2  - IEEE Internet of Things Journal
+SP  - 2631
+EP  - 2643
+AU  - Z. Zhou
+AU  - D. Liu
+AU  - S. Guo
+AU  - Y. Yang
+PY  - 2026
+KW  - Noise
+KW  - Location awareness
+KW  - Uncertainty
+KW  - Adaptation models
+KW  - Pollution measurement
+KW  - Noise measurement
+KW  - Calibration
+KW  - Anomaly detection
+KW  - Vectors
+KW  - Fingerprint recognition
+KW  - Conformal prediction (CP)
+KW  - geomagnetic fingerprinting
+KW  - Huber M-estimation
+KW  - indoor localization
+KW  - variational Bayesian (VB) inference
+DO  - 10.1109/JIOT.2025.3631736
+JO  - IEEE Internet of Things Journal
+IS  - 2
+SN  - 2327-4662
+VO  - 13
+VL  - 13
+JA  - IEEE Internet of Things Journal
+Y1  - 15 Jan.15, 2026
+AB  - Indoor localization is critical for Internet of Things (IoT) applications, yet challenges such as non-Gaussian noise, environmental interference, and measurement outliers hinder the robustness of traditional methods. Existing approaches, including Kalman filtering and its variants, often rely on Gaussian assumptions or static thresholds, limiting adaptability in dynamic environments. This article proposes a hierarchical robust framework integrating variational Bayesian (VB) parameter learning, Huber M-estimation, and conformal outlier detection (COD) to address these limitations. First, VB inference jointly estimates state and noise parameters, adapting to time-varying uncertainties. Second, Huber-based robust filtering suppresses mild outliers while preserving Gaussian efficiency. Third, COD provides statistical guarantees for outlier detection via dynamically calibrated thresholds, ensuring a user-controlled false alarm rate. Theoretically, we prove the semi-positive definiteness of Huber-based Kalman filtering covariance and the coverage of sliding window conformal prediction (CP). Experiments on the geomagnetic fingerprint datasets demonstrate significant improvements: fingerprint matching accuracy increases from 81.25% to 93.75%, and positioning errors decrease from 0.62–4.37 m to 0.03–1.53 m. Comparative studies further validate the framework’s robustness, showing consistent performance gains under non-Gaussian noise and outlier conditions, achieving 95% outlier detection precision with controlled false alarms.
+ER  - 
+
+TY  - JOUR
+TI  - An Encoder-Decoder Based Fault-Tolerant AGC Dispatch for Grid Frequency Regulation Under TSO-DSO Coordinated Framework
+T2  - IEEE Transactions on Industry Applications
+SP  - 1
+EP  - 15
+AU  - K. Roy
+AU  - S. Debbarma
+AU  - S. D. Roy
+AU  - L. Debbarma
+PY  - 2026
+KW  - Aggregates
+KW  - Modeling
+KW  - Measurement units
+KW  - Dispatching
+KW  - Training
+KW  - Optimization
+KW  - Frequency
+KW  - Long short term memory
+KW  - Voltage
+KW  - Power systems
+KW  - Automatic Generation Control
+KW  - Fault-Tolerant Instruction Dispatch
+KW  - TSO-DSO
+KW  - Stacked LSTM
+KW  - Attention-based Residual Encoder-Decoder
+DO  - 10.1109/TIA.2026.3716928
+JO  - IEEE Transactions on Industry Applications
+IS  - 
+SN  - 1939-9367
+VO  - 
+VL  - 
+JA  - IEEE Transactions on Industry Applications
+Y1  - 
+AB  - The expansion of distributed energy resources (DERs) improves system efficiency by enabling frequency regulation support. In this context, this paper presents a novel automatic generation control (AGC) dispatch scheme for a Transmission System Operators (TSOs)-Distribution System Operators (DSOs) interfaced system that seamlessly utilizes DER flexibility while satisfying distribution network (DN) constraints. Here, each DN, comprising multiple DER clusters, is modeled as a single AGC controllable entity, with the DSO aggregating their dynamic models and regulation capacities. The proposed AGC dispatch is based on an attention-driven residual encoder-decoder architecture with stacked long short-term memory (LSTM) and deep neural network (DNN) layers. LSTM captures temporal patterns, attention extracts key features, residual connections improve gradient flow, while dropout layers and L2 regularization with a weight decaying approach enhance generalization of the deep learning model. The proposed scheme is a fault-tolerant instruction dispatch (FTID) framework that deters the degradation of AGC performance caused by actuator failures and sudden generator withdrawals. Additionally, a conformal prediction has been incorporated within the FTID scheme to enhance model prediction under unforeseen scenarios. Tested on a hierarchical AGC system, the proposed FTID ensures frequency stability and DN voltage compliance under faulty scenarios.
+ER  - 
+
+TY  - CONF
+TI  - Hybrid Machine Learning approach and Statistical Ensemble Model for Spatiotemporal Crop Yield Prediction
+T2  - 2026 International Conference on Electronic Systems and Intelligent Computing (ICESIC)
+SP  - 751
+EP  - 756
+AU  - N. Satish
+AU  - K. Akash
+AU  - A. Kishor
+AU  - M. Kumaravel
+AU  - Gokulraj
+AU  - K. Sabari
+PY  - 2026
+KW  - Satellite images
+KW  - Earth Observing System
+KW  - Sentinel-2
+KW  - Radio broadcasting
+KW  - Frequency modulation
+KW  - Filtering
+KW  - Filters
+KW  - Gabor filters
+KW  - Circuits and systems
+KW  - Internet of Things
+KW  - crop yield prediction
+KW  - hybrid machine learning
+KW  - statistical ensemble
+KW  - spatiotemporal modeling
+KW  - NDVI
+KW  - conformal prediction
+DO  - 10.1109/ICESIC67389.2026.11496433
+JO  - 2026 International Conference on Electronic Systems and Intelligent Computing (ICESIC)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 International Conference on Electronic Systems and Intelligent Computing (ICESIC)
+Y1  - 13-14 March 2026
+AB  - Prediction of crop yield is necessary to ensure food security, timely and accurate strategic agricultural planning and management of resources. The proposed research presents a new hybrid modeling system, which is Statistical Ensemble Stacked-Hybrid Machine Learning System (SES-HMS) and the aim of this paper is to predict crop yield using spatiotemporal environmental, meteorological, and geospatial data. It combines satellite-derived NDVI, soil parameters, rainfall, temperature, and past yield statistics via uncommon processing methods including Spatiotemporal Kriging, Empirical Mode Decomposition (EMD), and Symbolic Aggregate approximator (SAX) to preprocess and upscale the data respectively. The ensemble structure is consisting of Bayesian Hierarchical Yield Modeling with sophisticated machine learning architectures such as Gradient Boosting, LSTM and Gaussian Process Regression. Quantile Regression Averaging is used to refine and conformal prediction is used to calibrate yield prediction to assure uncertainty estimation. Ranging experiments carried out in five different agro-ecological zones also indicate that SES-HMS is significantly more effective at prediction with a mean accuracy of 94.6 and lowering of RMSE by more than 18 % relative to conventional methods. The suggested approach guarantees the spatiotemporal compatibility of the predictions and demonstrates a high level of generalizability to various climatic scenarios. These findings confirm the possibility of using SES-HMS as a powerful, scalable and interpretable tool in data-scarce settings to determine precision agriculture and agricultural policy-making.
+ER  - 
+
+TY  - CONF
+TI  - Integrating Country Clustering with Hybrid Graph-Spectral Forecasting of Agri-Food $\text{CO}_{2}$ Emissions: A Bangladesh Case Study
+T2  - 2025 28th International Conference on Computer and Information Technology (ICCIT)
+SP  - 5293
+EP  - 5298
+AU  - M. M. Hossain
+AU  - N. K. Khan
+PY  - 2025
+KW  - Feeds
+KW  - Radio broadcasting
+KW  - Frequency modulation
+KW  - Filtering
+KW  - Filters
+KW  - Circuits and systems
+KW  - Internet of Things
+KW  - Protocols
+KW  - Communication systems
+KW  - Internet
+KW  - Agri-food $\text{CO}_{2}$ emissions
+KW  - Time-series forecasting
+KW  - Graph signal processing
+KW  - Spectro-temporal analysis
+KW  - Clustering and policy insights
+DO  - 10.1109/ICCIT68739.2025.11491351
+JO  - 2025 28th International Conference on Computer and Information Technology (ICCIT)
+IS  - 
+SN  - 2474-9656
+VO  - 
+VL  - 
+JA  - 2025 28th International Conference on Computer and Information Technology (ICCIT)
+Y1  - 19-21 Dec. 2025
+AB  - We propose a unified framework that integrates advanced hybrid forecasting with country-level clustering to model and interpret global agri-food $\text{CO}_{2}$ emissions. At its core is a novel Graph Laplacian-Short-Time Fourier Transform-Conformal Prediction (GL-STFT-CP) model, which leverages graph-based signal processing to capture cross-country interdependencies and STFT-derived spectral embeddings to represent complex temporal patterns. Compared to ARIMA and LSTM baselines, GL-STFT-CP achieves superior predictive accuracy and delivers calibrated multi-step uncertainty intervals, addressing key challenges of nonlinearity, spatial heterogeneity, and forecast reliability. As an illustrative case, we present 10-year forecasts for Bangladesh, where GL-STFT-CP provides tighter, calibrated prediction intervals and more accurate trends than ARIMA. Exploratory analysis also contrasts Bangladesh with the South Asia region, contextualizing national trajectories within broader dynamics. Building on the global forecasts, we apply hierarchical clustering to multi-decade emission trajectories, revealing two coherent groups: a high-emission, rapidly growing cluster dominated by emerging economies, and a larger group of moderate- or low-growth countries, including many OECD members. Silhouette analysis $(s \approx 0.91)$ and bootstrap stability tests (ARI $\approx 1.0)$ confirm the robustness of this partitioning. Finally, we derive differentiated policy implications: high-growth countries need efficiency and low-carbon practices, while mature economies can focus on technology diffusion and refining existing practices. By linking advanced forecasting with clustering-based diagnostics, we demonstrate how an integrated pipeline yields data-driven, cluster-specific insights for climate policy and sustainable agriculture planning.
+ER  - 
+
+

@@ -1,0 +1,821 @@
+{
+  "summary": {
+    "occurrences": 62,
+    "unique_dois": 59,
+    "unique_doi_cutoff_counts": {
+      "within": 52,
+      "after": 6,
+      "pending": 1
+    },
+    "new_ids": 49,
+    "registry_total": 719,
+    "dedup_log_added": 18,
+    "original_670_preserved": true,
+    "raw_ris_sha256": {
+      "Q02.ris": "01b76518324c4048dc33f673c30a1d38dda249678a8fd7326ca644f3298dc4e5",
+      "Q05.ris": "2f1c45717180cdad736abdaf0c214e9b64fc64f604b42b4814b63afaca436572",
+      "Q07.ris": "45e437a58234bcff6f8b7cc5b676fa281cd2c8bdcd33038dd753c55082fe8d0b",
+      "Q08.ris": "302558f684f2ae3aa934df51ab8eb5578c4041676490abde37de9424ccd0780b",
+      "Q12.ris": "e3d54251993660d9aa86adb2d46bfb447644c04a3e80373dd5806652bdff45b2",
+      "Q13.ris": "c2536e4121e274c0914c02013fecbdf3dc91c0d1987445c77d58708f4dc33a23",
+      "Q14.ris": "96253d20e6f8a5d72d0bf94bb074425ba6485f0ff17798dda53fd691777c3d38",
+      "Q15.ris": "61daec39d721f388c756963cca1dbe627ab497409ba12e28028ef14fd4abdda8"
+    }
+  },
+  "records": [
+    {
+      "doi": "",
+      "title": "Modern Time Series Forecasting with Python: Industry-ready machine learning and deep learning time series analysis with PyTorch and pandas",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-671",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2024.3462970",
+      "title": "RGB-Based Set Prediction Transformer of 6D Pose Estimation for Robotic Grasping Application",
+      "queries": [
+        "Q14"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-672",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2026.3672553",
+      "title": "Trustworthy Glucose Forecasting With Physiology-Constrained Neural Dynamics, Conformal Risk Control, and Risk-Sensitive Reinforcement Learning",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-03-10",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-673",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2026.3694614",
+      "title": "Uncertainty-Aware Fraud Detection Using Hybrid Transformer With Gated Token Mixing and Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-05-18",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-674",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2026.3723691",
+      "title": "A Trustworthy AI Framework for Nuclear Power Plant Accident Triage With Conformalized Causal Transformers",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-08-13",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-675",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2026.3739861",
+      "title": "Multi-Modal Pre-Symptomatic Plant Disease Detection Using AIoT",
+      "queries": [
+        "Q14"
+      ],
+      "publication_date": "2026-10-02",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/access.2026.3749433",
+      "title": "Phoneme–Prosody Dual-Path Alignment and Cross-Accent Uncertainty Calibration for Hierarchical L2 English Pronunciation Assessment",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-11-02",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/bibm52615.2021.9669515",
+      "title": "Hierarchical Clustering Split for Low-Bias Evaluation of Drug-Target Interaction Prediction",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2021",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-676",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/ccsb71176.2026.11716488",
+      "title": "TRACER: Obfuscation-Robust Cyber Threat Detection with Selective State-Space Modeling and Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-08",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-677",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/cdc56724.2024.10886644",
+      "title": "Single Trajectory Conformal Prediction",
+      "queries": [
+        "Q12"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-678",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-507"
+      ]
+    },
+    {
+      "doi": "10.1109/cibcb.2019.8791477",
+      "title": "A deep learning approach for length of stay prediction in clinical settings from medical records",
+      "queries": [
+        "Q13"
+      ],
+      "publication_date": "2019",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-679",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/cvprw.2013.162",
+      "title": "Hierarchical Feature Pooling with Structure Learning: A New Method for Pedestrian Detection",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2013",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-680",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/dchpc69296.2026.11517252",
+      "title": "Hierarchical Uncertainty-Driven Adaptive Ensemble for Cost-Sensitive Stream Fraud Detection",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-05-10",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-681",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/fmec65595.2025.11119385",
+      "title": "Resource Management for Multiuser Opportunistic Edge-Inference by Conformal Lyapunov Optimization",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-682",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/globecom59602.2025.11431889",
+      "title": "Reliable Real-Time Edge AI via Conformal Model Selection",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-683",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/i2itcon69735.2026.11747925",
+      "title": "HALE-CAST: Real-Time Edge Crowd Anomaly Detection with D2STT",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-07",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-684",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icact70625.2026.11748740",
+      "title": "A Sketch Calibrated Cascade for Cost Bounded Text Classification on Large Review Streams",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-09",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "pending",
+      "registry_id": "",
+      "action": "not imported: pending",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icassp48485.2024.10447036",
+      "title": "Label Dependencies-Aware Set Prediction Networks for Multi-Label Text Classification",
+      "queries": [
+        "Q14"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-685",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icassp55912.2026.11460655",
+      "title": "CAREFUL-MM: Causal and Uncertainty-Aware, Sarcasm-Robust Multimodal Depression Detection",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-05-03",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-686",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icassp55912.2026.11464144",
+      "title": "Learning from Noisy Labels: A Conformal Prediction Perspective",
+      "queries": [
+        "Q15"
+      ],
+      "publication_date": "2026-05-03",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-687",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icbea62825.2024.00043",
+      "title": "Precision and Management of Surgery Time Prediction: Comparative Analysis of ICD Codes, DRGs, and CCS Classifications in a Hospital Setting",
+      "queries": [
+        "Q08",
+        "Q13"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-688",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icce67443.2026.11449614",
+      "title": "CausalGraph: When Causal Reasoning Meets Large Language Models for Intrusion Detection Systems",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-02-03",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-689",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/iccit68739.2025.11491351",
+      "title": "Integrating Country Clustering with Hybrid Graph-Spectral Forecasting of Agri-Food $\\text{CO}_{2}$ Emissions: A Bangladesh Case Study",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-690",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icde65448.2025.00120",
+      "title": "CDA: Cost-Sensitive Data Acquisition for Incomplete Datasets",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-691",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icdm65498.2025.00178",
+      "title": "AdaSports-Traj: Role- and Domain-Aware Adaptation for Multi-Agent Trajectory Modeling in Sports",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-692",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icesic67389.2026.11496433",
+      "title": "Hybrid Machine Learning approach and Statistical Ensemble Model for Spatiotemporal Crop Yield Prediction",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-03-13",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-693",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icisce.2017.210",
+      "title": "Fault Prediction of Shield Machine Based on Rough Set and BP Neural Network",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2017",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-694",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/icra57385.2026.11697281",
+      "title": "Uncertainty-Aware Vision-based Risk Object Identification via Conformal Risk Tube Prediction",
+      "queries": [
+        "Q12"
+      ],
+      "publication_date": "2026-06",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-695",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-588"
+      ]
+    },
+    {
+      "doi": "10.1109/ictai66417.2025.00098",
+      "title": "Least-Ambiguous Multi-Label Classifier",
+      "queries": [
+        "Q14"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-696",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-655"
+      ]
+    },
+    {
+      "doi": "10.1109/ijcnn69854.2026.11729084",
+      "title": "RACER: Risk-Aware Conformal Expert Routing for Efficient and Trustworthy Mixture-of-Experts Language Models",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-06",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-697",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/iros60139.2025.11247339",
+      "title": "Safe Probabilistic Planning for Human-Robot Interaction using Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-698",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-482"
+      ]
+    },
+    {
+      "doi": "10.1109/isap.2015.7325539",
+      "title": "Prediction intervals for electric load forecast: Evaluation for different profiles",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2015",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-699",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/iscas66217.2026.11562454",
+      "title": "Aegis-ES: Hazard-Adaptive Conformal Event-Sparse Inference for Glucose Monitoring",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-05-24",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-700",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/iseda70083.2026.11751404",
+      "title": "SP-BO: Simulation-Pruning Bayesian Optimization via Conformal Filtering for Efficient Analog Sizing",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-05",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-701",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/isi65680.2025.11201206",
+      "title": "CRC-SGAD: Conformal Risk Control for Supervised Graph Anomaly Detection",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-702",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-192"
+      ]
+    },
+    {
+      "doi": "10.1109/isit57864.2024.10619172",
+      "title": "Cross-Validation Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-703",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-194"
+      ]
+    },
+    {
+      "doi": "10.1109/isit63088.2025.11195484",
+      "title": "Generalization and Informativeness of Weighted Conformal Risk Control Under Covariate Shift",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-704",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-275"
+      ]
+    },
+    {
+      "doi": "10.1109/iv66570.2026.11624051",
+      "title": "Conformal Risk-Adaptive Navigation for Mobile Robot in Crowded Environments",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-06",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-705",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/jbhi.2020.2996300",
+      "title": "Deep Learning With Conformal Prediction for Hierarchical Analysis of Large-Scale Whole-Slide Tissue Images",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2021",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-208",
+      "action": "existing record: exact DOI; validate manually",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/jiot.2025.3631736",
+      "title": "Robust Indoor Localization via Conformal Methods and Variational Bayesian Adaptive Filtering",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-01-15",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-706",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-478"
+      ]
+    },
+    {
+      "doi": "10.1109/jiot.2026.3732757",
+      "title": "ARGUS: Budgeted Vehicular Intrusion Prevention via Calibrated Uncertainty and Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-09-11",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/jiot.2026.3747854",
+      "title": "Personalized Blood Glucose Prediction in IoMT Systems: A Static Feature-guided Multi-scale Graph Diffusion Method",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-10-27",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/jsait.2024.3368229",
+      "title": "Forking Uncertainties: Reliable Prediction and Model Predictive Control With Sequence Models via Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-707",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-266"
+      ]
+    },
+    {
+      "doi": "10.1109/jsait.2026.3705302",
+      "title": "Uncertainty Quantification and Data Efficiency in AI: An Information-Theoretic Perspective",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-06-18",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-708",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-589"
+      ]
+    },
+    {
+      "doi": "10.1109/lgrs.2026.3734030",
+      "title": "Per-Species Conformal Calibration for LiDAR Forest Inventory: Coverage Imbalance and Extrapolation Failure",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-09-16",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/pesgm52009.2025.11225027",
+      "title": "Hierarchical Spatio-Temporal Uncertainty Quantification for Distributed Energy Adoption",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-709",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/rams51492.2024.10457823",
+      "title": "Multitask Modeling for Reliability Analysis and Design with Partial Information",
+      "queries": [
+        "Q02"
+      ],
+      "publication_date": "2024",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-710",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/ricai68060.2025.11385305",
+      "title": "Artificial Intelligence-Driven Weather Forecasting: A Deep Learning Foundation Model with Physics-Informed Attention for High-Resolution Meteorological Prediction",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-711",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tccn.2026.3657091",
+      "title": "SCAN-BEST: Sub-6GHz-Aided Near-Field Beam Selection With Formal Reliability Guarantees",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-01-22",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-487",
+      "action": "existing record: exact DOI; validate manually",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tgrs.2026.3661208",
+      "title": "Quantifying and Communicating Uncertainty in SAR-Based Flood Mapping via Density-Aware Neural Networks and Conformal Risk Control",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-02-06",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-712",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tia.2026.3716928",
+      "title": "An Encoder-Decoder Based Fault-Tolerant AGC Dispatch for Grid Frequency Regulation Under TSO-DSO Coordinated Framework",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-07-24",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "within",
+      "registry_id": "WP2-713",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tim.2026.3742081",
+      "title": "Wafer Map Defect Pattern Recognition via Hierarchical Slimmable Network",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2026-10-09",
+      "date_basis": "IEEE article: Date of Publication (via DOI)",
+      "cutoff_status": "after",
+      "registry_id": "",
+      "action": "not imported: after",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tnnls.2024.3356512",
+      "title": "Conformal Loss-Controlling Prediction",
+      "queries": [
+        "Q07",
+        "Q12"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-153",
+      "action": "existing record: exact DOI; validate manually",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tpami.2025.3594263",
+      "title": "Semi-Supervised Risk Control via Prediction-Powered Inference",
+      "queries": [
+        "Q12"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-714",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.1109/tsp.2025.3549222",
+      "title": "Conformal Distributed Remote Inference in Sensor Networks Under Reliability and Communication Constraints",
+      "queries": [
+        "Q07",
+        "Q14"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-715",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-145"
+      ]
+    },
+    {
+      "doi": "10.1109/tsp.2025.3619882",
+      "title": "Conformal Lyapunov Optimization: Optimal Resource Allocation Under Deterministic Reliability Constraints",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-716",
+      "action": "new ID; retain separately; check possible version",
+      "possible_version_ids": [
+        "WP2-154"
+      ]
+    },
+    {
+      "doi": "10.1109/vts65138.2025.11022786",
+      "title": "From Signals to Features to Insights: Multi-Level Novelty Detection for Fast Scientific Discovery",
+      "queries": [
+        "Q05"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-717",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.23919/aidmcps00019.2026.00012",
+      "title": "Feasibility-Aware Conformal Risk Control for Set-Valued Open-Ended Question Answering",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2026-05",
+      "date_basis": "Crossref published date-parts, DOI exact match",
+      "cutoff_status": "within",
+      "registry_id": "WP2-718",
+      "action": "new ID",
+      "possible_version_ids": []
+    },
+    {
+      "doi": "10.23919/wiopt66569.2025.11123291",
+      "title": "Resource Management for Edge-Assisted Learning with Deterministic Reliability Constraints",
+      "queries": [
+        "Q07"
+      ],
+      "publication_date": "2025",
+      "date_basis": "RIS PY",
+      "cutoff_status": "within",
+      "registry_id": "WP2-719",
+      "action": "new ID",
+      "possible_version_ids": []
+    }
+  ]
+}

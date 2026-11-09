@@ -1,0 +1,41 @@
+TY  - CONF
+TI  - Precision and Management of Surgery Time Prediction: Comparative Analysis of ICD Codes, DRGs, and CCS Classifications in a Hospital Setting
+T2  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+SP  - 194
+EP  - 197
+AU  - I. Santalucia
+AU  - F. Feola
+AU  - A. D’Amore
+AU  - M. P. Mannelli
+AU  - A. Fidecicchi
+PY  - 2024
+KW  - Codes
+KW  - Accuracy
+KW  - Hospitals
+KW  - Data integrity
+KW  - Surgery
+KW  - Human factors
+KW  - Software
+KW  - Encoding
+KW  - Software reliability
+KW  - Diseases
+KW  - Operating Room
+KW  - scheduling precision
+KW  - surgery scheduling
+KW  - classification
+KW  - DRG
+KW  - CCS
+KW  - ICD
+KW  - CV
+DO  - 10.1109/ICBEA62825.2024.00043
+JO  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+Y1  - 18-21 March 2024
+AB  - Efficient management of operating room (OR) time is critical to optimizing healthcare delivery. This study, conducted at Cardarelli Hospital, aimed to determine the most reliable predictor of OR time by comparing International Classification of Diseases (ICD) codes, Diagnosis-Related Groups (DRGs), and Clinical Classification Software (CCS). Accuracy was measured by coefficient of variation (CV). Analysis of data from 19,430 procedures over 12 months, each paired with the classification system and surgical team involved, revealed varying levels of precision within different CV classes. For the ICD9-CM team, 3.4% of procedures had a CV < 0.25 and 59.7% had a CV < 0.5. CCS Level 1 team showed 0.1% and 12.1% for CV < 0.25 and CV < 0.5, respectively. The CCS Single Level team had 1.1% and 44.4%, and the DRG team had 0.9% and 41.5% for CV < 0.25 and CV < 0.5, respectively. ICD codes showed practical precision, while CCS classifications showed increased variability. DRGs provided a balance between simplicity and accuracy. Limitations include concerns about data quality, generalizability, and the impact of human factors in coding. These findings provide nuanced insights into predicting operative time to improve OR efficiency. Future studies should address these limitations and explore additional predictors for comprehensive analyses.
+ER  - 
+
+

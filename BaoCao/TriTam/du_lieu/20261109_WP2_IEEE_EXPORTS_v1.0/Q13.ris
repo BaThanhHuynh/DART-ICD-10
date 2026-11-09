@@ -1,0 +1,72 @@
+TY  - CONF
+TI  - Precision and Management of Surgery Time Prediction: Comparative Analysis of ICD Codes, DRGs, and CCS Classifications in a Hospital Setting
+T2  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+SP  - 194
+EP  - 197
+AU  - I. Santalucia
+AU  - F. Feola
+AU  - A. D’Amore
+AU  - M. P. Mannelli
+AU  - A. Fidecicchi
+PY  - 2024
+KW  - Codes
+KW  - Accuracy
+KW  - Hospitals
+KW  - Data integrity
+KW  - Surgery
+KW  - Human factors
+KW  - Software
+KW  - Encoding
+KW  - Software reliability
+KW  - Diseases
+KW  - Operating Room
+KW  - scheduling precision
+KW  - surgery scheduling
+KW  - classification
+KW  - DRG
+KW  - CCS
+KW  - ICD
+KW  - CV
+DO  - 10.1109/ICBEA62825.2024.00043
+JO  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2024 8th International Conference on Biomedical Engineering and Applications (ICBEA)
+Y1  - 18-21 March 2024
+AB  - Efficient management of operating room (OR) time is critical to optimizing healthcare delivery. This study, conducted at Cardarelli Hospital, aimed to determine the most reliable predictor of OR time by comparing International Classification of Diseases (ICD) codes, Diagnosis-Related Groups (DRGs), and Clinical Classification Software (CCS). Accuracy was measured by coefficient of variation (CV). Analysis of data from 19,430 procedures over 12 months, each paired with the classification system and surgical team involved, revealed varying levels of precision within different CV classes. For the ICD9-CM team, 3.4% of procedures had a CV < 0.25 and 59.7% had a CV < 0.5. CCS Level 1 team showed 0.1% and 12.1% for CV < 0.25 and CV < 0.5, respectively. The CCS Single Level team had 1.1% and 44.4%, and the DRG team had 0.9% and 41.5% for CV < 0.25 and CV < 0.5, respectively. ICD codes showed practical precision, while CCS classifications showed increased variability. DRGs provided a balance between simplicity and accuracy. Limitations include concerns about data quality, generalizability, and the impact of human factors in coding. These findings provide nuanced insights into predicting operative time to improve OR efficiency. Future studies should address these limitations and explore additional predictors for comprehensive analyses.
+ER  - 
+
+TY  - CONF
+TI  - A deep learning approach for length of stay prediction in clinical settings from medical records
+T2  - 2019 IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB)
+SP  - 1
+EP  - 5
+AU  - T. Zebin
+AU  - S. Rezvy
+AU  - T. J. Chaussalet
+PY  - 2019
+KW  - Diseases
+KW  - Neural networks
+KW  - Predictive models
+KW  - MIMICs
+KW  - Training
+KW  - Medical diagnostic imaging
+KW  - Data models
+KW  - Deep learning
+KW  - Electronic Health Records
+KW  - Clinical Prediction
+KW  - Length of Stay
+DO  - 10.1109/CIBCB.2019.8791477
+JO  - 2019 IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2019 IEEE Conference on Computational Intelligence in Bioinformatics and Computational Biology (CIBCB)
+Y1  - 9-11 July 2019
+AB  - Deep neural networks are becoming an increasingly popular solution for predictive modeling using electronic health records because of their capability of learning complex patterns and behaviors from large volumes of patient records. In this paper, we have applied an autoencoded deep neural network algorithm aimed at identifying short(0-7 days)and long stays (>7 days)in hospital based on patient admission records, demographics, diagnosis codes and chart events. We validated our approach using the de-identified MIMIC-III dataset. This proposed Autoencoder+DNN model shows that the two classes are separable with 73.2 % accuracy based upon ICD-9 and demographics features. Once vital chart events data such as body temperature, blood pressure, heart rate information available after 24 hour of admission is added to the model, the classification accuracy is increased up to 77.7 %. Our results showed a better performance when compared to a baseline random forest model.
+ER  - 
+
+

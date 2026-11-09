@@ -1,0 +1,125 @@
+TY  - CONF
+TI  - Uncertainty-Aware Vision-based Risk Object Identification via Conformal Risk Tube Prediction
+T2  - 2026 IEEE International Conference on Robotics and Automation (ICRA)
+SP  - 14233
+EP  - 14240
+AU  - K. -Y. Fu
+AU  - Y. -T. Chen
+PY  - 2026
+KW  - Modeling
+KW  - Uncertainty
+KW  - Printing
+KW  - Electron tubes
+KW  - Brakes
+KW  - Timing
+KW  - Visual systems
+KW  - Calibration
+KW  - Testing
+KW  - Hazards
+DO  - 10.1109/ICRA57385.2026.11697281
+JO  - 2026 IEEE International Conference on Robotics and Automation (ICRA)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 IEEE International Conference on Robotics and Automation (ICRA)
+Y1  - 1-5 June 2026
+AB  - We study object importance-based vision risk object identification (Vision-ROI), a key capability for hazard detection in intelligent driving systems. Existing approaches make deterministic decisions and ignore uncertainty, which could lead to safety-critical failures. Specifically, in ambiguous scenarios, fixed decision thresholds may cause premature or delayed risk detection and temporally unstable predictions, especially in complex scenes with multiple interacting risks. Despite these challenges, current methods lack a principled framework to model risk uncertainty jointly across space and time. We propose Conformal Risk Tube Prediction, a unified formulation that captures spatiotemporal risk uncertainty, provides coverage guarantees for true risks, and produces calibrated risk scores with uncertainty estimates. To conduct a systematic evaluation, we present a new dataset and metrics probing diverse scenario configurations with multi-risk coupling effects, which are not supported by existing datasets. We systematically analyze factors affecting uncertainty estimation, including scenario variations, per-risk category behavior, and perception error propagation. Our method delivers substantial improvements over prior approaches, enhancing vision-ROI robustness and downstream performance, such as reducing nuisance braking alerts. For more qualitative results, please visit our project webpage: https://hcis-lab.github.io/CRTP/
+ER  - 
+
+TY  - JOUR
+TI  - Conformal Loss-Controlling Prediction
+T2  - IEEE Transactions on Neural Networks and Learning Systems
+SP  - 2973
+EP  - 2983
+AU  - D. Wang
+AU  - P. Wang
+AU  - Z. Ji
+AU  - X. Yang
+AU  - H. Li
+PY  - 2025
+KW  - Calibration
+KW  - Weather forecasting
+KW  - Image segmentation
+KW  - Upper bound
+KW  - Tumors
+KW  - Proteins
+KW  - Prediction algorithms
+KW  - Conformal prediction (CP)
+KW  - finite-sample guarantee
+KW  - loss-controlling prediction
+KW  - weather forecasting
+DO  - 10.1109/TNNLS.2024.3356512
+JO  - IEEE Transactions on Neural Networks and Learning Systems
+IS  - 2
+SN  - 2162-2388
+VO  - 36
+VL  - 36
+JA  - IEEE Transactions on Neural Networks and Learning Systems
+Y1  - Feb. 2025
+AB  - Conformal prediction (CP) is a learning framework controlling prediction coverage of prediction sets, which can be built on any learning algorithm for point prediction. This work proposes a learning framework named conformal loss-controlling prediction, which extends CP to the situation where the value of a loss function needs to be controlled. Different from existing works about risk-controlling prediction sets and conformal risk control with the purpose of controlling the expected values of loss functions, the proposed approach in this article focuses on the loss for any test object, which is an extension of CP from miscoverage loss to some general loss. The controlling guarantee is proved under the assumption of exchangeability of data in finite-sample cases and the framework is tested empirically for classification with a class-varying loss and statistical postprocessing of numerical weather forecasting applications, which are introduced as point-wise classification and point-wise regression problems. All theoretical analysis and experimental results confirm the effectiveness of our loss-controlling approach.
+ER  - 
+
+TY  - JOUR
+TI  - Semi-Supervised Risk Control via Prediction-Powered Inference
+T2  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+SP  - 11080
+EP  - 11090
+AU  - B. -S. Einbinder
+AU  - L. Ringel
+AU  - Y. Romano
+PY  - 2025
+KW  - Calibration
+KW  - Predictive models
+KW  - Accuracy
+KW  - Labeling
+KW  - Proposals
+KW  - Error analysis
+KW  - Uncertainty
+KW  - Tuning
+KW  - Training
+KW  - Process control
+KW  - Fault-Tolerance
+KW  - classifier design and evaluation
+KW  - computer vision
+KW  - machine learning
+KW  - model validation and analysis
+KW  - natural language processing
+KW  - probability and statistics
+KW  - reliability
+KW  - testing
+DO  - 10.1109/TPAMI.2025.3594263
+JO  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+IS  - 12
+SN  - 1939-3539
+VO  - 47
+VL  - 47
+JA  - IEEE Transactions on Pattern Analysis and Machine Intelligence
+Y1  - Dec. 2025
+AB  - The risk-controlling prediction sets (RCPS) framework is a general tool for transforming the output of any machine learning model to design a predictive rule with rigorous error rate control. The key idea behind this framework is to use labeled hold-out calibration data to tune a hyper-parameter that affects the error rate of the resulting prediction rule. However, the limitation of such a calibration scheme is that with limited hold-out data, the tuned hyper-parameter becomes noisy and leads to a prediction rule with an error rate that is often unnecessarily conservative. To overcome this sample-size barrier, we introduce a semi-supervised calibration procedure that leverages unlabeled data to rigorously tune the hyper-parameter without compromising statistical validity. Our procedure builds upon the prediction-powered inference framework, carefully tailoring it to risk-controlling tasks. We demonstrate the benefits and validity of our proposal through two real-data experiments: few-shot image classification and early time series classification.
+ER  - 
+
+TY  - CONF
+TI  - Single Trajectory Conformal Prediction
+T2  - 2024 IEEE 63rd Conference on Decision and Control (CDC)
+SP  - 3019
+EP  - 3024
+AU  - B. Lee
+AU  - N. Matni
+PY  - 2024
+KW  - Degradation
+KW  - Distributed databases
+KW  - Stochastic processes
+KW  - Trajectory
+DO  - 10.1109/CDC56724.2024.10886644
+JO  - 2024 IEEE 63rd Conference on Decision and Control (CDC)
+IS  - 
+SN  - 2576-2370
+VO  - 
+VL  - 
+JA  - 2024 IEEE 63rd Conference on Decision and Control (CDC)
+Y1  - 16-19 Dec. 2024
+AB  - We study the performance of risk-controlling prediction sets (RCPS), an empirical risk minimization-based formulation of conformal prediction, on a single trajectory of data from an unknown stochastic process. Our analysis characterizes the graceful degradation in RCPS performance as data becomes nearly arbitrarily dependent and nonstationary, subject only to a mild requirement that the underlying process is causal. By specializing this analysis, we find that RCPS attains guarantees comparable to those enjoyed on independent and identically distributed data whenever data is generated by an asymptotically stationary and mixing process. We then relate these conditions to system-theoretic properties like contractivity.
+ER  - 
+
+

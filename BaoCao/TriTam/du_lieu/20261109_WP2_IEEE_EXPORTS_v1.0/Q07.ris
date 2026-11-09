@@ -1,0 +1,869 @@
+TY  - CONF
+TI  - Feasibility-Aware Conformal Risk Control for Set-Valued Open-Ended Question Answering
+T2  - 2026 International Conference on Artificial Intelligence and Data Mining (AIDM)
+SP  - 1
+EP  - 4
+AU  - Y. Li
+PY  - 2026
+KW  - Modeling
+KW  - Calibration
+KW  - Large language models
+KW  - Uncertainty
+KW  - open-domain QA
+KW  - conformal prediction
+KW  - conformal risk control
+KW  - coverage guarantee
+KW  - minimum achievable risk
+DO  - 10.23919/AIDMCPS00019.2026.00012
+JO  - 2026 International Conference on Artificial Intelligence and Data Mining (AIDM)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 International Conference on Artificial Intelligence and Data Mining (AIDM)
+Y1  - 22-24 May 2026
+AB  - This Set-valued question answering (QA) is a practical interface for large language models (LLMs): instead of returning a single potentially hallucinated response, the system returns a small candidate set and aims to include at least one semantically correct answer with high probability. We study coverage control for answer sets under a semantic equivalence criterion, and emphasize an often-overlooked feasibility issue: with finite stochastic sampling, some questions have no correct candidate in the sampled pool, implying an irreducible lower bound on achievable risk induced by finite sampling, defined as α_l. We present a simple conformal risk control calibration for thresholded answer sets that provides distribution-free, finite-sample coverage guarantees in the attainable regime, while explicitly reporting the feasibility floor α_l and using an effective target risk when user-specified targets are unattainable. Experiments on SciQA and MedQA with Qwen2.5-3B and Llama-3.1-8B at semantic threshold τ=0.7 show that empirical ("proxy") coverage tracks the nominal target 1-α once α≥α_l, and that α_l cleanly separates attainable and infeasible operating regions.
+ER  - 
+
+TY  - JOUR
+TI  - Trustworthy Glucose Forecasting With Physiology-Constrained Neural Dynamics, Conformal Risk Control, and Risk-Sensitive Reinforcement Learning
+T2  - IEEE Access
+SP  - 38650
+EP  - 38668
+AU  - S. Maqsood
+AU  - M. A. Sarwar
+AU  - E. Belousovienė
+AU  - R. Maskeliūnas
+PY  - 2026
+KW  - Forecasting
+KW  - Uncertainty
+KW  - Safety
+KW  - Predictive models
+KW  - Insulin
+KW  - Glucose
+KW  - Biological system modeling
+KW  - Physiology
+KW  - Diabetes
+KW  - Biomedical monitoring
+KW  - CGM forecasting
+KW  - neural controlled differential equations
+KW  - conformal prediction
+KW  - CVaR reinforcement learning
+KW  - hypoglycemia risk
+KW  - physiological regularization
+DO  - 10.1109/ACCESS.2026.3672553
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 14
+VL  - 14
+JA  - IEEE Access
+Y1  - 2026
+AB  - Reliable short-horizon continuous glucose monitoring (CGM) forecasting is essential to prevent hypoglycemia, yet most data-driven models provide neither physiological awareness nor actionable safety guaranties. We introduce a trustworthy forecasting framework that unifies continuous-time neural dynamics, calibration-based conformal risk control (empirically validated in held-out subjects), and tail-risk-aware adaptation. First, a Neural Controlled Differential Equation (Neural CDE) encoder models irregular, multi-channel streams (CGM, insulin, carbohydrates, activity, time-of-day). A physiology regularizer anchors latent dynamics to plausible glucose responses (e.g., post-prandial rise, insulin-mediated decay) and penalizes simulator-inconsistent trends. Second, Conformal Risk Control calibrates prediction sets and provides an actionable deferral policy when uncertainty or low-glucose risk is high, achieving prediction sets calibrated to a nominal coverage target and empirically validated under subject-disjoint evaluation. Third, a risk-sensitive policy (CVaR-optimized PPO) adapts predictions to minimize tail errors, explicitly weighting under-predictions near hypoglycemia. We evaluated in BrisT1D and OhioT1DM with patient-wise splits and performed in-silico stress tests in the UVA/Padova simulator (meal/bolus perturbations, basal overrides, sensor noise). Across 30/60-minutes horizons, our method achieves MAE= 3.0–3.9 mg/dL, RMSE= 8.5–9.8 mg/dL, and MARD= 2.1–2.7%, outperforming strong baselines by 10–14 mg/dL RMSE and 10–13 mg/dL MAE on average. The risk control is calibrated at a nominal target of 90%, achieving 90.5 to 91.5% coverage with a average set width of 18-20 mg/dL and 5% to 6% deferral. Clinically, the rates of the SEG/Parkes A/B-zone increase by + 10–14 pp, and event-centric analyzes show PR-AUC= 0.92–0.95 and ROC-AUC= 0.94–0.96 with earlier warnings (9–11 min median lead-time) and a 35–45% reduction in hypoglycemia under-prediction near the threshold. To our knowledge, this is the first end-to-end framework combining physiology-constrained Neural CDEs, conformal risk control with deferral, and CVaR-PPO adaptation for CGM forecasting, delivering verifiable safety properties alongside state-of-the-art accuracy.
+ER  - 
+
+TY  - CONF
+TI  - Safe Probabilistic Planning for Human-Robot Interaction using Conformal Risk Control
+T2  - 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+SP  - 18676
+EP  - 18683
+AU  - J. Gonzales
+AU  - K. Mizuta
+AU  - K. Leung
+AU  - L. J. Ratliff
+PY  - 2025
+KW  - Uncertainty
+KW  - Navigation
+KW  - Robot control
+KW  - Human-robot interaction
+KW  - Probabilistic logic
+KW  - Prediction algorithms
+KW  - Safety
+KW  - Behavioral sciences
+KW  - Planning
+KW  - Intelligent robots
+DO  - 10.1109/IROS60139.2025.11247339
+JO  - 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+IS  - 
+SN  - 2153-0866
+VO  - 
+VL  - 
+JA  - 2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+Y1  - 19-25 Oct. 2025
+AB  - In this paper, we present a novel probabilistic safe control framework for human-robot interaction that combines control barrier functions (CBFs) with conformal risk control to provide formal safety guarantees while considering complex human behavior. The approach uses conformal risk control to quantify and control the prediction errors in CBF safety values and establishes formal guarantees on the probability of constraint satisfaction during interaction. We introduce an algorithm that dynamically adjusts the safety margins produced by conformal risk control based on the current interaction context. Through experiments on human-robot navigation scenarios, we demonstrate that our approach significantly reduces collision rates and safety violations as compared to baseline methods while maintaining high success rates in goal-reaching tasks and efficient control. The code, simulations, and other supplementary material can be found on the project website: https://jakeagonzales.github.io/crc-cbf-website/.
+ER  - 
+
+TY  - JOUR
+TI  - Uncertainty-Aware Fraud Detection Using Hybrid Transformer With Gated Token Mixing and Conformal Risk Control
+T2  - IEEE Access
+SP  - 77557
+EP  - 77573
+AU  - S. Nayak
+AU  - A. R. Bushara
+PY  - 2026
+KW  - Modeling
+KW  - Fraud
+KW  - Uncertainty
+KW  - Signal detection
+KW  - Transformers
+KW  - Equations
+KW  - Training
+KW  - Deep learning
+KW  - Matrices
+KW  - Architecture
+KW  - Credit card fraud detection
+KW  - uncertainty quantification
+KW  - conformal risk control
+KW  - Monte Carlo dropout
+KW  - token mixing
+KW  - transformer-based learning
+DO  - 10.1109/ACCESS.2026.3694614
+JO  - IEEE Access
+IS  - 
+SN  - 2169-3536
+VO  - 14
+VL  - 14
+JA  - IEEE Access
+Y1  - 2026
+AB  - Financial fraud detection remains challenging because transaction data are highly imbalanced, fraud patterns evolve rapidly, and reliable decision-making is required in high-stakes financial environments. This paper proposes ARGUS, an uncertainty-aware fraud-detection framework that integrates a hybrid Transformer-based model with gated token mixing with Bayesian Monte Carlo dropout and conformal risk control. The proposed architecture combines tokenised tabular embedding, multi-head self-attention, dilated convolution, and gated depthwise-convolutional token mixing to capture both global and local feature dependencies. Predictive uncertainty is estimated using Monte Carlo dropout, whereas the conformal-style selective prediction allows the model to drop out on transactions with low confidence and subsequently minimize the risk of decision-making. The results of the experiments conducted on the Credit Card Fraud Detection dataset indicate that ARGUS has an area under the precision-recall curve of 0.880, area under the receiver operating characteristic curve of 0.975, F 1 -score of 0.860, a precision of 0.910 and a recall of 0.820. Besides this, the proposed framework has a coverage of 0.88 and produces selective risk of 0.015, which is much better than both the classical machine learning and recent deep learning baselines. The analysis of ablation also demonstrates that the combination of Bayesian uncertainty and conformal risk control leads to the decrease of the risk to 0.181, 0.082, and 0.015. These findings indicate that ARGUS not only offers highly accurate fraud-detection capabilities but also efficient, understandable and risk-sensitive decision support to support viable financial usages.
+ER  - 
+
+TY  - CONF
+TI  - CRC-SGAD: Conformal Risk Control for Supervised Graph Anomaly Detection
+T2  - 2025 IEEE International Conference on Intelligence and Security Informatics (ISI)
+SP  - 151
+EP  - 156
+AU  - S. Bai
+AU  - X. Zheng
+AU  - D. D. Zeng
+PY  - 2025
+KW  - Technological innovation
+KW  - Uncertainty
+KW  - Perturbation methods
+KW  - Predictive models
+KW  - Calibration
+KW  - Security
+KW  - Reliability
+KW  - Informatics
+KW  - Anomaly detection
+KW  - Optimization
+KW  - Graph Anomaly Detection
+KW  - Conformal Risk Control
+KW  - Uncertainty Quantification
+KW  - Calibration
+KW  - Spectral Graph Neural Network
+DO  - 10.1109/ISI65680.2025.11201206
+JO  - 2025 IEEE International Conference on Intelligence and Security Informatics (ISI)
+IS  - 
+SN  - 2837-6617
+VO  - 
+VL  - 
+JA  - 2025 IEEE International Conference on Intelligence and Security Informatics (ISI)
+Y1  - 12-13 July 2025
+AB  - Graph Anomaly Detection (GAD) is critical in security-sensitive domains, yet faces reliability challenges: miscalibrated confidence estimation (underconfidence in normal nodes, overconfidence in anomalies), adversarial vulnerability of derived confidence score under structural perturbations, and limited efficacy of conventional calibration methods for sparse anomaly patterns. Thus we propose CRC-SGAD, a framework integrating statistical risk control into GAD via two innovations: (1) A Dual-Threshold Conformal Risk Control mechanism that provides theoretically guaranteed bounds for both False Negative Rate (FNR) and False Positive Rate (FPR) through providing prediction sets; (2) A Subgraph-aware Spectral Graph Neural Calibrator (SSGNC) that optimizes node representations through adaptive spectral filtering while reducing the size of prediction sets via hybrid loss optimization. Experiments on four datasets and five GAD models demonstrate statistically significant improvements in FNR and FPR control and prediction set size. CRC-SGAD establishes a paradigm for statistically rigorous anomaly detection in graph-structured security applications.
+ER  - 
+
+TY  - CONF
+TI  - Cross-Validation Conformal Risk Control
+T2  - 2024 IEEE International Symposium on Information Theory (ISIT)
+SP  - 250
+EP  - 255
+AU  - K. M. Cohen
+AU  - S. Park
+AU  - O. Simeone
+AU  - S. S. Shitz
+PY  - 2024
+KW  - Training
+KW  - Metalearning
+KW  - Calibration
+KW  - Information theory
+DO  - 10.1109/ISIT57864.2024.10619172
+JO  - 2024 IEEE International Symposium on Information Theory (ISIT)
+IS  - 
+SN  - 2157-8117
+VO  - 
+VL  - 
+JA  - 2024 IEEE International Symposium on Information Theory (ISIT)
+Y1  - 7-12 July 2024
+AB  - Conformal risk control (CRC) is a recently proposed technique that applies post-hoc to a conventional point predictor to provide calibration guarantees. Generalizing conformal prediction (CP), with CRC, calibration is ensured for a set predictor that is extracted from the point predictor to control a risk function such as the probability of miscoverage or the false negative rate. The original CRC requires the available data set to be split between training and validation data sets. This can be problematic when data availability is limited, resulting in inefficient set predictors. In this paper, a novel CRC method is introduced that is based on cross-validation, rather than on validation as the original CRC. The proposed cross-validation CRC (CV-CRC) extends a version of the jackknife-minmax from CP to CRC, allowing for the control of a broader range of risk functions. CV-CRC is proved to offer theoretical guarantees on the average risk of the set predictor. Furthermore, numerical experiments show that CV-CRC can reduce the average set size with respect to CRC when the available data are limited.
+ER  - 
+
+TY  - CONF
+TI  - Generalization and Informativeness of Weighted Conformal Risk Control Under Covariate Shift
+T2  - 2025 IEEE International Symposium on Information Theory (ISIT)
+SP  - 1
+EP  - 6
+AU  - M. Zecchin
+AU  - F. Hellström
+AU  - S. Park
+AU  - S. S. Shitz
+AU  - O. Simeone
+PY  - 2025
+KW  - Training
+KW  - Location awareness
+KW  - Training data
+KW  - Predictive models
+KW  - Prediction algorithms
+KW  - Size measurement
+KW  - Time measurement
+KW  - Calibration
+KW  - Reliability
+KW  - Information theory
+DO  - 10.1109/ISIT63088.2025.11195484
+JO  - 2025 IEEE International Symposium on Information Theory (ISIT)
+IS  - 
+SN  - 2157-8117
+VO  - 
+VL  - 
+JA  - 2025 IEEE International Symposium on Information Theory (ISIT)
+Y1  - 22-27 June 2025
+AB  - Predictive models are often required to produce reliable predictions under statistical conditions that are not matched to the training data. A common type of training-testing mismatch is covariate shift, where the conditional distribution of the target variable given the input features remains fixed, while the marginal distribution of the inputs changes. Weighted conformal risk control (W-CRC) uses data collected during the training phase to convert point predictions into prediction sets with valid risk guarantees at test time despite the presence of a covariate shift. However, while W-CRC provides statistical reliability, its efficiency - measured by the size of the prediction sets - can only be assessed at test time. In this work, we relate the generalization properties of the base predictor to the efficiency of W-CRC under covariate shifts. Specifically, we derive a bound on the inefficiency of the W-CRC predictor that depends on algorithmic hyperparameters and task-specific quantities available at training time. This bound offers insights on relationships between the informativeness of the prediction sets, the extent of the covariate shift, and the size of the calibration and training sets. Experiments on fingerprinting-based localization validate the theoretical results.
+ER  - 
+
+TY  - JOUR
+TI  - Quantifying and Communicating Uncertainty in SAR-Based Flood Mapping via Density-Aware Neural Networks and Conformal Risk Control
+T2  - IEEE Transactions on Geoscience and Remote Sensing
+SP  - 1
+EP  - 20
+AU  - Y. Li
+AU  - P. Matgen
+AU  - M. Chini
+PY  - 2026
+KW  - Uncertainty
+KW  - Floods
+KW  - Data models
+KW  - Synthetic aperture radar
+KW  - Bayes methods
+KW  - Predictive models
+KW  - Deep learning
+KW  - Training data
+KW  - Radar polarimetry
+KW  - Vegetation mapping
+KW  - Aleatoric uncertainty (AU)
+KW  - conformal risk control
+KW  - density-aware neural networks
+KW  - epistemic uncertainty (EU)
+KW  - risk-informed decision-making
+KW  - synthetic aperture radar (SAR) flood mapping
+KW  - uncertainty quantification
+DO  - 10.1109/TGRS.2026.3661208
+JO  - IEEE Transactions on Geoscience and Remote Sensing
+IS  - 
+SN  - 1558-0644
+VO  - 64
+VL  - 64
+JA  - IEEE Transactions on Geoscience and Remote Sensing
+Y1  - 2026
+AB  - Accurate flood mapping from synthetic aperture radar (SAR) imagery is essential for disaster response and risk management. Although deep learning (DL) models have advanced SAR-based flood mapping, they typically lack mechanisms to quantify and communicate predictive uncertainty, limiting their reliability in high-stakes applications. This study proposes a unified framework that captures and conveys two key sources of uncertainty in flood mapping: uncertainty arising from the model’s limited knowledge, and uncertainty caused by noise and ambiguity inherent in the data. The former is estimated via feature density in the latent space of a density-aware neural network, while the latter is quantified using softmax entropy. These uncertainties are then communicated through conformal risk control under a user-defined risk level ( $\alpha $ ,  $\delta $ ): inputs associated with high model-knowledge uncertainty are flagged as out-of-distribution (OOD) and abstained from prediction, while data-related uncertainty guides the construction of set-valued predictions for in-distribution (ID) samples. Experiments on diverse real-world flood scenarios—including flooded built-up (FB) areas, flooded vegetation (FV), and flooded bare soil—demonstrate substantial gains in uncertainty quantification and predictive reliability. The proposed density-aware neural network achieves an average area under the receiver operating characteristic (AUROC) of 0.921 in OOD detection, outperforming Bayesian neural networks (BNNs) (0.684) and deep ensembles (DEs) (0.603). OOD abstention improves predictive safety, reducing the average water false negative rate from 36.9% to 28.5% under a risk level of ( $\alpha =0.05$  and  $\delta =0.1$ ), while prediction sets reduce average miscoverage from 4.4% to 1.6% compared to standard singleton predictions. By explicitly quantifying and communicating the uncertainty in DL predictions, this work strengthens trustworthy, risk-informed decision support for SAR-based flood mapping.
+ER  - 
+
+TY  - JOUR
+TI  - Forking Uncertainties: Reliable Prediction and Model Predictive Control With Sequence Models via Conformal Risk Control
+T2  - IEEE Journal on Selected Areas in Information Theory
+SP  - 44
+EP  - 61
+AU  - M. Zecchin
+AU  - S. Park
+AU  - O. Simeone
+PY  - 2024
+KW  - Predictive models
+KW  - Reliability
+KW  - Uncertainty
+KW  - Trajectory
+KW  - Data models
+KW  - Probabilistic logic
+KW  - Machine learning
+KW  - Forecasting
+KW  - Predictive control
+KW  - Wireless communication
+KW  - Cyber-physical systems
+KW  - Risk management
+KW  - Closed loop systems
+KW  - Monitoring
+KW  - Safety
+KW  - Control design
+KW  - Machine learning
+KW  - forecast uncertainty
+KW  - predictive control
+KW  - wireless communication
+DO  - 10.1109/JSAIT.2024.3368229
+JO  - IEEE Journal on Selected Areas in Information Theory
+IS  - 
+SN  - 2641-8770
+VO  - 5
+VL  - 5
+JA  - IEEE Journal on Selected Areas in Information Theory
+Y1  - 2024
+AB  - In many real-world problems, predictions are leveraged to monitor and control cyber-physical systems, demanding guarantees on the satisfaction of reliability and safety requirements. However, predictions are inherently uncertain, and managing prediction uncertainty presents significant challenges in environments characterized by complex dynamics and forking trajectories. In this work, we assume access to a pre-designed probabilistic implicit or explicit sequence model, which may have been obtained using model-based or model-free methods. We introduce probabilistic time series-conformal risk prediction (PTS-CRC), a novel post-hoc calibration procedure that operates on the predictions produced by any pre-designed probabilistic forecaster to yield reliable error bars. In contrast to existing art, PTS-CRC produces predictive sets based on an ensemble of multiple prototype trajectories sampled from the sequence model, supporting the efficient representation of forking uncertainties. Furthermore, unlike the state of the art, PTS-CRC can satisfy reliability definitions beyond coverage. This property is leveraged to devise a novel model predictive control (MPC) framework that addresses open-loop and closed-loop control problems under general average constraints on the quality or safety of the control policy. We experimentally validate the performance of PTS-CRC prediction and control by studying a number of use cases in the context of wireless networking. Across all the considered tasks, PTS-CRC predictors are shown to provide more informative predictive sets, as well as safe control policies with larger returns.
+ER  - 
+
+TY  - JOUR
+TI  - ARGUS: Budgeted Vehicular Intrusion Prevention via Calibrated Uncertainty and Conformal Risk Control
+T2  - IEEE Internet of Things Journal
+SP  - 1
+EP  - 1
+AU  - M. H. Khan
+AU  - M. Musab
+AU  - G. Mohi-ud-din
+AU  - M. Asim
+PY  - 2026
+KW  - Seeds (agriculture)
+KW  - Modeling
+KW  - Internet of Things
+KW  - Windows
+KW  - Signal detection
+KW  - Training
+KW  - Detectors
+KW  - Vehicles
+KW  - Roads
+KW  - Calibration
+KW  - intrusion prevention
+KW  - Internet of Things
+KW  - Internet of Vehicles
+KW  - zero-day detection
+KW  - conformal prediction
+KW  - constrained reinforcement learning
+KW  - CAN bus
+KW  - edge computing
+KW  - adversarial robustness
+DO  - 10.1109/JIOT.2026.3732757
+JO  - IEEE Internet of Things Journal
+IS  - 
+SN  - 2327-4662
+VO  - 
+VL  - 
+JA  - IEEE Internet of Things Journal
+Y1  - 
+AB  - An intrusion prevention system for the Internet of Vehicles must satisfy a requirement that detection alone does not impose: every active response that throttles, sandboxes, or blocks a flow can disrupt legitimate traffic, and on a moving vehicle that disruption incurs a safety cost. The in-vehicle network and the vehicle-to-everything (V2X) link are the edge tier of an automotive Internet of Things (IoT) deployment, so this is an instance of IoT edge security in which the response, and not only the detection, must be governed. Existing learning-based responders encode this cost as a tuned reward penalty, which provides no guarantee on the fraction of benign traffic that the system will disrupt. We present ARGUS, a pipeline in which a calibrated detection-uncertainty score continuously sets the aggressiveness of the response under a distribution-free upper bound on the disruption rate. A windowed sequence transformer with an energy head produces a calibrated score σ(E) ∈ [0, 1]; a split-conformal Neyman-Pearson threshold on that score selects an action from a six-tier ladder so that the expected false-disrupt rate stays at or below a pre-set budget α. The detector is compressed with 2:4 sparsity and INT8 quantization for the edge and hardened by population-based adversarial co-training. We separate what is certified, the in-expectation guarantee on the benign-window false-disrupt rate under exchangeable traffic, from what is asserted: the certificate does not cover detection accuracy, successful attack prevention, or vehicle-level safety, and the latent-space adversarial bound and the deferred on-device lowering are likewise reported as asserted rather than certified. On three benchmarks under leakage-free, group-disjoint splits, ARGUS records detection AUROC of 0.9998 (ROAD), 0.9981 (CIC-IoV2024), and 0.9941 (VeReMi, via a calibrated tabular ensemble matched to that modality), above the strongest deep and tree baselines under the same leakage-free splits; the responder maintains a realized disruption rate of 0.0100 for α = 0.01 on replayed traffic, and because it thresholds a well-separated score this budgeted operating point attains a miss rate of 0.0009. An unconstrained policy on the same replay attains 0.1052, but that figure is an artifact of composing the hard shield’s φ2 no-starvation monitor inline: with the shield removed the same unconstrained policy attains the same miss rate to within seed noise (a three-seed mean of 0.0006 against the responder’s 0.0009). The certified operating point therefore matches the strongest unconstrained miss rate on this replay to within seed noise, and the distinct contribution of the conformal step is the certified budget itself: a pre-set, finite-sample, distribution-free bound on disruption that no learning-based baseline, unconstrained or constrained, provides at any operating point. Under an offline effect model that simulates executing the selected actions on the recorded stream, 99.94% of attack windows at α = 0.01 either are suppressed by an earlier action or receive a disruptive action, leaving a residual 0.0006 of attack windows neither suppressed nor acted upon, while the simulated collateral rises to about 0.066 of all traffic, above the per-window budget; these are simulated consequences of the decisions and not a demonstration of prevention on hardware. Separately, and not as evidence for that effect model, the deployed detector runs in about 0.80 ms per window on a commodity host, roughly seventeen times the bus rate. No physical CAN or hardware-in-the-loop testbed is exercised in this work, so bus dynamics such as electronic control unit bus-off recovery and unhandled CAN error frames are unmeasured, and host profiling on an Apple M-series processor does not characterize the thermal envelope or the power dissipation in watts of a dedicated automotive microcontroller such as an Infineon AURIX or an NXP S32K. We also document and correct exact-duplicate leakage in a widely used CAN benchmark that inflates reported accuracy to 1.0, we measure how the budget degrades under calibration shift and how an adaptive-conformal variant restores it, and we release the leakage-free protocol as public code.
+ER  - 
+
+TY  - CONF
+TI  - TRACER: Obfuscation-Robust Cyber Threat Detection with Selective State-Space Modeling and Conformal Risk Control
+T2  - 2026 6th International Conference on Computer Science and Blockchain (CCSB)
+SP  - 395
+EP  - 400
+AU  - Y. Xu
+PY  - 2026
+KW  - Modeling
+KW  - Timing
+KW  - Equations
+KW  - Head
+KW  - Printing
+KW  - Labeling
+KW  - Learning (artificial intelligence)
+KW  - Arrays
+KW  - Accuracy
+KW  - Sequences
+KW  - cyber threat detection
+KW  - uncertainty estimation
+KW  - conformal prediction
+KW  - state space models
+KW  - optimal transport
+KW  - obfuscation robustness
+DO  - 10.1109/CCSB71176.2026.11716488
+JO  - 2026 6th International Conference on Computer Science and Blockchain (CCSB)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 6th International Conference on Computer Science and Blockchain (CCSB)
+Y1  - 21-23 Aug. 2026
+AB  - Cyber threat triage requires more than high label accuracy; it also requires calibrated uncertainty, robustness to obfuscation, and efficient processing of long textual reports. This paper presents TRACER, a compact framework that combines canonical indicator normalization, a selective state-space encoder, transport-based concept alignment, and evidential classification with split conformal prediction. The proposed design avoids dependence on entity extraction, external threat graphs, or large pretrained encoders while remaining linear in sequence length. Experiments on a long-tailed security corpus show that TRACER achieves competitive discrimination, substantially lower calibration error, and exact robustness to indicator obfuscation. The resulting prediction sets provide distribution-free coverage, making the system better suited to analyst-facing deployment where confidence and abstention are as important as accuracy.
+ER  - 
+
+TY  - JOUR
+TI  - Conformal Distributed Remote Inference in Sensor Networks Under Reliability and Communication Constraints
+T2  - IEEE Transactions on Signal Processing
+SP  - 1485
+EP  - 1500
+AU  - M. Zhu
+AU  - M. Zecchin
+AU  - S. Park
+AU  - C. Guo
+AU  - C. Feng
+AU  - P. Popovski
+AU  - O. Simeone
+PY  - 2025
+KW  - Servers
+KW  - Reliability
+KW  - Multi label classification
+KW  - Accuracy
+KW  - Vectors
+KW  - Target tracking
+KW  - Sensor fusion
+KW  - Bayes methods
+KW  - Aggregates
+KW  - Wireless communication
+KW  - Conformal risk control
+KW  - online learning
+KW  - distributed sensor networks
+KW  - multi-label tasks
+DO  - 10.1109/TSP.2025.3549222
+JO  - IEEE Transactions on Signal Processing
+IS  - 
+SN  - 1941-0476
+VO  - 73
+VL  - 73
+JA  - IEEE Transactions on Signal Processing
+Y1  - 2025
+AB  - This paper presents communication-constrained distributed conformal risk control (CD-CRC) framework, a novel decision-making framework for sensor networks under communication constraints. Targeting multi-label classification problems, such as segmentation, CD-CRC dynamically adjusts local and global thresholds used to identify significant labels with the goal of ensuring a target false negative rate (FNR), while adhering to communication capacity limits. CD-CRC builds on online exponentiated gradient descent to estimate the relative quality of the observations of different sensors, and on online conformal risk control (CRC) as a mechanism to control local and global thresholds. CD-CRC is proved to offer deterministic worst-case performance guarantees in terms of FNR and communication overhead, while the regret performance in terms of false positive rate (FPR) is characterized as a function of the key hyperparameters. Simulation results highlight the effectiveness of CD-CRC, particularly in communication resource-constrained environments, making it a valuable tool for enhancing the performance and reliability of distributed sensor networks.
+ER  - 
+
+TY  - CONF
+TI  - CAREFUL-MM: Causal and Uncertainty-Aware, Sarcasm-Robust Multimodal Depression Detection
+T2  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+SP  - 3806
+EP  - 3810
+AU  - H. Sun
+AU  - E. E. Kuruoğlu
+PY  - 2026
+KW  - Latches
+KW  - LoRa
+KW  - Internet
+KW  - Computer networks
+KW  - Protocols
+KW  - Communication systems
+KW  - HTTP
+KW  - Data communication
+KW  - Presence network agents
+KW  - Radio communication
+KW  - Depression detection
+KW  - multimodal learning
+KW  - causal invariance
+KW  - uncertainty calibration
+KW  - conformal prediction
+DO  - 10.1109/ICASSP55912.2026.11460655
+JO  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+IS  - 
+SN  - 2379-190X
+VO  - 
+VL  - 
+JA  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+Y1  - 3-8 May 2026
+AB  - Detecting depression from social media is confounded by sarcasm, meme-heavy contexts, and distribution shifts across platforms. We present CAREFUL-MM, a multimodal framework that couples sarcasm-aware gating (dynamically reweighting text/vision under irony), environment-invariant mid-level fusion (aligning meme vs. non-meme representations to suppress spurious shortcuts), a circadian/weekly behavior encoder from longitudinal traces, and uncertainty-informed abstention via deep ensembles and conformal risk control. Evaluated on two user-level multimodal depression benchmarks with SARC/iSarcasmEval and Memotion/Hateful Memes for auxiliary supervision, CAREFUL-MM improves macro-F1 by 4–8 points over strong late-fusion baselines and reduces calibration error by 30–40% while achieving the lowest false-negative risk at matched coverage under selective prediction. We provide a reproducible pipeline with competitive baselines, ablations, and reliability/coverage analyses, offering a practical recipe for robust and calibrated risk estimation.
+ER  - 
+
+TY  - CONF
+TI  - Aegis-ES: Hazard-Adaptive Conformal Event-Sparse Inference for Glucose Monitoring
+T2  - 2026 IEEE International Symposium on Circuits and Systems (ISCAS)
+SP  - 4563
+EP  - 4567
+AU  - Z. Wang
+AU  - C. Toumazou
+PY  - 2026
+KW  - Modeling
+KW  - Timing
+KW  - Energy
+KW  - Windows
+KW  - Equations
+KW  - Printing
+KW  - Tagging
+KW  - Learning (artificial intelligence)
+KW  - Arrays
+KW  - Accuracy
+KW  - event-sparse inference
+KW  - conformal risk control
+KW  - selective deferral
+KW  - state-space models
+KW  - wearable glucose monitoring
+KW  - energy-aware scheduling
+DO  - 10.1109/ISCAS66217.2026.11562454
+JO  - 2026 IEEE International Symposium on Circuits and Systems (ISCAS)
+IS  - 
+SN  - 2158-1525
+VO  - 
+VL  - 
+JA  - 2026 IEEE International Symposium on Circuits and Systems (ISCAS)
+Y1  - 24-28 May 2026
+AB  - Continuous noninvasive glucose monitoring on wearables faces a core tension between accuracy and on-body energy. We present Aegis-ES, an event-sparse, risk-controlled streaming framework that computes when and how much to infer. A hazard-adaptive fusion (HAF) module converts multimodal cues (meals/EDA/activity) into a fused event intensity that opens and closes adaptive windows. A decision-theoretic defer-or-compute (DoC) gate triggers heavy inference only when the expected value of computation exceeds its marginal energy, and is post-hoc calibrated with conformal risk control (CRC) to bound the risk of skipped decisions. Inside windows, a mathematically defined learned time-step pruning (LTP-Time) reduces FLOPs while preserving state consistency via closed-form k-step state-space updates. On three public datasets (BIG-IDEAs, CGMacros, OhioT1DM), Aegis-ES matches or exceeds the accuracy of an always-on heavy model (e.g., MAE@30 min 15.2 vs. 15.4 mg/dL; AUROC 0.912 vs. 0.905) while cutting daily energy by 66% (from 11,405 to 3,852 J) and heavy duty-cycle by 78% (from 1.00 to 0.22). On an MCU-class prototype, it lowers per-window latency by 29% and reduces peak memory through temporal pruning.
+ER  - 
+
+TY  - CONF
+TI  - RACER: Risk-Aware Conformal Expert Routing for Efficient and Trustworthy Mixture-of-Experts Language Models
+T2  - 2026 International Joint Conference on Neural Networks (IJCNN)
+SP  - 1
+EP  - 6
+PY  - 2026
+KW  - Modeling
+KW  - Manuals
+KW  - Calibration
+KW  - Conferences
+KW  - Equations
+KW  - Machine learning
+KW  - Testing
+KW  - Entropy
+KW  - Routing
+KW  - Learning (artificial intelligence)
+KW  - Mixture of Experts
+KW  - Large Language Models
+KW  - Trustworthy AI
+KW  - Efficient Inference
+KW  - Conformal Prediction
+KW  - Risk Control
+KW  - Selective Prediction
+DO  - 10.1109/IJCNN69854.2026.11729084
+JO  - 2026 International Joint Conference on Neural Networks (IJCNN)
+IS  - 
+SN  - 2161-4407
+VO  - 
+VL  - 
+JA  - 2026 International Joint Conference on Neural Networks (IJCNN)
+Y1  - 22-26 June 2026
+AB  - Mixture-of-experts (MoE) language models promise favorable capacity–compute trade-offs, yet their routing decisions remain brittle: a single misrouted token can trigger compounding hallucinations or costly fallback heuristics, undermining reliability in real deployments. We propose RACER, a post-hoc, risk-controlled routing layer that turns a black-box MoE (or any cascaded language system) into a selective generator: the system either (i) answers with a cheap expert path or (ii) escalates to a stronger expert (or retrieval-augmented path) when its own signals indicate elevated risk. RACER is built around conformal risk control and "learn-then-test" (LTT) calibration, yielding finite-sample guarantees on selective risk under mild exchangeability assumptions. We evaluate RACER on two real tasks—TruthfulQA factuality and Natural Questions open-domain QA—using both a Mixtral-8x7B MoE system and a LLaMA-2-7B → 70B cascade. Across settings, RACER satisfies user-specified risk constraints while achieving 26–45% compute savings over always-large baselines at matched error rates, outperforming six competitive baselines including entropy thresholding, temperature scaling, and self-consistency routing. Ablations confirm robustness to calibration set size (stable with n ≥ 150), distribution shift (topic/time splits), and score function choice. Code will be released upon acceptance.
+ER  - 
+
+TY  - JOUR
+TI  - Conformal Loss-Controlling Prediction
+T2  - IEEE Transactions on Neural Networks and Learning Systems
+SP  - 2973
+EP  - 2983
+AU  - D. Wang
+AU  - P. Wang
+AU  - Z. Ji
+AU  - X. Yang
+AU  - H. Li
+PY  - 2025
+KW  - Calibration
+KW  - Weather forecasting
+KW  - Image segmentation
+KW  - Upper bound
+KW  - Tumors
+KW  - Proteins
+KW  - Prediction algorithms
+KW  - Conformal prediction (CP)
+KW  - finite-sample guarantee
+KW  - loss-controlling prediction
+KW  - weather forecasting
+DO  - 10.1109/TNNLS.2024.3356512
+JO  - IEEE Transactions on Neural Networks and Learning Systems
+IS  - 2
+SN  - 2162-2388
+VO  - 36
+VL  - 36
+JA  - IEEE Transactions on Neural Networks and Learning Systems
+Y1  - Feb. 2025
+AB  - Conformal prediction (CP) is a learning framework controlling prediction coverage of prediction sets, which can be built on any learning algorithm for point prediction. This work proposes a learning framework named conformal loss-controlling prediction, which extends CP to the situation where the value of a loss function needs to be controlled. Different from existing works about risk-controlling prediction sets and conformal risk control with the purpose of controlling the expected values of loss functions, the proposed approach in this article focuses on the loss for any test object, which is an extension of CP from miscoverage loss to some general loss. The controlling guarantee is proved under the assumption of exchangeability of data in finite-sample cases and the framework is tested empirically for classification with a class-varying loss and statistical postprocessing of numerical weather forecasting applications, which are introduced as point-wise classification and point-wise regression problems. All theoretical analysis and experimental results confirm the effectiveness of our loss-controlling approach.
+ER  - 
+
+TY  - JOUR
+TI  - Conformal Lyapunov Optimization: Optimal Resource Allocation Under Deterministic Reliability Constraints
+T2  - IEEE Transactions on Signal Processing
+SP  - 4521
+EP  - 4538
+AU  - F. Binucci
+AU  - O. Simeone
+AU  - P. Banelli
+PY  - 2025
+KW  - Reliability
+KW  - Resource management
+KW  - Servers
+KW  - Optimization
+KW  - Energy consumption
+KW  - Telecommunication network reliability
+KW  - Spread spectrum communication
+KW  - Image edge detection
+KW  - Dynamic scheduling
+KW  - Costs
+KW  - Conformal risk control
+KW  - Lyapunov optimization
+KW  - online optimization
+KW  - resource allocation
+KW  - mobile edge computing
+KW  - edge inference
+DO  - 10.1109/TSP.2025.3619882
+JO  - IEEE Transactions on Signal Processing
+IS  - 
+SN  - 1941-0476
+VO  - 73
+VL  - 73
+JA  - IEEE Transactions on Signal Processing
+Y1  - 2025
+AB  - This paper introduces conformal Lyapunov optimization (CLO), a novel resource allocation framework for networked systems that optimizes average long-term objectives, while satisfying deterministic long-term reliability constraints. Unlike traditional Lyapunov optimization (LO), which addresses resource allocation tasks under average long-term constraints, CLO provides formal worst-case deterministic reliability guarantees. This is achieved by integrating the standard LO optimization framework with online conformal risk control (O-CRC), an adaptive update mechanism controlling long-term risks. The effectiveness of CLO is verified via experiments for hierarchal edge inference targeting image segmentation tasks in a networked computing architecture. Specifically, simulation results confirm that CLO can control reliability constraints, measured via the false negative rate of all the segmentation decisions made in the network, while at the same time minimizing the weighted sum of energy consumption and precision loss, with the latter accounting for the rate of false positives.
+ER  - 
+
+TY  - JOUR
+TI  - SCAN-BEST: Sub-6GHz-Aided Near-Field Beam Selection With Formal Reliability Guarantees
+T2  - IEEE Transactions on Cognitive Communications and Networking
+SP  - 5506
+EP  - 5521
+AU  - W. Deng
+AU  - B. Shi
+AU  - M. Li
+AU  - O. Simeone
+PY  - 2026
+KW  - Millimeter wave communication
+KW  - Training
+KW  - Reliability
+KW  - OFDM
+KW  - Channel estimation
+KW  - Calibration
+KW  - Delays
+KW  - Array signal processing
+KW  - 6G mobile communication
+KW  - Artificial intelligence
+KW  - Near-field
+KW  - beam selection
+KW  - conformal risk control
+KW  - sub-6G channel
+KW  - deep learning
+DO  - 10.1109/TCCN.2026.3657091
+JO  - IEEE Transactions on Cognitive Communications and Networking
+IS  - 
+SN  - 2332-7731
+VO  - 12
+VL  - 12
+JA  - IEEE Transactions on Cognitive Communications and Networking
+Y1  - 2026
+AB  - As millimeter-wave (mmWave) MIMO systems adopt larger antenna arrays, near-field propagation becomes increasingly prominent, especially for users close to the transmitter. Traditional far-field beam training methods become inadequate, while near-field training faces the challenge of large codebooks due to the need to resolve both angular and distance domains. To reduce in-band training overhead, prior work has proposed to leverage the spatial-temporal congruence between sub-6 GHz (sub-6G) and mmWave channels to predict the best mmWave beam within a near-field codebook from sub-6G channel estimates. To cope with the uncertainty caused by sub-6G/mmWave differences, we introduce a novel Sub-6G Channel Aided Near-field BEam SelecTion (SCAN-BEST) framework that wraps around any beam predictor to produce candidate beam subset with formal suboptimality guarantees. The proposed SCAN-BEST builds on conformal risk control (CRC), and is calibrated offline using limited calibration data. Its performance guarantees apply even in the presence of statistical shifts between calibration and deployment. Numerical results validate the theoretical properties and efficiency of SCAN-BEST.
+ER  - 
+
+TY  - CONF
+TI  - CDA: Cost-Sensitive Data Acquisition for Incomplete Datasets
+T2  - 2025 IEEE 41st International Conference on Data Engineering (ICDE)
+SP  - 1551
+EP  - 1564
+AU  - K. Li
+AU  - X. Yu
+AU  - J. Pei
+PY  - 2025
+KW  - Greedy algorithms
+KW  - NP-hard problem
+KW  - Scalability
+KW  - Data acquisition
+KW  - Pipelines
+KW  - Focusing
+KW  - Data science
+KW  - Probabilistic logic
+KW  - Object recognition
+KW  - Synthetic data
+KW  - data acquisition
+KW  - data preparation
+KW  - data cleaning
+DO  - 10.1109/ICDE65448.2025.00120
+JO  - 2025 IEEE 41st International Conference on Data Engineering (ICDE)
+IS  - 
+SN  - 2375-026X
+VO  - 
+VL  - 
+JA  - 2025 IEEE 41st International Conference on Data Engineering (ICDE)
+Y1  - 19-23 May 2025
+AB  - This paper introduces the novel concept of cost-sensitive data acquisition (CDA), a desirable addition to the data preparation process in a data science pipeline that focuses on strategically acquiring data from various priced sources, such as data markets, under budget constraints. CDA improves data quality by identifying the best set of values to acquire and integrating them into incomplete datasets, optimizing a particular objective defined in the resulting tables (data products). This paper focuses on CDA for a single relational table while also exploring possible extensions to multi-table contexts. First, we introduce an algorithm that utilizes conformal risk control to select rows likely to be included in the data product with probabilistic guarantees. We then investigate ways to acquire data to complete these rows under various CDA scenarios. We start with a scenario where data records are available on a row-wise basis, which proves to be an NP-hard problem. To solve this problem, we introduce an efficient row-wise greedy algorithm (RGreedy), which approaches an approximation ratio of 1. Subsequently, we explore a more generic scenario where each unit of data for acquisition may involve multiple records with a subset of the attributes. We propose a coverage minimum option selection (CMOS) algorithm for its solution, focusing on scalability. Through empirical evaluations on three real-world datasets and one synthetic dataset, we demonstrate that our methods yield performance improvements of 20 % to 40 % over applicable baselines.
+ER  - 
+
+TY  - JOUR
+TI  - Uncertainty Quantification and Data Efficiency in AI: An Information-Theoretic Perspective
+T2  - IEEE Journal on Selected Areas in Information Theory
+SP  - 290
+EP  - 301
+AU  - O. Simeone
+AU  - Y. Romano
+PY  - 2026
+KW  - Modeling
+KW  - Labeling
+KW  - Training
+KW  - Uncertainty
+KW  - Synthetic data
+KW  - Calibration
+KW  - Machine learning
+KW  - Bayes methods
+KW  - Learning (artificial intelligence)
+KW  - Probability
+KW  - Data efficiency
+KW  - epistemic uncertainty
+KW  - information theory
+KW  - generalized Bayesian learning
+KW  - martingale posterior
+KW  - conformal prediction
+KW  - conformal risk control
+KW  - synthetic data
+KW  - prediction-powered inference
+DO  - 10.1109/JSAIT.2026.3705302
+JO  - IEEE Journal on Selected Areas in Information Theory
+IS  - 
+SN  - 2641-8770
+VO  - 7
+VL  - 7
+JA  - IEEE Journal on Selected Areas in Information Theory
+Y1  - 2026
+AB  - In context-specific applications such as robotics, telecommunications, and healthcare, artificial intelligence systems often face the challenge of limited training data. This scarcity introduces epistemic uncertainty, i.e., reducible uncertainty stemming from incomplete knowledge of the underlying data distribution, which fundamentally limits predictive performance. This review paper examines formal methodologies that address data-limited regimes through two complementary approaches: quantifying epistemic uncertainty and mitigating data scarcity via synthetic data augmentation. We begin by reviewing generalized Bayesian learning frameworks that characterize epistemic uncertainty through generalized posteriors in the model parameter space, as well as “post-Bayes” learning frameworks. We continue by presenting information-theoretic generalization bounds that formalize the relationship between training data quantity and predictive uncertainty, providing a theoretical justification for generalized Bayesian learning. Moving beyond methods with asymptotic statistical validity, we survey uncertainty quantification methods that provide finite-sample statistical guarantees, including conformal prediction and conformal risk control. Finally, we examine recent advances in data efficiency by combining limited labeled data with abundant model predictions or synthetic data. Throughout, we take an information-theoretic perspective, highlighting the role of information measures in quantifying the impact of data scarcity.
+ER  - 
+
+TY  - CONF
+TI  - Resource Management for Multiuser Opportunistic Edge-Inference by Conformal Lyapunov Optimization
+T2  - 2025 10th International Conference on Fog and Mobile Edge Computing (FMEC)
+SP  - 194
+EP  - 201
+AU  - F. Binucci
+AU  - O. Simeone
+AU  - P. Banelli
+PY  - 2025
+KW  - Wireless communication
+KW  - Energy consumption
+KW  - Multi-access edge computing
+KW  - Accuracy
+KW  - Simulation
+KW  - Machine learning
+KW  - Resource management
+KW  - Reliability
+KW  - Servers
+KW  - Optimization
+KW  - Edge machine learning
+KW  - resource management
+KW  - artificial intelligence
+KW  - Lyapunov optimization
+KW  - Conformal risk control
+KW  - wireless edge intelligence
+DO  - 10.1109/FMEC65595.2025.11119385
+JO  - 2025 10th International Conference on Fog and Mobile Edge Computing (FMEC)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2025 10th International Conference on Fog and Mobile Edge Computing (FMEC)
+Y1  - 19-22 May 2025
+AB  - We consider computational and transmission resource management in a wireless networked system where multiple users may opportunistically offload their inference tasks to an edge server, jointly trading inference accuracy with energy consumptions and latency. To this end, we resort to Conformal Lyapunov Optimization (CLO), which has recently been introduced as a resource optimization framework capable of combining classical Lyapunov Optimization with conformal risk control. The effectiveness of the proposed approach is verified by simulation results, which confirm the capability of CLO to handle average long-term constraints, together with deterministic reliability guarantees, when multiple users operate under varying computational and channel conditions.
+ER  - 
+
+TY  - CONF
+TI  - CausalGraph: When Causal Reasoning Meets Large Language Models for Intrusion Detection Systems
+T2  - 2026 IEEE International Conference on Consumer Electronics (ICCE)
+SP  - 1
+EP  - 6
+AU  - J. -J. M. Malasi
+AU  - H. Moudoud
+AU  - R. Missaoui
+PY  - 2026
+KW  - Prevention and mitigation
+KW  - Concept drift
+KW  - Taxonomy
+KW  - Intrusion detection
+KW  - Benchmark testing
+KW  - Cognition
+KW  - Robustness
+KW  - Stability analysis
+KW  - Security
+KW  - Telemetry
+KW  - Intrusion Detection
+KW  - Causal Reasoning
+KW  - LLMs
+KW  - Conformal Risk Control
+KW  - Generative AI
+KW  - Concept Drift
+DO  - 10.1109/ICCE67443.2026.11449614
+JO  - 2026 IEEE International Conference on Consumer Electronics (ICCE)
+IS  - 
+SN  - 2158-4001
+VO  - 
+VL  - 
+JA  - 2026 IEEE International Conference on Consumer Electronics (ICCE)
+Y1  - 3-5 Feb. 2026
+AB  - Modern intrusion detection systems often achieve impressive benchmark accuracy yet fail in real-world deployment, where network behavior and attacker tactics continuously evolve. Under concept drift, decision boundaries learned offline can diverge from operational reality, triggering false-alarm cascades and creating detection blind spots that erode analyst trust. In this paper, we propose CausalGraph-IDS, a causal and language-model-assisted intrusion detection framework that moves beyond purely correlational scoring by explicitly verifying multi-stage attack chains. Additionally, we propose CHAIN-CRC, a unified algorithm that (i) learns a constrained attack-chain causal graph guided by knowledge-based priors derived from widely used adversary behavior taxonomies, (ii) computes robustness scores by testing whether alarms persist under feasible counterfactual security interventions, and (iii) applies conformal risk control to enforce operator-defined false-positive budgets with finite-sample guarantees.Generative models are integrated in strictly assistive roles through three modules: prior induction to distill causal constraints from unstructured threat reports, counterfactual generation to propose realistic and operationally feasible interventions, and causal logic justification to produce human-readable explanations grounded in the learned attack chain. Experiments on two widely used network intrusion detection benchmarks show that CausalGraph-IDS provides robust, explainable, and risk-governed detection, maintaining strong recall at low false-positive rates while delivering actionable causal insights for mitigation.
+ER  - 
+
+TY  - CONF
+TI  - Resource Management for Edge-Assisted Learning with Deterministic Reliability Constraints
+T2  - 2025 23rd International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)
+SP  - 1
+EP  - 6
+AU  - F. Binucci
+AU  - O. Simeone
+AU  - P. Banelli
+PY  - 2025
+KW  - Energy consumption
+KW  - Multi-access edge computing
+KW  - Wireless networks
+KW  - Simulation
+KW  - Computational modeling
+KW  - Resource management
+KW  - Reliability
+KW  - Optimization
+KW  - Conformal Risk Control
+KW  - Lyapunov Optimization
+KW  - online optimization
+KW  - resource allocation
+KW  - mobile edge computing
+KW  - edge inference
+DO  - 10.23919/WiOpt66569.2025.11123291
+JO  - 2025 23rd International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)
+IS  - 
+SN  - 2690-3342
+VO  - 
+VL  - 
+JA  - 2025 23rd International Symposium on Modeling and Optimization in Mobile, Ad Hoc, and Wireless Networks (WiOpt)
+Y1  - 26-29 May 2025
+AB  - We consider a novel resource allocation framework designed to achieve optimal resource management for edgeassisted inference tasks. This is obtained by a new optimization approach, addressed as conformal Lyapunov optimization, which integrates online conformal risk control (O-CRC) with conventional Lyapunov optimization (LO). Unlike traditional LO, this approach ensures compliance with deterministic long-term reliability constraints. Simulation results, based on an edgeassisted segmentation task, demonstrate the effectiveness of the proposed method in balancing energy consumption and inference performance, while maintaining strict control over deterministic long-term constraints, related to the false negative segmentation rate.
+ER  - 
+
+TY  - CONF
+TI  - A Sketch Calibrated Cascade for Cost Bounded Text Classification on Large Review Streams
+T2  - 2026 International Conference on Advanced Computing Technologies (ICACT)
+SP  - 1
+EP  - 6
+AU  - Y. Chinnam
+AU  - M. Yesubabu
+AU  - N. Swapna
+AU  - R. T N
+AU  - S. Gogineni
+AU  - G. Suryanarayana
+PY  - 2026
+KW  - Recording
+KW  - Equations
+KW  - Modeling
+KW  - Labeling
+KW  - Streams
+KW  - Tagging
+KW  - Calibration
+KW  - Accuracy
+KW  - Printing
+KW  - Reviews
+KW  - cascade inference
+KW  - conformal risk control
+KW  - feature hashing
+KW  - Count-Min sketch
+KW  - concept drift
+KW  - data intensive computing
+KW  - DistilBERT
+KW  - Amazon Reviews Polarity
+KW  - empirical Bernstein bound
+KW  - cost bounded inference
+DO  - 10.1109/ICACT70625.2026.11748740
+JO  - 2026 International Conference on Advanced Computing Technologies (ICACT)
+IS  - 
+SN  - 
+VO  - 
+VL  - 
+JA  - 2026 International Conference on Advanced Computing Technologies (ICACT)
+Y1  - 1-2 Sept. 2026
+AB  - Large text collections are usually labelled by sending every record through a fine-tuned transformer. That is accurate, but the bill grows with the stream and nearly all of it lands on the accelerator. A cascade is the standard fix: a cheap model handles the easy records and the transformer handles the rest. The weak point of a cascade is the deferral threshold, which is normally swept on a validation set and then frozen, so nobody can state in advance how much accuracy the system gives up. We take the threshold out of the tuning loop. Stage one is a linear scorer over hashed character and word n-grams. Stage two is a fine tuned DistilBERT model. A record goes to stage two only when the stage one margin falls below a threshold, and that threshold is set by conformal risk control, so the expected accuracy lost relative to running stage two everywhere stays under a target the user picks. We also give a higher confidence version built on an empirical Bernstein bound. Because any such guarantee assumes the stream stays put, we attach a Count-Min sketch over the same hashed indices; it raises an alarm when the feature profile moves, and the alarm triggers recalibration. On the 400,000 record Amazon Reviews Polarity test split, a target of 0.50 accuracy points yields a realised gap of 0.376 points, sends 25.3 percent of records to stage two, lifts throughput from 310 to 1,116 records per second, and cuts GPU time per million records by 74.7 percent. On two shifted streams, the stale threshold breaks the target and recalibration restores it. The sketch costs 74.3 KB and flags the shift within roughly 1,100 records.
+ER  - 
+
+TY  - CONF
+TI  - Reliable Real-Time Edge AI via Conformal Model Selection
+T2  - GLOBECOM 2025 - 2025 IEEE Global Communications Conference
+SP  - 5266
+EP  - 5271
+AU  - A. E. Kalør
+AU  - T. Ohtsuki
+PY  - 2025
+KW  - 6G mobile communication
+KW  - Adaptation models
+KW  - Closed box
+KW  - Edge AI
+KW  - Predictive models
+KW  - Real-time systems
+KW  - Complexity theory
+KW  - Numerical models
+KW  - Reliability
+KW  - Servers
+DO  - 10.1109/GLOBECOM59602.2025.11431889
+JO  - GLOBECOM 2025 - 2025 IEEE Global Communications Conference
+IS  - 
+SN  - 2576-6813
+VO  - 
+VL  - 
+JA  - GLOBECOM 2025 - 2025 IEEE Global Communications Conference
+Y1  - 8-12 Dec. 2025
+AB  - Edge artificial intelligence (AI) is expected to be a central part of 6G, where servers located at the edge of the network will support devices in performing inference using machine learning (ML) models. However, providing latency and accuracy guarantees needed by many 6G applications, such as automated driving and robotics, is challenging due to the black-box nature of ML models, the complexity of the tasks, and the random wireless channel. This paper proposes a novel framework leveraging conformal risk control to meet requirements on the expected loss under a strict deadline. To adapt to fluctuating channel conditions, our framework utilizes an ensemble of black-box encoder/decoder models and inference models of varying accuracy and complexity, and selects the model expected to yield the most informative prediction under the given requirements. We demonstrate the proposed framework on a deadline-constrained image classification task under a strict missed detection requirement. The results suggest that the proposed framework provides the required performance guarantees, making it a promising step toward achieving reliable real-time edge AI services in 6G.
+ER  - 
+
+

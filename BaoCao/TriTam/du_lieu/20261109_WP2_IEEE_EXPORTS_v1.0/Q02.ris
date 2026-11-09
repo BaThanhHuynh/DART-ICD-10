@@ -1,0 +1,33 @@
+TY  - CONF
+TI  - Multitask Modeling for Reliability Analysis and Design with Partial Information
+T2  - 2024 Annual Reliability and Maintainability Symposium (RAMS)
+SP  - 1
+EP  - 6
+AU  - Y. Xu
+AU  - Y. Wu
+AU  - Y. Li
+AU  - P. Wang
+PY  - 2024
+KW  - Analytical models
+KW  - Uncertainty
+KW  - Computational modeling
+KW  - System performance
+KW  - Machine learning
+KW  - Predictive models
+KW  - Multitasking
+KW  - Uncertainty quantification
+KW  - partially observed information
+KW  - design under uncertainty
+KW  - predictive modeling
+DO  - 10.1109/RAMS51492.2024.10457823
+JO  - 2024 Annual Reliability and Maintainability Symposium (RAMS)
+IS  - 
+SN  - 2577-0993
+VO  - 
+VL  - 
+JA  - 2024 Annual Reliability and Maintainability Symposium (RAMS)
+Y1  - 22-25 Jan. 2024
+AB  - Accurate predictive modeling plays a pivotal role in enhancing system performance, mitigating failures, and optimizing maintenance strategies. However, traditional modeling techniques often face challenges when dealing with partially labeled datasets, leading to inaccuracies and unreliable results. In this study, we propose a multi-task surrogate modeling framework with conformal prediction to tackle these challenges effectively. The proposed model utilizes latent variables to recover unlabeled observations and reconstruct missing dimensions through latent variables. Moreover, our method leverages partially observed/labeled information from diverse sources, encompassing varying observed labels, to mitigate the computational cost associated with collecting and evaluating expensive high-dimensional complex systems. To ensure that the model is not misspecified, we employ conformal prediction to calibrate the Bayesian prediction interval and provide accurate uncertainty quantification for engineering systems. This step enhances the model's reliability and aids in making informed decisions. To validate the effectiveness of our proposed method, we demonstrate its application to a vehicle design problem. The results highlight its ability to accommodate the inherent intricacies of partially labeled datasets, propelling the field towards more robust and accurate uncertainty quantification.
+ER  - 
+
+

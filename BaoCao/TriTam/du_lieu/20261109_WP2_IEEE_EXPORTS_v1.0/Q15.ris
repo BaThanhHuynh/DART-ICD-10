@@ -1,0 +1,36 @@
+TY  - CONF
+TI  - Learning from Noisy Labels: A Conformal Prediction Perspective
+T2  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+SP  - 3776
+EP  - 3780
+AU  - Y. -Q. Chi
+AU  - C. -C. Zong
+AU  - T. Jin
+AU  - S. -J. Huang
+PY  - 2026
+KW  - Filtering
+KW  - Circuits and systems
+KW  - Filters
+KW  - Protocols
+KW  - HTTP
+KW  - Videos
+KW  - Video equipment
+KW  - Learning (artificial intelligence)
+KW  - Artificial intelligence
+KW  - Machine learning
+KW  - Noisy labels
+KW  - conformal prediction
+KW  - uncertainty quantification
+KW  - coverage
+DO  - 10.1109/ICASSP55912.2026.11464144
+JO  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+IS  - 
+SN  - 2379-190X
+VO  - 
+VL  - 
+JA  - ICASSP 2026 - 2026 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)
+Y1  - 3-8 May 2026
+AB  - Noisy labels are ubiquitous in large-scale web data curation and expert-intensive annotation pipelines, and can substantially degrade the reliability of modern classifiers. While recent noisy-label learning (NLL) methods aim to detect or suppress corrupted samples, their point predictions may still be over-confident, making accuracy alone an incomplete indicator of trustworthiness. In this paper, we present CP-NLL, a training-free and model-agnostic conformal wrapper that turns any pre-trained NLL classifier into a calibrated set-valued predictor. Given only the class scores, CP-NLL outputs prediction sets with user-specified error level α and quantifies predictive uncertainty via the average set size. We further analyze conformal calibration under noisy labels. Under symmetric class-conditional flips with rate ε and calibration size m, CP-NLL achieves finite-sample marginal coverage for the true label within $\left[ {1 - \alpha,1 - \alpha + \frac{1}{{m + 1}} + \varepsilon } \right]$. Extensive experiments on CIFAR-10/100 and their long-tailed variants, using five representative NLL baselines, demonstrate that CP-NLL adapts set sizes sensibly to increasing noise severity and class imbalance, providing a practical tool for uncertainty quantification in noisy-label learning. The code is available at https://github.com/YuqiChi1104/CP-NLL.
+ER  - 
+
+
