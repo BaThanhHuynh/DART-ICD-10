@@ -1,0 +1,36 @@
+KẾT QUẢ CHẠY THỬ BỘ KIỂM PHIẾU WORKBOOK_CHECK v1.4
+Ngày chạy: 2026-11-12
+Tệp script: BaoCao/VanHoang/du_lieu/20261112_WP5_workbook_check_v1.4.py
+Người chạy: Văn Hoàng
+
+======================================================================
+1. CHẠY TỰ KIỂM (SELF-TEST)
+Lệnh: python 20261112_WP5_workbook_check_v1.4.py --tu-kiem
+Kết quả:
+DAT - 0 vi pham - BaoCao\VanHoang\du_lieu\20260921_WP5_WORKBOOK_v1.2
+TU KIEM DAT - 10 bai (v1.4 tach hai bo dem: khong ma chinh vs ngoai so ma)
+Mã thoát: 0 (PASS)
+
+Đánh giá tự kiểm:
+- Ca TR01 (chuẩn): 100 điểm supported, có primary_code -> hợp lệ.
+- Ca TR03 (chỉ có conditional): primary_code rỗng, insufficient=false, không ngoài sổ mã -> đếm đúng 1 vào dem_khong_ma_chinh.
+- Ca TR17 (ngoài sổ mã): primary_code rỗng, out_of_codebook=true -> đếm đúng 1 vào dem_ngoai_so_ma.
+- Ca sai luật (primary_code không nằm trong supported): bị bắt lỗi đúng quy tắc 9.3.
+
+======================================================================
+2. CHẠY TRÊN TẬP DỮ LIỆU THỰC NGHIỆM VÒNG 1 (20261014_WP5_VONG1_v1.0)
+Lệnh: python 20261112_WP5_workbook_check_v1.4.py --du-lieu BaoCao\VanHoang\du_lieu\20261014_WP5_VONG1_v1.0
+Kết quả:
+Phieu khong co ma chinh ma khong phai insufficient: 0 (hop le theo VH-6, nhung nam ngoai kappa M02 - phai bao cao)
+Phieu ngoai so ma: 3 (hop le theo DEV-042, duoc tinh vao kappa M02 nhu mot hang muc rieng)
+VI PHAM: annotations.csv: cot la ['case_id', 'annotator_id', 'round', 'annotated_at', 'primary_code', 'insufficient', 'time_spent_sec', 'notes'], tu dien noi ['case_id', 'annotator_id', 'round', 'annotated_at', 'primary_code', 'insufficient', 'time_spent_sec', 'notes', 'out_of_codebook']
+VI PHAM: adjudication.csv: cot la ['case_id', 'A_sup_final', 'A_cond_final', 'contradicted_final', 'insufficient_final', 'adjudicated_at', 'adjudicator_id'], tu dien noi ['case_id', 'A_sup_final', 'A_cond_final', 'contradicted_final', 'insufficient_final', 'adjudicated_at', 'adjudicator_id', 'out_of_codebook_final']
+VI PHAM: annotations.csv: out_of_codebook_flag bat nhung thieu cot out_of_codebook
+KHONG DAT - 3 vi pham - BaoCao\VanHoang\du_lieu\20261014_WP5_VONG1_v1.0
+
+Đánh giá so sánh với v1.3:
+- v1.3 đếm gộp 3 phiếu TR17 (D01, D02, D03) vào ngoai_kappa và in "nằm ngoài kappa M02" (sai về mặt phương pháp tính Fleiss kappa M02).
+- v1.4 đã tách chính xác:
+  + dem_khong_ma_chinh = 0 (không có phiếu nào thiếu mã chính do chỉ có conditional)
+  + dem_ngoai_so_ma = 3 (3 phiếu TR17 có ghi nhận chẩn đoán ngoài sổ mã tại wp5_ngoai_so_ma.csv, được tính vào kappa M02 như một hạng mục riêng)
+- Các vi phạm schema còn lại phản ánh đúng việc Vòng 1 thu thập trước thời điểm bật cờ out_of_codebook_flag (DEV-042, 16/10).
