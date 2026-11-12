@@ -1,0 +1,79 @@
+# Báo cáo cá nhân — Văn Hoàng — 2026-11-12
+
+- **Người lập:** Văn Hoàng (Data + Annotation QC)
+- **Kỳ báo cáo:** Từ sau báo cáo ngày 2026-09-21 và bản cập nhật ngày 2026-10-16 đến ngày 2026-11-12.
+- **Khung báo cáo:** §4.2 và §4.3 của `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md`.
+- **Phạm vi trách nhiệm:** WP4 (Sổ mã ICD-10 & Thẩm định MedicalGraph), WP5 (20 ca đào tạo, phiếu gán nhãn, QC quy trình), hỗ trợ WP6 (Hồ sơ dữ liệu và đạo đức).
+- Mọi dữ liệu ca bệnh trong báo cáo này là **dữ liệu tổng hợp (synthetic vignette)**.
+
+---
+
+## 1. Đã làm
+
+| WP | Công việc đã hoàn thành | Tệp sản phẩm trong repo | Ghi chú & Độ lệch (DEV) |
+|---|---|---|---|
+| **WP4** | Hội đồng thẩm định chốt 15 mã (bỏ 7 mã, gộp K81 vào K80); khoá sổ mã chính thức v1.0 và cập nhật v1.1 | `du_lieu/WP4_CODEBOOK_v1.1.csv`, `file_nop/WP4_CODEBOOK_v1.1.md`, `du_lieu/20261016_WP4_SO_MA_UNG_VIEN_v0.5.csv` | DEV-032, DEV-033, DEV-045 |
+| **WP4** | Lập Sổ duyệt từng mã lâm sàng bởi bác sĩ chuyên khoa (Codebook Review) cho 15 mã | `du_lieu/20261112_WP4_CODEBOOK_REVIEW_v1.0.csv` | Đáp ứng nhận xét 1 của Thầy (05/11) |
+| **WP5** | Xây dựng và cập nhật bộ ca đào tạo (blind + đáp án researcher only từ v0.1 đến v0.5) | `du_lieu/20260910_WP5_TRAINING_CASES_BLIND_v0.1.csv`, `du_lieu/20261016_WP5_TRAINING_CASES_KEY_RESEARCHER_ONLY_v0.5.csv` | DEV-034, DEV-046, DEV-048 |
+| **WP5** | Quản lý mã ẩn danh D01–D03, ADJ01; chuẩn hoá schema và từ điển dữ liệu workbook v1.2 | `du_lieu/20260921_WP5_WORKBOOK_v1.2/ma_an_danh.csv`, `.../gia_tri_hop_le.json`, `.../README_TU_DIEN_DU_LIEU.md` | DEV-027, DEV-041 |
+| **WP5** | Vận hành buổi thử guideline: Vòng 1 (D01–D03, 20 ca), Vòng 2 (D01 gán lại 17 ca ngày 14/10), Debrief 15/10 và Gán lại 7 ca | `du_lieu/20261014_WP5_VONG1_v1.0/`, `du_lieu/20261014_WP5_VONG2_v1.0/`, `du_lieu/20261015_WP5_DEBRIEF_v1.0/`, `du_lieu/20261015_WP5_GAN_LAI_SAU_TRAO_DOI_v1.0/` | DEV-029, DEV-030 |
+| **WP5** | Thu thập và chuẩn hoá ý kiến chuyên môn độc lập của bác sĩ D02, D03 về 3 chủ đề 5a–5c | `du_lieu/20261016_WP5_Y_KIEN_5A_5C_THO_v1.0.md`, `file_nop/20261016_WP5_Y_KIEN_5A_5C_TONG_HOP_v1.0.md` | Cơ sở sửa N70, N83 (DEV-045) và K35 (DEV-048) |
+| **WP5** | Chuẩn bị và kiểm định gói gán lại D01 (vòng 2 lần 2, cách 24 ngày $\ge 14$ ngày theo chuẩn test–retest), lập nhật ký gửi nhận | `file_nop/20261016_WP5_GOI_GAN_LAI_D01_v1.1/`, `file_nop/20261112_WP5_GHI_NHAN_GUI_D01_v1.2.md`, `du_lieu/20261112_WP5_Y_KIEN_5A_5C_THO_v1.1.md` | DEV-050 (nháp), kiểm tra ô KIỂM TRA Excel đạt PASS |
+| **WP5** | Nâng cấp Hướng dẫn gán nhãn lên v1.8 (cập nhật trạng thái `out_of_codebook_flag` đã bật từ 16/10) | `file_nop/20261112_WP5_ANNOTATION_PROTOCOL_v1.8.md` | DEV-051 (nháp) |
+| **WP5** | Sửa lỗi bộ kiểm phiếu workbook_check: tách 2 bộ đếm phiếu không có mã chính và phiếu ngoài sổ mã | `du_lieu/20261112_WP5_workbook_check_v1.4.py`, `du_lieu/20261112_WP5_KET_QUA_workbook_check_v1.4.txt` | Hoàn thành Việc 2b (hạn 10/11) |
+| **WP5** | Thiết lập Sổ theo dõi bất đồng WP5 tổng hợp từ cả 5 nguồn dữ liệu thực nghiệm | `du_lieu/20261112_WP5_DISAGREEMENT_REGISTER_v1.0.csv` | Hoàn thành Việc 3 (hạn 12/11) |
+| **WP6** | Chuẩn hoá Hồ sơ dữ liệu và đạo đức lên bản v1.0 theo Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP | `file_nop/20261112_WP6_HO_SO_DU_LIEU_DAO_DUC_v1.0.md` | Hoàn thành Việc 5 (hạn 12/11) |
+
+---
+
+## 2. Cách kiểm chứng
+
+1. **Kiểm tra tính toàn vẹn và khớp chéo (Cross-verification):**
+   - Chạy `du_lieu/20261016_WP4_WP5_verify_v0.5.py` đối chiếu giữa `WP4_CODEBOOK_v1.1.csv`, sổ mã bác sĩ `v1.5.csv` và đáp án `v0.5.csv`: **16 PASS, 0 FAIL**.
+   - Kiểm tra hạn mức phân bổ loại ca đào tạo (sau khi nới hạn mức `one_supported = 7` theo DEV-034 và `two_supported = 3` theo DEV-048): toàn bộ hạn mức hợp lệ.
+
+2. **Kiểm tra bộ kiểm phiếu tự động v1.4 (`workbook_check_v1.4.py`):**
+   - Chạy `--tu-kiem`: **10 bài kiểm tra đạt PASS (0 vi phạm)**.
+   - Thử nghiệm trên dữ liệu có phiếu ngoài sổ mã (TR17) và phiếu chỉ có mã conditional (TR03):
+     + `dem_khong_ma_chinh = 0`: không có phiếu nào thiếu mã chính do chỉ có conditional.
+     + `dem_ngoai_so_ma = 3`: phát hiện chính xác 3 phiếu ngoài sổ mã tại TR17 (D01, D02, D03), in thông báo hợp lệ được tính vào Fleiss kappa M02 như một hạng mục riêng (không còn bị gán nhãn sai là "nằm ngoài kappa M02" như ở v1.3).
+
+3. **Kiểm tra tính toàn vẹn gói gửi D01:**
+   - Mã băm SHA-256 / MD5:
+     + Phiếu `20261016_WP5_PHIEU_GAN_LAI_D01_v1.1.xlsx`: MD5 = `40f354072e43fe6a0c07004665293827` (khớp 100%).
+     + Thư `20261016_WP5_THU_GAN_LAI_D01_v1.1.md`: MD5 = `85969711f626f8a37124d627c00b6264` (khớp 100%).
+   - Kiểm tra tính năng ô KIỂM TRA trên Excel: Khi để trắng hiện "Còn thiếu...", khi điền đầy đủ 1 ca chuyển "✓ Xong" $\rightarrow$ mục kiểm PENDING chuyển sang **PASS**.
+   - Khoảng cách thời gian test–retest: từ 14/10/2026 đến 12/11/2026 là 29 ngày, vượt xa yêu cầu tối thiểu 14 ngày của DEV-011 và SAP M13.
+
+---
+
+## 3. Chưa làm được
+
+1. **Phê duyệt lâm sàng chính thức từ bác sĩ chuyên khoa bên ngoài:** Bảng duyệt 15 mã (`WP4_CODEBOOK_REVIEW_v1.0.csv`) mới hoàn thành phần tổng hợp ý kiến lâm sàng đã có của D02, D03 đối với N70, N83 và K80. Các mã còn lại (A09, K21, K29, K30, K35, K58, K59, K64, K85, N10, N20, N30) đang chờ phản hồi từ các bác sĩ chuyên khoa tiêu hoá, thận - tiết niệu và truyền nhiễm theo điều phối của Bá Thành.
+2. **Cổng kiểm định đạo đức WP6 vẫn ĐÓNG:** Nhóm đã gửi thư đề nghị tới 2–3 Hội đồng đạo đức (HĐĐĐ), hồ sơ v1.0 đã hoàn thiện danh mục 9 đầu mục tài liệu và cập nhật đầy đủ luật mới, nhưng chưa nhận được văn bản quyết định phê duyệt chính thức có số và ngày. Tuyệt đối chưa thu thập hay đưa bất kỳ ca bệnh nhân thật nào vào nghiên cứu.
+3. **Phản hồi gán lại và ý kiến 5a–5c của D01:** Gói gán lại đã được bàn giao để trưởng nhóm Bá Thành gửi cho D01; kết quả nộp phiếu và trả lời 3 câu hỏi 5a–5c của D01 đang trong thời gian chờ (hạn nộp sau 7 ngày: 19/11/2026).
+
+---
+
+## 4. Giả định đã dùng
+
+1. **Tách biệt quy trình gửi gán lại và hỏi 5a–5c:** Tuân thủ chặt chẽ giả định "không neo tâm lý" (anchoring bias): D01 chỉ được hỏi 3 câu 5a–5c sau khi đã hoàn thành và nộp phiếu gán lại 17 ca. Câu hỏi 5c gửi D01 bám sát nguyên văn tin nhắn thật gửi D02/D03 (chỉ hỏi TR02 và TR17, không đưa TR18 vào để đảm bảo tính so sánh tương đương giữa các bác sĩ).
+2. **Định danh hạng mục ngoài sổ mã trong Kappa M02:** Giả định thống kê của SAP v1.0 và DEV-042 được áp dụng triệt để: trường hợp ngoài sổ mã (`out_of_codebook = true`) được xem là một danh mục phân loại riêng tương tự như `INSUFFICIENT_INFORMATION`, không bị loại khỏi mẫu số tính hệ số Fleiss kappa.
+
+---
+
+## 5. Kết quả âm / điều không như mong đợi
+
+1. **Lượt gán lại 7 ca ngày 15/10 không làm giảm bất đồng:** Sau buổi thảo luận debrief ngày 15/10, 7/7 ca gán lại của cả 3 bác sĩ đều lặp lại y nguyên kết quả của vòng 1 (như đã ghi nhận tại DEV-030 và báo cáo ngày 16/10). Điều này khẳng định nhận xét của Thầy: lượt gán lại làm ngay sau buổi trao đổi chịu ảnh hưởng của trí nhớ ngắn hạn và không chứng minh được độ ổn định của quy trình.
+2. **Tỷ lệ ca một mã supported (`one_supported`) bị vượt trần:** Do quyết định gộp K81 vào K80 của Hội đồng, số ca `one_supported` tăng lên 7 ca (vượt trần 5 ca của hướng dẫn ban đầu), buộc nhóm phải nới lỏng hạn mức theo DEV-034 thay vì viết lại ca bệnh.
+3. **Sự không tương thích của tệp Excel lưu bằng thư viện ngoài:** Các tệp `.xlsx` sinh hoặc lưu bằng thư viện ngoài (như `openpyxl`) không tự động lưu giá trị tính sẵn của công thức Excel, dẫn đến việc ô KIỂM TRA bị trống và script đọc phiếu có nguy cơ bỏ qua kiểm tra nếu không có cơ chế chặn chủ động (đã ghi nhận thành Lỗi 7 cần xử lý dứt điểm ở Đợt B).
+4. **Vấn đề số hiệu DEV và lệch phiên bản tài liệu:** Bản ghi nhận ngày 07/11 bị lệch số phiên bản (tên file v1.1 nhưng tiêu đề ghi v1.2); tham chiếu số DEV trong các bản thư bị lỗi thời so với `DEVIATION_LOG.csv` (dòng cuối thực tế là DEV-049 ngày 05/11). Toàn bộ đã được chấn chỉnh và chuẩn hoá trong đợt nộp ngày 12/11 này.
+
+---
+
+## 6. Đề xuất việc tiếp theo (Chuẩn bị cho ĐỢT B: 13/11 $\rightarrow$ 26/11)
+
+1. **Theo dõi việc nộp phiếu của D01:** Tiếp nhận phiếu gán lại của D01, đưa vào thư mục `du_lieu/20261112_WP5_VONG2_LAN2_v1.0/`, chạy kiểm tra với `workbook_check_v1.2.py` (theo đúng điều kiện gốc); sau đó gửi hỏi ngay 3 câu 5a–5c và cập nhật vào `Y_KIEN_5A_5C_THO_v1.1.md` và `DISAGREEMENT_REGISTER`.
+2. **Triển khai 7 nội dung sửa đổi theo ý kiến Thầy (Việc 6):** Cùng D01–D03 rà soát, sửa đổi đồng bộ hướng dẫn, phiếu, đáp án và cập nhật bằng chứng cho từng dòng trong Bảng 6a.
+3. **Xây dựng bộ 10–20 ca thử nghiệm mới hoàn toàn (Việc 7):** Tuyệt đối không dùng lại 20 ca huấn luyện cũ; áp dụng mẫu siêu dữ liệu 12 trường của Việc 8 để bác sĩ gán nhãn độc lập và đo đạc đầy đủ 5 chỉ số thống kê.
+4. **Đồng bộ với Minh Hiền về các chỉ số thống kê (Việc 9):** Rà soát ma trận 13 chỉ số M01–M13 để đảm bảo phiếu gán nhãn mới thu thập đủ mọi trường dữ liệu cần thiết trước khi bước vào Pilot chính thức.
