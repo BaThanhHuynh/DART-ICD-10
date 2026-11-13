@@ -1,0 +1,7 @@
+2026-11-13T21:22:29+07:00
+Python 3.13.0
+Commit bd4e012ca3ede1870a4fc0f436e9875b4c2db26c
+BaoCao/TriTam/du_lieu/20261109_wp3_bang_7_chi_so_v1.0.py --check
+Exit 0
+PASS: 168 paired rows; 0 worse vs flat, 6 vs CRSVP-3
+Đã tái tạo bảng · đối chiếu với CSV đã lưu sau chuẩn hóa LF · PASS
