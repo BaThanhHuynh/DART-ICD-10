@@ -65,6 +65,15 @@ HNCS Pareto-dominates CRSVP-3 in both `q_mismatch` cells and in
 `unbalanced_40 / overconfident_shift`. It is worse than CRSVP-3 in neither
 `q_mismatch` cell.
 
+> **Correction 2026-11-16 (DEV-052).** The two sentences above read only the four
+> efficiency metrics of this table. On the seven-metric comparison HNCS is **not**
+> Pareto-better than CRSVP-3 in `q_mismatch`: missed expert mass rises +97% / +93%
+> (trees 30 / 40), still inside the locked δ = 0.20 on the mean. Six paired
+> differences are worse in all. Read
+> `BaoCao/TriTam/file_nop/20261113_DECISION_WP3_v2.1.md` for the corrected wording.
+> Code, locked results and the WP3 conclusion (HNCS as a conditional variant) are
+> unchanged.
+
 ## What may and may not be claimed
 
 **May be claimed.** Under model-expert mismatch on 30- and 40-label unbalanced

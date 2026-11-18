@@ -1,0 +1,18 @@
+case_id,annotator_id,round,annotated_at,primary_code,insufficient,time_spent_sec,notes
+TR13,D01,2,2026-11-12,K35,false,360,"Triệu chứng viêm ruột thừa cấp (K35) rất điển hình ở nam giới trẻ tuổi: đau di chuyển về hố chậu phải, tăng khi ho/đi lại. Giới tính nam là căn cứ giải phẫu chắc chắn để Loại trừ các mã phụ khoa N70, N83, N94, O00."
+TR09,D01,2,2026-11-12,N30,false,360,Hội chứng bàng quang cấp rõ rệt. Cảm giác gai lạnh chưa rõ sốt và chưa đau lưng nên N10 chỉ ở mức Cần thêm thông tin theo dõi; N30 nhận 100 điểm. Loại trừ N41 ở nữ.
+TR14,D01,2,2026-11-12,K29,false,360,Đã cắt túi mật giúp loại trừ K81 theo đúng hướng dẫn. Đau rát thượng vị khởi phát sau dùng thuốc giảm đau xương khớp là biểu hiện điển hình của viêm dạ dày do NSAID (K29).
+TR19,D01,2,2026-11-12,K80,false,360,"Cơn đau quặn mật điển hình sau ăn mỡ tự thoái lui trong 1-2 giờ, không sốt -> ủng hộ K80 (100 điểm); K81 ở mức Cần thêm thông tin do chưa có viêm túi mật cấp."
+TR18,D01,2,2026-11-12,N20,false,360,"Cơn đau quặn thận trái điển hình kèm tiểu máu đại thể, kích thích vận động không nằm yên. Rất điển hình cho N20 (100 điểm)."
+TR02,D01,2,2026-11-12,K21,false,360,Triệu chứng GERD kinh điển với biểu hiện thực quản và ngoài thực quản. Gán K21 100 điểm.
+TR10,D01,2,2026-11-12,A09,false,360,Dịch tễ tập thể cùng ăn bún và cùng khởi phát tiêu chảy cấp toàn nước giúp khẳng định tác nhân nhiễm trùng/ngộ độc thức ăn A09 (100 điểm).
+TR07,D01,2,2026-11-12,N30,false,300,"Viêm bàng quang cấp không biến chứng ở nữ trẻ tuổi. N30 nhận 100 điểm, N41 được loại trừ vì người bệnh là nữ."
+TR08,D01,2,2026-11-12,K35,false,360,"Tiền sử cắt toàn bộ tử cung và 2 buồng trứng cho phép loại trừ chắc chắn N70, N83, N94, O00. Đau hố chậu phải di chuyển kèm phản ứng phúc mạc ủng hộ K35 (100 điểm)."
+TR15,D01,2,2026-11-12,K30,false,420,"Thỏa mãn tiêu chuẩn Rome IV cho khó tiêu chức năng K30 (đầy bụng, no sớm > 6 tháng, không dấu hiệu báo động). Nóng rát sau chất kích thích phân bổ 30 điểm cho K29, K30 nhận 70 điểm (mã chính)."
+TR11,D01,2,2026-11-12,N70,false,420,"Hội chứng nhiễm trùng vùng chậu rõ rệt (khí hư hôi, giao hợp đau, sốt 38.5°C) ủng hộ N70 (100 điểm). Vị trí đau hố chậu phải đặt K35 vào diện Cần thêm thông tin."
+TR05,D01,2,2026-11-12,K85,false,480,"Viêm tụy cấp do sỏi mật với tư thế giảm đau cò súng và đau xuyên lưng kinh điển. Phân bổ K85 (80 điểm, mã chính) và K80 (20 điểm - bệnh nền)."
+TR01,D01,2,2026-11-12,N10,false,420,Nhiễm trùng tiểu trên cấp tính xuất phát từ đường tiểu dưới (hai tầng một bệnh). N10 nhận 70 điểm (mã chính) và N30 nhận 30 điểm.
+TR16,D01,2,2026-11-12,K29,false,360,"Đau thượng vị mức độ vừa sau uống rượu, vẫn ăn được cháo phù hợp K29 (100 điểm); K85 ở mức Cần thêm thông tin để theo dõi loại trừ viêm tụy cấp thể nhẹ."
+TR06,D01,2,2026-11-12,N70,false,360,"Tiền sử mổ ruột thừa giúp Loại trừ K35. Dấu hiệu phụ khoa rõ ràng (khí hư hôi, giao hợp đau, sốt nhẹ chiều) ủng hộ N70 (100 điểm)."
+TR20,D01,2,2026-11-12,K58,false,420,"Tiêu chuẩn Rome IV của Hội chứng ruột kích thích (K58): đau bụng liên quan đại tiện và giảm sau đại tiện, thay đổi tính chất phân > 1 năm. Gán K58 100 điểm."
+TR03,D01,2,2026-11-12,K35,false,420,"Đau hố chậu phải cấp tính tăng dần có phản ứng phúc mạc ở nữ trẻ rất ủng hộ K35 (100 điểm). Các mã phụ khoa N70, N83, O00 xếp vào Cần thêm thông tin theo đúng quy tắc."

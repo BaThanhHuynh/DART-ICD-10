@@ -43,6 +43,16 @@ once true remains auditable.
     pass it came from. Evidence:
     `BaoCao/TriTam/du_lieu/20260912_WP3B_HASHSEED_PROBE_v1.0.json` and
     `BaoCao/MinhHien/file_nop/20260915_WP8_H4_WP3B_CONFIRMATORY_REVIEW_v0.1.md`.
+12. **No research ethics committee has reviewed or approved this study (DEV-057, 2026-11-18).**
+    On the advisor's direction, the inquiry letters to ethics committees were not sent. The
+    pilot rests instead on the agreement of Saigon Healthcare General Clinic (doctors may
+    annotate; the clinic is the collaborating site; its agreement stands in for committee
+    review) plus the advisor's email. As of 2026-11-18 the clinic's agreement is verbal and
+    neither document is in the repository, so the WP6 gate is closed. No report, slide or paper
+    may say the study was reviewed, approved or exempted by an ethics committee (HĐĐĐ). State
+    what exists: the clinic's written agreement (once it exists) and the advisor's direction.
+    The clinic's document is itself not an ethics committee decision. Request letter and form:
+    `BaoCao/BaThanh/file_nop/20261118_WP6_THU_XIN_VAN_BAN_SAIGON_HEALTHCARE_v1.0.md`.
 
 ## Resolved in the 2026-09-01 release
 

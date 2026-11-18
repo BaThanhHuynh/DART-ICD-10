@@ -700,6 +700,21 @@ class GoNoGoReportTests(unittest.TestCase):
                                 ("khong ap dung", "khong co can tren huu han"), c)
                 self.assertTrue(c["method"], c)
 
+    def test_g1b_is_read_on_the_case_bootstrap_interval_dev055(self):
+        """Codes within a case are not independent (Minh Hien, M10-c, 12/11/2026).
+
+        Clustered example: 15 cases agree on all 5 codes, 3 on none -> 75/90.
+        Wilson treats the 90 codes as independent and matches; the case bootstrap
+        puts the lower bound under 0.72, so the clause is grey.
+        """
+        self.assertEqual(ap._m12(75, 90, 0.80, 0.08), "khop")
+        res = dict(self.res, M10=(75, 90), M10_bootstrap_ci=(0.667, 0.944, 0))
+        g1b = ap.go_nogo(res, self.g2)[-1]["clauses"][1]
+        self.assertEqual(g1b["id"], "G1b")
+        self.assertTrue(g1b["method"].startswith("bootstrap theo ca"), g1b["method"])
+        self.assertEqual(g1b["ci"], "[0.667, 0.944]")
+        self.assertEqual(g1b["reading"], "vung_xam")
+
     def test_p90_is_printed_but_descriptive_after_dev010(self):
         g1d = self.rows[-1]["clauses"][-1]
         self.assertEqual((g1d["id"], g1d["reading"]), ("G1d", "mo_ta"))
@@ -886,6 +901,14 @@ class ThresholdsFileTests(unittest.TestCase):
         with self.assertRaises(ap.ThresholdsError) as caught:
             ap.load_thresholds(self._write(raw))
         self.assertIn("grey_margin", str(caught.exception))
+
+    def test_a_file_that_drops_the_g1b_case_bootstrap_stops_the_run(self):
+        """DEV-055: the file, not the script, says G1b is read on the case bootstrap."""
+        raw = json.loads(json.dumps(self.raw))
+        raw["reading_rule"]["proportion_rule"]["ci_by_clause"] = {}
+        with self.assertRaises(ap.ThresholdsError) as caught:
+            ap.load_thresholds(self._write(raw))
+        self.assertIn("G1b", str(caught.exception))
 
     def test_the_script_carries_no_threshold_of_its_own(self):
         source = (ROOT / "experiments" / "analyze_pilot.py").read_text(encoding="utf-8")

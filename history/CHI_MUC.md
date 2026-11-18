@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-08T14:06:58. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-18T16:30:25. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**117 mã mục trong 14 tệp.**
+**128 mã mục trong 16 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -102,6 +102,17 @@
 | `16.36` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 85 | Việc còn treo (thay 16.34) |
 | `16.37` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 98 | Quyết định 5a (phương án A): đáp án v0.5, TR11 K35 «Cần thêm» (DEV-048); hồ sơ WP6 v0.5, WP11 outline trỏ sổ m |
 | `16.38` | [`2026-10-16_phan3.md`](2026-10-16_phan3.md) | 112 | Việc còn treo (thay 16.36) |
+| `16.39` | [`2026-11-16.md`](2026-11-16.md) | 1 | Bá Thành giao việc 2–7 cho trợ lý quyết thay: QĐ10–QĐ15, DEV-050..DEV-056, D01 v1.1 |
+| `16.40` | [`2026-11-16.md`](2026-11-16.md) | 11 | WP8 v1.1 (DEV-055): G1b đọc trên CI bootstrap theo ca, không đổi ngưỡng |
+| `16.41` | [`2026-11-16.md`](2026-11-16.md) | 20 | WP3: hiệu đính câu Pareto trong `docs/DECISION_WP3.md` (DEV-052), đẩy tag `v1.0-wp3-confirmatory` |
+| `16.42` | [`2026-11-16.md`](2026-11-16.md) | 25 | D10 báo cáo tuần (.md + .docx) và ba tệp nhận xét cho Minh Hiền, Trí Tâm, Văn Hoàng |
+| `16.43` | [`2026-11-16.md`](2026-11-16.md) | 34 | Việc còn treo |
+| `18.1` | [`2026-11-18.md`](2026-11-18.md) | 1 | WP6 đổi hướng: bỏ thư hỏi HĐĐĐ, Phòng khám Đa khoa Saigon Healthcare thay vai (QĐ16, DEV-057) |
+| `18.2` | [`2026-11-18.md`](2026-11-18.md) | 12 | Làm ba việc của Bá Thành: tìm email GVHD, soạn thư xin văn bản phòng khám, ghi cấm tuyên bố |
+| `18.3` | [`2026-11-18.md`](2026-11-18.md) | 23 | Nhận xét v1.1 cho Minh Hiền, Văn Hoàng, Trí Tâm (kiểm lại 18/11, bản .md + .docx để gửi) |
+| `18.4` | [`2026-11-18.md`](2026-11-18.md) | 41 | Hướng dẫn v1.2 cho ba thành viên (viết lại v1.1 cho dễ làm) và bốn phát hiện khi chạy thử |
+| `18.5` | [`2026-11-18.md`](2026-11-18.md) | 57 | Lưu cách viết hướng dẫn thành viên vào docs/knowledge để lần sau làm luôn, không hỏi lại |
+| `18.6` | [`2026-11-18.md`](2026-11-18.md) | 65 | Việc còn treo |
 | `21.1` | [`2026-10-21.md`](2026-10-21.md) | 3 | Đính chính HĐĐĐ: chưa hội đồng nào nhận hồ sơ — hồ sơ WP6 v0.6, biên bản v1.9, thư gửi thầy v1.0 |
 | `21.2` | [`2026-10-21.md`](2026-10-21.md) | 21 | Mười commit kéo về 16/10–20/10 (Trí Tâm tuần 06, Minh Hiền 17/10) và việc họ chờ Bá Thành |
 | `21.3` | [`2026-10-21.md`](2026-10-21.md) | 31 | Việc còn treo (thay 16.38) |

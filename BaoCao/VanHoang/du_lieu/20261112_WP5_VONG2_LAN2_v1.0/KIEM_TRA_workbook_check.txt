@@ -1,0 +1,4 @@
+bản gộp VONG1_v1.0 + thư mục này
+Phieu khong co ma chinh ma khong phai insufficient: 3 (hop le theo VH-6, nhung nam ngoai kappa M02 - phai bao cao)
+VI PHAM: annotations.csv: out_of_codebook_flag bat nhung thieu cot out_of_codebook
+KHONG DAT - 1 vi pham - C:\Users\dell\AppData\Local\Temp\gop_vong1_v2lan2

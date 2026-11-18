@@ -134,6 +134,10 @@ def load_thresholds(path: Path = THRESHOLDS_FILE) -> dict[str, Any]:
     else:
         out["margin"] = float(margin)
 
+    if rule.get("proportion_rule", {}).get("ci_by_clause", {}).get("G1b") != "bootstrap_theo_ca_95":
+        problems.append("reading_rule.proportion_rule.ci_by_clause.G1b phai la "
+                        "'bootstrap_theo_ca_95' (DEV-055)")
+
     ci_only = rule.get("ci_only_rule", {})
     if sorted(ci_only.get("applies_to", [])) != sorted(CI_ONLY_CLAUSES):
         problems.append(
@@ -224,18 +228,21 @@ def wilson(k: int, n: int, z: float = Z) -> tuple[float, float]:
     return centre - half, centre + half
 
 
-def verdict(k: int, n: int, threshold: float, margin: float) -> str:
+def verdict(k: int, n: int, threshold: float, margin: float,
+            ci: tuple[float, float] | None = None) -> str:
     """M12, the generic reading rule of go/no-go section 1.
 
     The margin is the grey margin of that section (8 points), passed in from
     governance/WP8_THRESHOLDS.json; this function holds no number of its own.
+    The interval is Wilson unless the caller passes another one (G1b: the case
+    bootstrap, DEV-055).
 
     An empty denominator is not a verdict of any kind; say so rather than
     returning something a reader could mistake for a measurement.
     """
     if n <= 0:
         return "khong_xac_dinh"
-    lo, hi = wilson(k, n)
+    lo, hi = ci or wilson(k, n)
     if k / n >= threshold and lo >= threshold - margin:
         return "dat"
     if hi < threshold:
@@ -1144,9 +1151,10 @@ def _rate(k: int, n: int) -> tuple[str, str]:
     return f"{k}/{n} = {k / n:.3f}", _ci(*wilson(k, n))
 
 
-def _m12(k: int, n: int, threshold: float, margin: float) -> str:
+def _m12(k: int, n: int, threshold: float, margin: float,
+         ci: tuple[float, float] | None = None) -> str:
     """M12 for an 'at least threshold' observation, in the vocabulary of the tree."""
-    v = verdict(k, n, threshold, margin)
+    v = verdict(k, n, threshold, margin, ci)
     return {"dat": "khop", "khong_dat_ro": "khong_khop"}.get(v, v)
 
 
@@ -1273,10 +1281,10 @@ def go_nogo(res: dict[str, Any], g2: dict[str, Any],
         _clause("G1a", "bat dong thuc chat tren N_ca", est, ci, "Wilson",
                 f">= {t['G1_substantive_disagreement']:.2f}",
                 _m12(k, n, t["G1_substantive_disagreement"], margin), "M12"),
-        _clause("G1b", "agreement nhan lop (hop hai luot)", est10, ci10,
-                f"Wilson; kiem cheo bootstrap theo ca {_ci(blo, bhi)}",
+        _clause("G1b", "agreement nhan lop (hop hai luot)", est10, _ci(blo, bhi),
+                f"bootstrap theo ca (DEV-055); Wilson doi chieu {ci10}",
                 f">= {t['G1_class_label_retest']:.2f}",
-                _m12(k10, n10, t["G1_class_label_retest"], margin), "M12"),
+                _m12(k10, n10, t["G1_class_label_retest"], margin, (blo, bhi)), "M12"),
         _clause("G1c", f"ty le JSD > {t['G1_js_median']:.2f} (trung vi <= {t['G1_js_median']:.2f})",
                 estt, cit, "Wilson", "<= 0.50 cua ty le",
                 read_ci_only(tlo, thi, ops["G1c"], half), CI_ONLY),
@@ -1548,7 +1556,7 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
     line("M07 Spearman gop", f"{_num(res['M07'])}  CI95 {_ci(slo, shi)} bootstrap  <- G5")
     blo, bhi, _ = res["M10_bootstrap_ci"]
     line("M10 agreement nhan lop", _fmt_rate(*res["M10"]) + "   <- G1")
-    line("M10 kiem cheo bootstrap theo ca", f"CI95 {_ci(blo, bhi)}  (SAP 5.10: Wilson hep hon thuc te)")
+    line("M10 bootstrap theo ca (doc G1b)", f"CI95 {_ci(blo, bhi)}  (DEV-055: Wilson hep hon thuc te)")
     if sbad:
         print(f"       {sbad} resample Spearman khong xac dinh da bi loai")
     for level, (k, n) in res["retest_primary"].items():
@@ -1623,7 +1631,7 @@ _VI = (
     ("khong ap dung", "không áp dụng"), ("khong co can tren huu han", "không có cận trên hữu hạn"),
     ("dem tren ca luoi da dinh truoc, moi o da co MCSE", "đếm trên cả lưới đã định trước, mỗi ô đã có MCSE"),
     ("thong ke thu tu; ty le JSD > 0.25:", "thống kê thứ tự; tỷ lệ JSD > 0,25:"),
-    ("kiem cheo bootstrap theo ca", "kiểm chéo bootstrap theo ca"),
+    ("; Wilson doi chieu", "; Wilson đối chiếu"),
 )
 
 
