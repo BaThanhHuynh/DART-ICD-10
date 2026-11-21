@@ -381,9 +381,9 @@ class SchemaValidationTests(unittest.TestCase):
     def _valid(self):
         return (
             [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 14)],
-            _plaus("C1", "D01", 1, [("YY1.1", 60), ("YY1.2", 40)])
-            + _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
-            + _plaus("C1", "D01", 2, [("YY1.1", 100)]),
+            _plaus("C1", "D01", 1, [("K29", 60), ("K30", 40)])
+            + _plaus("C1", "D01", 1, [("K80", 0)], klass="conditional")
+            + _plaus("C1", "D01", 2, [("K29", 100)]),
         )
 
     def test_the_minimal_valid_fixture_passes(self):
@@ -418,25 +418,25 @@ class SchemaValidationTests(unittest.TestCase):
         self.assertIn("khong phai ngay ISO", ap.validate(_tables(annotations, []), _config())[0])
 
     def test_a_conditional_code_carrying_points_is_rejected(self):
-        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
-                        + _plaus("C1", "D01", 1, [("ZZ1.1", 10)], klass="conditional"))
+        plausibility = (_plaus("C1", "D01", 1, [("K29", 100)])
+                        + _plaus("C1", "D01", 1, [("K80", 10)], klass="conditional"))
         problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
         self.assertEqual(len(problems), 1)
         self.assertIn("conditional co 10 diem", problems[0])
 
     def test_a_contradicted_code_carrying_points_is_rejected(self):
-        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
-                        + _plaus("C1", "D01", 1, [("ZZ1.1", 5)], klass="contradicted"))
+        plausibility = (_plaus("C1", "D01", 1, [("K29", 100)])
+                        + _plaus("C1", "D01", 1, [("K80", 5)], klass="contradicted"))
         problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
         self.assertIn("contradicted co 5 diem", problems[0])
 
     def test_supported_points_that_do_not_sum_to_100_are_rejected(self):
-        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 60), ("YY1.2", 30)])
+        plausibility = _plaus("C1", "D01", 1, [("K29", 60), ("K30", 30)])
         problems = ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config())
         self.assertIn("tong diem supported = 90", problems[0])
 
     def test_an_insufficient_annotation_with_a_supported_code_is_rejected(self):
-        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100)])
+        plausibility = _plaus("C1", "D01", 1, [("K29", 100)])
         annotations = [_ann("C1", "D01", 1, 0, insufficient=True)]
         self.assertIn("INSUFFICIENT nhung co ma supported",
                       ap.validate(_tables(annotations, plausibility), _config())[0])
@@ -444,19 +444,19 @@ class SchemaValidationTests(unittest.TestCase):
     def test_a_case_with_only_conditional_codes_is_legal(self):
         """A_sup can be empty without the case being INSUFFICIENT (WP4 assumption 1);
         the primary code is then left empty (VH-6 a)."""
-        plausibility = _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
+        plausibility = _plaus("C1", "D01", 1, [("K80", 0)], klass="conditional")
         self.assertEqual(ap.validate(_tables([_ann("C1", "D01", 1, 0)], plausibility), _config()), [])
 
     def test_duplicate_keys_are_rejected_in_both_tables(self):
         annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 1, 0)]
-        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100), ("YY1.1", 100)])
+        plausibility = _plaus("C1", "D01", 1, [("K29", 100), ("K29", 100)])
         problems = ap.validate(_tables(annotations, plausibility), _config())
         self.assertEqual(sum("trung khoa" in p for p in problems), 2)
 
     def test_a_mistyped_class_or_fractional_points_are_rejected(self):
         """'Supported' with a capital S would otherwise drop out of A_sup silently."""
-        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)], klass="Supported")
-                        + _plaus("C2", "D01", 1, [("YY1.1", "33.5")]))
+        plausibility = (_plaus("C1", "D01", 1, [("K29", 100)], klass="Supported")
+                        + _plaus("C2", "D01", 1, [("K29", "33.5")]))
         annotations = [_ann("C1", "D01", 1, 0), _ann("C2", "D01", 1, 0)]
         problems = ap.validate(_tables(annotations, plausibility), _config())
         self.assertTrue(any("class = 'Supported'" in p for p in problems))
@@ -464,7 +464,7 @@ class SchemaValidationTests(unittest.TestCase):
 
     def test_every_violation_is_listed_not_only_the_first(self):
         annotations = [_ann("C1", "D01", 1, 0), _ann("C1", "D01", 2, 3)]
-        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 50)])
+        plausibility = _plaus("C1", "D01", 1, [("K29", 50)])
         self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 2)
 
     def test_analyse_stops_instead_of_skipping(self):
@@ -584,6 +584,25 @@ class OutOfCodebookTests(unittest.TestCase):
         self.assertEqual(results["all_cases"], (100, 100, 100))
         self.assertEqual(results["in_codebook"], (95, 95, 95))
 
+    def test_the_reports_print_m09_on_both_denominators(self):
+        """Q-D (go/no-go v1.1, DEV-056 e): G1a keeps the DEV-013 denominator, N_ca minus
+        the out-of-codebook cases; both reports also print M09 on the whole N_ca."""
+        config = _config(out_of_codebook_flag=True, out_of_codebook_denominator="in_codebook")
+        res = ap.analyse(_fake_tables(), config)
+        self.assertTrue("M09_all_cases" in res, "analyse() chua tinh M09 tren toan bo N_ca (Q-D)")
+        (k, n), (k_all, n_all) = res["M09"], res["M09_all_cases"]
+        self.assertEqual((n, n_all), (res["N_ca"] - res["N_ooc"], res["N_ca"]))
+        self.assertNotEqual(n, n_all)
+        g2 = ap.read_g2(thresholds=T)
+        rows = ap.go_nogo(res, g2, T)
+        out = io.StringIO()
+        with mock.patch("sys.stdout", out):
+            ap.report(res, config, rows)
+        for text in (out.getvalue(), ap.report_md(res, config, rows, Path("du_lieu"), {}, g2)):
+            m09 = [line for line in text.splitlines() if "M09" in line]
+            self.assertTrue(any(f"{k}/{n}" in line for line in m09), m09)
+            self.assertTrue(any(f"{k_all}/{n_all}" in line for line in m09), m09)
+
 
 class NoPrimaryCodeTests(unittest.TestCase):
     def test_a_vote_with_no_primary_code_is_counted_not_hidden(self):
@@ -594,8 +613,12 @@ class NoPrimaryCodeTests(unittest.TestCase):
         tables = _fake_tables()
         base = ap.analyse(_fake_tables(), _config())["N_no_primary"]
         self.assertEqual(base, 3)
+        # A case already in disagreement, so it already has its debrief row: blanking
+        # a primary code elsewhere creates a disagreement with no debrief (DEV-056 a).
+        disagreed = ap.disagreement_cases(tables["annotations"])
         row = next(r for r in tables["annotations"]
-                   if r["round"] == "1" and r["insufficient"] == "false" and r["primary_code"])
+                   if r["round"] == "1" and r["insufficient"] == "false" and r["primary_code"]
+                   and r["case_id"] in disagreed)
         row["primary_code"] = ""
         self.assertEqual(ap.analyse(tables, _config())["N_no_primary"], base + 1)
 
@@ -1238,24 +1261,24 @@ class PrimaryCodeAndDebriefSchemaTests(unittest.TestCase):
     """
 
     def test_a_primary_code_outside_its_own_ballot_is_rejected(self):
-        plausibility = _plaus("C1", "D01", 1, [("YY1.1", 100)])
-        ok = [_ann("C1", "D01", 1, 0, primary_code="YY1.1")]
-        bad = [_ann("C1", "D01", 1, 0, primary_code="YY2.1")]
+        plausibility = _plaus("C1", "D01", 1, [("K29", 100)])
+        ok = [_ann("C1", "D01", 1, 0, primary_code="K29")]
+        bad = [_ann("C1", "D01", 1, 0, primary_code="K35")]
         self.assertEqual(ap.validate(_tables(ok, plausibility), _config()), [])
         problems = ap.validate(_tables(bad, plausibility), _config())
         self.assertEqual(len(problems), 1)
         self.assertIn("VH-6", problems[0])
 
     def test_the_ballot_is_the_annotators_own_not_the_cases(self):
-        """D02 supporting YY2.1 does not license D01 to name it."""
-        plausibility = (_plaus("C1", "D01", 1, [("YY1.1", 100)])
-                        + _plaus("C1", "D02", 1, [("YY2.1", 100)]))
-        annotations = [_ann("C1", "D01", 1, 0, primary_code="YY2.1")]
+        """D02 supporting K35 does not license D01 to name it."""
+        plausibility = (_plaus("C1", "D01", 1, [("K29", 100)])
+                        + _plaus("C1", "D02", 1, [("K35", 100)]))
+        annotations = [_ann("C1", "D01", 1, 0, primary_code="K35")]
         self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 1)
 
     def test_a_primary_code_on_a_conditional_only_ballot_is_rejected(self):
-        plausibility = _plaus("C1", "D01", 1, [("ZZ1.1", 0)], klass="conditional")
-        annotations = [_ann("C1", "D01", 1, 0, primary_code="ZZ1.1")]
+        plausibility = _plaus("C1", "D01", 1, [("K80", 0)], klass="conditional")
+        annotations = [_ann("C1", "D01", 1, 0, primary_code="K80")]
         self.assertEqual(len(ap.validate(_tables(annotations, plausibility), _config())), 1)
 
     def _debrief(self, *rows):
