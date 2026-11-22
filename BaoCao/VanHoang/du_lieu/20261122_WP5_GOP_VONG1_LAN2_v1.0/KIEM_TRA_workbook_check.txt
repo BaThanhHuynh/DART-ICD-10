@@ -1,0 +1,5 @@
+Lenh: .venv/Scripts/python.exe BaoCao/VanHoang/du_lieu/20261112_WP5_workbook_check_v1.4.py --du-lieu BaoCao/VanHoang/du_lieu/20261122_WP5_GOP_VONG1_LAN2_v1.0
+Ngay: 2026-11-22 - Commit: 722936a
+Phieu khong co ma chinh ma khong phai insufficient: 0 (hop le theo VH-6, nhung nam ngoai kappa M02 - phai bao cao)
+Phieu ngoai so ma: 3 (hop le theo DEV-042, duoc tinh vao kappa M02 nhu mot hang muc rieng)
+DAT - 0 vi pham - BaoCao/VanHoang/du_lieu/20261122_WP5_GOP_VONG1_LAN2_v1.0
