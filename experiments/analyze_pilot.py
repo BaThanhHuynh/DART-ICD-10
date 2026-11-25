@@ -56,6 +56,8 @@ Z = 1.959963984540054  # two-sided 95%
 # therefore stops the run: falling back to a built-in default would rebuild the
 # exact failure the file was created to end.
 THRESHOLDS_FILE = ROOT / "governance" / "WP8_THRESHOLDS.json"
+# WP4 codebook, locked 2026-10-16 (v1.0, DEV-033); current v1.1 (DEV-045), 15 codes.
+CODEBOOK_FILE = ROOT / "BaoCao" / "VanHoang" / "du_lieu" / "WP4_CODEBOOK_v1.1.csv"
 
 # Clause -> the flat name the report uses. The clause ids are the ones of
 # go/no-go section 2, so a renamed or dropped clause in the JSON stops the run
@@ -94,6 +96,12 @@ def _clause_node(raw: dict[str, Any], row: str, clause: str, problems: list[str]
         problems.append(f"thieu rows.{row}.clauses.{clause}.{needs}")
         return None
     return node
+
+
+def load_codebook(path: Path = CODEBOOK_FILE) -> frozenset[str]:
+    """The current_code column of the locked WP4 codebook (DEV-056 c)."""
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        return frozenset(row["current_code"].strip() for row in csv.DictReader(handle))
 
 
 def load_thresholds(path: Path = THRESHOLDS_FILE) -> dict[str, Any]:
@@ -526,9 +534,11 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
       debrief       one row per case · cause (and cause_secondary when filled)
                     in the workbook v1.2 vocabulary
 
-    Deliberately NOT checked: codes belong to the WP4 codebook (not locked yet).
+      codebook      every plausibility code and primary code is a current_code of
+                    the locked WP4 codebook v1.1 (DEV-056 c)
     """
     problems: list[str] = []
+    codebook = load_codebook()
     try:
         ooc_on = _ooc_denominator(config) is not None
     except ValueError as exc:
@@ -595,6 +605,8 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
         if key + (row["code"],) in pseen:
             problems.append(f"{where}: trung khoa (case, annotator, round, code) = {key + (row['code'],)}")
         pseen.add(key + (row["code"],))
+        if row["code"] not in codebook:
+            problems.append(f"{where}: ma {row['code']!r} khong co trong so ma WP4 v1.1 (codebook, DEV-056)")
         klass = row.get("class", "")
         if klass not in SCHEMA_CLASSES:
             problems.append(f"{where}: class = {klass!r}, phai thuoc {SCHEMA_CLASSES}")
@@ -625,6 +637,9 @@ def validate(tables: dict[str, Any], config: dict[str, Any]) -> list[str]:
         if rnd not in ("1", "2") or not primary:
             continue
         key = (row["case_id"], row["annotator_id"], int(rnd))
+        if primary not in codebook:
+            problems.append(f"annotations.csv ban ghi {i}: primary_code = {primary!r} khong co trong "
+                            "so ma WP4 v1.1 (codebook, DEV-056)")
         if primary not in supported_codes.get(key, set()):
             problems.append(f"annotations.csv ban ghi {i}: primary_code = {primary!r} khong nam trong "
                             f"tap supported cua chinh phieu {key} (huong dan 9.3, VH-6 phuong an a)")
@@ -1336,7 +1351,9 @@ def decision_path(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
             stop = name
         elif status[name] == "chua_xac_dinh":
             roles[name] = "undetermined"
-            if name not in CUMULATIVE:
+            # DEV-056 (d), T4: a G2 left undetermined only because G1 cannot be read
+            # does not stop the reading; it stops at G1, the row that is the cause.
+            if name not in CUMULATIVE and not (name == "G2" and status["G1"] == "chua_xac_dinh"):
                 stop = name
         else:
             roles[name] = "no_match"
@@ -1376,6 +1393,20 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
             thresholds: dict[str, Any] | None = None) -> dict[str, Any]:
     t = load_thresholds() if thresholds is None else thresholds
     problems = validate(tables, config)
+    # DEV-056 (a), (b): a missing debrief or adjudication row would shrink the
+    # denominator of M01 (N_bd) or of M05/M09 (N_ca) without a word, so both stop.
+    round_one = [r for r in tables["annotations"] if str(r.get("round", "")).strip() == "1"]
+    debriefed = {r["case_id"] for r in tables.get("debrief") or []}
+    missing = sorted(disagreement_cases(round_one) - debriefed)
+    if missing:
+        problems.append(f"debrief.csv: {len(missing)} ca bat dong thieu dong debrief ({', '.join(missing)})"
+                        " - mau so N_bd cua M01 se co lai lang le (DEV-056 a)")
+    adjudicated = {r["case_id"] for r in tables.get("adjudication") or []}
+    if adjudicated:
+        missing = sorted({r["case_id"] for r in round_one} - adjudicated)
+        if missing:
+            problems.append(f"adjudication.csv: {len(missing)} ca thieu dong phan xu ({', '.join(missing)})"
+                            " - mau so N_ca cua M05/M09 se co lai lang le (DEV-056 b)")
     record = tables.get("retest_list")
     if record is not None:
         problems += check_retest_list(tables["annotations"], record, config)
@@ -1399,6 +1430,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
     status = case_status(adjudication, annotations, config)
     ooc_cases = {case for case, (_insufficient, ooc) in status.items() if ooc}
     a_sup = _final_sets(adjudication, plausibility, annotations)
+    a_sup_all_cases = a_sup      # Q-D: M09 is also printed on the whole N_ca (DEV-056 e)
     if _ooc_denominator(config) == "in_codebook":
         a_sup = {case: codes for case, codes in a_sup.items() if case not in ooc_cases}
 
@@ -1452,6 +1484,7 @@ def analyse(tables: dict[str, Any], config: dict[str, Any],
         "M03": m03_insufficient(adjudication, annotations, config),
         "M05": m05_multi_support(a_sup),
         "M09": m09_substantive(a_sup, debrief),
+        "M09_all_cases": m09_substantive(a_sup_all_cases, debrief),
         "M06_values": js_values,
         "M06_tail_g1": m06_m11_tail(js_values, t["G1_js_median"]),
         "M06_tail_g5": m06_m11_tail(js_values, t["G5_js_median"]),
@@ -1526,6 +1559,8 @@ def report(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[str,
 
     block("KHOI 2 - AMBIGUITY")
     line("M05 ty le |A_sup| > 1", _fmt_rate(*res["M05"]) + "   <- G4")
+    line("M09 bat dong thuc chat", _fmt_rate(*res["M09"]) + f"   <- G1a, mau so {denominator or 'N_ca'}")
+    line("M09 tren toan bo N_ca (Q-D)", _fmt_rate(*res["M09_all_cases"]) + "   (doi chieu, khong doc G1a)")
     line("phan bo |A_sup|", "  ".join(f"{k}:{v}" for k, v in res["A_sup_sizes"].items()))
     qv = sorted(res["q_vote_entropy"])
     line("entropy q_vote, vong 1, full",
@@ -1790,6 +1825,10 @@ def report_md(res: dict[str, Any], config: dict[str, Any], rows: Sequence[dict[s
     add("")
 
     add("## 4. Phân bố `A_sup`, `A_cond`, `q_sup` và insufficient")
+    add("")
+    (k9, n9), (k9a, n9a) = res["M09"], res["M09_all_cases"]
+    add(f"M09 (bất đồng thực chất): **{k9}/{n9}** trên mẫu số `{denominator or 'N_ca'}` — số G1a đọc (DEV-013) · "
+        f"{k9a}/{n9a} trên toàn bộ `N_ca` — chỉ để đối chiếu (Q-D, go/no-go v1.1).")
     add("")
     add("| \\|`A_sup`\\| | " + " | ".join(str(k) for k in sizes) + " |")
     add("|---|" + "---|" * len(sizes))

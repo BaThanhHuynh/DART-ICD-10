@@ -48,4 +48,4 @@ Ba câu hỏi Tâm nêu ngày 09/11. Bá Thành chấp nhận cả ba đề xu�
 - Sau B1: sửa hướng dẫn theo nguyên nhân bất đồng, không sửa nhãn tập huấn. Bá Thành chốt phiên bản, ngày khóa hướng dẫn cùng biểu mẫu trước lượt chính. Không bắt đầu đọc chính khi chưa khóa.
 - Lượt chính: hai phiếu riêng, khóa SHA-256 trước đối chiếu. Tính đồng thuận thô, kappa ba nhãn và CI trước phân xử; công bố mẫu số, giữ nguyên uncertain. Sau đó ghi xung đột, lý do nguyên văn, người phân xử, ngày và căn cứ riêng. Không loại cuối khi còn câu hỏi chưa giải quyết.
 
-**Dòng nộp:** v2.2 chốt ba quy tắc và bảng mã duy nhất (DEV-054) · PENDING Hiền rà hình thức trước khi phát phiếu B1 · bản khóa lượt chính ra sau B1.
+**Dòng nộp:** v2.2 chốt ba quy tắc và bảng mã duy nhất (DEV-054) · Minh Hiền rà hình thức ngày 25/11/2026: FAIL — dòng 15 (uncertain không nói «đúng một» mã U như exclude); dòng 33 (lệnh grep tên bảng mã cũ vẫn ra dòng này, dù chỉ là câu ngừng dùng); dòng 41 (survey liên quan nhưng chưa truy được bài gốc B: include hay uncertain); dòng 45 (U02 có bắt buộc fulltext_needed = true không); dòng 47 («chạy kiem, rồi khoa» không ghi đường dẫn script) · bản khóa lượt chính ra sau B1.

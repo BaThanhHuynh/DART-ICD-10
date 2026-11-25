@@ -37,18 +37,12 @@ from typing import Any, Sequence
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Placeholder labels. They mirror the ICD *shape* -- one chapter character, a
-# three-character group, then a fuller code -- because the analysis truncates to
-# all three levels and flat labels would make those levels indistinguishable.
-# They are deliberately NOT valid ICD-10 (real codes are one letter plus digits,
-# never two letters): the pilot codebook is WP4, it belongs to the data and
-# annotation owner, and it has not been written. Nothing here proposes one.
-FAKE_CODES = [
-    f"{chapter}{chapter}{group}.{leaf}"
-    for chapter in ("Y", "Z")
-    for group in (1, 2, 3, 4)
-    for leaf in (1, 2)
-]
+# The codes of the locked WP4 codebook v1.1 (DEV-045), the only codes
+# analyze_pilot.validate accepts (DEV-056 c). Until 2026-11-21 these were YY*/ZZ*
+# placeholders, written before the codebook existed.
+with (ROOT / "BaoCao" / "VanHoang" / "du_lieu" / "WP4_CODEBOOK_v1.1.csv").open(
+        encoding="utf-8-sig", newline="") as _handle:
+    FAKE_CODES = sorted(row["current_code"].strip() for row in csv.DictReader(_handle))
 # Workbook v1.2 vocabulary (gia_tri_hop_le.json), not the "genuine_clinical" of
 # schema v0.1 -- the old label is what hid the M09 mismatch until 2026-09-26.
 CAUSES = ("guideline_error", "taxonomy_error", "substantive_clinical_disagreement")
