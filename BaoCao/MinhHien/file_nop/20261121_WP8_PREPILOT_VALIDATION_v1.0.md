@@ -1,6 +1,6 @@
 # WP8 — Kiểm script phân tích pilot trước khi có dữ liệu thật (D09), v1.0
 
-Lập 21/11/2026 (hạn 26/11) · Minh Hiền · việc 5 theo hướng dẫn Bá Thành 18/11 (v1.2)
+Lập 21/11/2026, cập nhật 25/11/2026 (mục 5, điểm 3) (hạn 26/11) · Minh Hiền · việc 5 theo hướng dẫn Bá Thành 18/11 (v1.2)
 
 **Một dòng nộp:** gom bằng chứng `experiments/analyze_pilot.py` đã được kiểm logic và đã sửa các chỗ tìm thấy, trước khi
 có ca pilot nào · kiểm bằng logic test v1.1 và bộ test repo, chạy lại ở commit dưới đây · **PASS** (0 FAIL, 0 ERROR).
