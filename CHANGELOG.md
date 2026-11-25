@@ -3,6 +3,28 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-11-16
+
+### Code and tests
+
+- No change (DEV-052, DEV-053, DEV-054).
+
+### Data
+
+- WP2 master registry v2.2 locked at 726 records, 719 eligible; SHA-256 recorded in DEV-053.
+  The 9 legacy_seed records remain under other sources, with abstracts to be supplied separately (DEV-053).
+
+### Protocol
+
+- WP2 screening guideline v2.2 establishes three scope rules and MA_LOAI_E v1.0 as the code table (DEV-054).
+  MA_LY_DO v0.1 is retired and retained as history; v2.2 is the B1 training version pending form review (DEV-054).
+
+### Results
+
+- DECISION_WP3 v2.1 wording correction accepted; a dated erratum accompanies the original CRSVP-3 table (DEV-052).
+  HNCS has greater missed expert mass in q_mismatch (+97.24% / +92.71% on trees 30 / 40); the conditional
+  decision against flat remains 2/12 beneficial and 0/12 harmful (DEV-052).
+
 ## Unreleased — 2026-10-21
 
 ### Code and tests
