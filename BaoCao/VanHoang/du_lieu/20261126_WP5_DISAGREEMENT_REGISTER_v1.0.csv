@@ -1,0 +1,3 @@
+id,case_id,label_D01,label_D02,label_D03,label_key,raised_by,cause,evidence,date,decided_by,decision
+BD001,TR01,K35,K35,K35,K35,D01,guideline_error,"BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG1_v1.0.md",2026-11-10,D01,keep
+BD002,TR02,N70,N70,N70,N70,D02,taxonomy_error,"BaoCao/VanHoang/file_nop/20261014_WP5_BAO_CAO_VONG2_v1.0.md",2026-11-12,D02,keep
