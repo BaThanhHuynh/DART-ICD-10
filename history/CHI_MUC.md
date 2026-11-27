@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-18T16:30:25. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-27T15:30:49. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**128 mã mục trong 16 tệp.**
+**147 mã mục trong 20 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -136,3 +136,22 @@
 | `22.12` | [`2026-10-22.md`](2026-10-22.md) | 162 | Việc còn treo (thay 22.10) |
 | `22.13` | [`2026-10-22.md`](2026-10-22.md) | 176 | Báo cáo: nguồn WP2 theo 22.11 — câu 2 mục 4 chỉ xin thầy duyệt thay Scopus/WoS, sáu dòng «chờ quyền UTH» sửa |
 | `22.14` | [`2026-10-22.md`](2026-10-22.md) | 182 | Việc còn treo (thay 22.12) |
+| `22.15` | [`2026-11-22.md`](2026-11-22.md) | 1 | Rút gọn AGENTS.md (đợt 2 rút gọn luật, phiên con) |
+| `22.16` | [`2026-11-22.md`](2026-11-22.md) | 9 | Việc còn treo |
+| `25.1` | [`2026-11-25.md`](2026-11-25.md) | 1 | Phân tích bản pull 25/11 (PR #21 của Minh Hiền, upload 22/11 của Văn Hoàng) |
+| `25.2` | [`2026-11-25.md`](2026-11-25.md) | 9 | Phần Bá Thành: D01 v1.2 (QĐ17–QĐ21), hiệu đính rules v1.1, danh sách B1 |
+| `25.3` | [`2026-11-25.md`](2026-11-25.md) | 20 | Thử trên bản sao các việc sẽ giao (scratchpad, không đụng repo) |
+| `25.4` | [`2026-11-25.md`](2026-11-25.md) | 27 | Hướng dẫn thành viên v1.3 (ngày 26/11) |
+| `25.5` | [`2026-11-25.md`](2026-11-25.md) | 36 | Việc còn treo |
+| `26.1` | [`2026-11-26.md`](2026-11-26.md) | 1 | Rà bài nộp 25–26/11 của Trí Tâm sau khi pull |
+| `26.2` | [`2026-11-26.md`](2026-11-26.md) | 9 | 12 nhóm trùng eligible là trùng thật, không sửa registry |
+| `26.3` | [`2026-11-26.md`](2026-11-26.md) | 14 | Baseline v1.7 đổi từ chạy lại sang kiểm nguồn gốc (duyệt ở 26.5) |
+| `26.4` | [`2026-11-26.md`](2026-11-26.md) | 24 | Sửa tại chỗ hướng dẫn v1.3 (chưa gửi, chưa commit) |
+| `26.5` | [`2026-11-26.md`](2026-11-26.md) | 33 | Bá Thành duyệt QĐ23: Trí Tâm kiểm nguồn gốc baseline, không chạy lại |
+| `26.6` | [`2026-11-26.md`](2026-11-26.md) | 37 | Việc còn treo |
+| `27.1` | [`2026-11-27.md`](2026-11-27.md) | 3 | Pull 27/11: chỉ có bài Văn Hoàng 26/11, chưa ai nhận hướng dẫn v1.3 |
+| `27.2` | [`2026-11-27.md`](2026-11-27.md) | 8 | Bài Văn Hoàng 26/11 không hợp lệ: QĐ24, revert |
+| `27.3` | [`2026-11-27.md`](2026-11-27.md) | 14 | Hướng dẫn v1.4 thay v1.3, dời hạn thêm một ngày (QĐ25) |
+| `27.4` | [`2026-11-27.md`](2026-11-27.md) | 21 | Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP có thật |
+| `27.5` | [`2026-11-27.md`](2026-11-27.md) | 25 | Bá Thành ký D01 v1.2 và duyệt danh sách B1 v1.0 |
+| `27.6` | [`2026-11-27.md`](2026-11-27.md) | 32 | Việc còn treo |

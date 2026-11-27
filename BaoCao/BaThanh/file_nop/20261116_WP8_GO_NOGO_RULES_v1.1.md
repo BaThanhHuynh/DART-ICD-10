@@ -117,6 +117,12 @@ cáo logic 12/11, T0).
 8. Chỉ quyết định cộng dồn ghi nhận **trước** điểm dừng mới có hiệu lực. Báo cáo vẫn in đủ
    sáu dòng.
 
+> **Hiệu đính 2026-11-25 (Bá Thành, theo D09 của Minh Hiền; giữ nguyên câu gốc ở bước 2 và 6).**
+> Từ DEV-056 (d), `experiments/analyze_pilot.py` (`decision_path`) làm khác lời văn ở một chỗ: G2 chưa xác định **chỉ vì**
+> G1 chưa xác định thì **không** dừng ở G2; đọc tiếp tới G1 và dừng ở G1, dòng gây ra. G2 chưa xác định vì lý do riêng
+> của nó thì vẫn dừng ở G2. G1 là dòng duy nhất sau G2, nên quyết định và hành động theo §4 không đổi; chỉ nhãn
+> «dòng dừng» trong báo cáo khác. Không đổi ngưỡng, không cần dòng sai lệch mới (D01 v1.2, QĐ18).
+
 **Bốn ca biên đã chốt *(2026-11-16, trả lời Q-A..Q-D)*:**
 
 - **Q-A — G3 và G6 cùng khớp:** chỉ SỬA PROTOCOL. Dòng G6 vẫn in, đọc lại sau pilot bổ sung
