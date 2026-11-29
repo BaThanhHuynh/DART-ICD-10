@@ -1,0 +1,10 @@
+{
+  "enabledPlugins": {
+    "cowork-plugin-management@synced": false,
+    "engineering@synced": false,
+    "data@synced": false,
+    "legal@synced": false,
+    "productivity@synced": false,
+    "finance@synced": false
+  }
+}
