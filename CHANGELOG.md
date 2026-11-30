@@ -3,6 +3,21 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-11-21
+
+### Code and tests
+
+- analyze_pilot validation applies the DEV-056 gates: plausibility and primary codes outside WP4 codebook v1.1 stop it (fa52794).
+  A missing debrief row or a missing adjudication row stops it, so the denominator no longer shrinks (DEV-056, fa52794).
+  G2 left undetermined only because G1 is undetermined stops the decision path at G1 (DEV-056, fa52794).
+  Both reports print M09 on the DEV-013 denominator and on the whole case count, Q-D (DEV-056, fa52794).
+- make_fake_pilot.py draws only WP4 codebook v1.1 codes, no YY*/ZZ* (DEV-056, fa52794).
+- WP8 logic test v1.1 injects its out-of-codebook code instead of taking it from the fake data (DEV-056, fa52794).
+
+### Governance
+
+- DEV-056 applied_on 2026-11-21; no threshold changed (fa52794).
+
 ## Unreleased — 2026-11-16
 
 ### Code and tests
