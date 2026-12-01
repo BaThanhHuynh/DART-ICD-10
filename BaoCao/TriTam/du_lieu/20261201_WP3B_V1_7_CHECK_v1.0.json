@@ -1,0 +1,5 @@
+{
+  "src_cfg_khop": 24,
+  "ket_luan_d": "PASS",
+  "han_che": "Khối xác nhận không ghi PYTHONHASHSEED nên chưa xác minh cùng hash seed hoặc ca đầu vào giống từng byte với khối bổ sung; đây là hạn chế WP1 theo tri_thuc_bay §7.12."
+}
