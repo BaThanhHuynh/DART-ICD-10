@@ -22,7 +22,11 @@ are listed separately so a result change is never mistaken for a code change.
 
 ### Code and tests
 
-- No change (DEV-052, DEV-053, DEV-054).
+- analyze_pilot reads G1b on the 95% case-bootstrap interval and prints Wilson for comparison (DEV-055; c1cc327, 2026-11-18).
+
+### Governance
+
+- WP8_THRESHOLDS.json reading rule for G1b changed to bootstrap_theo_ca_95; no threshold value changed (DEV-055).
 
 ### Data
 
