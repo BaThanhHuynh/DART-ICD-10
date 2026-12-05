@@ -1,10 +1,12 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-11-27T15:30:49. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-05T23:22:25. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**147 mã mục trong 20 tệp.**
+**157 mã mục trong 22 tệp.**
+
+⚠️ **Mã bị trùng ở nhiều chỗ: 5.1, 5.2, 5.3, 5.4, 5.5** — mã mục phải là duy nhất, sửa lại tiêu đề.
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -14,10 +16,15 @@
 | `4.4` | [`2026-10-04.md`](2026-10-04.md) | 59 | Đã cập nhật |
 | `4.5` | [`2026-10-04.md`](2026-10-04.md) | 67 | Việc còn treo (thay 29.7) |
 | `5.1` | [`2026-11-05.md`](2026-11-05.md) | 1 | Hướng dẫn GVHD 05/11 đối chiếu repo: 9 điểm khớp, 2 lệch nhỏ; câu Pareto sai vì hàm «Pareto test» chỉ xét 4 ch |
+| `5.1` | [`2026-12-05.md`](2026-12-05.md) | 3 | Kiểm bốn commit 02/12 của Văn Hoàng: việc 0, 1 đạt; việc 2 (ký WP8) chưa làm |
 | `5.2` | [`2026-11-05.md`](2026-11-05.md) | 14 | Kiểm toán WP3 + hai câu Pareto của Bá Thành đã sửa (dàn ý v0.2, DINH_HUONG dòng 111) |
+| `5.2` | [`2026-12-05.md`](2026-12-05.md) | 10 | Lỗi còn lại trong WP6 v1.2, D07 v1.1, D08 v1.1 |
 | `5.3` | [`2026-11-05.md`](2026-11-05.md) | 20 | Nghiệm thu baseline v1.5: 894/896 khớp từ raw, (a)–(c) PASS, (d) PENDING, trả Trí Tâm sửa S1/S2 |
+| `5.3` | [`2026-12-05.md`](2026-12-05.md) | 18 | Hướng dẫn v1.6 (nháp, chưa gửi) |
 | `5.4` | [`2026-11-05.md`](2026-11-05.md) | 28 | Đóng băng `6a230b7`: tag cục bộ `v1.0-wp3-confirmatory`, gói `release/v1.0/`, chạy lại trên môi trường sạch |
+| `5.4` | [`2026-12-05.md`](2026-12-05.md) | 23 | Bá Thành chốt v1.6: hạn 08/12 và 10/12, thêm việc 4 kế hoạch nháp ca mới |
 | `5.5` | [`2026-11-05.md`](2026-11-05.md) | 37 | DEV-049 (WP2 sàng lọc lại), D01, hai thư, hai Word giao việc |
+| `5.5` | [`2026-12-05.md`](2026-12-05.md) | 29 | Việc còn treo |
 | `5.6` | [`2026-11-05.md`](2026-11-05.md) | 45 | Chẩn đoán γ đổi theo PYTHONHASHSEED: một nguyên nhân gốc, `simulation.py:146` |
 | `5.7` | [`2026-11-05.md`](2026-11-05.md) | 72 | Việc còn treo |
 | `8.1` | [`2026-11-08.md`](2026-11-08.md) | 1 | Viết lại hướng dẫn Văn Hoàng thành v1.2 dễ làm: 9 việc, mỗi việc bốn ô «làm gì · làm thế nào · nộp tệp · đạt k |
@@ -155,3 +162,8 @@
 | `27.4` | [`2026-11-27.md`](2026-11-27.md) | 21 | Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP có thật |
 | `27.5` | [`2026-11-27.md`](2026-11-27.md) | 25 | Bá Thành ký D01 v1.2 và duyệt danh sách B1 v1.0 |
 | `27.6` | [`2026-11-27.md`](2026-11-27.md) | 32 | Việc còn treo |
+| `30.1` | [`2026-11-30.md`](2026-11-30.md) | 3 | Pull 30/11: Minh Hiền nộp bốn bài (PR #22), Trí Tâm và Văn Hoàng không nộp gì |
+| `30.2` | [`2026-11-30.md`](2026-11-30.md) | 9 | Bốn bài Minh Hiền PASS, chạy lại từng lệnh (QĐ26) |
+| `30.3` | [`2026-11-30.md`](2026-11-30.md) | 15 | Khoanh được dòng làm γ phụ thuộc hash seed: simulation.py:146 (QĐ27) |
+| `30.4` | [`2026-11-30.md`](2026-11-30.md) | 21 | D01 v1.3, D10 v1.1, thư GVHD, hướng dẫn v1.5 (nháp, chưa ký) |
+| `30.5` | [`2026-11-30.md`](2026-11-30.md) | 27 | Việc còn treo |
