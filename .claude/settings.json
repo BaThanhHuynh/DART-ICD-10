@@ -5,6 +5,7 @@
     "data@synced": false,
     "legal@synced": false,
     "productivity@synced": false,
-    "finance@synced": false
+    "finance@synced": false,
+    "pyright-lsp@claude-plugins-official": true
   }
 }

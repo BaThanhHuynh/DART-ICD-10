@@ -146,8 +146,16 @@ hai dict lệch nhau ở một số thực dạng hex (`0x1.1d71…` với `0x1.
 
 **Nguyên nhân.** `test_5` so với mốc đóng băng `tests/fixtures/dev018_deterministic_baseline.json`,
 sinh dưới `PYTHONHASHSEED=0`. Ảnh chụp của họ tất định (flat/HNCS/CRSVP) đổi theo hash seed
-của Python. Tính chất này có sẵn trong mã, không do DEV-018 gây ra; chưa khoanh được dòng nào
-gây ra. DEV-012 phương án A đã buộc mọi lượt chạy lại ghi `PYTHONHASHSEED`.
+của Python. Tính chất này có sẵn trong mã, không do DEV-018 gây ra. DEV-012 phương án A đã buộc
+mọi lượt chạy lại ghi `PYTHONHASHSEED`.
+
+**Dòng gây ra (khoanh 30/11/2026).** `dart_icd_v2/simulation.py:146`, hàm `_simulate_annotators`: duyệt
+`latent_supported` (một `frozenset` chuỗi, thứ tự theo hash) và rút `rng.random()` cho từng nhãn. Đổi hash seed thì
+nhãn bị người gán bỏ sót đổi, nên tập `A_sup`, `q` của ca đổi, kéo theo kết quả chạy và γ chọn. Ba họ tập
+(flat/HNCS/CRSVP) tự chúng **không** phụ thuộc hash: cùng xác suất thì cùng đầu ra. Đo trên 200 ca, hash seed 0/1/2:
+mã hiện tại ra ba mã băm ca khác nhau; thay bằng `sorted(latent_supported)` thì cả ca lẫn kết quả ba họ giống nhau
+ở cả ba seed. Vá dòng này **đổi dữ liệu** kể cả dưới `PYTHONHASHSEED=0`, nên là lượt chạy mới, cần dòng DEV (câu
+hỏi 4 cho GVHD, D01 v1.1 mục 5). Chưa vá.
 
 **Cách sửa.** Chạy với `PYTHONHASHSEED=0` — lệnh ở `AGENTS.md` §3 đã sửa 26/09. PowerShell:
 `$env:PYTHONHASHSEED="0"` trước lệnh. Biến phải đặt trước khi trình thông dịch khởi động;
