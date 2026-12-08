@@ -1,0 +1,27 @@
+# Rà bài Trí Tâm — v1.1
+- Người rà: Minh Hiền · Căn cứ: 20261130_NHAN_XET_TRI_TAM_v1.5.md; phiếu góp ý tuần 09 bổ sung ngày 02/12 (BS1, BS2, C-③)
+- v1.1 giữ nguyên năm dòng của v1.0 (ngày rà 2026-12-02), thêm ba dòng ngày 2026-12-08.
+
+| Ngày rà | Tệp / commit của Tâm | Việc | Kết quả | Lý do (một câu) / dòng lỗi |
+|---|---|---|---|---|
+| 2026-12-02 | `BaoCao/TriTam/file_nop/20261201_WP2_SCREENING_GUIDELINE_v2.3.md` (`513eb32`) | 1 | PASS | Năm điểm QĐ19 đóng ở dòng 15, 33, 41, 45, 47; `grep -n "MA_LY_DO"` ra 1 dòng (dòng 33, câu ngừng dùng); `git diff --no-index --stat` với v2.2 ra 7 thêm, 7 xoá, đúng dòng 1, 3, 15, 41, 45, 47, 51; nộp 01/12, trễ 3 ngày so với hạn 28/11. |
+| 2026-12-02 | `CHANGELOG.md` (`30363a6`) | 3 | PASS | `grep -n "DEV-055" CHANGELOG.md` ra 2 dòng (25 mã, 29 Governance); `grep -c "No change (DEV-052" CHANGELOG.md` ra `0`; `git diff --stat 30363a6~1 30363a6 -- CHANGELOG.md` ra 1 tệp, 5 thêm, 1 xoá, chỉ trong mục 2026-11-16; nộp 01/12, trễ 3 ngày so với hạn 28/11. |
+| 2026-12-02 | `BaoCao/TriTam/file_nop/20261201_WP3B_BASELINE_REPORT_v1.7.md`, `BaoCao/TriTam/du_lieu/20261201_WP3B_V1_7_CHECK_v1.0.json` (`9c572ab`) | 4 | PASS phần kiểm; chuyển Bá Thành duyệt (d) | Lệnh bước 1 chạy lại ra 37 dòng, khớp từng chữ dòng 58–94, không có LECH hay KHAC; `git diff --stat 1bd2026 d222013 -- dart_icd_v2/simulation.py experiments/run_v2.py` ra trống như dòng 104–107; hạn chế `PYTHONHASHSEED` ở dòng 173; không còn chữ PENDING; v1.6 và `20261109_WP3B_V1_6_CHECK_v1.0.json` không đổi (commit cuối `20b7115`); nộp 01/12, trễ 1 ngày so với hạn 30/11. |
+| 2026-12-02 | `BaoCao/TriTam/file_nop/20261201_WP2_PRISMA_v1.2.md` (`893fbe7`) | 5 | PASS | Lệnh bước 2 chạy lại khớp dòng 51–54, lệnh bước 5 khớp dòng 191–203 (12 nhóm, đều `CUNG_TIEU_DE`); lệnh registry ra khối JSON giống hệt v1.1 (730, 717, 705, 698, 9, 707); 12 nhóm có câu kết luận (dòng 208–219, 247); câu cách cộng ở dòng 7, «số tối thiểu» ở dòng 16, chênh lệch dẫn DEDUP_LOG v1.2, ACL_RECONCILIATION v0.2, SEARCH_LOG v1.0; nộp 01/12, trễ 1 ngày so với hạn 30/11. |
+| 2026-12-02 | `BaoCao/TriTam/file_nop/20261201_NHAT_KY_GUI_TUAN08_v1.2.md` (`ecec6bd`) | 0 (nhật ký gửi, phiếu tuần 09) | FAIL | Dòng 32–36, cột commit đang ghi «Chưa commit; chưa xác nhận gửi», phải ghi mã commit đã đẩy (`513eb32`, `30363a6`, `9c572ab`, `893fbe7`, `ecec6bd`), ngày nhắn và kênh thực tế, biên nhận «chưa nhận» tới khi Hiền trả lời; dòng 97 còn chỗ trống «[Tâm điền sau khi commit và push]»; lệnh: `grep -n "Chưa commit" BaoCao/TriTam/file_nop/20261201_NHAT_KY_GUI_TUAN08_v1.2.md` ra 5 dòng (32–36), phải ra 0; sửa ở bản v1.3, giữ v1.2. |
+| 2026-12-08 | Tin Zalo gửi Hiền 03/12 10:28; ảnh `BaoCao/TriTam/du_lieu/20261205_TUAN09_ZALO_BIEN_NHAN_v1.0.png` (`3812287`) | BS1 | PASS | Tin gửi đúng hạn 03/12, có đủ năm mã `513eb32`, `30363a6`, `9c572ab`, `893fbe7`, `ecec6bd`, mỗi việc một dòng, việc 4 ghi «(d) PASS theo kiểm nguồn gốc; nhờ anh chuyển anh Thành duyệt», có câu nộp trễ 3 ngày và 1 ngày; Hiền trả lời «đã nhận» 04/12 08:41. |
+| 2026-12-08 | `BaoCao/TriTam/file_nop/20261205_NHAT_KY_GUI_TUAN08_v1.3.md` (`3812287`) | BS2 (nhật ký gửi v1.3) | PASS | Đủ các ô «đạt khi» của BS2: dòng 11–15 có năm mã khớp `git log --author="Tri Tam" --since=2026-12-01`, giờ đẩy 01/12 23:35, gửi Zalo 03/12 10:28, «Đã nhận 04/12/2026 08:41» đúng chữ và giờ trong ảnh; dòng 39 chỉ ghi điều ảnh 26/11 thể hiện; mục «Trễ hạn» dòng 41–53; mục «Đính chính» dòng 55–61 có ba dòng C-③, khớp baseline v1.7 dòng 3, 185 và PRISMA v1.2 dòng 7; `grep -c "Chưa commit"` ra 0; commit riêng sau biên nhận; nhật ký v1.0–v1.2, baseline v1.7, PRISMA v1.2 không đổi. Nộp 05/12 21:58, trễ 1 ngày so với hạn 04/12, không có tin báo trước hạn. Còn sót câu viết trước khi nộp, cùng loại C-③: dòng 51 ghi «chưa xác nhận nộp v1.3; ngày nộp thực tế chưa có», dòng 90 tự ghi «PASS kiểm hồ sơ BS2; chờ Tâm kiểm, commit/push nhật ký v1.3 và Hiền rà»; không cần bản mới, lần sau đọc lại toàn bộ tệp trước khi commit. |
+| 2026-12-08 | Phiếu B1 người đọc A (chưa nộp) | 6 | CHỜ | Đến ngày rà chưa có kết quả `kiem` và mã sha256 của phiếu A trên Git hay qua tin nhắn; hạn 08/12; theo nhật ký v1.3 dòng 86–88 phiếu đã tạo cục bộ ngày 05/12, chưa khoá. Hiền không mở nội dung phiếu. |
+
+Tâm làm tốt: nhật ký v1.3 chép biên nhận đúng từng chữ và giờ trong ảnh, tách rõ «đã nhận bài» với «chưa duyệt (d)», và không suy rộng biên nhận 01/12 sang đợt 26/11. Giữ cách này.
+
+## Cần anh Thành quyết
+
+1. **Việc 4, baseline v1.7, kết luận (d):** vẫn chờ anh duyệt (chuyển từ v1.0). Biên nhận 04/12 chỉ là nhận bài.
+2. **Việc 6, phiếu B1 người đọc A:** nhật ký v1.3 dòng 88 ghi «Tâm xác nhận đã đọc abstract ngày 05/12/2026 và chốt các đề xuất trong bản review riêng có AI hỗ trợ; thông tin prior_exposure đã được chép theo xác nhận của Tâm». Câu này có vẻ trái DEV-049 và guideline v2.3 dòng 46 («không hỏi AI để có nhãn hoặc lý do»). Em chưa mở phiếu A và không kiểm được nhãn có từ đâu. Nhờ anh quyết phiếu A có dùng được cho buổi so B1 không, hay Tâm phải đọc lại.
+3. **Môi trường (ghi để anh biết):** nhật ký v1.3 dòng 84 ghi đã chạy `uv run` không có `--offline` để tải openpyxl 3.1.5 vào cache của uv, ngoài lệnh được giao. Không đổi tệp nào trong repo.
+
+## Phía Minh Hiền
+
+- Phiếu B1 người đọc B đã khoá 2026-12-08 21:48, `kiem` PASS, sha256 `1d682a1c02208cc85fa8ea512914774c162e07aff52059b0c17aeeb3964808ec` (`BaoCao/MinhHien/du_lieu/20261202_WP2_B1_KHOA_LOG_v1.0.csv`).
+- Dòng BS1, BS2 rà ngày 08/12, quá hai ngày kể từ khi Tâm đẩy (05/12 21:58).
