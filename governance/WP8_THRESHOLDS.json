@@ -1,7 +1,7 @@
 {
   "_comment": [
     "NGUON DUY NHAT cua moi nguong go/no-go WP8. Tao 2026-09-16 theo DEV-015.",
-    "Chu so hoan toan chep tu BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md bang 2,",
+    "Chu so hoan toan chep tu BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md bang 2,",
     "SAU khi ap DEV-010 (go ve phan vi 90 khoi G1) va DEV-011 (test-retest 14 ngay).",
     "Quy tac doc CI cho bon ve khong phai ty le: DEV-014.",
     "LUAT SUA: doi mot nguong o day thi phai doi ca WP8_GO_NOGO_RULES_v1.0.md va ghi",
@@ -11,11 +11,11 @@
     "load_thresholds(); tests/test_analyze_pilot.py kiem tep nay khop bang 2 cua tai lieu",
     "go/no-go. Cau nay sua 2026-09-29 theo bien ban v1.5; khong doi nguong nao.",
     "2026-11-16 DEV-055: G1b doc tren CI bootstrap theo ca (ci_by_clause); thuat toan doc day du",
-    "o BaoCao/BaThanh/file_nop/20261116_WP8_GO_NOGO_RULES_v1.1.md muc 2. Khong doi nguong nao."
+    "o BaoCao/BaThanh/file_nop/wp_ky_thuat/20261116_WP8_GO_NOGO_RULES_v1.1.md muc 2. Khong doi nguong nao."
   ],
 
   "_status": "OFFICIAL",
-  "source": "BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md",
+  "source": "BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md",
   "locked_on": "2026-09-05",
   "transcribed_on": "2026-09-16",
   "transcribed_by": "Ba Thanh",

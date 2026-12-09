@@ -6,7 +6,7 @@
 
 ## 1. Tệp ra
 
-- `BaoCao/BaThanh/file_nop/YYYYMMDD_NHAN_XET_<TEN>_vX.Y.md` và `.docx` cùng tên. `<TEN>`: `MINH_HIEN` · `TRI_TAM` ·
+- `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/YYYYMMDD_NHAN_XET_<TEN>_vX.Y.md` và `.docx` cùng tên. `<TEN>`: `MINH_HIEN` · `TRI_TAM` ·
   `VAN_HOANG`. Ngày = ngày viết.
 - Bản cũ **giữ nguyên**, không sửa đè. Bản mới tăng phiên bản (v1.1 → v1.2) và ghi «Thay vX.Y» ở đầu.
 - Chưa được Bá Thành đồng ý thì **không commit, không gửi** (Zalo / email).
@@ -14,7 +14,7 @@
 ## 2. Các bước
 
 1. **Gom căn cứ.** Đọc: bản nhận xét mới nhất của người đó · D01 mới nhất
-   (`BaoCao/BaThanh/file_nop/*_DECISION_AND_DEVIATION_v*.md`) · `trang_thai_wp.md` · mục «việc còn treo» của tệp
+   (`BaoCao/BaThanh/file_nop/quyet_dinh/*_DECISION_AND_DEVIATION_v*.md`) · `trang_thai_wp.md` · mục «việc còn treo» của tệp
    `history/` mới nhất · `git log --since=<ngày bản trước> -- BaoCao/<Ten>/` và `git status BaoCao/<Ten>/` (bài nộp
    mới có thể chưa lên git).
 2. **Kiểm thật từng thứ thành viên nộp.** Chạy lệnh, đọc tệp; không tin dòng tự báo «đã xong». Con số nào ghi vào

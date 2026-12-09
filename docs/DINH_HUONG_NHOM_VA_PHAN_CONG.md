@@ -110,7 +110,7 @@ Bằng chứng: 12 ô xác nhận (2 dạng cây × 6 kịch bản), 200 tập d
 - So với baseline công bố gần nhất (**CRSVP-3**, Mortier et al., AISTATS 2026): HNCS
   **không** trội Pareto: tập nhỏ hơn, đơn giản hơn, chính xác hơn, nhưng bỏ sót khối lượng chuyên gia gần
   gấp đôi ở hai ô `q_mismatch` (+97 % / +93 %, vẫn dưới δ = 0,20) và xấu hơn ở `high_ambiguity` (sửa 05/11 theo
-  GVHD: `BaoCao/BaThanh/file_nop/20261105_WP3_KIEM_TOAN_KET_LUAN_HNCS_v1.0.md`).
+  GVHD: `BaoCao/BaThanh/file_nop/wp_ky_thuat/20261105_WP3_KIEM_TOAN_KET_LUAN_HNCS_v1.0.md`).
 - **Ở 10/12 ô còn lại HNCS không phân biệt được với baseline phẳng.** Trong điều kiện dễ,
   `flat`, `hncs` (γ = 0) và `crsvp_r3` cho dự đoán **trùng khít từng bit**.
 
@@ -177,18 +177,18 @@ Bốn nhiệm vụ, đều thuộc loại phải do người phụ trách dự �
 - Quyết định bài được định vị là **method–benchmark** hay **benchmark–empirical**.
 - Lập **danh sách claim được phép / không được phép** — bảng hai cột, dán vào `docs/`.
 - 🔴 Gap statement **không được chứa từ «first»** nếu chưa có bằng chứng hệ thống.
-- Nộp: `BaoCao/BaThanh/file_nop/WP2_GAP_STATEMENT_v1.0.md`
+- Nộp: `BaoCao/BaThanh/file_nop/wp_ky_thuat/WP2_GAP_STATEMENT_v1.0.md`
 
 **T2. Khoá quy tắc go/no-go trước khi có dữ liệu pilot**
 - Viết ra **trước** khi pilot chạy: quan sát nào dẫn tới quyết định nào (bảng 10.2 của
   hướng dẫn có sẵn 6 dòng — chuyển thành ngưỡng số cụ thể cho dự án này).
 - Ký ngày khoá. Sau ngày đó không sửa nếu không có biên bản deviation.
-- Nộp: `BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md`
+- Nộp: `BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md`
 
 **T3. Dựng khung manuscript và bảng truy vết**
 - Dựng 8 phần theo mục 13.1 của hướng dẫn, mỗi phần ghi **nguồn số liệu sẽ dùng**.
 - Lập bảng: mỗi hình/bảng dự kiến → script sinh ra nó → tệp raw data → commit hash.
-- Nộp: `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md`
+- Nộp: `BaoCao/BaThanh/file_nop/wp_ky_thuat/WP11_MANUSCRIPT_OUTLINE_v0.1.md`
 
 **T4. Điều phối và tổng hợp** *(việc lặp mỗi tuần)*
 - Duyệt báo cáo của ba thành viên, đối chiếu với `MANIFEST.csv`.
@@ -401,7 +401,7 @@ thì không được tính là hoàn thành. Quy ước thư mục: `BaoCao/READ
 | Trí Tâm | `BaoCao/TriTam/file_nop/BAOCAO_TriTam_<YYYY-MM-DD>.md` | `WP2_NOVELTY_MATRIX_*.csv` · mã baseline · test · `results/<khối>/` |
 | Minh Hiền | `BaoCao/MinhHien/file_nop/BAOCAO_MinhHien_<YYYY-MM-DD>.md` | `WP8_STATISTICAL_ANALYSIS_PLAN_*.md` · `experiments/analyze_pilot.py` · kết quả chạy trên dữ liệu giả |
 | Văn Hoàng | `BaoCao/VanHoang/file_nop/BAOCAO_VanHoang_<YYYY-MM-DD>.md` | `WP4_CODEBOOK_*.csv` · 20 ca đào tạo · bảng audit MedicalGraph · hồ sơ WP6 |
-| Bá Thành | `BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_<YYYY-MM-DD>.md` | gộp ba báo cáo trên + deviation log + quyết định |
+| Bá Thành | `BaoCao/BaThanh/file_nop/gui_thay/BAOCAO_TONGHOP_<YYYY-MM-DD>.md` | gộp ba báo cáo trên + deviation log + quyết định |
 
 ### 4.2. Khung báo cáo cá nhân — dùng đúng sáu mục này
 

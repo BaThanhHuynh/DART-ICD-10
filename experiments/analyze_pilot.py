@@ -7,7 +7,7 @@ runs end to end on synthetic pilot data produced by experiments/make_fake_pilot.
 
 Formulas are defined in
 BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md section 5.
-Thresholds belong to BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md and are
+Thresholds belong to BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md and are
 locked; nothing here may change them. They are read at run time from
 governance/WP8_THRESHOLDS.json (DEV-015): this script keeps no copy of its own
 and stops when that file is missing or malformed.

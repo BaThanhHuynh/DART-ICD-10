@@ -13,7 +13,7 @@ hiện được.
 | `20260905_WP1_verification_log_v1.0.txt` | T4 | `(sinh trong phien nay)` | `dd5eba402edd472e` | Output that cua 59 test va ghi chu ve manifest check |
 
 **Không có trong thư mục này:** dữ liệu pilot, nhãn bác sĩ, ma trận tính mới — cả ba
-chưa tồn tại. Xem `BaoCao/BaThanh/file_nop/BAOCAO_TONGHOP_2026-09-05.md` §3.
+chưa tồn tại. Xem `BaoCao/BaThanh/file_nop/gui_thay/BAOCAO_TONGHOP_2026-09-05.md` §3.
 
-**Tái lập số liệu gốc:** `BaoCao/BaThanh/file_nop/WP11_MANUSCRIPT_OUTLINE_v0.1.md` §2
+**Tái lập số liệu gốc:** `BaoCao/BaThanh/file_nop/wp_ky_thuat/WP11_MANUSCRIPT_OUTLINE_v0.1.md` §2
 ghi script sinh ra từng bảng và commit tương ứng.

@@ -52,7 +52,7 @@ once true remains auditable.
     may say the study was reviewed, approved or exempted by an ethics committee (HĐĐĐ). State
     what exists: the clinic's written agreement (once it exists) and the advisor's direction.
     The clinic's document is itself not an ethics committee decision. Request letter and form:
-    `BaoCao/BaThanh/file_nop/20261118_WP6_THU_XIN_VAN_BAN_SAIGON_HEALTHCARE_v1.0.md`.
+    `BaoCao/BaThanh/file_nop/thu_ben_ngoai/20261118_WP6_THU_XIN_VAN_BAN_SAIGON_HEALTHCARE_v1.0.md`.
 
 ## Resolved in the 2026-09-01 release
 

@@ -3,6 +3,14 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-12-09
+
+### Data
+
+- BaoCao/BaThanh/file_nop/ sorted into five subfolders (gui_thay, quyet_dinh, huong_dan_thanh_vien, thu_ben_ngoai, wp_ky_thuat); file contents unchanged (no relative links needed fixing). Old-to-new path table in BaoCao/BaThanh/file_nop/README.md.
+  Paths updated in live files only (docs, configs, experiments/analyze_pilot.py, tests/test_analyze_pilot.py, governance/WP8_THRESHOLDS.json source fields); history, older changelog entries, DEVIATION_LOG and members' versioned handoffs keep the old paths. No threshold changed.
+  governance/MANIFEST.csv regenerated.
+
 ## Unreleased — 2026-11-21
 
 ### Code and tests

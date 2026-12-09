@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-05T23:22:25. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-09T11:41:10. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**157 mã mục trong 22 tệp.**
+**162 mã mục trong 23 tệp.**
 
 ⚠️ **Mã bị trùng ở nhiều chỗ: 5.1, 5.2, 5.3, 5.4, 5.5** — mã mục phải là duy nhất, sửa lại tiêu đề.
 
@@ -30,6 +30,11 @@
 | `8.1` | [`2026-11-08.md`](2026-11-08.md) | 1 | Viết lại hướng dẫn Văn Hoàng thành v1.2 dễ làm: 9 việc, mỗi việc bốn ô «làm gì · làm thế nào · nộp tệp · đạt k |
 | `8.2` | [`2026-11-08.md`](2026-11-08.md) | 18 | Pull `80bc82f`: Văn Hoàng nộp ghi nhận gửi D01 07/11 — kiểm gói 9/10 PASS, chưa gửi; v1.2 viết lại theo tệp đó |
 | `8.3` | [`2026-11-08.md`](2026-11-08.md) | 33 | Việc còn treo |
+| `9.1` | [`2026-12-09.md`](2026-12-09.md) | 3 | Pull 08/12: Tâm nộp nhật ký v1.3, Hiền khoá phiếu B, Văn Hoàng nộp bốn tệp 07/12 |
+| `9.2` | [`2026-12-09.md`](2026-12-09.md) | 10 | Phiếu A của Tâm 05/12 có AI đề xuất nhãn (QĐ30) và phiếu B lên git sớm (QĐ31) |
+| `9.3` | [`2026-12-09.md`](2026-12-09.md) | 15 | Văn Hoàng 07/12: việc 4 đạt, việc 2–3 còn hai URL, việc 1 chưa ký |
+| `9.4` | [`2026-12-09.md`](2026-12-09.md) | 20 | Đã làm: DEV-058, D01 v1.4, hướng dẫn MH v1.6, TT v1.6, VH v1.7 |
+| `9.5` | [`2026-12-09.md`](2026-12-09.md) | 27 | Việc còn treo |
 | `11.1` | [`2026-10-11.md`](2026-10-11.md) | 5 | AGENTS.md giảm từ 14.813 xuống 11.968 byte, bản đồ repo tách sang ban_do_repo.md |
 | `11.2` | [`2026-10-11.md`](2026-10-11.md) | 15 | Việc còn treo |
 | `12.1` | [`2026-10-12.md`](2026-10-12.md) | 8 | Trạng thái lúc vào phiên: sáu PR của Trí Tâm đã gộp, `main` trên máy chưa push |

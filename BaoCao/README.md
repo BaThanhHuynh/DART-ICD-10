@@ -23,6 +23,6 @@ Phân công đầy đủ: `docs/DINH_HUONG_NHOM_VA_PHAN_CONG.md`.
    liệu tương ứng trong `du_lieu/` là báo cáo chưa nộp.
 2. **Tên tệp:** `YYYYMMDD_<workpackage>_<artifact>_vX.Y.ext`. Không đặt tên «final» cho tới
    khi release được khoá. Bản sửa tạo tệp mới, không ghi đè.
-3. **Bản of-record vẫn nằm ở chỗ cũ.** Tài liệu đã khoá (`BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md`,
+3. **Bản of-record vẫn nằm ở chỗ cũ.** Tài liệu đã khoá (`BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md`,
    `governance/`, `results/`) là bản chính thức và được `governance/MANIFEST.csv` băm.
    Thư mục này là nơi nộp và trao đổi, không phải nơi thay thế.

@@ -1035,7 +1035,7 @@ class ThresholdsMatchTheLockedDocumentTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        doc = ROOT / "BaoCao" / "BaThanh" / "file_nop" / "WP8_GO_NOGO_RULES_v1.0.md"
+        doc = ROOT / "BaoCao" / "BaThanh" / "file_nop" / "wp_ky_thuat" / "WP8_GO_NOGO_RULES_v1.0.md"
         cls.text = doc.read_text(encoding="utf-8")
         cls.rows = {}
         for line in cls.text.splitlines():

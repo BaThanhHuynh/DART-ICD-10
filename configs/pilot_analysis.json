@@ -70,6 +70,6 @@
   "bootstrap_seed": 20260909,
   "_bootstrap_seed": "Khoa cung ngay voi SAP v1.0, TRUOC khi co du lieu that. Seed chon sau khi thay ket qua la ro ri.",
 
-  "thresholds_source": "BaoCao/BaThanh/file_nop/WP8_GO_NOGO_RULES_v1.0.md",
+  "thresholds_source": "BaoCao/BaThanh/file_nop/wp_ky_thuat/WP8_GO_NOGO_RULES_v1.0.md",
   "_thresholds_source": "Nguong doc tu tep da khoa, KHONG dat trong cau hinh nay."
 }
