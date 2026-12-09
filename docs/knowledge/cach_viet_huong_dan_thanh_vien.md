@@ -19,7 +19,7 @@
    mới có thể chưa lên git).
 2. **Kiểm thật từng thứ thành viên nộp.** Chạy lệnh, đọc tệp; không tin dòng tự báo «đã xong». Con số nào ghi vào
    hướng dẫn phải do một lệnh vừa chạy in ra (xem §6).
-3. **Viết theo khuôn §3.** Đánh số việc theo **thứ tự nên làm**; đổi số so với bản trước thì thêm cột «vX.Y» giữ số cũ.
+3. **Viết theo khuôn §3.** Đánh số nhiệm vụ theo **thứ tự nên làm**; cột «vX.Y» giữ số cũ của bản đã gửi.
 4. **Chạy thử mọi lệnh trong hướng dẫn** trên bản sao ở scratchpad (dữ liệu thô bất biến, không chạy trên
    `du_lieu/`). Số in ra phải khớp số ghi trong ô nghiệm thu.
 5. **Xuất .docx** (§5). Lệnh phải in `sot 0`.
@@ -29,49 +29,60 @@
 
 ## 3. Khuôn một bản hướng dẫn
 
+Khuôn đổi ngày 09/12/2026 theo Bá Thành: bỏ «Trước khi bắt đầu», nhận xét ngắn, gom việc vào «Nhiệm vụ» đánh số,
+thay «Từ khó» bằng «Tiêu chí nghiệm thu».
+
 ```markdown
 # Hướng dẫn việc tiếp theo — <Tên> · vX.Y
 
 - **Ngày:** YYYY-MM-DD · **Người viết:** Bá Thành · **Căn cứ:** D01 vX.Y (`<tệp>`) QĐ…, DEV-…
 - **Thay vX.Y.** Việc và hạn giữ nguyên / đổi gì. (Có sửa sai của bản trước thì liệt kê ở đây, nói rõ đã chạy thử.)
 
+## Nhận xét bài đã nộp
+- **<Việc vX.Y> — PASS / Đạt / Chưa làm / Làm lại.** Một câu: chỗ đúng hoặc chỗ còn thiếu (tệp, dòng).
+- **Làm tốt:** một câu. **Cần sửa:** mỗi lỗi một gạch, nói lỗi và cách đúng.
+
 ## Tóm tắt 30 giây
 - **Gấp nhất (<hạn>):** … ai đang chờ việc này.
 - **Việc chính (<hạn>):** …
-- **Sau đó:** …
 - **Không đổi <điều cấm quan trọng nhất của người này>.**
 
-| # | Việc | vX.Y | Hạn | Đạt khi |
-|---|---|---|---|---|
+| # | Nhiệm vụ | vX.Y | Hạn |
+|---|---|---|---|
 
-## Trước khi bắt đầu (5 phút)
-1. `git pull`.
-2. Lệnh `ls` / `grep -c` kiểm tệp cần đã có — mỗi lệnh một khối `bash`.
-3. Kết quả phải ra gì. Thiếu → **dừng, nhắn Bá Thành**, đừng làm trên bản cũ.
+## Nhiệm vụ
 
-## Việc N — <tên ngắn> · hạn DD/MM
+### 1. <tên ngắn> · hạn DD/MM
 **Để làm gì:** một câu, lý do thật (ai dùng kết quả, chặn việc gì).
 **Làm thế nào:** các bước đánh số; mỗi lệnh một khối `bash` riêng, ngay sau đó nói lệnh phải in ra gì.
-**Nghiệm thu — đạt khi:**
-- ☐ điều kiện kiểm được bằng mắt hoặc bằng lệnh (số dòng, chuỗi phải có / phải không có, test xanh).
 **Nộp:** tệp nào, tên theo `YYYYMMDD_<WP>_<ARTIFACT>_vX.Y.ext`, để ở đâu, nhắn ai câu gì.
+
+### 2. …
 
 ## Không được làm
 ## Khi vướng
-## Từ khó
+## Tiêu chí nghiệm thu
+**Nhiệm vụ 1 — đạt khi:**
+- ☐ điều kiện kiểm được bằng mắt hoặc bằng lệnh (số dòng, chuỗi phải có / phải không có, test xanh).
 ```
 
-Ba mục cuối gần như cố định:
+- **Nhận xét:** gọn nhưng đủ — mỗi bài nộp một gạch (kết quả + lý do), không bảng nhiều cột, không kể lại diễn biến.
+  Quyết định ảnh hưởng tới việc của em (QĐ…) nói trong một hai câu, trỏ D01 để đọc đủ.
+- **Nhiệm vụ:** số 1, 2, 3… theo thứ tự nên làm; bảng tóm tắt dùng cùng số. Việc đã xong thì không thành nhiệm vụ,
+  chỉ nằm ở nhận xét.
+- **Tiêu chí nghiệm thu:** gom ô nghiệm thu của mọi nhiệm vụ về đây, nhóm theo số nhiệm vụ. Lệnh kiểm để trong khối
+  `bash`, kèm số phải ra (và số ra trên bản cũ, nếu có, để em biết đã sửa đúng chỗ).
+- **Thuật ngữ:** không còn bảng «Từ khó»; thuật ngữ mới giải thích ngắn trong ngoặc ngay lần đầu xuất hiện.
+
+Hai mục «Không được làm», «Khi vướng» gần như cố định:
 
 - **Không được làm:** không đổi ngưỡng (chỉ ở `governance/WP8_THRESHOLDS.json`) · không sửa cột `impact` của
   `DEVIATION_LOG.csv` · không sửa raw annotation / gói đã gửi (sửa = tệp mới) · không ghi «đã được Hội đồng Đạo đức
   thẩm định / chấp thuận / miễn» (DEV-057, `KNOWN_LIMITATIONS.md` mục 12) · không «first / novel / đầu tiên», không
   «clinical coding / chẩn đoán tự động». Thêm điều cấm riêng của người đó (vd. Minh Hiền: không đổi nội dung quy tắc
   guideline; Văn Hoàng: không đổi `A_sup`, `A_cond`, `q_vote`, `q_sup`).
-- **Khi vướng:** nhắn Bá Thành qua Zalo ba thứ: **việc số mấy**, **lệnh đã chạy**, **dòng lỗi cuối** (chép nguyên).
+- **Khi vướng:** nhắn Bá Thành qua Zalo ba thứ: **nhiệm vụ số mấy**, **lệnh đã chạy**, **dòng lỗi cuối** (chép nguyên).
   Kẹt quá 30 phút thì nhắn ngay, đừng đoán.
-- **Từ khó:** bảng «Từ | Nghĩa» cho mọi thuật ngữ xuất hiện trong bản (DEV-xxx, `impact`, SHA-256, sổ mã, mẫu số…),
-  giải thích bằng lời thường, một câu.
 
 ## 4. Giọng văn
 
@@ -99,5 +110,5 @@ khi N > 0.
 - **Đếm CSV bằng `cut -d,` sai** khi cột ghi chú có dấu phẩy. Đếm bằng `csv.DictReader`.
 - **Một con số «thiếu» có thể là hệ quả của lỗi khác.** «3 phiếu không mã chính» biến mất khi đủ cột (thật ra là 3
   phiếu ngoài sổ mã). Sửa nguyên nhân gốc trên bản sao rồi chạy lại trước khi giao việc theo số đó.
-- **Thành viên chỉ có những gì đã push.** Mục «Trước khi bắt đầu» luôn có lệnh kiểm tệp; báo Bá Thành commit + push
-  trước hạn sớm nhất trong các bản.
+- **Thành viên chỉ có những gì đã push.** Báo Bá Thành commit + push trước hạn sớm nhất trong các bản. Đường dẫn
+  trong bản phải là đường dẫn hiện tại (09/12 `file_nop/` chia thư mục con — tra `BaoCao/BaThanh/file_nop/README.md`).

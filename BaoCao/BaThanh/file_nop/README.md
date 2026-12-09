@@ -91,12 +91,7 @@ Cột «cũ» là tên tệp trực tiếp dưới `BaoCao/BaThanh/file_nop/` tr
 | `20261209_DECISION_AND_DEVIATION_v1.4.docx` | `quyet_dinh/20261209_DECISION_AND_DEVIATION_v1.4.docx` |
 | `20261209_DECISION_AND_DEVIATION_v1.4.md` | `quyet_dinh/20261209_DECISION_AND_DEVIATION_v1.4.md` |
 | `20261209_GOI_SO_LIEU_GUI_THAY_TUAN_02.zip` | `gui_thay/20261209_GOI_SO_LIEU_GUI_THAY_TUAN_02.zip` |
-| `20261209_NHAN_XET_MINH_HIEN_v1.6.docx` | `huong_dan_thanh_vien/20261209_NHAN_XET_MINH_HIEN_v1.6.docx` |
-| `20261209_NHAN_XET_MINH_HIEN_v1.6.md` | `huong_dan_thanh_vien/20261209_NHAN_XET_MINH_HIEN_v1.6.md` |
-| `20261209_NHAN_XET_TRI_TAM_v1.6.docx` | `huong_dan_thanh_vien/20261209_NHAN_XET_TRI_TAM_v1.6.docx` |
-| `20261209_NHAN_XET_TRI_TAM_v1.6.md` | `huong_dan_thanh_vien/20261209_NHAN_XET_TRI_TAM_v1.6.md` |
-| `20261209_NHAN_XET_VAN_HOANG_v1.7.docx` | `huong_dan_thanh_vien/20261209_NHAN_XET_VAN_HOANG_v1.7.docx` |
-| `20261209_NHAN_XET_VAN_HOANG_v1.7.md` | `huong_dan_thanh_vien/20261209_NHAN_XET_VAN_HOANG_v1.7.md` |
+| `20261209_NHAN_XET_MINH_HIEN_v1.6.*` · `…TRI_TAM_v1.6.*` · `…VAN_HOANG_v1.7.*` | đã xoá 09/12 (chưa gửi); thay bằng `huong_dan_thanh_vien/20261209_NHAN_XET_MINH_HIEN_v1.7.*` · `…TRI_TAM_v1.7.*` · `…VAN_HOANG_v1.8.*` |
 | `BAOCAO_TONGHOP_2026-09-05.md` | `gui_thay/BAOCAO_TONGHOP_2026-09-05.md` |
 | `BAOCAO_TONGHOP_2026-09-16.md` | `gui_thay/BAOCAO_TONGHOP_2026-09-16.md` |
 | `BaoCaoTuan_01_DART-ICD-10_20261021.docx` | `gui_thay/BaoCaoTuan_01_DART-ICD-10_20261021.docx` |
@@ -124,9 +119,6 @@ Số chỗ ghi đường dẫn cũ, theo tệp. Tra bảng trên để đổi sa
 | `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261130_NHAN_XET_TRI_TAM_v1.5.md` | 2 |
 | `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261130_NHAN_XET_VAN_HOANG_v1.5.md` | 6 |
 | `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261205_NHAN_XET_VAN_HOANG_v1.6.md` | 3 |
-| `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261209_NHAN_XET_MINH_HIEN_v1.6.md` | 2 |
-| `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261209_NHAN_XET_TRI_TAM_v1.6.md` | 2 |
-| `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261209_NHAN_XET_VAN_HOANG_v1.7.md` | 3 |
 | `BaoCao/BaThanh/file_nop/quyet_dinh/20261012_BIEN_BAN_QUYET_DINH_v1.6.md` | 1 |
 | `BaoCao/BaThanh/file_nop/quyet_dinh/20261016_BIEN_BAN_QUYET_DINH_v1.7.md` | 1 |
 | `BaoCao/BaThanh/file_nop/quyet_dinh/20261016_BIEN_BAN_QUYET_DINH_v1.8.md` | 1 |
