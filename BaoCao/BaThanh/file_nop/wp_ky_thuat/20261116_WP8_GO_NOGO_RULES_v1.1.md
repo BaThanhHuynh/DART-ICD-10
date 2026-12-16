@@ -189,7 +189,7 @@ Khi một dòng rơi vào vùng xám theo quy tắc CI ở §1:
 | Statistics | Minh Hiền | **2026-09-10** | Ký sau khi `M11` được chốt theo **Phương án A** (hạ phân vị 90 của JSD xuống chỉ số mô tả) và Q1–Q5 có trả lời. Căn cứ: `BaoCao/MinhHien/file_nop/20260910_WP8_STATISTICAL_ANALYSIS_PLAN_v1.0.md` · `20260909_WP8_POWER_v0.1.md`. 🔴 **Còn một việc chưa xong, không thuộc phần tôi:** dòng **G1** ở §2 vẫn còn câu «phân vị 90 ≤ 0,25» như một vế của điều kiện GO. Cần cập nhật câu chữ **và** ghi `governance/DEVIATION_LOG.csv` theo luật sửa đổi ở đầu tài liệu. Tới lúc đó, SAP v1.0 và tài liệu này **lệch nhau ở đúng vế đó**. **2026-09-11 — xác nhận lại:** DEV-010 và DEV-011 đã xử lý việc trên. Tôi đã đọc lại dòng G1 và định nghĩa test–retest: SAP v1.0 và tài liệu này **đã khớp** ở cả hai chỗ. |
 | Trưởng nhóm | Bá Thành | 2026-11-16 | Ra v1.1 qua DEV-055: G1b bootstrap theo ca, thuật toán §2, Q-A..Q-D. Không đổi ngưỡng. |
 | Statistics | Minh Hiền | 2026-11-25 | Đồng ý v1.1. DEV-056 xong ở `fa52794`; logic test v1.1: 29 test, 0 FAIL, 2 skip. Lời văn §2 bước 2 và 6 (G1 chưa xác định → dừng ở G2) lệch mã sau DEV-056 (d) (dừng ở G1); quyết định không đổi. |
-| Data + Annotation QC | Văn Hoàng | *(chờ)* | Xác nhận mọi chỉ số đều đo được từ workbook |
+| Data + Annotation QC | Văn Hoàng | 2026-12-10 | Xác nhận mọi chỉ số đều đo được từ workbook |
 
 Hai chữ ký chờ **không** chặn hiệu lực của bản khoá. Nếu Minh Hiền hoặc Văn Hoàng cần sửa
 ngưỡng, đường duy nhất là ghi deviation theo luật ở đầu tài liệu.
