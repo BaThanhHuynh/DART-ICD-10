@@ -1,12 +1,12 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-09T11:41:10. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-16T18:37:15. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**162 mã mục trong 23 tệp.**
+**172 mã mục trong 25 tệp.**
 
-⚠️ **Mã bị trùng ở nhiều chỗ: 5.1, 5.2, 5.3, 5.4, 5.5** — mã mục phải là duy nhất, sửa lại tiêu đề.
+⚠️ **Mã bị trùng ở nhiều chỗ: 5.1, 5.2, 5.3, 5.4, 5.5, 11.1, 11.2, 16.1, 16.2, 16.3** — mã mục phải là duy nhất, sửa lại tiêu đề.
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -35,8 +35,15 @@
 | `9.3` | [`2026-12-09.md`](2026-12-09.md) | 15 | Văn Hoàng 07/12: việc 4 đạt, việc 2–3 còn hai URL, việc 1 chưa ký |
 | `9.4` | [`2026-12-09.md`](2026-12-09.md) | 20 | Đã làm: DEV-058, D01 v1.4, hướng dẫn MH v1.6, TT v1.6, VH v1.7 |
 | `9.5` | [`2026-12-09.md`](2026-12-09.md) | 27 | Việc còn treo |
+| `9.6` | [`2026-12-09.md`](2026-12-09.md) | 35 | Báo cáo tuần 2 gửi thầy (22/10–09/12), gói zip 32 tệp, tin Zalo — soạn, chưa gửi |
+| `9.7` | [`2026-12-09.md`](2026-12-09.md) | 57 | Việc còn treo (thay 9.5) |
+| `9.8` | [`2026-12-09.md`](2026-12-09.md) | 47 | Chia `BaoCao/BaThanh/file_nop/` thành 5 thư mục con theo mục đích (Bá Thành chọn «chuyển hết, sửa đường dẫn») |
+| `9.9` | [`2026-12-09.md`](2026-12-09.md) | 63 | Đổi khuôn hướng dẫn thành viên (Bá Thành): MH v1.7, TT v1.7, VH v1.8 |
 | `11.1` | [`2026-10-11.md`](2026-10-11.md) | 5 | AGENTS.md giảm từ 14.813 xuống 11.968 byte, bản đồ repo tách sang ban_do_repo.md |
+| `11.1` | [`2026-12-11.md`](2026-12-11.md) | 1 | Pull 10/12: Văn Hoàng nộp ba tệp qua web (`488900d`), ký WP8 trên bản sao |
 | `11.2` | [`2026-10-11.md`](2026-10-11.md) | 15 | Việc còn treo |
+| `11.2` | [`2026-12-11.md`](2026-12-11.md) | 12 | Hướng dẫn Văn Hoàng v1.9 (thay v1.8) |
+| `11.3` | [`2026-12-11.md`](2026-12-11.md) | 21 | Việc còn treo |
 | `12.1` | [`2026-10-12.md`](2026-10-12.md) | 8 | Trạng thái lúc vào phiên: sáu PR của Trí Tâm đã gộp, `main` trên máy chưa push |
 | `12.2` | [`2026-10-12.md`](2026-10-12.md) | 18 | Ký DEV-023, nghiệm thu DEV-018 — biên bản v1.6, phát hiện U cũ dời giá trị trung bình |
 | `12.3` | [`2026-10-12.md`](2026-10-12.md) | 38 | Phần bác sĩ: trợ lý không gán nhãn thay bác sĩ |
@@ -77,8 +84,11 @@
 | `15.9` | [`2026-10-15.md`](2026-10-15.md) | 115 | Họp trao đổi xong: ghi `debrief.csv`, chọn 7 ca, dựng phiếu gán lại và hướng dẫn Word |
 | `15.10` | [`2026-10-15.md`](2026-10-15.md) | 128 | Việc còn treo (thay 15.8, đã thay bằng 16.4) |
 | `16.1` | [`2026-10-16.md`](2026-10-16.md) | 5 | Nhận phiếu gán lại 7 ca × 3 bác sĩ: `doc` và `workbook_check` ĐẠT, ghi DEV-030 |
+| `16.1` | [`2026-12-16.md`](2026-12-16.md) | 1 | Pull 16/12: Văn Hoàng lần đầu commit bằng Git trên máy (`7a515a7`, gộp `4873e23`), ký WP8 tệp gốc, đẩy kèm 5 t |
 | `16.2` | [`2026-10-16.md`](2026-10-16.md) | 20 | So vòng 1 với gán lại trên 7 ca: bất đồng không giảm, 7/7 lặp y nguyên |
+| `16.2` | [`2026-12-16.md`](2026-12-16.md) | 11 | Hướng dẫn Văn Hoàng v2.0 (thay v1.9 chưa gửi) |
 | `16.3` | [`2026-10-16.md`](2026-10-16.md) | 28 | Soạn nháp khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: sửa trong tệp, DEV-031, CHANGELOG |
+| `16.3` | [`2026-12-16.md`](2026-12-16.md) | 21 | Việc còn treo |
 | `16.4` | [`2026-10-16.md`](2026-10-16.md) | 35 | Việc còn treo (thay 15.10, đã thay bằng 16.6) |
 | `16.5` | [`2026-10-16.md`](2026-10-16.md) | 44 | Áp dụng khoá phiếu v1.3, sổ mã v1.3, hướng dẫn v1.5: DEV-031, CHANGELOG 2026-10-16 |
 | `16.6` | [`2026-10-16.md`](2026-10-16.md) | 54 | Việc còn treo (thay 16.4, đã thay bằng 16.8) |
