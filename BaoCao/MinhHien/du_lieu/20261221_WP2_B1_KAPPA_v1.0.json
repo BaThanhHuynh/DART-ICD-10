@@ -1,0 +1,71 @@
+{
+ "denominator_n": 50,
+ "labels": [
+  "include",
+  "exclude",
+  "uncertain"
+ ],
+ "confusion_matrix": [
+  [
+   21,
+   3,
+   3
+  ],
+  [
+   1,
+   20,
+   1
+  ],
+  [
+   0,
+   0,
+   1
+  ]
+ ],
+ "row_totals": [
+  27,
+  22,
+  1
+ ],
+ "column_totals": [
+  22,
+  23,
+  5
+ ],
+ "observed_agreement": 0.84,
+ "observed_agreement_exact": "21/25",
+ "chance_agreement": 0.442,
+ "kappa": 0.7132616487455197,
+ "kappa_exact": "199/279",
+ "kappa_undefined_reason": null,
+ "ci95": {
+  "method": "paired record bootstrap; percentile 2.5% / 97.5%; numpy quantile linear",
+  "resamples": 100000,
+  "seed": 20261108,
+  "generator": "numpy.random.PCG64",
+  "undefined_kappa_replicates": 0,
+  "observed_agreement_ci95": [
+   0.74,
+   0.94
+  ],
+  "kappa_ci95": [
+   0.5333811916726489,
+   0.8823529411764705
+  ]
+ },
+ "scope": "tap-huan",
+ "stage": "truoc phan xu (phieu da khoa)",
+ "row_reader": "R_A",
+ "column_reader": "R_B",
+ "forms_sha256": {
+  "20261218_WP2_B1_PHIEU_DOC_A_v1.1.xlsx": "d2636a904d10f2f0ca9048b241341fcda5bb87d819572e989dd5a9620b80756d",
+  "20261202_WP2_B1_PHIEU_DOC_B_v1.0.xlsx": "1d682a1c02208cc85fa8ea512914774c162e07aff52059b0c17aeeb3964808ec"
+ },
+ "registry_sha256": "fbeed63023ce4c6a2aebd2d879de6422a45348f583d39bd2357142964b3ac539",
+ "training_ids_excluded": 0,
+ "prior_exposure_true": {
+  "R_A": 50,
+  "R_B": 30
+ },
+ "uncertain_rule": "uncertain la nhan thu ba; khong gop vao exclude, khong bo"
+}
