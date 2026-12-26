@@ -1,10 +1,10 @@
 # CHỈ MỤC `history/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-22T15:36:29. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc history` lúc 2026-12-26T23:31:16. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**179 mã mục trong 27 tệp.**
+**195 mã mục trong 28 tệp.**
 
 ⚠️ **Mã bị trùng ở nhiều chỗ: 5.1, 5.2, 5.3, 5.4, 5.5, 11.1, 11.2, 16.1, 16.2, 16.3** — mã mục phải là duy nhất, sửa lại tiêu đề.
 
@@ -178,6 +178,22 @@
 | `26.4` | [`2026-11-26.md`](2026-11-26.md) | 24 | Sửa tại chỗ hướng dẫn v1.3 (chưa gửi, chưa commit) |
 | `26.5` | [`2026-11-26.md`](2026-11-26.md) | 33 | Bá Thành duyệt QĐ23: Trí Tâm kiểm nguồn gốc baseline, không chạy lại |
 | `26.6` | [`2026-11-26.md`](2026-11-26.md) | 37 | Việc còn treo |
+| `26.7` | [`2026-12-26.md`](2026-12-26.md) | 1 | Rà bài 23–26/12: Tâm, Hiền PASS; hai bảng tiếp xúc đều `DUOC DOC 0` |
+| `26.8` | [`2026-12-26.md`](2026-12-26.md) | 8 | Văn Hoàng `40065ed`: mở nhầm bản xem trước, điền chữ thật thay chữ giả |
+| `26.9` | [`2026-12-26.md`](2026-12-26.md) | 16 | Bộ phiếu trống v1.1 |
+| `26.10` | [`2026-12-26.md`](2026-12-26.md) | 22 | PRISMA «26 truy vấn arXiv chưa chạy xong» là sai (QĐ43) |
+| `26.11` | [`2026-12-26.md`](2026-12-26.md) | 27 | Việc còn treo |
+| `26.12` | [`2026-12-26.md`](2026-12-26.md) | 34 | Đọc trọn ba tài liệu của thầy (31/07 ×2, 05/11): năm chỗ nhóm lệch, ba câu treo đã có trả lời |
+| `26.13` | [`2026-12-26.md`](2026-12-26.md) | 45 | Việc còn treo (thay 26.11) |
+| `26.14` | [`2026-12-26.md`](2026-12-26.md) | 52 | Rà ba hướng dẫn 26/12 và từng gói theo yêu cầu thầy |
+| `26.15` | [`2026-12-26.md`](2026-12-26.md) | 62 | Báo cáo tuần 2 đã gửi thầy, 17 ngày chưa phản hồi; tách việc phải chờ và không phải chờ |
+| `26.16` | [`2026-12-26.md`](2026-12-26.md) | 70 | Luật dùng AI trở về đúng hướng dẫn của thầy (DEV-060 thay DEV-059) |
+| `26.17` | [`2026-12-26.md`](2026-12-26.md) | 80 | Việc còn treo (thay 26.13) |
+| `26.18` | [`2026-12-26.md`](2026-12-26.md) | 86 | Bản gửi thầy (hướng đi, đề xuất nghiệm thu) và thông báo chung cho nhóm |
+| `26.19` | [`2026-12-26.md`](2026-12-26.md) | 95 | Việc còn treo (thay 26.17) |
+| `26.20` | [`2026-12-26.md`](2026-12-26.md) | 102 | Luật chung của nhóm nằm ở thư mục `rules/` (QĐ46) |
+| `26.21` | [`2026-12-26.md`](2026-12-26.md) | 110 | Dọn file thừa cuối đợt |
+| `26.22` | [`2026-12-26.md`](2026-12-26.md) | 116 | Việc còn treo (thay 26.19) |
 | `27.1` | [`2026-11-27.md`](2026-11-27.md) | 3 | Pull 27/11: chỉ có bài Văn Hoàng 26/11, chưa ai nhận hướng dẫn v1.3 |
 | `27.2` | [`2026-11-27.md`](2026-11-27.md) | 8 | Bài Văn Hoàng 26/11 không hợp lệ: QĐ24, revert |
 | `27.3` | [`2026-11-27.md`](2026-11-27.md) | 14 | Hướng dẫn v1.4 thay v1.3, dời hạn thêm một ngày (QĐ25) |

@@ -1,10 +1,10 @@
 # CHỈ MỤC `knowledge/` — mã mục nằm ở tệp nào
 
-> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc knowledge` lúc 2026-11-30T21:45:11. **Đừng sửa tay.**
+> Sinh tự động bởi `python ~/.claude/harness/harness.py chi-muc knowledge` lúc 2026-12-26T23:25:01. **Đừng sửa tay.**
 > Cách tra: tìm mã ở bảng dưới rồi mở đúng tệp đó. Cần nguyên văn thì `grep -n "### <mã>" <tệp>`.
 > Bảng chỉ nói mục nào ở đâu. **Nội dung và số liệu ở tệp gốc — đừng chép sang đây.**
 
-**19 mã mục trong 8 tệp.**
+**20 mã mục trong 9 tệp.**
 
 | Mã | Tệp | Dòng | Tiêu đề |
 | --- | --- | ---: | --- |
@@ -24,6 +24,7 @@
 | `7.11` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 106 | `Path.write_text` trên Windows đổi LF thành CRLF, làm hash byte thô đổi cả tệp |
 | `7.12` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 140 | Bộ test báo 9 lỗi, một lỗi không phải lỗi mã: thiếu `PYTHONHASHSEED=0` |
 | `7.13` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 174 | Dựng `MANIFEST.csv` khi cây còn thay đổi chưa commit: mã băm không kiểm lại được từ git |
+| `7.14` | [`tri_thuc_bay.md`](tri_thuc_bay.md) | 196 | Đếm dòng nhật ký tìm kiếm thành số truy vấn: báo thiếu 26 truy vấn không hề thiếu |
 | `BD.1` | [`ban_do_repo.md`](ban_do_repo.md) | 6 | Mã nguồn và thư mục |
 | `BD.2` | [`ban_do_repo.md`](ban_do_repo.md) | 24 | Tệp governance |
 | `BD.3` | [`ban_do_repo.md`](ban_do_repo.md) | 34 | Ánh xạ sang sơ đồ thư mục đánh số của tài liệu hướng dẫn (mục 14.2) |

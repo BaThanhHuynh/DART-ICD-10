@@ -192,3 +192,16 @@ Lượt dựng 19/09 chạy lúc các tệp đó đang sửa dở. Nội dung đ
 nào sau commit chứa lượt dựng manifest.
 
 ---
+
+### 7.14. Đếm dòng nhật ký tìm kiếm thành số truy vấn: báo thiếu 26 truy vấn không hề thiếu
+
+**Triệu chứng.** PRISMA v1.2 ghi «arXiv còn 26 truy vấn chưa chạy xong» trong khi kế hoạch v0.4 chỉ có 15 truy vấn arXiv.
+
+**Nguyên nhân.** `20260917_WP2_export_public_v0.4.py --resume` **ghi thêm** một dòng cho mỗi lượt thử, không sửa dòng cũ.
+26 dòng `not_run_rate_limit` / `retrieval_failed` là lượt hỏng; sau đó truy vấn nào cũng có dòng `complete`.
+
+**Cách sửa.** Gom theo `(database, query_id)` rồi hỏi «có lượt nào `complete` không», đừng đếm dòng theo `status`.
+
+**Dấu hiệu nhận ra ngay:** số «thiếu» lớn hơn số truy vấn trong `query_plan.json`.
+
+---

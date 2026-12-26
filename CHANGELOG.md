@@ -3,6 +3,15 @@
 Versions from v1.0 onward, per WP1. Changes to code, data, protocol and results
 are listed separately so a result change is never mistaken for a code change.
 
+## Unreleased — 2026-12-26
+
+### Governance
+
+- New rules/ folder: shared team rules in small files (common, AI use, one per work package), following the supervisor guidance of
+  2026-07-31 and 2026-11-05 (D01 v1.6 QD46). AGENTS.md stays a personal, git-ignored file.
+- DEV-060 replaces the stricter no-AI rule of DEV-059.
+- docs/KNOWN_LIMITATIONS.md item 13: the confirmatory run covers one narrow block of the planned grid.
+
 ## Unreleased — 2026-12-09
 
 ### Data

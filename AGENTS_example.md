@@ -23,6 +23,9 @@
 
 ## PHẦN A — DÙNG CHUNG (giữ nguyên, đừng sửa)
 
+🔴 **Trước khi làm, đọc `rules/LUAT_CHUNG.md`, `rules/DUNG_AI.md` và tệp `rules/` của gói việc đang làm.** Lệch với sổ này thì theo
+`rules/`.
+
 Bốn mục A1–A4 giống nhau ở sổ của mọi người. Đọc kỹ một lần rồi để đó tra cứu.
 
 ### A1. Dự án là gì

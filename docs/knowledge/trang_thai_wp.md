@@ -5,6 +5,8 @@
 
 > Đây là trạng thái, đổi thường xuyên. Cập nhật ở ĐÂY, `AGENTS.md` chỉ giữ một dòng trỏ.
 
+> 🔴 **26/12/2026 — bản mới nhất: `BaoCao/BaThanh/file_nop/quyet_dinh/20261226_DECISION_AND_DEVIATION_v1.6.md` mục 4 (Bá Thành ký 26/12).**
+
 > 🔴 **16/11/2026 — trạng thái hiện hành chuyển sang `BaoCao/BaThanh/file_nop/quyet_dinh/20261116_DECISION_AND_DEVIATION_v1.1.md` mục 3** (thay v1.0; QĐ10–QĐ15, DEV-050..DEV-056). Việc tiếp theo của từng người: `BaoCao/BaThanh/file_nop/huong_dan_thanh_vien/20261116_NHAN_XET_<TÊN>_v1.0.md`.
 
 > 🔴 **05/11/2026 — GVHD gửi hướng dẫn mới. Trạng thái hiện hành nằm ở `BaoCao/BaThanh/file_nop/quyet_dinh/20261105_DECISION_AND_DEVIATION_v1.0.md` mục 4; bảng dưới là lịch sử tới 22/10.** Thay đổi chính: WP1, WP3 hạ xuống «Đang hiệu đính» (tag cục bộ `v1.0-wp3-confirmatory`, câu Pareto rút lại, baseline v1.5 trả sửa S1/S2) · WP2 sàng lọc lại toàn bộ bằng hai người (DEV-049) · WP6 rút ghi chú 16/10 «HĐĐĐ đã xác nhận» vì không có văn bản, cổng đóng · WP7 NO-GO / pending.

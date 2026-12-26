@@ -53,6 +53,12 @@ once true remains auditable.
     what exists: the clinic's written agreement (once it exists) and the advisor's direction.
     The clinic's document is itself not an ethics committee decision. Request letter and form:
     `BaoCao/BaThanh/file_nop/thu_ben_ngoai/20261118_WP6_THU_XIN_VAN_BAN_SAIGON_HEALTHCARE_v1.0.md`.
+13. **The confirmatory run covers one narrow block, not the planned grid (added 2026-12-26).** It
+    runs unbalanced trees with 30 and 40 labels, six scenarios, alpha = 0.10, delta = 0.20 and one
+    calibration size (150), at 200 repetitions. The wider grid of the 2026-07-31 guidance (12, 30 and
+    40 labels, nine scenarios, several alpha, delta and calibration sizes) has not been run as a
+    confirmatory study. The pilot codebook has 15 codes, a size no confirmatory cell covers. A later
+    run must not be presented as pre-registered.
 
 ## Resolved in the 2026-09-01 release
 

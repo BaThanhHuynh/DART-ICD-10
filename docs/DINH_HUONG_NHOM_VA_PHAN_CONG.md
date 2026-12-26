@@ -559,6 +559,7 @@ cần hỏi · kết quả âm · nhật ký.
 
 | Cần biết | Đọc |
 |---|---|
+| **Luật chung của cả nhóm (đọc trước)** | `rules/LUAT_CHUNG.md`, `rules/DUNG_AI.md` |
 | Mẫu sổ tri thức cá nhân | `AGENTS_example.md` |
 | Dự án là gì, chạy thế nào | `README.md` |
 | Còn hạn chế gì | `docs/KNOWN_LIMITATIONS.md` |
